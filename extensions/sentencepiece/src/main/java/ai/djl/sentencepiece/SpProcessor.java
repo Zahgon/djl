@@ -18,7 +18,9 @@ import ai.djl.util.Ec2Utils;
 import ai.djl.util.NativeResource;
 import ai.djl.util.Platform;
 
-/** The processor holder for SentencePiece. */
+/**
+ * The processor holder for SentencePiece.
+ */
 public final class SpProcessor extends NativeResource<Long> {
 
     private static RuntimeException libraryStatus;
@@ -36,97 +38,47 @@ public final class SpProcessor extends NativeResource<Long> {
     }
 
     static SpProcessor newInstance() {
-        if (libraryStatus != null) {
-            throw libraryStatus;
-        }
-        Ec2Utils.callHome("SentencePiece");
-        return new SpProcessor();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the version of the sentencepiece.
-     *
-     * @return the version number of the sentencepiece
-     */
     public String getVersion() {
-        Platform platform = Platform.detectPlatform("sentencepiece");
-        return platform.getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void loadModel(String path) {
-        SentencePieceLibrary.LIB.loadModel(getHandle(), path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void loadModelFromBytes(byte[] serializedProto) {
-        SentencePieceLibrary.LIB.loadModelFromBytes(getHandle(), serializedProto);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Tokenize a sentence into array of tokens.
-     *
-     * @param input sentence
-     * @return tokens
-     */
     public String[] tokenize(String input) {
-        return SentencePieceLibrary.LIB.tokenize(getHandle(), input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Build sentence from tokens.
-     *
-     * @param tokens input
-     * @return recovered sentence
-     */
     public String buildSentence(String[] tokens) {
-        return SentencePieceLibrary.LIB.detokenize(getHandle(), tokens);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get tokens from ID.
-     *
-     * @param id the index of token
-     * @return recovered token
-     */
     public String getToken(int id) {
-        return SentencePieceLibrary.LIB.idToPiece(getHandle(), id);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get ID from token.
-     *
-     * @param token token that ready to map
-     * @return id from token
-     */
     public int getId(String token) {
-        return SentencePieceLibrary.LIB.pieceToId(getHandle(), token);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encode sentence into indices.
-     *
-     * @param sentence input sentence
-     * @return indices
-     */
     public int[] encode(String sentence) {
-        return SentencePieceLibrary.LIB.encode(getHandle(), sentence);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decode indices into sentence.
-     *
-     * @param ids the indices
-     * @return recovered sentence
-     */
     public String decode(int[] ids) {
-        return SentencePieceLibrary.LIB.decode(getHandle(), ids);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        Long pointer = handle.get();
-        if (pointer != null) {
-            SentencePieceLibrary.LIB.deleteSentencePieceProcessor(pointer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

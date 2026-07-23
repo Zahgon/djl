@@ -42,25 +42,12 @@ final class PointerArray extends Memory {
         setPointers(arg);
     }
 
-    /**
-     * Acquires a pooled {@code PointerArray} object if available, otherwise a new instance is
-     * created.
-     *
-     * @param arg the pointers to include in the array
-     * @return a {@code PointerArray} object
-     */
     public static PointerArray of(Pointer... arg) {
-        PointerArray array = POOL.acquire();
-        if (array != null && array.length >= arg.length) {
-            array.setPointers(arg);
-            return array;
-        }
-        return new PointerArray(arg);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Recycles this instance and return it back to the pool. */
     public void recycle() {
-        POOL.recycle(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setPointers(Pointer[] pointers) {
@@ -70,9 +57,8 @@ final class PointerArray extends Memory {
         setPointer(Native.POINTER_SIZE * length, null);
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        return o == this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

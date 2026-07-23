@@ -13,7 +13,6 @@
 package ai.djl.timeseries;
 
 import ai.djl.ndarray.NDArray;
-
 import java.time.LocalDateTime;
 
 /**
@@ -22,6 +21,7 @@ import java.time.LocalDateTime;
 public class SampleForecast extends Forecast {
 
     private NDArray samples;
+
     private int numSamples;
 
     /**
@@ -38,58 +38,25 @@ public class SampleForecast extends Forecast {
         this.numSamples = (int) samples.getShape().head();
     }
 
-    /**
-     * Returns the sorted sample array.
-     *
-     * @return the sorted sample array
-     */
     public NDArray getSortedSamples() {
-        return samples.sort(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of samples representing the forecast.
-     *
-     * @return the number of samples
-     */
     public int getNumSamples() {
-        return numSamples;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray quantile(float q) {
-        int sampleIdx = Math.round((numSamples - 1) * q);
-        return getSortedSamples().get("{}, :", sampleIdx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new Forecast object with only the selected sub-dimension.
-     *
-     * @param dim the selected dim
-     * @return a new {@link SampleForecast}.
-     */
     public SampleForecast copyDim(int dim) {
-        NDArray copySamples;
-        if (samples.getShape().dimension() == 2) {
-            copySamples = samples;
-        } else {
-            int targetDim = (int) samples.getShape().get(2);
-            if (dim >= targetDim) {
-                throw new IllegalArgumentException(
-                        String.format(
-                                "must set 0 <= dim < target_dim, but got dim=%d, target_dim=%d",
-                                dim, targetDim));
-            }
-            copySamples = samples.get(":, :, {}", dim);
-        }
-
-        return new SampleForecast(copySamples, startDate, freq);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc}. */
     @Override
     public NDArray mean() {
-        return samples.mean(new int[] {0});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

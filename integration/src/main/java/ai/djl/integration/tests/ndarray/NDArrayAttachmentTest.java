@@ -17,7 +17,6 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.index.NDIndex;
 import ai.djl.ndarray.types.Shape;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -25,68 +24,26 @@ public class NDArrayAttachmentTest {
 
     @Test
     public void testReturnResource() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray array3x4 = manager.ones(new Shape(3, 4));
-            try (NDManager subManager = NDManager.newBaseManager(TestUtils.getEngine())) {
-                array3x4.tempAttach(subManager);
-                Assert.assertEquals(array3x4.getManager(), subManager);
-            }
-            Assert.assertEquals(array3x4.getManager(), manager);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testIndexationUsesSpecificManager() {
-        // Hybrid engine's operation will change its' NDManager
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray array3x4 = manager.ones(new Shape(3, 4));
-            array3x4.setName("Test()");
-            NDArray array4 = array3x4.get(1);
-            Assert.assertEquals(array4.getManager(), manager);
-            try (NDManager subManager = NDManager.newBaseManager(TestUtils.getEngine())) {
-                NDArray array4sub1 = array3x4.get(subManager, 1);
-                Assert.assertEquals(array4sub1.getManager(), subManager);
-                NDArray array4sub2 = array3x4.get(subManager, new NDIndex(1));
-                Assert.assertEquals(array4sub2.getManager(), subManager);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test(expectedExceptions = IllegalStateException.class)
     public void testCannotUseCappedManager() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            manager.cap();
-            manager.ones(new Shape(3, 4));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test(expectedExceptions = IllegalStateException.class)
     public void testIndexationCannotUseCappedManager() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray array3x4 = manager.ones(new Shape(3, 4));
-            array3x4.setName("Test()");
-            manager.cap();
-            array3x4.get(1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testIndexationUsesSpecificUncappedManager() {
-        // Hybrid engine's operation will change its' NDManager
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray array3x4 = manager.ones(new Shape(3, 4));
-            array3x4.setName("Test()");
-            manager.cap();
-            try (NDManager subManager = NDManager.newBaseManager(TestUtils.getEngine())) {
-                NDArray array4sub1 = array3x4.get(subManager, 1);
-                Assert.assertEquals(array4sub1.getManager(), subManager);
-                array3x4.tempAttach(subManager);
-                Assert.assertEquals(array3x4.getManager(), subManager);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

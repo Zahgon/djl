@@ -17,10 +17,8 @@ import ai.djl.repository.Artifact.Item;
 import ai.djl.repository.zoo.DefaultModelZoo;
 import ai.djl.util.Progress;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -44,11 +42,15 @@ public class SimpleRepository extends AbstractRepository {
     private static final Logger logger = LoggerFactory.getLogger(SimpleRepository.class);
 
     private Path path;
+
     private String artifactId;
+
     private String modelName;
+
     private boolean isRemote;
 
     private Metadata metadata;
+
     private boolean resolved;
 
     /**
@@ -78,98 +80,60 @@ public class SimpleRepository extends AbstractRepository {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isRemote() {
-        return isRemote;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public URI getBaseUri() {
-        return path.toUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Metadata locate(MRL mrl) throws IOException {
-        return getMetadata();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Artifact resolve(MRL mrl, Map<String, String> filter) throws IOException {
-        List<Artifact> artifacts = locate(mrl).getArtifacts();
-        if (artifacts.isEmpty()) {
-            return null;
-        }
-        return artifacts.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getResourceDirectory(Artifact artifact) throws IOException {
-        if (isRemote) {
-            return super.getResourceDirectory(artifact);
-        }
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress)
-            throws IOException {
-        logger.debug("Extracting artifact: {} ...", path);
-        try (InputStream is = new BufferedInputStream(Files.newInputStream(path))) {
-            save(is, tmp, item, progress);
-        }
+    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Artifact artifact, Progress progress) throws IOException {
-        if (isRemote) {
-            super.prepare(artifact, progress);
-        } else {
-            logger.debug("Skip prepare for local repository.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getCacheDirectory() throws IOException {
-        if (isRemote) {
-            return super.getCacheDirectory();
-        }
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected URI resolvePath(Item item, String path) throws IOException {
-        if (isRemote) {
-            return super.resolvePath(item, path);
-        }
-        return this.path.resolve(item.getName()).toUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<MRL> getResources() {
-        if (!Files.exists(path)) {
-            logger.debug("Specified path doesn't exists: {}", path.toAbsolutePath());
-            return Collections.emptyList();
-        }
-
-        MRL mrl = MRL.undefined(this, DefaultModelZoo.GROUP_ID, artifactId);
-        return Collections.singletonList(mrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized Metadata getMetadata() throws IOException {
         if (resolved) {
             return metadata;
         }
-
         resolved = true;
         metadata = new Metadata.MatchAllMetadata();
         metadata.setRepositoryUri(URI.create(""));
@@ -178,7 +142,6 @@ public class SimpleRepository extends AbstractRepository {
             logger.debug("Specified path doesn't exists: {}", path.toAbsolutePath());
             return metadata;
         }
-
         Artifact artifact = new Artifact();
         artifact.setName(modelName);
         artifact.getArguments().putAll(arguments);
@@ -187,12 +150,12 @@ public class SimpleRepository extends AbstractRepository {
             Artifact.Item item = new Artifact.Item();
             String uri = path.toAbsolutePath().toUri().toString();
             item.setUri(uri);
-            item.setName(""); // avoid creating extra folder
+            // avoid creating extra folder
+            item.setName("");
             item.setArtifact(artifact);
             item.setSize(Files.size(path));
             files.put(artifactId, item);
             artifact.setFiles(files);
-
             String hash = Utils.hash(uri);
             MRL mrl = model(Application.UNDEFINED, DefaultModelZoo.GROUP_ID, hash);
             metadata.setRepositoryUri(mrl.toURI());
@@ -213,7 +176,6 @@ public class SimpleRepository extends AbstractRepository {
             }
         }
         artifact.setFiles(files);
-
         metadata.setArtifacts(Collections.singletonList(artifact));
         return metadata;
     }

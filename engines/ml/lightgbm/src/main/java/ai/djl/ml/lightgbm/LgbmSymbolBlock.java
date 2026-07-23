@@ -22,20 +22,24 @@ import ai.djl.nn.SymbolBlock;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import com.microsoft.ml.lightgbm.SWIGTYPE_p_p_void;
 import com.microsoft.ml.lightgbm.lightgbmlibConstants;
-
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** {@code LgbmSymbolBlock} is the LightGBM implementation of {@link SymbolBlock}. */
+/**
+ * {@code LgbmSymbolBlock} is the LightGBM implementation of {@link SymbolBlock}.
+ */
 public class LgbmSymbolBlock extends AbstractSymbolBlock implements AutoCloseable {
 
     private AtomicReference<SWIGTYPE_p_p_void> handle;
+
     private int iterations;
+
     private String uid;
+
     private LgbmNDManager manager;
+
     private int inferenceType;
 
     /**
@@ -58,93 +62,30 @@ public class LgbmSymbolBlock extends AbstractSymbolBlock implements AutoCloseabl
         this.inferenceType = lightgbmlibConstants.C_API_PREDICT_NORMAL;
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray array = inputs.singletonOrThrow();
-        try (LgbmNDManager sub = (LgbmNDManager) manager.newSubManager()) {
-            LgbmNDArray lgbmNDArray = sub.from(array);
-            Pair<Integer, ByteBuffer> result =
-                    JniUtils.inference(getHandle(), iterations, lgbmNDArray, inferenceType);
-
-            NDArray ret =
-                    manager.create(
-                            result.getValue(),
-                            new Shape(result.getKey()),
-                            lgbmNDArray.getDataType());
-            ret.attach(array.getManager());
-            return new NDList(ret);
-        }
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        SWIGTYPE_p_p_void pointer = handle.getAndSet(null);
-        if (pointer != null) {
-            JniUtils.freeModel(pointer);
-            manager.detachInternal(uid);
-            manager = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the native LightGBM Booster pointer.
-     *
-     * @return the pointer
-     */
     public SWIGTYPE_p_p_void getHandle() {
-        SWIGTYPE_p_p_void pointer = handle.get();
-        if (pointer == null) {
-            throw new IllegalStateException("LightGBM model handle has been released!");
-        }
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        throw new UnsupportedOperationException("Not yet supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setInferenceType(String inferenceType) {
-        switch (inferenceType) {
-            case "NORMAL":
-                this.inferenceType = lightgbmlibConstants.C_API_PREDICT_NORMAL;
-                break;
-            case "RAW_SCORE":
-                this.inferenceType = lightgbmlibConstants.C_API_PREDICT_RAW_SCORE;
-                break;
-            case "LEAF_INDEX":
-                this.inferenceType = lightgbmlibConstants.C_API_PREDICT_LEAF_INDEX;
-                break;
-            case "CONTRIB":
-                this.inferenceType = lightgbmlibConstants.C_API_PREDICT_CONTRIB;
-                break;
-            default:
-                throw new IllegalArgumentException(
-                        "Unsupported inference type: "
-                                + inferenceType
-                                + ". Supported types include: NORMAL, RAW_SCORE, LEAF_INDEX,"
-                                + " CONTRIB.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getInferenceType() {
-        if (inferenceType == lightgbmlibConstants.C_API_PREDICT_NORMAL) {
-            return "NORMAL";
-        } else if (inferenceType == lightgbmlibConstants.C_API_PREDICT_RAW_SCORE) {
-            return "RAW_SCORE";
-        } else if (inferenceType == lightgbmlibConstants.C_API_PREDICT_LEAF_INDEX) {
-            return "LEAF_INDEX";
-        } else if (inferenceType == lightgbmlibConstants.C_API_PREDICT_CONTRIB) {
-            return "CONTRIB";
-        } else {
-            throw new AssertionError("Unexpected inference type: " + inferenceType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

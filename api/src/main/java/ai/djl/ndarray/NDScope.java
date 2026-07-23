@@ -24,80 +24,41 @@ import java.util.IdentityHashMap;
  */
 public class NDScope implements AutoCloseable {
 
-    private static final ThreadLocal<Deque<NDScope>> SCOPE_STACK =
-            ThreadLocal.withInitial(ArrayDeque::new);
+    private static final ThreadLocal<Deque<NDScope>> SCOPE_STACK = ThreadLocal.withInitial(ArrayDeque::new);
 
     private IdentityHashMap<NDArray, NDArray> resources;
 
-    /** Constructs a new {@code NDScope} instance. */
+    /**
+     * Constructs a new {@code NDScope} instance.
+     */
     @SuppressWarnings("this-escape")
     public NDScope() {
         resources = new IdentityHashMap<>();
         SCOPE_STACK.get().addLast(this);
     }
 
-    /**
-     * Registers {@link NDArray} object to this scope.
-     *
-     * @param array the {@link NDArray} object
-     */
     public static void register(NDArray array) {
-        Deque<NDScope> queue = SCOPE_STACK.get();
-        if (queue.isEmpty()) {
-            return;
-        }
-        queue.getLast().resources.put(array, array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unregisters {@link NDArray} object from this scope.
-     *
-     * @param array the {@link NDArray} object
-     */
     public static void unregister(NDArray array) {
-        Deque<NDScope> queue = SCOPE_STACK.get();
-        if (queue.isEmpty()) {
-            return;
-        }
-        queue.getLast().resources.remove(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unregisters {@link NDArray} object from this scope.
-     *
-     * @param arrays the array of {@link NDArray} object
-     */
     public static void unregister(NDArray... arrays) {
-        for (NDArray array : arrays) {
-            unregister(array);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unregisters {@link NDArray} object from this scope.
-     *
-     * @param ndlist the {@link NDList} object
-     */
     public static void unregister(NDList ndlist) {
-        ndlist.forEach(NDScope::unregister);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        for (NDArray array : resources.keySet()) {
-            array.close();
-        }
-        SCOPE_STACK.get().remove(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A method that does nothing.
-     *
-     * <p>You may use it if you do not have a better way to suppress the warning of a created but
-     * not explicitly used scope.
-     */
     public void suppressNotUsedWarning() {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

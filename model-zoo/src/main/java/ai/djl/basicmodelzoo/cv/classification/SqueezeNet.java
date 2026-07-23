@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.basicmodelzoo.cv.classification;
 
 import ai.djl.ndarray.NDArrays;
@@ -24,7 +23,6 @@ import ai.djl.nn.SequentialBlock;
 import ai.djl.nn.convolutional.Conv2d;
 import ai.djl.nn.norm.Dropout;
 import ai.djl.nn.pooling.Pool;
-
 import java.util.Arrays;
 
 /**
@@ -39,78 +37,14 @@ import java.util.Arrays;
  */
 public final class SqueezeNet {
 
-    private SqueezeNet() {}
-
-    static Block fire(int squeezePlanes, int expand1x1Planes, int expand3x3Planes) {
-
-        SequentialBlock squeezeWithActivation =
-                new SequentialBlock()
-                        .add(
-                                Conv2d.builder()
-                                        .setFilters(squeezePlanes)
-                                        .setKernelShape(new Shape(1, 1))
-                                        .build())
-                        .add(Activation::relu);
-        SequentialBlock expand1x1 =
-                new SequentialBlock()
-                        .add(
-                                Conv2d.builder()
-                                        .setFilters(expand1x1Planes)
-                                        .setKernelShape(new Shape(1, 1))
-                                        .build())
-                        .add(Activation::relu);
-        SequentialBlock expand3x3 =
-                new SequentialBlock()
-                        .add(
-                                Conv2d.builder()
-                                        .setFilters(expand3x3Planes)
-                                        .setKernelShape(new Shape(3, 3))
-                                        .optPadding(new Shape(1, 1))
-                                        .build())
-                        .add(Activation::relu);
-
-        return new SequentialBlock()
-                .add(squeezeWithActivation)
-                .add(
-                        new ParallelBlock(
-                                list ->
-                                        new NDList(
-                                                NDArrays.concat(
-                                                        list.get(0).addAll(list.get(1)), 1)),
-                                Arrays.asList(expand1x1, expand3x3)));
+    private SqueezeNet() {
     }
 
-    /**
-     * Construct squeezenet v1.1.
-     *
-     * @param outSize the number of output classes
-     * @return squeezenet {@link Block}
-     */
+    static Block fire(int squeezePlanes, int expand1x1Planes, int expand3x3Planes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public static Block squeezenet(int outSize) {
-        return new SequentialBlock()
-                .add(
-                        Conv2d.builder()
-                                .setFilters(64)
-                                .setKernelShape(new Shape(3, 3))
-                                .optStride(new Shape(2, 2))
-                                .build())
-                .add(Activation::relu)
-                .add(Pool.maxPool2dBlock(new Shape(3, 3), new Shape(2, 2), new Shape(0, 0), true))
-                .add(fire(16, 64, 64))
-                .add(fire(16, 64, 64))
-                .add(Pool.maxPool2dBlock(new Shape(3, 3), new Shape(2, 2), new Shape(0, 0), true))
-                .add(fire(32, 128, 128))
-                .add(fire(32, 128, 128))
-                .add(Pool.maxPool2dBlock(new Shape(3, 3), new Shape(2, 2), new Shape(0, 0), true))
-                .add(fire(48, 192, 192))
-                .add(fire(48, 192, 192))
-                .add(fire(64, 256, 256))
-                .add(fire(64, 256, 256))
-                // Classifier
-                .add(Dropout.builder().optRate(0.5f).build())
-                .add(Conv2d.builder().setFilters(outSize).setKernelShape(new Shape(1, 1)).build())
-                .add(Activation::relu)
-                .add(Pool.globalAvgPool2dBlock())
-                .add(Blocks.batchFlattenBlock());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

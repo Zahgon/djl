@@ -14,7 +14,9 @@ package ai.djl.metric;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A class represents a metric dimension. */
+/**
+ * A class represents a metric dimension.
+ */
 public class Dimension {
 
     @SerializedName("Name")
@@ -23,8 +25,11 @@ public class Dimension {
     @SerializedName("Value")
     private String value;
 
-    /** Constructs a new {@code Dimension} instance. */
-    public Dimension() {}
+    /**
+     * Constructs a new {@code Dimension} instance.
+     */
+    public Dimension() {
+    }
 
     /**
      * Constructs a new {@code Dimension} instance.
@@ -37,21 +42,11 @@ public class Dimension {
         this.value = value;
     }
 
-    /**
-     * Returns the dimension name.
-     *
-     * @return the dimension name
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the dimension value.
-     *
-     * @return the dimension value
-     */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

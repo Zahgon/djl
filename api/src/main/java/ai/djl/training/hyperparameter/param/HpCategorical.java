@@ -13,7 +13,6 @@
 package ai.djl.training.hyperparameter.param;
 
 import ai.djl.util.RandomUtils;
-
 import java.util.List;
 
 /**
@@ -36,16 +35,13 @@ public class HpCategorical<T> extends Hyperparameter<T> {
         this.categories = categories;
     }
 
-    /** {@inheritDoc} */
     @Override
     public T random() {
-        int index = RandomUtils.nextInt(categories.size());
-        return categories.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return "HPCategorical{" + "categories=" + categories + ", name='" + name + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

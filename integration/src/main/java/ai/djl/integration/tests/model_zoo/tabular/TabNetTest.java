@@ -32,81 +32,18 @@ import ai.djl.training.loss.Loss;
 import ai.djl.training.loss.TabNetRegressionLoss;
 import ai.djl.translate.Batchifier;
 import ai.djl.util.PairList;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class TabNetTest {
+
     @Test
     public void testTabNetGLU() {
-        TrainingConfig config =
-                new DefaultTrainingConfig(Loss.l2Loss())
-                        .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(TabNet.tabNetGLUBlock(1));
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(4));
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.create(new float[] {1, 2, 3, 4});
-                data = data.reshape(2, 2);
-                // expected calculated through pytorch
-                NDArray expected = manager.create(new float[] {0.8808f, 2.946f});
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow().squeeze();
-                Assertions.assertAlmostEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testTrainingAndLogic() {
-        TrainingConfig config =
-                new DefaultTrainingConfig(new TabNetRegressionLoss())
-                        .optDevices(TestUtils.getDevices(2));
-
-        Block tabNet = TabNet.builder().setOutDim(10).build();
-        try (Model model = Model.newInstance("tabNet", TestUtils.getEngine())) {
-            model.setBlock(tabNet);
-            try (Trainer trainer = model.newTrainer(config)) {
-                int batchSize = 32;
-                Shape inputShape = new Shape(batchSize, 128);
-                trainer.initialize(inputShape);
-                NDManager manager = trainer.getManager();
-                NDArray input = manager.randomUniform(0, 1, inputShape);
-                NDArray label = manager.ones(new Shape(batchSize, 10));
-                Batch batch =
-                        new Batch(
-                                manager.newSubManager(),
-                                new NDList(input),
-                                new NDList(label),
-                                batchSize,
-                                Batchifier.STACK,
-                                Batchifier.STACK,
-                                0,
-                                0);
-                PairList<String, Parameter> parameters = tabNet.getParameters();
-                EasyTrain.trainBatch(trainer, batch);
-                trainer.step();
-                // the gamma of batchNorm Layer
-                Assert.assertEquals(
-                        parameters.get(0).getValue().getArray().getShape(), new Shape(128));
-
-                // weight of shared fullyConnected Block0
-                Assert.assertEquals(
-                        parameters.get(4).getValue().getArray().getShape(), new Shape(256, 128));
-
-                // the parameter value of a shared fc Block should be the same
-                Assert.assertEquals(parameters.get(8).getValue(), parameters.get(4).getValue());
-                Assert.assertEquals(parameters.get(32).getValue(), parameters.get(4).getValue());
-
-                // fc's weight of attention Transformer of step01
-                Assert.assertEquals(
-                        parameters.get(56).getValue().getArray().getShape(), new Shape(128, 64));
-
-                // the final fc Block
-                Assert.assertEquals(
-                        parameters.get(152).getValue().getArray().getShape(), new Shape(10, 64));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

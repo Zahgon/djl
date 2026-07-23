@@ -12,12 +12,13 @@
  */
 package ai.djl.repository.zoo;
 
-/** An {@link ZooProvider} implementation can load models from specified locations. */
+/**
+ * An {@link ZooProvider} implementation can load models from specified locations.
+ */
 public class DefaultZooProvider implements ZooProvider {
 
-    /** {@inheritDoc} */
     @Override
     public ModelZoo getModelZoo() {
-        return new DefaultModelZoo();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

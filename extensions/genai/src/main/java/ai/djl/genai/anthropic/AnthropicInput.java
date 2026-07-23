@@ -13,11 +13,12 @@
 package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/** The Anthropic style input. */
+/**
+ * The Anthropic style input.
+ */
 public class AnthropicInput {
 
     @SerializedName("anthropic_version")
@@ -29,6 +30,7 @@ public class AnthropicInput {
     private Integer maxTokens;
 
     private List<Message> messages;
+
     private String container;
 
     @SerializedName("mcp_servers")
@@ -48,6 +50,7 @@ public class AnthropicInput {
     private String systemInstructions;
 
     private Float temperature;
+
     private Thinking thinking;
 
     @SerializedName("tool_choice")
@@ -81,417 +84,199 @@ public class AnthropicInput {
         this.topP = builder.topP;
     }
 
-    /**
-     * Returns the Anthropic version.
-     *
-     * @return the Anthropic version
-     */
     public String getAnthropicVersion() {
-        return anthropicVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public String getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the maxTokens.
-     *
-     * @return the maxTokens
-     */
     public Integer getMaxTokens() {
-        return maxTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the messages.
-     *
-     * @return the messages
-     */
     public List<Message> getMessages() {
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the container.
-     *
-     * @return the container
-     */
     public String getContainer() {
-        return container;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the mcpServers.
-     *
-     * @return the mcpServers
-     */
     public List<McpServer> getMcpServers() {
-        return mcpServers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the metadata.
-     *
-     * @return the metadata
-     */
     public Metadata getMetadata() {
-        return metadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the serviceTier.
-     *
-     * @return the serviceTier
-     */
     public String getServiceTier() {
-        return serviceTier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the stopSequences.
-     *
-     * @return the stopSequences
-     */
     public List<String> getStopSequences() {
-        return stopSequences;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the stream.
-     *
-     * @return the stream
-     */
     public Boolean getStream() {
-        return stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the systemInstructions.
-     *
-     * @return the systemInstructions
-     */
     public String getSystemInstructions() {
-        return systemInstructions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the temperature.
-     *
-     * @return the temperature
-     */
     public Float getTemperature() {
-        return temperature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the thinking.
-     *
-     * @return the thinking
-     */
     public Thinking getThinking() {
-        return thinking;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the toolChoice.
-     *
-     * @return the toolChoice
-     */
     public ToolChoice getToolChoice() {
-        return toolChoice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the tools.
-     *
-     * @return the tools
-     */
     public List<Tool> getTools() {
-        return tools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the topK.
-     *
-     * @return the topK
-     */
     public Integer getTopK() {
-        return topK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the topP.
-     *
-     * @return the topP
-     */
     public Float getTopP() {
-        return topP;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code AnthropicInput}.
-     *
-     * @return a new builder
+     * The builder for {@code AnthropicInput}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code AnthropicInput}. */
     public static final class Builder {
+
         String anthropicVersion;
+
         String model;
+
         Integer maxTokens = 512;
+
         List<Message> messages = new ArrayList<>();
+
         String container;
+
         List<McpServer> mcpServers;
+
         Metadata metadata;
+
         String serviceTier;
+
         List<String> stopSequences;
+
         Boolean stream;
+
         String systemInstructions;
+
         Float temperature;
+
         Thinking thinking;
+
         ToolChoice toolChoice;
+
         List<Tool> tools;
+
         Integer topK;
+
         Float topP;
 
-        /**
-         * Sets the anthropicVersion.
-         *
-         * @param anthropicVersion the anthropicVersion
-         * @return the builder
-         */
         public Builder anthropicVersion(String anthropicVersion) {
-            this.anthropicVersion = anthropicVersion;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the model.
-         *
-         * @param model the model
-         * @return the builder
-         */
         public Builder model(String model) {
-            this.model = model;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the maxTokens.
-         *
-         * @param maxTokens the maxTokens
-         * @return the builder
-         */
         public Builder maxTokens(Integer maxTokens) {
-            this.maxTokens = maxTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the messages.
-         *
-         * @param messages the messages
-         * @return the builder
-         */
         public Builder messages(List<Message> messages) {
-            this.messages = messages;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the message.
-         *
-         * @param message the message
-         * @return the builder
-         */
         public Builder addMessage(Message.Builder message) {
-            return addMessage(message.build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the message.
-         *
-         * @param message the message
-         * @return the builder
-         */
         public Builder addMessage(Message message) {
-            this.messages.add(message);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the container.
-         *
-         * @param container the container
-         * @return the builder
-         */
         public Builder container(String container) {
-            this.container = container;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the mcpServers.
-         *
-         * @param mcpServers the mcpServers
-         * @return the builder
-         */
         public Builder mcpServers(List<McpServer> mcpServers) {
-            this.mcpServers = mcpServers;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the metadata.
-         *
-         * @param metadata the metadata
-         * @return the builder
-         */
         public Builder metadata(Metadata metadata) {
-            this.metadata = metadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the serviceTier.
-         *
-         * @param serviceTier the serviceTier
-         * @return the builder
-         */
         public Builder serviceTier(String serviceTier) {
-            this.serviceTier = serviceTier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the stopSequences.
-         *
-         * @param stopSequences the stopSequences
-         * @return the builder
-         */
         public Builder stopSequences(List<String> stopSequences) {
-            this.stopSequences = stopSequences;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the stream.
-         *
-         * @param stream the stream
-         * @return the builder
-         */
         public Builder stream(Boolean stream) {
-            this.stream = stream;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the system instructions.
-         *
-         * @param systemInstructions the system instructions
-         * @return the builder
-         */
         public Builder systemInstructions(String systemInstructions) {
-            this.systemInstructions = systemInstructions;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the temperature.
-         *
-         * @param temperature the temperature
-         * @return the builder
-         */
         public Builder temperature(Float temperature) {
-            this.temperature = temperature;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the thinking.
-         *
-         * @param thinking the thinking
-         * @return the builder
-         */
         public Builder thinking(Thinking thinking) {
-            this.thinking = thinking;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the tool choice.
-         *
-         * @param toolChoice the tool choice
-         * @return the builder
-         */
         public Builder toolChoice(ToolChoice toolChoice) {
-            this.toolChoice = toolChoice;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the tools.
-         *
-         * @param tools the tools
-         * @return the builder
-         */
         public Builder tools(List<Tool> tools) {
-            this.tools = tools;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the tool.
-         *
-         * @param tool the tool
-         * @return the builder
-         */
         public Builder addTool(Tool tool) {
-            if (tools == null) {
-                tools = new ArrayList<>();
-            }
-            tools.add(tool);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the topK.
-         *
-         * @param topK the topK
-         * @return the builder
-         */
         public Builder topK(Integer topK) {
-            this.topK = topK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the topP.
-         *
-         * @param topP the topP
-         * @return the builder
-         */
         public Builder topP(Float topP) {
-            this.topP = topP;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the {@code AnthropicInput} instance.
-         *
-         * @return the {@code AnthropicInput} instance
-         */
         public AnthropicInput build() {
-            return new AnthropicInput(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

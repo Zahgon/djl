@@ -14,14 +14,21 @@ package ai.djl.modality.nlp.translator;
 
 import ai.djl.util.JsonUtils;
 
-/** A class that represents a {@code NamedEntity} object. */
+/**
+ * A class that represents a {@code NamedEntity} object.
+ */
 public class NamedEntity {
 
     private String entity;
+
     private float score;
+
     private int index;
+
     private String word;
+
     private int start;
+
     private int end;
 
     /**
@@ -43,63 +50,32 @@ public class NamedEntity {
         this.end = end;
     }
 
-    /**
-     * Returns the class of the entity.
-     *
-     * @return the class of the entity
-     */
     public String getEntity() {
-        return entity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the score of the entity.
-     *
-     * @return the score of the entity
-     */
     public float getScore() {
-        return score;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the position of the entity in the original sentence.
-     *
-     * @return the position of the entity in the original sentence
-     */
     public int getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the token of the entity.
-     *
-     * @return the token of the entity
-     */
     public String getWord() {
-        return word;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the start index of the word in the sentence.
-     *
-     * @return the start index of the word in the sentence
-     */
     public int getStart() {
-        return start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the end index of the word in the sentence.
-     *
-     * @return the end index of the word in the sentence
-     */
     public int getEnd() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return JsonUtils.toJson(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

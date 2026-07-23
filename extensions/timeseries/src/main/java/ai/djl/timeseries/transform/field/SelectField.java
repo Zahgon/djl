@@ -16,7 +16,9 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
 
-/** Select preset field names. */
+/**
+ * Select preset field names.
+ */
 public class SelectField implements TimeSeriesTransform {
 
     private String[] inputFields;
@@ -30,9 +32,8 @@ public class SelectField implements TimeSeriesTransform {
         this.inputFields = inputFields;
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        return Field.selectField(inputFields, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

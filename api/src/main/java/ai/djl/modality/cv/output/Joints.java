@@ -13,7 +13,6 @@
 package ai.djl.modality.cv.output;
 
 import ai.djl.util.JsonUtils;
-
 import java.io.Serializable;
 import java.util.List;
 
@@ -38,19 +37,13 @@ public class Joints implements Serializable {
         this.joints = joints;
     }
 
-    /**
-     * Gets the joints for the image.
-     *
-     * @return the list of joints
-     */
     public List<Joint> getJoints() {
-        return joints;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return JsonUtils.GSON_PRETTY.toJson(this) + "\n";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,13 +69,8 @@ public class Joints implements Serializable {
             this.confidence = confidence;
         }
 
-        /**
-         * Returns the confidence probability for the joint.
-         *
-         * @return the confidence
-         */
         public double getConfidence() {
-            return confidence;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

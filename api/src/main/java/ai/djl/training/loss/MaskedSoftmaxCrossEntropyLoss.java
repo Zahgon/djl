@@ -22,12 +22,18 @@ import ai.djl.ndarray.index.NDIndex;
  * sequence.
  */
 public class MaskedSoftmaxCrossEntropyLoss extends Loss {
+
     private float weight;
+
     private int classAxis;
+
     private boolean sparseLabel;
+
     private boolean fromLogit;
 
-    /** Creates a new instance of {@code SoftmaxCrossEntropyLoss} with default parameters. */
+    /**
+     * Creates a new instance of {@code SoftmaxCrossEntropyLoss} with default parameters.
+     */
     public MaskedSoftmaxCrossEntropyLoss() {
         this("MaskedSoftmaxCrossEntropyLoss");
     }
@@ -52,8 +58,7 @@ public class MaskedSoftmaxCrossEntropyLoss extends Loss {
      * @param fromLogit if true, the inputs are assumed to be the numbers before being applied with
      *     softmax. Then logSoftmax will be applied to input, default false
      */
-    public MaskedSoftmaxCrossEntropyLoss(
-            String name, float weight, int classAxis, boolean sparseLabel, boolean fromLogit) {
+    public MaskedSoftmaxCrossEntropyLoss(String name, float weight, int classAxis, boolean sparseLabel, boolean fromLogit) {
         super(name);
         this.weight = weight;
         this.classAxis = classAxis;
@@ -61,37 +66,8 @@ public class MaskedSoftmaxCrossEntropyLoss extends Loss {
         this.fromLogit = fromLogit;
     }
 
-    /**
-     * Calculates the evaluation between the labels and the predictions. The {@code label} parameter
-     * is an {@link NDList} that contains the label and the mask sequence in that order.
-     *
-     * @param labels the {@link NDList} that contains correct values and the mask sequence
-     * @param predictions the predicted values
-     * @return the evaluation result
-     */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        NDArray weights = labels.head().onesLike().expandDims(-1).sequenceMask(labels.get(1));
-        NDArray pred = predictions.singletonOrThrow();
-        if (!fromLogit) {
-            pred = pred.logSoftmax(classAxis);
-        }
-        NDArray loss;
-        NDArray lab = labels.head();
-        if (sparseLabel) {
-            NDIndex pickIndex =
-                    new NDIndex()
-                            .addAllDim(Math.floorMod(classAxis, pred.getShape().dimension()))
-                            .addPickDim(lab);
-            loss = pred.get(pickIndex).neg();
-        } else {
-            lab = lab.reshape(pred.getShape());
-            loss = pred.mul(lab).neg().sum(new int[] {classAxis}, true);
-        }
-        loss = loss.mul(weights);
-        if (weight != 1) {
-            loss = loss.mul(weight);
-        }
-        return loss.mean(new int[] {1});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

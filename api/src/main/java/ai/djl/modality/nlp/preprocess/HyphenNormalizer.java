@@ -27,55 +27,19 @@ public class HyphenNormalizer implements TextProcessor {
 
     private static final int SOFT_HYPHEN = 0x00AD;
 
-    private static final Set<Integer> HYPHENS =
-            new HashSet<>(
-                    Arrays.asList(
-                            0x002D, 0x007E, 0x00AD, 0x058A, 0x05BE, 0x2010, 0x2011, 0x2012, 0x2013,
-                            0x2014, 0x2015, 0x2053, 0x207B, 0x208B, 0x2212, 0x2E3A, 0x2E3B, 0x301C,
-                            0x3030, 0xFE31, 0xFE32, 0xFE58, 0xFE63, 0xFF0D));
+    private static final Set<Integer> HYPHENS = new HashSet<>(Arrays.asList(0x002D, 0x007E, 0x00AD, 0x058A, 0x05BE, 0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2053, 0x207B, 0x208B, 0x2212, 0x2E3A, 0x2E3B, 0x301C, 0x3030, 0xFE31, 0xFE32, 0xFE58, 0xFE63, 0xFF0D));
 
-    /**
-     * Returns whether the given code point is a hyphen-like codepoint. Tests for hyphen-minus,
-     * tilde, soft hyphen, armenian hyphen, hebrew punctuation maqaf, canadian syllabics hyphen,
-     * mongolian hyphen, non-breaking hyphen, figure dash, en dash, em dash, horizontal bar, swung
-     * dash, superscript minus, subscript minus, minus sign, double oblique hyphen, two-em dash,
-     * three-em dash, wave dash, wavy dash, katakana-hiragana double hyphen
-     *
-     * @param codePoint A unicode code point. (not a char!)
-     * @return true: given code point represents a hyphen-like glyph
-     */
     public static boolean isHyphenLike(final Integer codePoint) {
-        return HYPHENS.contains(codePoint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Replaces hyphen like codepoints by ASCII "-", removes soft hyphens.
-     *
-     * @param s input string to replace hyphens in
-     * @return the same string with soft hyphens dropped and hyphen-like codepoints replaced by an
-     *     ASCII minus.
-     */
     @SuppressWarnings("PMD.EmptyControlStatement")
     public static String normalizeHyphens(final String s) {
-        final StringBuilder temp = new StringBuilder(s.length());
-        int position = 0;
-        while (position < s.length()) {
-            final int cp = s.codePointAt(position);
-            if (cp == SOFT_HYPHEN) { // drop soft hyphens
-                // do nothing
-            } else if (isHyphenLike(cp)) { // replace "exotic" hyphens by a simple ASCII '-'
-                temp.append('-');
-            } else {
-                temp.appendCodePoint(cp);
-            }
-            position += Character.isBmpCodePoint(cp) ? 1 : 2;
-        }
-        return temp.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(final List<String> tokens) {
-        return tokens.stream().map(HyphenNormalizer::normalizeHyphens).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

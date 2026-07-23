@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.tensorflow.engine;
 
 import ai.djl.Device;
@@ -18,7 +17,6 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.tensorflow.engine.javacpp.JavacppUtils;
 import ai.djl.util.Preconditions;
-
 import org.bytedeco.javacpp.BytePointer;
 import org.bytedeco.javacpp.IntPointer;
 import org.bytedeco.javacpp.Pointer;
@@ -29,19 +27,22 @@ import org.tensorflow.internal.c_api.TFE_Op;
 import org.tensorflow.internal.c_api.TFE_TensorHandle;
 import org.tensorflow.internal.c_api.TF_Status;
 import org.tensorflow.internal.c_api.global.tensorflow;
-
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** An {@code TfOpExecutor} for executing TensorFlow operation eagerly. */
+/**
+ * An {@code TfOpExecutor} for executing TensorFlow operation eagerly.
+ */
 final class TfOpExecutor implements AutoCloseable {
 
     private TfNDManager manager;
+
     private TFE_Op opHandle;
+
     private AtomicBoolean closed;
 
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     TfOpExecutor(TfNDManager manager, TFE_Context eagerSessionHandle, String operation) {
         if (manager == null || eagerSessionHandle == null) {
             throw new IllegalArgumentException("eagerSessionHandle cannot be null");
@@ -59,137 +60,61 @@ final class TfOpExecutor implements AutoCloseable {
     }
 
     public NDArray[] build(int numOutputs) {
-        TFE_TensorHandle[] handles = buildRawPointer(numOutputs);
-        NDArray[] outputs = new NDArray[handles.length];
-        for (int i = 0; i < handles.length; ++i) {
-            // attach the TfNDArray along with pointer to manager
-            outputs[i] = new TfNDArray(manager, handles[i]);
-        }
-        return outputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public NDArray buildSingletonOrThrow() {
-        TFE_TensorHandle[] handles = buildRawPointer(1);
-        try {
-            Preconditions.checkArgument(
-                    handles.length == 1,
-                    "The expected size of outputs is 1 but got " + handles.length);
-        } catch (IllegalArgumentException e) {
-            Arrays.stream(handles).forEach(Pointer::close);
-            throw e;
-        }
-        return new TfNDArray(manager, handles[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // please make sure you close the output manually or attach to NDManager
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     public TFE_TensorHandle[] buildRawPointer(int numOutputs) {
-        try (PointerScope ignore = new PointerScope()) {
-            IntPointer numReturnValues = new IntPointer(1).put(numOutputs);
-            PointerPointer<TFE_TensorHandle> returnValues = new PointerPointer<>(numOutputs);
-            TF_Status status = TF_Status.newStatus();
-            // TODO(improvement): check if TFE_Execute is able to be called twice
-            // and evaluate if it worth calling the TFE_Execute twice to get the # of outputs
-            // in sacrifice of performance
-            tensorflow.TFE_Execute(opHandle, returnValues, numReturnValues, status);
-            status.throwExceptionIfNotOK();
-
-            TFE_TensorHandle[] results = new TFE_TensorHandle[numReturnValues.get()];
-            for (int i = 0; i < results.length; ++i) {
-                results[i] =
-                        returnValues
-                                .get(TFE_TensorHandle.class, i)
-                                .withDeallocator()
-                                .retainReference();
-            }
-            return results;
-        } finally {
-            close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     public TfOpExecutor addInput(NDArray input) {
-        try (PointerScope ignore = new PointerScope()) {
-            TF_Status status = TF_Status.newStatus();
-            tensorflow.TFE_OpAddInput(opHandle, ((TfNDArray) input).getHandle(), status);
-            status.throwExceptionIfNotOK();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     public TfOpExecutor addInputList(NDArray[] inputs) {
-        TFE_TensorHandle[] inputHandles =
-                Arrays.stream(inputs)
-                        .map(array -> ((TfNDArray) array).getHandle())
-                        .toArray(TFE_TensorHandle[]::new);
-        try (PointerScope ignore = new PointerScope()) {
-            PointerPointer<TFE_TensorHandle> tensorPointers =
-                    new PointerPointer<>(inputHandles.length);
-            for (int i = 0; i < inputHandles.length; ++i) {
-                tensorPointers.put(i, inputHandles[i]);
-            }
-            TF_Status status = TF_Status.newStatus();
-            tensorflow.TFE_OpAddInputList(opHandle, tensorPointers, inputHandles.length, status);
-            status.throwExceptionIfNotOK();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     public TfOpExecutor setDevice(Device device) {
-        try (PointerScope ignore = new PointerScope()) {
-            String deviceStr = JavacppUtils.toTfDevice(device);
-            TF_Status status = TF_Status.newStatus();
-            tensorflow.TFE_OpSetDevice(opHandle, deviceStr, status);
-            status.throwExceptionIfNotOK();
-            return this;
-        } catch (Exception e) {
-            close();
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     public TfOpExecutor addParam(String name, String value) {
-        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
-        try (PointerScope ignore = new PointerScope()) {
-            tensorflow.TFE_OpSetAttrString(opHandle, name, new BytePointer(bytes), bytes.length);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TfOpExecutor addParam(String name, long value) {
-        tensorflow.TFE_OpSetAttrInt(opHandle, name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TfOpExecutor addParam(String name, float value) {
-        tensorflow.TFE_OpSetAttrFloat(opHandle, name, value);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TfOpExecutor addParam(String name, boolean value) {
-        tensorflow.TFE_OpSetAttrBool(opHandle, name, (byte) (value ? 1 : 0));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TfOpExecutor addParam(String name, DataType dataType) {
-        tensorflow.TFE_OpSetAttrType(opHandle, name, TfDataType.toTf(dataType));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TfOpExecutor addParam(String name, long[] values) {
-        tensorflow.TFE_OpSetAttrIntList(opHandle, name, values, values.length);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        if (closed.getAndSet(true) || opHandle == null || opHandle.isNull()) {
-            return;
-        }
-        opHandle.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

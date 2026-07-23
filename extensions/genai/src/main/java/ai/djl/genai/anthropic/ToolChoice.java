@@ -14,11 +14,14 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ToolChoice {
 
     private String type;
+
     private String name;
 
     @SerializedName("disable_parallel_tool_use")
@@ -31,50 +34,46 @@ public class ToolChoice {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDisableParallelToolUse() {
-        return disableParallelToolUse;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ToolChoice}.
-     *
-     * @return a new builder
+     * The builder for {@code ToolChoice}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code ToolChoice}. */
     public static final class Builder {
 
         String type;
+
         String name;
+
         boolean disableParallelToolUse;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder disableParallelToolUse(boolean disableParallelToolUse) {
-            this.disableParallelToolUse = disableParallelToolUse;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ToolChoice build() {
-            return new ToolChoice(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -21,12 +21,8 @@ import ai.djl.util.RandomUtils;
  */
 public class RandomFlipTopBottom implements Transform {
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        if (RandomUtils.nextFloat() > 0.5) {
-            array.flip(0);
-        }
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

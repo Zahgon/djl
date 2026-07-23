@@ -19,15 +19,20 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Objects;
 
-/** A class stores the generic inference results. */
+/**
+ * A class stores the generic inference results.
+ */
 public class Output extends Input {
 
     private static final long serialVersionUID = 1L;
 
     private int code;
+
     private String message;
 
-    /** Constructs a {@code Output} instance. */
+    /**
+     * Constructs a {@code Output} instance.
+     */
     public Output() {
         this(200, "OK");
     }
@@ -44,103 +49,33 @@ public class Output extends Input {
         this.message = message;
     }
 
-    /**
-     * Returns the status code of the output.
-     *
-     * @return the status code of the output
-     */
     public int getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the status code of the output.
-     *
-     * @param code the status code of the output
-     */
     public void setCode(int code) {
-        this.code = code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the status code of the output.
-     *
-     * @return the status code of the output
-     */
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the status message of the output.
-     *
-     * @param message the status message of the output
-     */
     public void setMessage(String message) {
-        this.message = message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encodes all data in the output to a binary form.
-     *
-     * @return the binary encoding
-     * @throws IOException if it fails to encode part of the data
-     */
     @Override
     public byte[] encode() throws IOException {
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-            DataOutputStream os = new DataOutputStream(baos);
-            os.writeLong(serialVersionUID);
-            encodeInputBase(os);
-
-            os.writeInt(code);
-            os.writeUTF(message);
-
-            return baos.toByteArray();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decodes the output from {@link #encode()}.
-     *
-     * @param is the data to decode from
-     * @return the decoded output
-     * @throws IOException if it fails to decode part of the output
-     */
     public static Output decode(InputStream is) throws IOException {
-        try (DataInputStream dis = new DataInputStream(is)) {
-            if (serialVersionUID != dis.readLong()) {
-                throw new IllegalArgumentException("Invalid Input version");
-            }
-
-            Output output = new Output();
-            decodeInputBase(dis, output);
-
-            output.code = dis.readInt();
-            output.message = dis.readUTF();
-
-            return output;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks for deep equality with another output.
-     *
-     * @param o the other output.
-     * @return whether they and all properties, content, and data are equal
-     */
     @Override
     public boolean deepEquals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        if (!super.deepEquals(o)) {
-            return false;
-        }
-        Output output = (Output) o;
-        return code == output.code && Objects.equals(message, output.message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

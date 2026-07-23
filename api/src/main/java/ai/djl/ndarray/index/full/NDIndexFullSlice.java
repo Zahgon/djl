@@ -18,18 +18,25 @@ import ai.djl.ndarray.index.dim.NDIndexElement;
 import ai.djl.ndarray.index.dim.NDIndexFixed;
 import ai.djl.ndarray.index.dim.NDIndexSlice;
 import ai.djl.ndarray.types.Shape;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** An index as a slice on all dimensions where some dimensions can be squeezed. */
+/**
+ * An index as a slice on all dimensions where some dimensions can be squeezed.
+ */
 public final class NDIndexFullSlice {
+
     private long[] min;
+
     private long[] max;
+
     private long[] step;
+
     private int[] toSqueeze;
+
     private Shape shape;
+
     private Shape squeezedShape;
 
     /**
@@ -42,13 +49,7 @@ public final class NDIndexFullSlice {
      * @param shape the result shape (without squeezing)
      * @param squeezedShape the result shape (with squeezing)
      */
-    private NDIndexFullSlice(
-            long[] min,
-            long[] max,
-            long[] step,
-            int[] toSqueeze,
-            Shape shape,
-            Shape squeezedShape) {
+    private NDIndexFullSlice(long[] min, long[] max, long[] step, int[] toSqueeze, Shape shape, Shape squeezedShape) {
         this.min = min;
         this.max = max;
         this.step = step;
@@ -57,92 +58,11 @@ public final class NDIndexFullSlice {
         this.squeezedShape = squeezedShape;
     }
 
-    /**
-     * Returns (if possible) the {@link NDIndexFullSlice} representation of an {@link NDIndex}.
-     *
-     * @param index the index to represent
-     * @param target the shape of the array to index
-     * @return the full slice representation or nothing if it can't represent the index
-     */
     public static Optional<NDIndexFullSlice> fromIndex(NDIndex index, Shape target) {
-        if (!index.stream()
-                .allMatch(
-                        ie ->
-                                ie instanceof NDIndexAll
-                                        || ie instanceof NDIndexFixed
-                                        || ie instanceof NDIndexSlice)) {
-            return Optional.empty();
-        }
-        int ellipsisIndex = index.getEllipsisIndex();
-        int indDimensions = index.getRank();
-        int targetDimensions = target.dimension();
-        if (indDimensions > target.dimension()) {
-            throw new IllegalArgumentException(
-                    "The index has too many dimensions - "
-                            + indDimensions
-                            + " dimensions for array with "
-                            + targetDimensions
-                            + " dimensions");
-        }
-        long[] min = new long[targetDimensions];
-        long[] max = new long[targetDimensions];
-        long[] step = new long[targetDimensions];
-        List<Integer> toSqueeze = new ArrayList<>(targetDimensions);
-        long[] shape = new long[targetDimensions];
-        List<Long> squeezedShape = new ArrayList<>(targetDimensions);
-        if (ellipsisIndex == -1 || ellipsisIndex == indDimensions) {
-            // ellipsis in the end and non ellipsis case
-            for (int i = 0; i < indDimensions; i++) {
-                NDIndexElement ie = index.get(i);
-                addSliceInfo(ie, i, target, min, max, step, toSqueeze, shape, squeezedShape);
-            }
-            for (int i = indDimensions; i < target.dimension(); i++) {
-                padIndexAll(i, target, min, max, step, shape, squeezedShape);
-            }
-        } else if (ellipsisIndex == 0) {
-            // ellipsis in the beginning
-            int paddingDim = targetDimensions - indDimensions;
-            int i;
-            for (i = 0; i < paddingDim; ++i) {
-                padIndexAll(i, target, min, max, step, shape, squeezedShape);
-            }
-            for (; i < targetDimensions; ++i) {
-                NDIndexElement ie = index.get(i - paddingDim);
-                addSliceInfo(ie, i, target, min, max, step, toSqueeze, shape, squeezedShape);
-            }
-        } else {
-            // ellipsis in the middle
-            int paddingDim = targetDimensions - indDimensions;
-            int i;
-            for (i = 0; i < ellipsisIndex; ++i) {
-                NDIndexElement ie = index.get(i);
-                addSliceInfo(ie, i, target, min, max, step, toSqueeze, shape, squeezedShape);
-            }
-            for (; i < paddingDim + ellipsisIndex; ++i) {
-                padIndexAll(i, target, min, max, step, shape, squeezedShape);
-            }
-            for (; i < targetDimensions; ++i) {
-                NDIndexElement ie = index.get(i - paddingDim);
-                addSliceInfo(ie, i, target, min, max, step, toSqueeze, shape, squeezedShape);
-            }
-        }
-        int[] squeeze = toSqueeze.stream().mapToInt(i -> i).toArray();
-        NDIndexFullSlice fullSlice =
-                new NDIndexFullSlice(
-                        min, max, step, squeeze, new Shape(shape), new Shape(squeezedShape));
-        return Optional.of(fullSlice);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void addSliceInfo(
-            NDIndexElement ie,
-            int i,
-            Shape target,
-            long[] min,
-            long[] max,
-            long[] step,
-            List<Integer> toSqueeze,
-            long[] shape,
-            List<Long> squeezedShape) {
+    private static void addSliceInfo(NDIndexElement ie, int i, Shape target, long[] min, long[] max, long[] step, List<Integer> toSqueeze, long[] shape, List<Long> squeezedShape) {
         if (ie instanceof NDIndexFixed) {
             NDIndexFixed fixed = ((NDIndexFixed) ie);
             long rawIndex = fixed.getIndex();
@@ -165,14 +85,7 @@ public final class NDIndexFullSlice {
         }
     }
 
-    private static void padIndexAll(
-            int i,
-            Shape target,
-            long[] min,
-            long[] max,
-            long[] step,
-            long[] shape,
-            List<Long> squeezedShape) {
+    private static void padIndexAll(int i, Shape target, long[] min, long[] max, long[] step, long[] shape, List<Long> squeezedShape) {
         min[i] = 0;
         max[i] = target.size(i);
         step[i] = 1;
@@ -180,57 +93,27 @@ public final class NDIndexFullSlice {
         squeezedShape.add(target.size(i));
     }
 
-    /**
-     * Returns the slice min for each axis.
-     *
-     * @return the slice min for each axis
-     */
     public long[] getMin() {
-        return min;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the slice max for each axis.
-     *
-     * @return the slice max for each axis
-     */
     public long[] getMax() {
-        return max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the slice step for each axis.
-     *
-     * @return the slice step for each axis
-     */
     public long[] getStep() {
-        return step;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the squeeze array of axis.
-     *
-     * @return the squeeze array of axis
-     */
     public int[] getToSqueeze() {
-        return toSqueeze;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the slice shape without squeezing.
-     *
-     * @return the slice shape without squeezing
-     */
     public Shape getShape() {
-        return shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the slice shape with squeezing.
-     *
-     * @return the slice shape with squeezing
-     */
     public Shape getSqueezedShape() {
-        return squeezedShape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

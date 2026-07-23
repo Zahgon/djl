@@ -22,10 +22,8 @@ import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.awt.Color;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -43,63 +41,20 @@ public final class SemanticSegmentation {
 
     private static final Logger logger = LoggerFactory.getLogger(SemanticSegmentation.class);
 
-    private SemanticSegmentation() {}
+    private SemanticSegmentation() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        SemanticSegmentation.predict();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void predict() throws IOException, ModelException, TranslateException {
-        Path imageFile = Paths.get("src/test/resources/dog_bike_car.jpg");
-        ImageFactory factory = ImageFactory.getInstance();
-        Image img = factory.fromFile(imageFile);
-
-        // Use DJL PyTorch model zoo model, model can be found:
-        // https://mlrepo.djl.ai/model/cv/semantic_segmentation/ai/djl/pytorch/deeplabv3/0.0.1/deeplabv3.zip
-        Criteria<Image, CategoryMask> criteria =
-                Criteria.builder()
-                        .setTypes(Image.class, CategoryMask.class)
-                        .optModelUrls("djl://ai.djl.pytorch/deeplabv3")
-                        .optTranslatorFactory(new SemanticSegmentationTranslatorFactory())
-                        .optEngine("PyTorch")
-                        .optProgress(new ProgressBar())
-                        .build();
-        Image bg = factory.fromFile(Paths.get("../website/img/stars-in-the-night-sky.jpg"));
-        try (ZooModel<Image, CategoryMask> model = criteria.loadModel();
-                Predictor<Image, CategoryMask> predictor = model.newPredictor()) {
-            CategoryMask mask = predictor.predict(img);
-
-            // Highlights the detected object on the image with random opaque colors.
-            Image img1 = img.duplicate();
-            mask.drawMask(img1, 255);
-            saveSemanticImage(img1, "semantic_instances1.png");
-
-            // Highlights the detected object on the image with random colors.
-            Image img2 = img.duplicate();
-            mask.drawMask(img2, 180, 0);
-            saveSemanticImage(img2, "semantic_instances2.png");
-
-            // Highlights only the dog with blue color.
-            Image img3 = img.duplicate();
-            mask.drawMask(img3, 12, Color.BLUE.brighter().getRGB(), 180);
-            saveSemanticImage(img3, "semantic_instances3.png");
-
-            // Extract dog from the image
-            Image dog = mask.getMaskImage(img, 12);
-            dog = dog.resize(img.getWidth(), img.getHeight(), true);
-            saveSemanticImage(dog, "semantic_instances4.png");
-
-            // Replace background with an image
-            bg = bg.resize(img.getWidth(), img.getHeight(), true);
-            bg.drawImage(dog, true);
-            saveSemanticImage(bg, "semantic_instances5.png");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void saveSemanticImage(Image img, String fileName) throws IOException {
         Path outputDir = Paths.get("build/output");
         Files.createDirectories(outputDir);
-
         Path imagePath = outputDir.resolve(fileName);
         img.save(Files.newOutputStream(imagePath), "png");
         logger.info("Segmentation result image has been saved in: {}", imagePath.toAbsolutePath());

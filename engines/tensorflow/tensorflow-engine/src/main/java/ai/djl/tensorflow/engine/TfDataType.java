@@ -13,17 +13,20 @@
 package ai.djl.tensorflow.engine;
 
 import ai.djl.ndarray.types.DataType;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Helper to convert between {@link DataType} an the TensorFlow internal DataTypes. */
+/**
+ * Helper to convert between {@link DataType} an the TensorFlow internal DataTypes.
+ */
 public final class TfDataType {
 
     private static Map<DataType, Integer> toTfMap = createToTfMap();
+
     private static Map<Integer, DataType> fromTfMap = createFromTfMap();
 
-    private TfDataType() {}
+    private TfDataType() {
+    }
 
     private static Map<DataType, Integer> createToTfMap() {
         Map<DataType, Integer> map = new ConcurrentHashMap<>();
@@ -51,27 +54,11 @@ public final class TfDataType {
         return map;
     }
 
-    /**
-     * Converts a {@link DataType} into the corresponding TensorFlow type value.
-     *
-     * @param dataType the {@link DataType} to convert
-     * @return the converted TensorFlow type value
-     */
     public static int toTf(DataType dataType) {
-        Integer tfType = toTfMap.get(dataType);
-        if (tfType == null) {
-            throw new UnsupportedOperationException("Unsupported data type: " + dataType);
-        }
-        return tfType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts a TensorFlow type value into a {@link DataType}.
-     *
-     * @param dataType the TensorFlow type value to convert
-     * @return the {@link DataType}
-     */
     public static DataType fromTf(int dataType) {
-        return fromTfMap.get(dataType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

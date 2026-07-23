@@ -30,10 +30,8 @@ import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -50,53 +48,25 @@ public final class BertClassification {
 
     private static final Logger logger = LoggerFactory.getLogger(BertQaInference.class);
 
-    private BertClassification() {}
+    private BertClassification() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        List<String> inputs = new ArrayList<>();
-        inputs.add("class1\tsample input");
-        inputs.add("class2\tHello world!");
-        inputs.add("class3\tDJL is good");
-
-        Classifications[] results = predict(inputs);
-        for (int i = 0; i < inputs.size(); i++) {
-            logger.info("Prediction for: {}\n{}", inputs.get(i), results[i]);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Classifications[] predict(List<String> inputs)
-            throws MalformedModelException,
-                    ModelNotFoundException,
-                    IOException,
-                    TranslateException {
-        // refer to
-        // https://medium.com/delvify/bert-rest-inference-from-the-fine-tuned-model-499997b32851 and
-        // https://github.com/google-research/bert
-        // for converting public bert checkpoints to saved model format.
-        String modelUrl = "file:///path/to/saved_model/";
-        String vocabularyPath = "/path/to/vocab.txt";
-
-        Criteria<String[], Classifications[]> criteria =
-                Criteria.builder()
-                        .setTypes(String[].class, Classifications[].class)
-                        .optModelUrls(modelUrl)
-                        .optTranslator(new MyTranslator(vocabularyPath, 128))
-                        .optEngine("TensorFlow")
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<String[], Classifications[]> model = criteria.loadModel();
-                Predictor<String[], Classifications[]> predictor = model.newPredictor()) {
-            return predictor.predict(inputs.toArray(Utils.EMPTY_ARRAY));
-        }
+    public static Classifications[] predict(List<String> inputs) throws MalformedModelException, ModelNotFoundException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final class MyTranslator
-            implements NoBatchifyTranslator<String[], Classifications[]> {
-        private final List<String> classes =
-                Arrays.asList("class1", "class2", "class3", "class4", "class5");
+    private static final class MyTranslator implements NoBatchifyTranslator<String[], Classifications[]> {
+
+        private final List<String> classes = Arrays.asList("class1", "class2", "class3", "class4", "class5");
+
         private BertFullTokenizer tokenizer;
+
         private final int maxSequenceLength;
+
         private final String vocabularyPath;
 
         MyTranslator(String vocabularyPath, int maxSequenceLength) {
@@ -104,39 +74,18 @@ public final class BertClassification {
             this.vocabularyPath = vocabularyPath;
         }
 
-        /** {@inheritDoc} */
         @Override
         public void prepare(TranslatorContext ctx) throws IOException {
-            DefaultVocabulary vocabulary =
-                    DefaultVocabulary.builder()
-                            .addFromTextFile(Paths.get(vocabularyPath))
-                            .optUnknownToken("[UNK]")
-                            .build();
-            tokenizer = new BertFullTokenizer(vocabulary, true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList processInput(TranslatorContext ctx, String[] inputs) {
-            NDManager inputManager = ctx.getNDManager();
-            List<NDList> tokenizedInputs =
-                    Arrays.stream(inputs)
-                            .map(s -> tokenizeSingleString(inputManager, s))
-                            .collect(Collectors.toList());
-            NDList inputList = new NDList();
-            inputList.add(stackInputs(tokenizedInputs, 0, "input_ids"));
-            inputList.add(stackInputs(tokenizedInputs, 1, "input_mask"));
-            inputList.add(stackInputs(tokenizedInputs, 2, "segment_ids"));
-            inputList.add(stackInputs(tokenizedInputs, 3, "label_ids"));
-            return inputList;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private NDArray stackInputs(List<NDList> tokenizedInputs, int index, String inputName) {
-            NDArray stacked =
-                    NDArrays.stack(
-                            tokenizedInputs.stream()
-                                    .map(list -> list.get(index).expandDims(0))
-                                    .collect(Collectors.toCollection(NDList::new)));
+            NDArray stacked = NDArrays.stack(tokenizedInputs.stream().map(list -> list.get(index).expandDims(0)).collect(Collectors.toCollection(NDList::new)));
             stacked.setName(inputName);
             return stacked;
         }
@@ -151,7 +100,6 @@ public final class BertClassification {
             if (tokensA.size() > maxSequenceLength - 2) {
                 tokensA = tokensA.subList(0, maxSequenceLength - 2);
             }
-
             List<String> tokens = new ArrayList<>();
             List<Long> segmentIds = new ArrayList<>();
             tokens.add("[CLS]");
@@ -164,7 +112,6 @@ public final class BertClassification {
             segmentIds.add(0L);
             List<Long> inputIds = new ArrayList<>();
             List<Long> inputMask = new ArrayList<>();
-
             for (String token : tokens) {
                 inputIds.add(tokenizer.getVocabulary().getIndex(token));
                 inputMask.add(1L);
@@ -180,21 +127,12 @@ public final class BertClassification {
             outputList.add(manager.create(inputMask.stream().mapToLong(l -> l).toArray()));
             outputList.add(manager.create(segmentIds.stream().mapToLong(l -> l).toArray()));
             outputList.add(manager.create(labelId));
-
             return outputList;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Classifications[] processOutput(TranslatorContext ctx, NDList list) {
-            NDArray batchOutput = list.singletonOrThrow();
-            int numOutputs = (int) batchOutput.getShape().get(0);
-            Classifications[] output = new Classifications[numOutputs];
-
-            for (int i = 0; i < numOutputs; i++) {
-                output[i] = new Classifications(classes, batchOutput.get(i));
-            }
-            return output;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

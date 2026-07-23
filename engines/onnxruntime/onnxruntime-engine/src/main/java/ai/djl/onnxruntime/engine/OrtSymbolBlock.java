@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.onnxruntime.engine;
 
 import ai.djl.engine.EngineException;
@@ -32,7 +31,6 @@ import ai.onnxruntime.OnnxTensor;
 import ai.onnxruntime.OnnxValue;
 import ai.onnxruntime.OrtException;
 import ai.onnxruntime.OrtSession;
-
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,6 +46,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class OrtSymbolBlock extends AbstractSymbolBlock implements AutoCloseable {
 
     private OrtSession session;
+
     private OrtNDManager manager;
 
     /**
@@ -66,77 +65,24 @@ public class OrtSymbolBlock extends AbstractSymbolBlock implements AutoCloseable
         manager.attachInternal(NDManager.nextUid(), this);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void removeLastBlock() {
-        throw new UnsupportedOperationException("ONNX Runtime not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        List<String> inputNames = new ArrayList<>(session.getInputNames());
-        if (inputs.size() != inputNames.size()) {
-            throw new IllegalArgumentException("Input mismatch, looking for: " + inputNames);
-        }
-
-        Map<String, OnnxTensor> container = new ConcurrentHashMap<>();
-        // forward
-        try (OrtNDManager sub = (OrtNDManager) manager.newSubManager()) {
-            // If input data has name
-            if (inputs.get(0).getName() != null) {
-                for (NDArray input : inputs) {
-                    String name = input.getName();
-                    if (name == null) {
-                        throw new IllegalArgumentException(
-                                "All or none of input tensors must have a name.");
-                    }
-                    if (!inputNames.contains(name)) {
-                        throw new IllegalArgumentException("Invalid input tensor name: " + name);
-                    }
-                    OrtNDArray ortNDArray = sub.from(input);
-                    container.put(name, ortNDArray.getTensor());
-                }
-            } else {
-                // feed data in to match names
-                for (int i = 0; i < inputNames.size(); ++i) {
-                    OrtNDArray ortNDArray = sub.from(inputs.get(i));
-                    container.put(inputNames.get(i), ortNDArray.getTensor());
-                }
-            }
-
-            OrtSession.Result results = session.run(container);
-            NDList ret = evaluateOutput(results);
-            ret.attach(inputs.head().getManager());
-            return ret;
-        } catch (OrtException e) {
-            throw new EngineException(e);
-        }
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeInput() {
-        PairList<String, Shape> result = new PairList<>();
-        for (String name : session.getInputNames()) {
-            result.add(name, null);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Map<String, String> getCustomMetadata() {
-        try {
-            OnnxModelMetadata modelMetadata = session.getMetadata();
-            return modelMetadata.getCustomMetadata();
-        } catch (OrtException e) {
-            throw new EngineException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDList evaluateOutput(OrtSession.Result results) {
@@ -176,7 +122,7 @@ public class OrtSymbolBlock extends AbstractSymbolBlock implements AutoCloseable
             }
             Shape shape = new Shape(values.size(), finalData.size() / values.size());
             ByteBuffer buffer = ByteBuffer.allocate(finalData.size() * type.size);
-            switch (type) {
+            switch(type) {
                 case FLOAT:
                     finalData.forEach(ele -> buffer.putFloat((Float) ele));
                     buffer.rewind();
@@ -219,22 +165,13 @@ public class OrtSymbolBlock extends AbstractSymbolBlock implements AutoCloseable
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        if (session != null) {
-            try {
-                session.close();
-                session = null;
-            } catch (OrtException e) {
-                throw new EngineException(e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        throw new UnsupportedOperationException("Not yet supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

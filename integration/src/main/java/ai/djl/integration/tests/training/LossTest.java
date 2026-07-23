@@ -19,7 +19,6 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.testing.Assertions;
 import ai.djl.training.loss.Loss;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -27,109 +26,36 @@ public class LossTest {
 
     @Test
     public void l1LossTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray pred = manager.create(new float[] {1, 2, 3, 4, 5});
-            NDArray label = manager.ones(new Shape(5));
-            Assert.assertEquals(
-                    Loss.l1Loss().evaluate(new NDList(label), new NDList(pred)).getFloat(), 2.0f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void quantileL1LossTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray pred = manager.create(new float[] {1, 2, 3, 4, 5});
-            NDArray label = manager.ones(new Shape(5));
-            Assert.assertEquals(
-                    Loss.quantileL1Loss(0.9f)
-                            .evaluate(new NDList(label), new NDList(pred))
-                            .getFloat(),
-                    0.4000001f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void l2LossTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray pred = manager.create(new float[] {1, 2, 3, 4, 5});
-            NDArray label = manager.ones(new Shape(5));
-            Assert.assertEquals(
-                    Loss.l2Loss().evaluate(new NDList(label), new NDList(pred)).getFloat(), 3.0f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void softmaxCrossEntropyTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            // test fromLogits=true, sparseLabel=true
-            NDArray pred = manager.create(new float[] {1, 2, 3, 4, 5});
-            NDArray label = manager.ones(new Shape(1));
-            Assertions.assertAlmostEquals(
-                    Loss.softmaxCrossEntropyLoss("loss", 1, -1, true, true)
-                            .evaluate(new NDList(label), new NDList(pred)),
-                    manager.create(3.45191431f));
-
-            // test fromLogits=false, sparseLabel=true
-            pred =
-                    manager.create(
-                            new float[] {4.0f, 2.0f, 1.0f, 0.0f, 5.0f, 1.0f}, new Shape(2, 3));
-            label = manager.create(new float[] {0, 1}, new Shape(2));
-            NDArray nonSparseLabel =
-                    manager.create(new float[] {1f, 0f, 0f, 0f, 1f, 0f}, new Shape(2, 3));
-            NDArray sparseOutput =
-                    Loss.softmaxCrossEntropyLoss()
-                            .evaluate(new NDList(label), new NDList(pred.logSoftmax(-1)));
-            // test fromLogits=false, sparseLabel=false
-            NDArray nonSparseOutput =
-                    Loss.softmaxCrossEntropyLoss("loss", 1, -1, false, false)
-                            .evaluate(new NDList(nonSparseLabel), new NDList(pred.logSoftmax(-1)));
-
-            Assertions.assertAlmostEquals(sparseOutput, nonSparseOutput);
-            Assertions.assertAlmostEquals(sparseOutput, manager.create(0.09729549f));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void hingeLossTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray pred = manager.create(new float[] {1, 2, 3, 4, 5});
-            NDArray label = manager.ones(new Shape(5)).neg();
-            Assert.assertEquals(
-                    Loss.hingeLoss().evaluate(new NDList(label), new NDList(pred)).getFloat(),
-                    4.0f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void sigmoidBinaryCrossEntropyLossTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray pred = manager.create(new float[] {1, 2, 3, 4, 5});
-            NDArray label = manager.ones(new Shape(5));
-            Assertions.assertAlmostEquals(
-                    Loss.sigmoidBinaryCrossEntropyLoss()
-                            .evaluate(new NDList(label), new NDList(pred))
-                            .getFloat(),
-                    0.10272846f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void maskedSoftmaxCrossEntropyLossTest() {
-        TestUtils.requiresEngine("MXNet", "PyTorch", "TensorFlow");
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray pred = manager.ones(new Shape(3, 4, 10));
-            NDArray label = manager.ones(new Shape(3, 4));
-            NDArray validLengths = manager.create(new int[] {4, 2, 0});
-            Assertions.assertAlmostEquals(
-                    Loss.maskedSoftmaxCrossEntropyLoss()
-                            .evaluate(new NDList(label, validLengths), new NDList(pred)),
-                    manager.create(new float[] {2.3025851f, 1.1512926f, 0}).reshape(3, 1));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

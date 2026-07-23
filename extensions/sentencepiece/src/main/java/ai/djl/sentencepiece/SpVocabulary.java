@@ -14,7 +14,9 @@ package ai.djl.sentencepiece;
 
 import ai.djl.modality.nlp.Vocabulary;
 
-/** {@link SpVocabulary} is a SentencePiece implementation of {@link Vocabulary}. */
+/**
+ * {@link SpVocabulary} is a SentencePiece implementation of {@link Vocabulary}.
+ */
 public final class SpVocabulary implements Vocabulary {
 
     private SpProcessor processor;
@@ -24,37 +26,27 @@ public final class SpVocabulary implements Vocabulary {
         this.processor = processor;
     }
 
-    /**
-     * Get Vocabulary from {@link SpTokenizer}.
-     *
-     * @param tokenizer the {@link SpTokenizer}
-     * @return {@link SpVocabulary}
-     */
     public static SpVocabulary from(SpTokenizer tokenizer) {
-        return new SpVocabulary(tokenizer.getProcessor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getToken(long index) {
-        return processor.getToken((int) index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean contains(String token) {
-        throw new UnsupportedOperationException("Not supported for Sentence Piece");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long getIndex(String token) {
-        return processor.getId(token);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long size() {
-        throw new UnsupportedOperationException("Not supported for Sentence Piece");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

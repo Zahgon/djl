@@ -12,11 +12,12 @@
  */
 package ai.djl.metric;
 
-/** An enum holds metric type constants. */
+/**
+ * An enum holds metric type constants.
+ */
 public enum MetricType {
-    COUNTER("c"),
-    GAUGE("g"),
-    HISTOGRAM("h");
+
+    COUNTER("c"), GAUGE("g"), HISTOGRAM("h");
 
     private final String value;
 
@@ -24,29 +25,11 @@ public enum MetricType {
         this.value = value;
     }
 
-    /**
-     * Returns the string value of the {@code MetricType}.
-     *
-     * @return the string value of the {@code MetricType}
-     */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code Unit} instance from an string value.
-     *
-     * @param value the String value of Unit
-     * @return the {@code Unit}
-     */
     public static MetricType of(String value) {
-        if ("c".equals(value)) {
-            return COUNTER;
-        } else if ("g".equals(value)) {
-            return GAUGE;
-        } else if ("h".equals(value)) {
-            return HISTOGRAM;
-        }
-        throw new IllegalArgumentException("Invalid MetricType value: " + value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

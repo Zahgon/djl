@@ -20,13 +20,14 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.onnxruntime.OnnxTensor;
 import ai.onnxruntime.OrtException;
-
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** {@code OrtNDArray} is the ONNX Runtime implementation of {@link NDArray}. */
+/**
+ * {@code OrtNDArray} is the ONNX Runtime implementation of {@link NDArray}.
+ */
 public class OrtNDArray extends NDArrayAdapter {
 
     private AtomicReference<OnnxTensor> tensor;
@@ -45,104 +46,42 @@ public class OrtNDArray extends NDArrayAdapter {
         manager.attachInternal(uid, this);
     }
 
-    /**
-     * Returns the {@code OnnxTensor} representation of this OrtNDArray.
-     *
-     * @return the {@code OnnxTensor} representation of this OrtNDArray
-     */
     public OnnxTensor getTensor() {
-        return tensor.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public DataType getDataType() {
-        if (isClosed) {
-            throw new IllegalStateException("Native resource has been release already.");
-        }
-        if (dataType == null) {
-            dataType = OrtUtils.toDataType(tensor.get().getInfo().type);
-        }
-        return dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape getShape() {
-        if (isClosed) {
-            throw new IllegalStateException("Native resource has been release already.");
-        }
-        if (shape == null) {
-            shape = new Shape(tensor.get().getInfo().getShape());
-        }
-        return shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void intern(NDArray replaced) {
-        OrtNDArray arr = (OrtNDArray) replaced;
-        OnnxTensor oldHandle = tensor.getAndSet(arr.tensor.getAndSet(null));
-        if (oldHandle != null) {
-            oldHandle.close();
-        }
-        replaced.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void detach() {
-        manager.detachInternal(getUid());
-        manager = OrtNDManager.getSystemManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] toStringArray(Charset charset) {
-        if (isClosed) {
-            throw new IllegalStateException("Native resource has been release already.");
-        }
-        try {
-            Object obj = tensor.get().getValue();
-            if (obj instanceof String) {
-                // Scalar type;
-                return new String[] {(String) obj};
-            } else if (obj instanceof String[]) {
-                return (String[]) obj;
-            } else if (obj instanceof String[][]) {
-                String[][] data = (String[][]) obj;
-                if (data.length == 0) {
-                    return new String[0];
-                }
-                String[] ret = new String[data.length * data[0].length];
-                for (int i = 0; i < data.length; ++i) {
-                    System.arraycopy(data[i], 0, ret, i * data.length, data[i].length);
-                }
-                return ret;
-            } else {
-                throw new UnsupportedOperationException("Unsupported Data type: " + obj.getClass());
-            }
-        } catch (OrtException e) {
-            throw new EngineException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer(boolean tryDirect) {
-        if (getDataType() == DataType.STRING) {
-            throw new IllegalArgumentException("Please use toStringArray() for String NDArray.");
-        }
-        return tensor.get().getByteBuffer().order(ByteOrder.nativeOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        OnnxTensor ortTensor = tensor.getAndSet(null);
-        if (ortTensor != null) {
-            ortTensor.close();
-        }
-        super.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

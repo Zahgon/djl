@@ -13,7 +13,6 @@
 package ai.djl.modality.cv.output;
 
 import ai.djl.modality.Classifications;
-
 import java.util.List;
 
 /**
@@ -36,32 +35,25 @@ public class DetectedObjects extends Classifications {
      * @param probabilities the probability of the objects that were detected
      * @param boundingBoxes the bounding boxes of the objects that were detected
      */
-    public DetectedObjects(
-            List<String> classNames, List<Double> probabilities, List<BoundingBox> boundingBoxes) {
+    public DetectedObjects(List<String> classNames, List<Double> probabilities, List<BoundingBox> boundingBoxes) {
         super(classNames, probabilities);
         this.boundingBoxes = boundingBoxes;
         this.topK = Integer.MAX_VALUE;
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
     public <T extends Classification> T item(int index) {
-        return (T)
-                new DetectedObject(
-                        classNames.get(index), probabilities.get(index), boundingBoxes.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int getNumberOfObjects() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the number of objects found in an image.
-     *
-     * @return the number of objects found in an image
+     * A {@code DetectedObject} represents a single potential detected Object for an image.
      */
-    public int getNumberOfObjects() {
-        return boundingBoxes.size();
-    }
-
-    /** A {@code DetectedObject} represents a single potential detected Object for an image. */
     public static final class DetectedObject extends Classification {
 
         private BoundingBox boundingBox;
@@ -78,32 +70,13 @@ public class DetectedObjects extends Classifications {
             this.boundingBox = boundingBox;
         }
 
-        /**
-         * Returns the {@link ai.djl.modality.cv.output.BoundingBox} of the detected object.
-         *
-         * @return the {@link ai.djl.modality.cv.output.BoundingBox} of the detected object
-         */
         public BoundingBox getBoundingBox() {
-            return boundingBox;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public String toString() {
-            double probability = getProbability();
-            StringBuilder sb = new StringBuilder(200);
-            sb.append("{\"className\": \"").append(getClassName()).append("\", \"probability\": ");
-            if (probability < 0.00001) {
-                sb.append(String.format("%.1e", probability));
-            } else {
-                probability = (int) (probability * 100000) / 100000f;
-                sb.append(String.format("%.5f", probability));
-            }
-            if (boundingBox != null) {
-                sb.append(", \"boundingBox\": ").append(boundingBox);
-            }
-            sb.append('}');
-            return sb.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

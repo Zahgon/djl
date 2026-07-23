@@ -26,72 +26,31 @@ import ai.djl.training.hyperparameter.optimizer.HpOptimizer;
 import ai.djl.training.hyperparameter.param.HpSet;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.Pair;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 
-/** Helper for easy training with hyperparameters. */
+/**
+ * Helper for easy training with hyperparameters.
+ */
 public abstract class EasyHpo {
 
     private static final Logger logger = LoggerFactory.getLogger(EasyHpo.class);
 
-    /**
-     * Fits the model given the implemented abstract methods.
-     *
-     * @return the best model and training results
-     * @throws IOException for various exceptions depending on the dataset
-     * @throws TranslateException if there is an error while processing input
-     */
     public Pair<Model, TrainingResult> fit() throws IOException, TranslateException {
-
-        // get training and validation dataset
-        RandomAccessDataset trainingSet = getDataset(Dataset.Usage.TRAIN);
-        RandomAccessDataset validateSet = getDataset(Dataset.Usage.TEST);
-
-        HpSet hyperParams = setupHyperParams();
-        HpOptimizer hpOptimizer = new HpORandom(hyperParams);
-
-        final int hyperparameterTests = numHyperParameterTests();
-
-        for (int i = 0; i < hyperparameterTests; i++) {
-            HpSet hpVals = hpOptimizer.nextConfig();
-            Pair<Model, TrainingResult> trained = train(hpVals, trainingSet, validateSet);
-            trained.getKey().close();
-            float loss = trained.getValue().getValidateLoss();
-            hpOptimizer.update(hpVals, loss);
-            logger.info(
-                    "--------- hp test {}/{} - Loss {} - {}", i, hyperparameterTests, loss, hpVals);
-        }
-
-        HpSet bestHpVals = hpOptimizer.getBest().getKey();
-        Pair<Model, TrainingResult> trained = train(bestHpVals, trainingSet, validateSet);
-        TrainingResult result = trained.getValue();
-
-        Model model = trained.getKey();
-        saveModel(model, result);
-        return trained;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Pair<Model, TrainingResult> train(
-            HpSet hpVals, RandomAccessDataset trainingSet, RandomAccessDataset validateSet)
-            throws IOException, TranslateException {
-
+    private Pair<Model, TrainingResult> train(HpSet hpVals, RandomAccessDataset trainingSet, RandomAccessDataset validateSet) throws IOException, TranslateException {
         // Construct neural network
         Model model = buildModel(hpVals);
-
         // setup training configuration
         TrainingConfig config = setupTrainingConfig(hpVals);
-
         try (Trainer trainer = model.newTrainer(config)) {
             trainer.setMetrics(new Metrics());
-
             // initialize trainer with proper input shape
             trainer.initialize(inputShape(hpVals));
-
             EasyTrain.fit(trainer, numEpochs(hpVals), trainingSet, validateSet);
-
             TrainingResult result = trainer.getTrainingResult();
             return new Pair<>(model, result);
         }
@@ -152,12 +111,7 @@ public abstract class EasyHpo {
      */
     protected abstract int numHyperParameterTests();
 
-    /**
-     * Saves the best hyperparameter set.
-     *
-     * @param model the model to save
-     * @param result the training result for training with this model's hyperparameters
-     * @throws IOException if the model could not be saved
-     */
-    protected void saveModel(Model model, TrainingResult result) throws IOException {}
+    protected void saveModel(Model model, TrainingResult result) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

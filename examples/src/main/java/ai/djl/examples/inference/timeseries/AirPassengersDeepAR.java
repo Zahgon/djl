@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.examples.inference.timeseries;
 
 import ai.djl.ModelException;
@@ -27,12 +26,9 @@ import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.DeferredTranslatorFactory;
 import ai.djl.translate.TranslateException;
-
 import com.google.gson.GsonBuilder;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
@@ -50,61 +46,21 @@ public final class AirPassengersDeepAR {
 
     private static final Logger logger = LoggerFactory.getLogger(AirPassengersDeepAR.class);
 
-    private AirPassengersDeepAR() {}
+    private AirPassengersDeepAR() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException, ModelException {
-        float[] results = predict();
-        logger.info("{}", results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static float[] predict() throws IOException, TranslateException, ModelException {
-        Criteria<TimeSeriesData, Forecast> criteria =
-                Criteria.builder()
-                        .setTypes(TimeSeriesData.class, Forecast.class)
-                        .optModelUrls("djl://ai.djl.mxnet/deepar/0.0.1/airpassengers")
-                        .optEngine("MXNet")
-                        .optTranslatorFactory(new DeferredTranslatorFactory())
-                        .optArgument("prediction_length", 12)
-                        .optArgument("freq", "M")
-                        .optArgument("use_feat_dynamic_real", false)
-                        .optArgument("use_feat_static_cat", false)
-                        .optArgument("use_feat_static_real", false)
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        String url = "https://resources.djl.ai/test-models/mxnet/timeseries/air_passengers.json";
-
-        try (ZooModel<TimeSeriesData, Forecast> model = criteria.loadModel();
-                Predictor<TimeSeriesData, Forecast> predictor = model.newPredictor();
-                NDManager manager = NDManager.newBaseManager("MXNet")) {
-            TimeSeriesData input = getTimeSeriesData(manager, new URL(url));
-
-            // save data for plotting
-            NDArray target = input.get(FieldName.TARGET);
-            target.setName("target");
-            saveNDArray(target);
-
-            Forecast forecast = predictor.predict(input);
-
-            // save data for plotting. Please see the corresponding python script from
-            // https://gist.github.com/Carkham/a5162c9298bc51fec648a458a3437008
-            NDArray samples = ((SampleForecast) forecast).getSortedSamples();
-            samples.setName("samples");
-            saveNDArray(samples);
-            return forecast.mean().toFloatArray();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static TimeSeriesData getTimeSeriesData(NDManager manager, URL url) throws IOException {
         try (Reader reader = new InputStreamReader(url.openStream(), StandardCharsets.UTF_8)) {
-            AirPassengers passengers =
-                    new GsonBuilder()
-                            .setDateFormat("yyyy-MM")
-                            .create()
-                            .fromJson(reader, AirPassengers.class);
-
-            LocalDateTime start =
-                    passengers.start.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+            AirPassengers passengers = new GsonBuilder().setDateFormat("yyyy-MM").create().fromJson(reader, AirPassengers.class);
+            LocalDateTime start = passengers.start.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
             NDArray target = manager.create(passengers.target);
             TimeSeriesData data = new TimeSeriesData(10);
             data.setStartTime(start);
@@ -123,24 +79,15 @@ public final class AirPassengersDeepAR {
     private static final class AirPassengers {
 
         Date start;
+
         float[] target;
 
-        /**
-         * Sets the start date.
-         *
-         * @param start the start date
-         */
         public void setStart(Date start) {
-            this.start = start;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the target value.
-         *
-         * @param target the target value
-         */
         public void setTarget(float[] target) {
-            this.target = target;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

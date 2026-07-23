@@ -15,28 +15,28 @@ package ai.djl.engine.rust;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code RsEngineProvider} is the Rust implementation of {@link EngineProvider}. */
+/**
+ * {@code RsEngineProvider} is the Rust implementation of {@link EngineProvider}.
+ */
 public class RsEngineProvider implements EngineProvider {
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return RsEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        return RsEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        return InstanceHolder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class InstanceHolder {
+
         static final Engine INSTANCE = RsEngine.newInstance();
     }
 }

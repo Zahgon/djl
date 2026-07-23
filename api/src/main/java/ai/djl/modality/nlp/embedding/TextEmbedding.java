@@ -14,7 +14,6 @@ package ai.djl.modality.nlp.embedding;
 
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
-
 import java.util.List;
 
 /**
@@ -48,28 +47,12 @@ public interface TextEmbedding {
      */
     long[] preprocessTextToEmbed(List<String> text);
 
-    /**
-     * Embeds a text.
-     *
-     * @param manager the manager for the embedding array
-     * @param text the text to embed
-     * @return the embedded text
-     * @throws EmbeddingException if there is an error while trying to embed
-     */
     default NDArray embedText(NDManager manager, List<String> text) throws EmbeddingException {
-        return embedText(manager, preprocessTextToEmbed(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Embeds the text after preprocessed using {@link #preprocessTextToEmbed(List)}.
-     *
-     * @param manager the manager to create the embedding array
-     * @param textIndices the indices of text to embed
-     * @return the embedded text
-     * @throws EmbeddingException if there is an error while trying to embed
-     */
     default NDArray embedText(NDManager manager, long[] textIndices) throws EmbeddingException {
-        return embedText(manager.create(textIndices));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

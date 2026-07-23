@@ -16,20 +16,18 @@ import ai.djl.Model;
 import ai.djl.modality.cv.Image;
 import ai.djl.modality.cv.output.DetectedObjects;
 import ai.djl.translate.Translator;
-
 import java.io.Serializable;
 import java.util.Map;
 
-/** A translatorFactory that creates a {@link YoloV8Translator} instance. */
-public class YoloV8TranslatorFactory extends ObjectDetectionTranslatorFactory
-        implements Serializable {
+/**
+ * A translatorFactory that creates a {@link YoloV8Translator} instance.
+ */
+public class YoloV8TranslatorFactory extends ObjectDetectionTranslatorFactory implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
-    protected Translator<Image, DetectedObjects> buildBaseTranslator(
-            Model model, Map<String, ?> arguments) {
-        return YoloV8Translator.builder(arguments).build();
+    protected Translator<Image, DetectedObjects> buildBaseTranslator(Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

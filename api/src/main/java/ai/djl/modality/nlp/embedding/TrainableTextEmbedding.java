@@ -20,7 +20,6 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.nn.AbstractBlock;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,53 +42,33 @@ public class TrainableTextEmbedding extends AbstractBlock implements TextEmbeddi
         this.trainableWordEmbedding = addChildBlock("trainableWordEmbedding", wordEmbedding);
     }
 
-    /** {@inheritDoc} */
     @Override
     public long[] preprocessTextToEmbed(List<String> text) {
-        long[] result = new long[text.size()];
-        for (int i = 0; i < text.size(); i++) {
-            result[i] = trainableWordEmbedding.preprocessWordToEmbed(text.get(i));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embedText(NDArray textIndices) throws EmbeddingException {
-        throw new UnsupportedOperationException(
-                "EmbedText operation is not supported by this class.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> unembedText(NDArray textEmbedding) {
-        NDList split = textEmbedding.split(textEmbedding.getShape().get(0));
-        List<String> result = new ArrayList<>(split.size());
-        for (NDArray token : split) {
-            result.add(trainableWordEmbedding.unembedWord(token.get(0)));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        return trainableWordEmbedding.forward(parameterStore, inputs, training, params);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void initializeChildBlocks(NDManager manager, DataType dataType, Shape... inputShapes) {
-        trainableWordEmbedding.initialize(manager, dataType, inputShapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return trainableWordEmbedding.getOutputShapes(inputShapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

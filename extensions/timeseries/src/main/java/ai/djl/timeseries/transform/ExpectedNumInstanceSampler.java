@@ -10,12 +10,10 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.transform;
 
 import ai.djl.ndarray.NDArray;
 import ai.djl.util.RandomUtils;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +24,9 @@ import java.util.List;
 public class ExpectedNumInstanceSampler extends InstanceSampler {
 
     private double numInstances;
+
     private int totalLength;
+
     private int n;
 
     /**
@@ -42,34 +42,8 @@ public class ExpectedNumInstanceSampler extends InstanceSampler {
         this.numInstances = numInstances;
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<Integer> call(NDArray ts) {
-        int[] bound = getBounds(ts);
-        int windowSize = bound[1] - bound[0] + 1;
-
-        if (windowSize <= 0) {
-            return new ArrayList<>();
-        }
-
-        n += 1;
-        totalLength += windowSize;
-        int avgLength = totalLength / n;
-
-        if (avgLength <= 0) {
-            return new ArrayList<>();
-        }
-
-        double prob = numInstances / avgLength;
-        List<Integer> indices = new ArrayList<>();
-        while (indices.isEmpty()) {
-            for (int i = 0; i < windowSize; i++) {
-                if (RandomUtils.RANDOM.nextDouble() < prob) {
-                    indices.add(i + bound[0]);
-                }
-            }
-        }
-
-        return indices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

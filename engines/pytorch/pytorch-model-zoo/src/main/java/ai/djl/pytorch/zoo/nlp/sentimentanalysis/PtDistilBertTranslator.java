@@ -22,46 +22,32 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.io.IOException;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
 
-/** The {@link ai.djl.translate.Translator} for PyTorch Sentiment Analysis model. */
+/**
+ * The {@link ai.djl.translate.Translator} for PyTorch Sentiment Analysis model.
+ */
 public class PtDistilBertTranslator implements Translator<String, Classifications> {
 
     private Vocabulary vocabulary;
+
     private BertTokenizer tokenizer;
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        Model model = ctx.getModel();
-        URL url = model.getArtifact("distilbert-base-uncased-finetuned-sst-2-english-vocab.txt");
-        vocabulary =
-                DefaultVocabulary.builder().addFromTextFile(url).optUnknownToken("[UNK]").build();
-        tokenizer = new BertTokenizer();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Classifications processOutput(TranslatorContext ctx, NDList list) {
-        NDArray raw = list.singletonOrThrow();
-        NDArray computed = raw.exp().div(raw.exp().sum(new int[] {0}, true));
-        return new Classifications(Arrays.asList("Negative", "Positive"), computed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, String input) {
-        List<String> tokens = tokenizer.tokenize(input);
-        long[] indices = tokens.stream().mapToLong(vocabulary::getIndex).toArray();
-        long[] attentionMask = new long[tokens.size()];
-        Arrays.fill(attentionMask, 1);
-        NDManager manager = ctx.getNDManager();
-        NDArray indicesArray = manager.create(indices);
-        NDArray attentionMaskArray = manager.create(attentionMask);
-        return new NDList(indicesArray, attentionMaskArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

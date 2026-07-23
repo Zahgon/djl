@@ -14,11 +14,17 @@ package ai.djl.modality.nlp.bert;
 
 import java.util.List;
 
-/** BertToken contains all the information for Bert model after encoding question and paragraph. */
+/**
+ * BertToken contains all the information for Bert model after encoding question and paragraph.
+ */
 public class BertToken {
+
     private List<String> tokens;
+
     private List<Long> tokenType;
+
     private List<Long> attentionMask;
+
     private int validLength;
 
     /**
@@ -29,47 +35,26 @@ public class BertToken {
      * @param attentionMask mask to avoid performing attention on padding token indices.
      * @param validLength length that indicates the original input sequence.
      */
-    public BertToken(
-            List<String> tokens, List<Long> tokenType, List<Long> attentionMask, int validLength) {
+    public BertToken(List<String> tokens, List<Long> tokenType, List<Long> attentionMask, int validLength) {
         this.tokens = tokens;
         this.tokenType = tokenType;
         this.attentionMask = attentionMask;
         this.validLength = validLength;
     }
 
-    /**
-     * Gets the indices of input sequence tokens in the vocabulary.
-     *
-     * @return indices of input sequence tokens
-     */
     public List<String> getTokens() {
-        return tokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets segment token indices to indicate first and second portions of the inputs.
-     *
-     * @return segment token indices
-     */
     public List<Long> getTokenTypes() {
-        return tokenType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the mask to avoid performing attention on padding token indices.
-     *
-     * @return mask that performs attention on non-padding token indices
-     */
     public List<Long> getAttentionMask() {
-        return attentionMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the length of the original sentence which has question and paragraph.
-     *
-     * @return length of the original sentence which has question and paragraph
-     */
     public int getValidLength() {
-        return validLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

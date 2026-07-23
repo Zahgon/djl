@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.anthropic;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class CacheControl {
 
     private String type;
+
     private String ttl;
 
     CacheControl(Builder builder) {
@@ -25,40 +28,36 @@ public class CacheControl {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTtl() {
-        return ttl;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code CacheControl}.
-     *
-     * @return a new builder
+     * The builder for {@code CacheControl}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code CacheControl}. */
     public static final class Builder {
 
         String type;
+
         String ttl;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ttl(String ttl) {
-            this.ttl = ttl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CacheControl build() {
-            return new CacheControl(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

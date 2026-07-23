@@ -16,36 +16,21 @@ import ai.djl.Model;
 import ai.djl.nn.Block;
 import ai.djl.nn.BlockFactory;
 import ai.djl.translate.ArgumentsUtil;
-
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-/** A {@link BlockFactory} class that creates MLP block. */
+/**
+ * A {@link BlockFactory} class that creates MLP block.
+ */
 public class MlpBlockFactory implements BlockFactory {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
     public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) {
-        int width = ArgumentsUtil.intValue(arguments, "width", 28);
-        int height = ArgumentsUtil.intValue(arguments, "height", 28);
-        int output = ArgumentsUtil.intValue(arguments, "output", 10);
-        int input = width * height;
-        Object hiddenValue = arguments.get("hidden");
-        int[] hidden;
-        if (hiddenValue == null) {
-            hidden = new int[] {128, 64};
-        } else if (hiddenValue instanceof List) {
-            hidden = ((List<Double>) hiddenValue).stream().mapToInt(Double::intValue).toArray();
-        } else {
-            String[] v = ((String) hiddenValue).split(",");
-            hidden = Arrays.stream(v).mapToInt(Integer::parseInt).toArray();
-        }
-
-        return new Mlp(input, output, hidden);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

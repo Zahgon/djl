@@ -13,44 +13,34 @@
 package ai.djl.basicdataset.cv;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.List;
 
-/** A metadata class to represent the structure of annotations in Coco. */
+/**
+ * A metadata class to represent the structure of annotations in Coco.
+ */
 public class CocoMetadata {
 
     private List<Image> images;
+
     private List<Annotation> annotations;
+
     private List<Category> categories;
 
-    /**
-     * Returns a list of all annotations.
-     *
-     * @return a list of all annotations
-     */
     public List<Annotation> getAnnotations() {
-        return annotations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a list of all categories.
-     *
-     * @return a list of all categories
-     */
     public List<Category> getCategories() {
-        return categories;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<Image> getImages() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns a list of all images.
-     *
-     * @return a list of all images
+     * An annotation applied to an image in the coco dataset.
      */
-    public List<Image> getImages() {
-        return images;
-    }
-
-    /** An annotation applied to an image in the coco dataset. */
     public static final class Annotation {
 
         @SerializedName("image_id")
@@ -66,53 +56,30 @@ public class CocoMetadata {
         @SerializedName("category_id")
         private long categoryId;
 
-        /**
-         * Returns the id of the image this annotation applies to.
-         *
-         * @return the id of the image this annotation applies to
-         */
         public long getImageId() {
-            return imageId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the id of this annotation.
-         *
-         * @return the id of this annotation
-         */
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the bounding box of this annotation.
-         *
-         * @return the bounding box of this annotation
-         */
         public double[] getBoundingBox() {
-            return bBox;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the category id of this annotation.
-         *
-         * @return the category id of this annotation
-         */
         public long getCategoryId() {
-            return categoryId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the area of this annotation.
-         *
-         * @return the area of this annotation
-         */
         public double getArea() {
-            return area;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** An image in the coco dataset. */
+    /**
+     * An image in the coco dataset.
+     */
     public static final class Image {
 
         private int id;
@@ -121,57 +88,35 @@ public class CocoMetadata {
         private String cocoUrl;
 
         private int height;
+
         private int width;
 
-        /**
-         * Returns the id of this image.
-         *
-         * @return the id of this image
-         */
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the url of this image.
-         *
-         * @return the url of this image
-         */
         public String getCocoUrl() {
-            return cocoUrl;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the height of this image.
-         *
-         * @return the height of this image
-         */
         public int getHeight() {
-            return height;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the width of this image.
-         *
-         * @return the width of this image
-         */
         public int getWidth() {
-            return width;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** An annotation category in the coco dataset. */
+    /**
+     * An annotation category in the coco dataset.
+     */
     public static final class Category {
 
         private long id;
 
-        /**
-         * Returns the id of this category.
-         *
-         * @return the id of this category
-         */
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

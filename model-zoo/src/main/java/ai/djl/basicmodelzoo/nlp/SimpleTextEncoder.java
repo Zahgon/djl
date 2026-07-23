@@ -45,18 +45,12 @@ public class SimpleTextEncoder extends Encoder {
      * @param trainableTextEmbedding the {@link TrainableTextEmbedding} to train embeddings with
      * @param recurrentBlock the recurrent block to be used to encode
      */
-    public SimpleTextEncoder(
-            TrainableTextEmbedding trainableTextEmbedding, RecurrentBlock recurrentBlock) {
+    public SimpleTextEncoder(TrainableTextEmbedding trainableTextEmbedding, RecurrentBlock recurrentBlock) {
         super(VERSION, new SequentialBlock().add(trainableTextEmbedding).add(recurrentBlock));
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList getStates(NDList encoderOutput) {
-        NDList ret = new NDList(encoderOutput.get(1));
-        if (encoderOutput.size() == 3) {
-            ret.add(encoderOutput.get(2));
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

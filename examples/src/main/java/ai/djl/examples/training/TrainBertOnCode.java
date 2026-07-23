@@ -35,91 +35,47 @@ import ai.djl.training.tracker.Tracker;
 import ai.djl.training.tracker.WarmUpTracker;
 import ai.djl.training.tracker.WarmUpTracker.Mode;
 import ai.djl.translate.TranslateException;
-
 import java.io.IOException;
 
-/** Simple example that performs Bert pretraining on the java source files in this repo. */
+/**
+ * Simple example that performs Bert pretraining on the java source files in this repo.
+ */
 public final class TrainBertOnCode {
 
     private static final int DEFAULT_BATCH_SIZE = 48;
+
     private static final int DEFAULT_EPOCHS = 10;
 
-    private TrainBertOnCode() {}
+    private TrainBertOnCode() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException {
-        TrainBertOnCode.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        BertArguments arguments = (BertArguments) new BertArguments().parseArgs(args);
-
-        BertCodeDataset dataset =
-                new BertCodeDataset(
-                        arguments.getBatchSize(), arguments.getLimit(), arguments.getEngine());
-        dataset.prepare();
-
-        // Create model & trainer
-        try (Model model = createBertPretrainingModel(arguments, dataset.getVocabularySize())) {
-
-            TrainingConfig config = createTrainingConfig(arguments);
-            try (Trainer trainer = model.newTrainer(config)) {
-
-                // Initialize training
-                Shape inputShape = new Shape(dataset.getMaxSequenceLength(), 512);
-                trainer.initialize(inputShape, inputShape, inputShape, inputShape);
-
-                EasyTrain.fit(trainer, arguments.getEpoch(), dataset, null);
-                return trainer.getTrainingResult();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Model createBertPretrainingModel(Arguments arguments, long vocabularySize) {
-        Block block =
-                new BertPretrainingBlock(
-                        BertBlock.builder()
-                                .micro()
-                                .setTokenDictionarySize(Math.toIntExact(vocabularySize)));
+        Block block = new BertPretrainingBlock(BertBlock.builder().micro().setTokenDictionarySize(Math.toIntExact(vocabularySize)));
         block.setInitializer(new TruncatedNormalInitializer(0.02f), Parameter.Type.WEIGHT);
-
         Model model = Model.newInstance("Bert Pretraining", arguments.getEngine());
         model.setBlock(block);
         return model;
     }
 
     private static TrainingConfig createTrainingConfig(BertArguments arguments) {
-        Tracker learningRateTracker =
-                WarmUpTracker.builder()
-                        .optWarmUpBeginValue(0f)
-                        .optWarmUpSteps(1000)
-                        .optWarmUpMode(Mode.LINEAR)
-                        .setMainTracker(
-                                PolynomialDecayTracker.builder()
-                                        .setBaseValue(5e-5f)
-                                        .setEndLearningRate(5e-5f / 1000)
-                                        .setDecaySteps(100000)
-                                        .optPower(1f)
-                                        .build())
-                        .build();
-        Optimizer optimizer =
-                Adam.builder()
-                        .optEpsilon(1e-5f)
-                        .optLearningRateTracker(learningRateTracker)
-                        .build();
-        return new DefaultTrainingConfig(new BertPretrainingLoss())
-                .optOptimizer(optimizer)
-                .optDevices(arguments.getMaxGpus())
-                .addTrainingListeners(Defaults.logging());
+        Tracker learningRateTracker = WarmUpTracker.builder().optWarmUpBeginValue(0f).optWarmUpSteps(1000).optWarmUpMode(Mode.LINEAR).setMainTracker(PolynomialDecayTracker.builder().setBaseValue(5e-5f).setEndLearningRate(5e-5f / 1000).setDecaySteps(100000).optPower(1f).build()).build();
+        Optimizer optimizer = Adam.builder().optEpsilon(1e-5f).optLearningRateTracker(learningRateTracker).build();
+        return new DefaultTrainingConfig(new BertPretrainingLoss()).optOptimizer(optimizer).optDevices(arguments.getMaxGpus()).addTrainingListeners(Defaults.logging());
     }
 
     public static class BertArguments extends Arguments {
 
-        /** {@inheritDoc} */
         @Override
         protected void initialize() {
-            super.initialize();
-            epoch = DEFAULT_EPOCHS;
-            batchSize = DEFAULT_BATCH_SIZE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

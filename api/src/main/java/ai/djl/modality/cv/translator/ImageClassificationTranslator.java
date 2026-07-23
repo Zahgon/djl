@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.modality.cv.translator;
 
 import ai.djl.modality.Classifications;
@@ -19,16 +18,19 @@ import ai.djl.ndarray.NDList;
 import ai.djl.translate.ArgumentsUtil;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.translate.TranslatorOptions;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-/** A generic {@link ai.djl.translate.Translator} for Image Classification tasks. */
+/**
+ * A generic {@link ai.djl.translate.Translator} for Image Classification tasks.
+ */
 public class ImageClassificationTranslator extends BaseImageTranslator<Classifications> {
 
     private SynsetLoader synsetLoader;
+
     private boolean applySoftmax;
+
     private int topK;
 
     private List<String> classes;
@@ -45,105 +47,61 @@ public class ImageClassificationTranslator extends BaseImageTranslator<Classific
         this.topK = builder.topK;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        if (classes == null) {
-            classes = synsetLoader.load(ctx.getModel());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Classifications processOutput(TranslatorContext ctx, NDList list) {
-        NDArray probabilitiesNd = list.singletonOrThrow();
-        if (applySoftmax) {
-            probabilitiesNd = probabilitiesNd.softmax(0);
-        }
-        return new Classifications(classes, probabilitiesNd, topK);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public TranslatorOptions getExpansions() {
-        return new ImageClassificationTranslatorFactory().withTranslator(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code ImageClassificationTranslator}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ImageClassificationTranslator} with specified arguments.
-     *
-     * @param arguments arguments to specify builder options
-     * @return a new builder
+     * A Builder to construct a {@code ImageClassificationTranslator}.
      */
-    public static Builder builder(Map<String, ?> arguments) {
-        Builder builder = new Builder();
-        builder.configPreProcess(arguments);
-        builder.configPostProcess(arguments);
-        return builder;
-    }
-
-    /** A Builder to construct a {@code ImageClassificationTranslator}. */
     public static class Builder extends ClassificationBuilder<Builder> {
 
         private boolean applySoftmax;
+
         private int topK = 5;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /**
-         * Set the topK number of classes to be displayed.
-         *
-         * @param topK the number of top classes to return
-         * @return the builder
-         */
         public Builder optTopK(int topK) {
-            this.topK = topK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets whether to apply softmax when processing output. Some models already include softmax
-         * in the last layer, so don't apply softmax when processing model output.
-         *
-         * @param applySoftmax boolean whether to apply softmax
-         * @return the builder
-         */
         public Builder optApplySoftmax(boolean applySoftmax) {
-            this.applySoftmax = applySoftmax;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected void configPostProcess(Map<String, ?> arguments) {
-            super.configPostProcess(arguments);
-            applySoftmax = ArgumentsUtil.booleanValue(arguments, "applySoftmax");
-            topK = ArgumentsUtil.intValue(arguments, "topK", 5);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link ImageClassificationTranslator} with the provided data.
-         *
-         * @return an {@link ImageClassificationTranslator}
-         */
         public ImageClassificationTranslator build() {
-            validate();
-            return new ImageClassificationTranslator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

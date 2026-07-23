@@ -13,17 +13,20 @@
 package ai.djl.mxnet.engine;
 
 import ai.djl.ndarray.types.DataType;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Helper to convert between {@link DataType} an the MXNet internal DataTypes. */
+/**
+ * Helper to convert between {@link DataType} an the MXNet internal DataTypes.
+ */
 public final class MxDataType {
 
     private static Map<DataType, String> toMx = createMapToMx();
+
     private static Map<String, DataType> fromMx = createMapFromMx();
 
-    private MxDataType() {}
+    private MxDataType() {
+    }
 
     private static Map<DataType, String> createMapToMx() {
         Map<DataType, String> map = new ConcurrentHashMap<>();
@@ -47,27 +50,11 @@ public final class MxDataType {
         return map;
     }
 
-    /**
-     * Converts a MXNet type String into a {@link DataType}.
-     *
-     * @param mxType the type String to convert
-     * @return the {@link DataType}
-     */
     public static DataType fromMx(String mxType) {
-        return fromMx.get(mxType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts a {@link DataType} into the corresponding MXNet type String.
-     *
-     * @param jType the java {@link DataType} to convert
-     * @return the converted MXNet type string
-     */
     public static String toMx(DataType jType) {
-        String dType = toMx.get(jType);
-        if (dType == null) {
-            throw new UnsupportedOperationException("Unsupported DataType: " + jType);
-        }
-        return dType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

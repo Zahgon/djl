@@ -30,10 +30,8 @@ import ai.djl.translate.Batchifier;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -88,14 +86,21 @@ public class Predictor<I, O> implements AutoCloseable {
     private static final Logger logger = LoggerFactory.getLogger(Predictor.class);
 
     protected Translator<I, O> translator;
+
     protected long timestamp;
 
     protected boolean prepared;
+
     protected Model model;
+
     protected NDManager manager;
+
     protected Metrics metrics;
+
     protected Block block;
+
     protected ParameterStore parameterStore;
+
     protected Dimension dimension;
 
     /**
@@ -122,152 +127,26 @@ public class Predictor<I, O> implements AutoCloseable {
         dimension = new Dimension("Model", model.getProperty("metric_dimension", "model"));
     }
 
-    /**
-     * Predicts an item for inference.
-     *
-     * @param input the input
-     * @return the output object defined by the user
-     * @throws TranslateException if an error occurs during prediction
-     */
     public O predict(I input) throws TranslateException {
-        return batchPredict(Collections.singletonList(input)).get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Predicts an item for inference.
-     *
-     * @param ctx the context for the {@code Predictor}.
-     * @param ndList the input {@code NDList}
-     * @return the output {@code NDList}
-     * @throws TranslateException if an error occurs during prediction
-     */
-    protected NDList predictInternal(TranslatorContext ctx, NDList ndList)
-            throws TranslateException {
-        logger.trace("Predictor input data: {}", ndList);
-        if (ndList.isEmpty()) {
-            return new NDList();
-        }
-        return block.forward(parameterStore, ndList, false);
+    protected NDList predictInternal(TranslatorContext ctx, NDList ndList) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Predicts a batch for inference.
-     *
-     * @param inputs a list of inputs
-     * @return a list of output objects defined by the user
-     * @throws TranslateException if an error occurs during prediction
-     */
-    @SuppressWarnings({"PMD.AvoidRethrowingException", "PMD.IdenticalCatchBranches"})
+    @SuppressWarnings({ "PMD.AvoidRethrowingException", "PMD.IdenticalCatchBranches" })
     public List<O> batchPredict(List<I> inputs) throws TranslateException {
-        try (PredictorContext context = new PredictorContext(model, manager, metrics)) {
-            if (!prepared) {
-                translator.prepare(context);
-                prepared = true;
-            }
-            if (translator.getBatchifier() == null) {
-                List<O> ret = new ArrayList<>(inputs.size());
-                for (I input : inputs) {
-                    timestamp = System.nanoTime();
-                    long begin = timestamp;
-                    NDList ndList = translator.processInput(context, input);
-                    preprocessEnd(ndList, 1);
-
-                    NDList result = predictInternal(context, ndList);
-                    predictEnd(result, 1);
-
-                    ret.add(translator.processOutput(context, result));
-                    postProcessEnd(begin, 1);
-                }
-                return ret;
-            }
-
-            int batchSize = inputs.size();
-
-            timestamp = System.nanoTime();
-            long begin = timestamp;
-            NDList ndList = translator.batchProcessInput(context, inputs);
-            preprocessEnd(ndList, batchSize);
-
-            NDList result = predictInternal(context, ndList);
-            predictEnd(result, batchSize);
-
-            List<O> ret = translator.batchProcessOutput(context, result);
-            postProcessEnd(begin, batchSize);
-            return ret;
-        } catch (TranslateException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new TranslateException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Predicts an item for inference.
-     *
-     * @param input the input
-     * @return the output object defined by the user
-     * @throws TranslateException if an error occurs during prediction
-     */
-    @SuppressWarnings({"PMD.AvoidRethrowingException", "PMD.IdenticalCatchBranches"})
+    @SuppressWarnings({ "PMD.AvoidRethrowingException", "PMD.IdenticalCatchBranches" })
     public StreamOutput<O> streamingPredict(I input) throws TranslateException {
-
-        String streamingSupported = streamingSupportError();
-        if (streamingSupported != null) {
-            throw new IllegalStateException(streamingSupported);
-        }
-
-        StreamingBlock streamingBlock = (StreamingBlock) block;
-        StreamingTranslator<I, O> streamingTranslator = (StreamingTranslator<I, O>) translator;
-
-        try {
-            PredictorContext context = new PredictorContext(model, manager, metrics);
-            if (!prepared) {
-                translator.prepare(context);
-                prepared = true;
-            }
-            Batchifier batchifier = translator.getBatchifier();
-            if (batchifier == null) {
-                NDList ndList = translator.processInput(context, input);
-
-                return streamingTranslator.processStreamOutput(
-                        context,
-                        streamingBlock
-                                .forwardStream(parameterStore, ndList, false)
-                                .onClose(context::close));
-            }
-
-            // For the batched case, need to create singleton batch and unbatchify singleton
-            NDList inputBatch = processInputs(context, Collections.singletonList(input));
-            return streamingTranslator.processStreamOutput(
-                    context,
-                    streamingBlock
-                            .forwardStream(parameterStore, inputBatch, false)
-                            .map(
-                                    result -> {
-                                        NDList[] unbatched =
-                                                translator.getBatchifier().unbatchify(result);
-                                        if (unbatched.length != 1) {
-                                            throw new IllegalStateException(
-                                                    "Unexpected number of outputs from model");
-                                        }
-                                        return unbatched[0];
-                                    })
-                            .onClose(context::close));
-
-        } catch (TranslateException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new TranslateException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if streaming is supported by the predictor, block, and translator.
-     *
-     * @return true if streaming is supported by the predictor, block, and translator
-     */
     public boolean supportsStreaming() {
-        return streamingSupportError() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String streamingSupportError() {
@@ -280,13 +159,8 @@ public class Predictor<I, O> implements AutoCloseable {
         return null;
     }
 
-    /**
-     * Attaches a Metrics param to use for benchmark.
-     *
-     * @param metrics the Metrics class
-     */
     public void setMetrics(Metrics metrics) {
-        this.metrics = metrics;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void waitToRead(NDList list) {
@@ -338,35 +212,35 @@ public class Predictor<I, O> implements AutoCloseable {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        manager.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @SuppressWarnings("deprecation")
     @Override
     protected void finalize() throws Throwable {
-        if (manager.isOpen()) {
-            if (logger.isDebugEnabled()) {
-                logger.warn("Predictor for {} was not closed explicitly.", model.getName());
-            }
-            close();
-        }
-        super.finalize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** An implementation of {@link TranslatorContext}. */
+    /**
+     * An implementation of {@link TranslatorContext}.
+     */
     public static final class PredictorContext implements TranslatorContext {
 
         private Model model;
+
         private NDManager predictorManager;
+
         private Metrics metrics;
+
         private NDManager ctxManager;
+
         private Map<String, Object> attachments;
 
-        /** Constructs a new {@code PredictorContext} instance. */
+        /**
+         * Constructs a new {@code PredictorContext} instance.
+         */
         public PredictorContext(Model model, NDManager predictorManager, Metrics metrics) {
             this.model = model;
             this.predictorManager = predictorManager;
@@ -376,52 +250,44 @@ public class Predictor<I, O> implements AutoCloseable {
             attachments = new ConcurrentHashMap<>();
         }
 
-        /** {@inheritDoc} */
         @Override
         public Model getModel() {
-            return model;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDManager getNDManager() {
-            return ctxManager;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDManager getPredictorManager() {
-            return predictorManager;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Block getBlock() {
-            return model.getBlock();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Metrics getMetrics() {
-            return metrics;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void close() {
-            ctxManager.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Object getAttachment(String key) {
-            return attachments.get(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void setAttachment(String key, Object value) {
-            attachments.put(key, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

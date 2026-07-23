@@ -14,7 +14,9 @@ package ai.djl.ndarray;
 
 import java.util.List;
 
-/** An object which is managed by an {@link NDManager} and tracks the manager it is attached to. */
+/**
+ * An object which is managed by an {@link NDManager} and tracks the manager it is attached to.
+ */
 public interface NDResource extends AutoCloseable {
 
     /**
@@ -40,16 +42,8 @@ public interface NDResource extends AutoCloseable {
      */
     void attach(NDManager manager);
 
-    /**
-     * Attaches this {@link NDResource} to the specified {@link NDManager} from which it was
-     * previously detached and temp-attached to the current manager of this resource. This is
-     * functionally equivalent to the attach method, however the cap-state disregarded when adding
-     * the resource back to the original manager.
-     *
-     * @param manager the {@link NDManager} to be attached to
-     */
     default void returnResource(NDManager manager) {
-        attach(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +66,9 @@ public interface NDResource extends AutoCloseable {
      */
     void detach();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     void close();
 }

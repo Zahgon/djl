@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training;
 
 import ai.djl.Device;
@@ -18,7 +17,6 @@ import ai.djl.Device.MultiDevice;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.nn.Parameter;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -31,12 +29,18 @@ import java.util.concurrent.ConcurrentHashMap;
 public class ParameterStore {
 
     private NDManager manager;
+
     private Map<String, ParameterData> parameterMap;
+
     private Map<Device, Integer> deviceMap;
+
     private boolean copy;
+
     private ParameterServer parameterServer;
 
-    /** Constructs a new {@code ParameterStore} instance. */
+    /**
+     * Constructs a new {@code ParameterStore} instance.
+     */
     public ParameterStore() {
         this(NDManager.newBaseManager(), false);
     }
@@ -55,116 +59,33 @@ public class ParameterStore {
         deviceMap.put(manager.getDevice(), 0);
     }
 
-    /**
-     * Sets the parameterServer used to apply updates to the parameters.
-     *
-     * @param parameterServer the parameterServer
-     * @param devices the devices to create mirrored parameters on
-     */
     public void setParameterServer(ParameterServer parameterServer, Device[] devices) {
-        this.parameterServer = parameterServer;
-        deviceMap.clear();
-        for (int i = 0; i < devices.length; ++i) {
-            if (devices[i] instanceof MultiDevice) {
-                throw new IllegalArgumentException(
-                        "The parameter store does not support MultiDevices");
-            }
-            if (deviceMap.put(devices[i], i) != null) {
-                throw new IllegalArgumentException("Duplicated devices are not allowed.");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Updates all the mirrored parameters. */
     public void updateAllParameters() {
-        for (Map.Entry<String, ParameterData> entry : parameterMap.entrySet()) {
-            String parameterId = entry.getKey();
-            ParameterData data = entry.getValue();
-            if (data.requireGradient()) {
-                NDArray[] params = data.toArray();
-                parameterServer.update(parameterId, params);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of a mirrored parameter on a device.
-     *
-     * @param parameter the parameter to get the value for
-     * @param device the device to get the mirror from
-     * @param training true for a training forward pass
-     * @return the value of the mirrored parameter on the device
-     */
     public NDArray getValue(Parameter parameter, Device device, boolean training) {
-        // for those optional parameters, they might not be in the ParameterStore
-        if (parameter == null) {
-            return null;
-        }
-        String parameterId = parameter.getId();
-        int index = deviceMap.get(device);
-        ParameterData data =
-                parameterMap.computeIfAbsent(parameterId, k -> new ParameterData(parameter));
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        if (data.isEmpty()) {
-            NDArray array = parameter.getArray();
+    public NDManager getManager() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-            if (parameterServer != null) {
-                // initialize on parameter store for first time
-                parameterServer.init(parameterId, new NDArray[] {array});
-                NDArray[] arrays = new NDArray[deviceMap.size()];
-                for (Map.Entry<Device, Integer> entry : deviceMap.entrySet()) {
-                    Device dev = entry.getKey();
-                    int i = entry.getValue();
-                    if (i == index && array.getDevice().equals(dev)) {
-                        arrays[i] = array;
-                    } else {
-                        arrays[i] = array.toDevice(dev, true);
-                        arrays[i].attach(manager);
-                        // some parameter doesn't require grad
-                        // for example running_mean in BatchNorm
-                        if (parameter.requiresGradient()) {
-                            arrays[i].setRequiresGradient(true);
-                        }
-                    }
-                    data.add(arrays[i]);
-                }
-            } else {
-                if (copy || !array.getDevice().equals(device)) {
-                    array = array.toDevice(device, true);
-                    array.attach(manager);
-                    // some parameter doesn't require grad
-                    // for example running_mean in BatchNorm
-                    if (parameter.requiresGradient() && training) {
-                        array.setRequiresGradient(true);
-                    }
-                }
-                data.add(array);
-            }
-        }
-
-        return data.get(index);
+    public void sync() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Get the {@link NDManager} associated with {@code ParameterStore}.
-     *
-     * @return the {@link NDManager}
+     * A helper for {@link ParameterStore} that stores data for a single parameter.
      */
-    public NDManager getManager() {
-        return manager;
-    }
-
-    /** Synchronizes the values on all mirrors with the main parameter. */
-    public void sync() {
-        for (ParameterData data : parameterMap.values()) {
-            data.sync();
-        }
-    }
-
-    /** A helper for {@link ParameterStore} that stores data for a single parameter. */
     private final class ParameterData {
 
         private Parameter parameter;
+
         private List<NDArray> list;
 
         private ParameterData(Parameter parameter) {

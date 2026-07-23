@@ -12,17 +12,15 @@
  */
 package ai.djl.pytorch.jni;
 
-/** A helper class allows engine shared library to be loaded from different class loader. */
+/**
+ * A helper class allows engine shared library to be loaded from different class loader.
+ */
 public final class NativeHelper {
 
-    private NativeHelper() {}
+    private NativeHelper() {
+    }
 
-    /**
-     * Load native shared library from file.
-     *
-     * @param path the file to load
-     */
     public static void load(String path) {
-        System.load(path); // NOPMD
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

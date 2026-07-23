@@ -16,16 +16,19 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDArrays;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
-
 import org.jtransforms.fft.FloatFFT_1D;
 
-/** Calculate linear spectrogram by short-time fourier transform. */
+/**
+ * Calculate linear spectrogram by short-time fourier transform.
+ */
 public class LinearSpecgram implements AudioProcessor {
 
     private static final float EPS = 1e-14f;
 
     private float strideMs;
+
     private float windowsMs;
+
     private float sampleRate;
 
     /**
@@ -41,10 +44,9 @@ public class LinearSpecgram implements AudioProcessor {
         this.sampleRate = sampleRate;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray extractFeatures(NDManager manager, NDArray samples) {
-        return stft(samples);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDArray stft(NDArray samples) {
@@ -54,38 +56,30 @@ public class LinearSpecgram implements AudioProcessor {
         long truncateSize = (samples.size() - windowSize) % strideSize;
         long len = samples.size() - truncateSize;
         samples = samples.get(":" + len);
-
         int rows = ((int) samples.size() - windowSize) / strideSize + 1;
-
         NDList windowList = new NDList();
         for (int row = 0; row < rows; row++) {
             windowList.add(samples.get(strideSize * row + ":" + (strideSize * row + windowSize)));
         }
         samples = NDArrays.stack(windowList);
-
         NDArray weighting = manager.hanningWindow(windowSize);
         samples.muli(weighting);
         NDList fftList = new NDList();
         for (int row = 0; row < rows; row++) {
             fftList.add(fft(samples.get(row)));
         }
-
         NDArray fft = NDArrays.stack(fftList).transpose();
         fft = fft.pow(2);
-
         weighting = weighting.pow(2);
         NDArray scale = weighting.sum().mul(this.sampleRate);
-
         NDArray middle = fft.get("1:-1,:");
         middle = middle.mul(2).div(scale);
         NDArray head = fft.get("0,:").div(scale).reshape(1, fft.getShape().get(1));
         NDArray tail = fft.get("-1,:").div(scale).reshape(1, fft.getShape().get(1));
         NDList list = new NDList(head, middle, tail);
         fft = NDArrays.concat(list, 0);
-
         NDArray freqsArray = manager.arange(fft.getShape().get(0));
         freqsArray = freqsArray.mul(this.sampleRate / windowSize);
-
         float[] freqs = freqsArray.toFloatArray();
         int ind = 0;
         for (int i = 0; i < freqs.length; i++) {
@@ -96,10 +90,8 @@ public class LinearSpecgram implements AudioProcessor {
             }
         }
         ind = ind + 1;
-
         fft = fft.get(":" + ind + ",:").add(EPS);
         fft = fft.log();
-
         return fft;
     }
 
@@ -108,15 +100,15 @@ public class LinearSpecgram implements AudioProcessor {
         FloatFFT_1D fft = new FloatFFT_1D(rawFFT.length);
         fft.realForward(rawFFT);
         float[][] result;
-
         int n = rawFFT.length;
         if (n % 2 == 0) {
             // n is even
             result = new float[2][n / 2 + 1];
             for (int i = 0; i < n / 2; i++) {
-                result[0][i] = rawFFT[2 * i]; // the real part fo the fast fourier transform
-                result[1][i] =
-                        rawFFT[2 * i + 1]; // the imaginary part of the fast fourier transform
+                // the real part fo the fast fourier transform
+                result[0][i] = rawFFT[2 * i];
+                result[1][i] = // the imaginary part of the fast fourier transform
+                rawFFT[2 * i + 1];
             }
             result[1][0] = 0;
             result[0][n / 2] = rawFFT[1];
@@ -124,16 +116,18 @@ public class LinearSpecgram implements AudioProcessor {
             // n is odd
             result = new float[2][(n + 1) / 2];
             for (int i = 0; i < n / 2; i++) {
-                result[0][i] = rawFFT[2 * i]; // the real part fo the fast fourier transform
-                result[1][i] =
-                        rawFFT[2 * i + 1]; // the imaginary part of the fast fourier transform
+                // the real part fo the fast fourier transform
+                result[0][i] = rawFFT[2 * i];
+                result[1][i] = // the imaginary part of the fast fourier transform
+                rawFFT[2 * i + 1];
             }
             result[1][0] = 0;
             result[1][(n - 1) / 2] = rawFFT[1];
         }
-
-        float[] re = result[0]; // the real part fo the fast fourier transform
-        float[] im = result[1]; // the imaginary part of the fast fourier transform
+        // the real part fo the fast fourier transform
+        float[] re = result[0];
+        // the imaginary part of the fast fourier transform
+        float[] im = result[1];
         float[] abs = new float[re.length];
         for (int i = 0; i < re.length; i++) {
             abs[i] = (float) Math.hypot(re[i], im[i]);

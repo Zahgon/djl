@@ -13,7 +13,6 @@
 package ai.djl.inference.streaming;
 
 import ai.djl.ndarray.BytesSupplier;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -36,34 +35,23 @@ public class IteratorBytesSupplier implements BytesSupplier, Iterator<byte[]> {
         this.sources = sources;
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasNext() {
-        return sources.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public byte[] next() {
-        return sources.next().getAsBytes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer() {
-        return ByteBuffer.wrap(getAsBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public byte[] getAsBytes() {
-        try (ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
-            while (hasNext()) {
-                bos.write(next());
-            }
-            return bos.toByteArray();
-        } catch (IOException e) {
-            throw new AssertionError("Failed to read BytesSupplier", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

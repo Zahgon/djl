@@ -14,7 +14,6 @@ package ai.djl.training.loss;
 
 import ai.djl.ndarray.NDList;
 import ai.djl.util.Pair;
-
 import java.util.ArrayList;
 
 /**
@@ -49,21 +48,12 @@ public class SimpleCompositeLoss extends AbstractCompositeLoss {
         components = new ArrayList<>();
     }
 
-    /**
-     * Adds a Loss that applies to all labels and predictions to this composite loss.
-     *
-     * @param loss the loss to add
-     * @return this composite loss
-     */
     public SimpleCompositeLoss addLoss(Loss loss) {
-        components.add(loss);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected Pair<NDList, NDList> inputForComponent(
-            int componentIndex, NDList labels, NDList predictions) {
-        return new Pair<>(labels, predictions);
+    protected Pair<NDList, NDList> inputForComponent(int componentIndex, NDList labels, NDList predictions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

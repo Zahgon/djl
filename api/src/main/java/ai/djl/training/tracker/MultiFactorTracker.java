@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.tracker;
 
 import org.slf4j.Logger;
@@ -26,11 +25,15 @@ import org.slf4j.LoggerFactory;
  *     tracking learning rates, this section in the D2L chapter on learning rate scheduling</a>
  */
 public class MultiFactorTracker implements Tracker {
+
     private static final Logger logger = LoggerFactory.getLogger(FactorTracker.class);
 
     private float baseValue;
+
     private int[] steps;
+
     private float factor;
+
     private int stepIndex;
 
     /**
@@ -44,103 +47,43 @@ public class MultiFactorTracker implements Tracker {
         this.factor = builder.factor;
     }
 
-    /**
-     * Creates a new builder.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        while (stepIndex <= steps.length - 1) {
-            if (numUpdate > steps[stepIndex]) {
-                stepIndex++;
-                baseValue *= factor;
-                logger.debug(
-                        "Update[{}]: Change tracker value to {}",
-                        numUpdate,
-                        String.format("%.5e", baseValue));
-            } else {
-                return baseValue;
-            }
-        }
-        return baseValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link MultiFactorTracker} object. */
+    /**
+     * The Builder to construct an {@link MultiFactorTracker} object.
+     */
     public static final class Builder {
 
         float baseValue;
+
         int[] steps;
+
         float factor = 1;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the initial value after no steps.
-         *
-         * @param baseValue the initial value
-         * @return this {@code Builder}
-         */
         public Builder setBaseValue(float baseValue) {
-            this.baseValue = baseValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets an array of integers indicating when the value should be changed, usually in an
-         * uneven interval of steps.
-         *
-         * @param steps an array of integers indicating when the value should be change
-         * @return this {@code Builder}
-         */
         public Builder setSteps(int[] steps) {
-            if (steps.length <= 1) {
-                throw new IllegalArgumentException(
-                        "Steps should be an array of integers indicating when the value should be"
-                            + " changed, usually in an uneven interval of stepsuse FactorTracker if"
-                            + " you want the value to be changed at a constant interval of steps");
-            }
-            for (int i = 0; i < steps.length; i++) {
-                if (i > 0 && steps[i] <= steps[i - 1]) {
-                    throw new IllegalArgumentException("Steps must be an increasing list");
-                }
-                if (steps[i] < 1) {
-                    throw new IllegalArgumentException("Step must be larger or equal to 1");
-                }
-            }
-            this.steps = steps;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the value of the multiplicative factor.
-         *
-         * @param factor the value of the multiplicative factor
-         * @return this {@code Builder}
-         */
         public Builder optFactor(float factor) {
-            if (factor > 1f) {
-                throw new IllegalArgumentException("factor should be no more than 1");
-            }
-            this.factor = factor;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link MultiFactorTracker} block.
-         *
-         * @return the {@link MultiFactorTracker} block
-         */
         public MultiFactorTracker build() {
-            if (steps == null) {
-                throw new IllegalArgumentException("Steps must be set to change value");
-            }
-            return new MultiFactorTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

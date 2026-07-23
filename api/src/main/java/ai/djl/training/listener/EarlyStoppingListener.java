@@ -14,7 +14,6 @@ package ai.djl.training.listener;
 
 import ai.djl.training.Trainer;
 import ai.djl.training.TrainingResult;
-
 import java.time.Duration;
 
 /**
@@ -51,26 +50,26 @@ import java.time.Duration;
  * Note: Ensure that Metrics are set on the trainer.
  */
 public final class EarlyStoppingListener implements TrainingListener {
+
     private final double objectiveSuccess;
 
     private final int minEpochs;
+
     private final long maxMillis;
+
     private final double earlyStopPctImprovement;
+
     private final int epochPatience;
 
     private long startTimeMills;
+
     private double prevMetricValue;
+
     private int numberOfEpochsWithoutImprovements;
 
     private final String monitoredMetric;
 
-    private EarlyStoppingListener(
-            double objectiveSuccess,
-            int minEpochs,
-            long maxMillis,
-            double earlyStopPctImprovement,
-            int earlyStopPatience,
-            String monitoredMetric) {
+    private EarlyStoppingListener(double objectiveSuccess, int minEpochs, long maxMillis, double earlyStopPctImprovement, int earlyStopPatience, String monitoredMetric) {
         this.objectiveSuccess = objectiveSuccess;
         this.minEpochs = minEpochs;
         this.maxMillis = maxMillis;
@@ -79,47 +78,9 @@ public final class EarlyStoppingListener implements TrainingListener {
         this.monitoredMetric = monitoredMetric;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onEpoch(Trainer trainer) {
-        int currentEpoch = trainer.getTrainingResult().getEpoch();
-        // stopping criteria
-        final double metricValue = getMetric(trainer.getTrainingResult());
-        if (currentEpoch >= minEpochs) {
-            if (metricValue < objectiveSuccess) {
-                throw new EarlyStoppedException(
-                        currentEpoch,
-                        String.format(
-                                "validation loss %s < objectiveSuccess %s",
-                                metricValue, objectiveSuccess));
-            }
-            long elapsedMillis = System.currentTimeMillis() - startTimeMills;
-            if (elapsedMillis >= maxMillis) {
-                throw new EarlyStoppedException(
-                        currentEpoch,
-                        String.format("%s ms elapsed >= %s maxMillis", elapsedMillis, maxMillis));
-            }
-            // consider early stopping?
-            if (Double.isFinite(prevMetricValue)) {
-                double goalImprovement = prevMetricValue * (100 - earlyStopPctImprovement) / 100.0;
-                boolean improved = metricValue <= goalImprovement; // false if any NANs
-                if (improved) {
-                    numberOfEpochsWithoutImprovements = 0;
-                } else {
-                    numberOfEpochsWithoutImprovements++;
-                    if (numberOfEpochsWithoutImprovements >= epochPatience) {
-                        throw new EarlyStoppedException(
-                                currentEpoch,
-                                String.format(
-                                        "failed to achieve %s%% improvement %s times in a row",
-                                        earlyStopPctImprovement, epochPatience));
-                    }
-                }
-            }
-        }
-        if (Double.isFinite(metricValue)) {
-            prevMetricValue = metricValue;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.UnnecessaryBoxing")
@@ -136,51 +97,50 @@ public final class EarlyStoppingListener implements TrainingListener {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBatch(Trainer trainer, BatchData batchData) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onValidationBatch(Trainer trainer, BatchData batchData) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBegin(Trainer trainer) {
-        this.startTimeMills = System.currentTimeMillis();
-        this.prevMetricValue = Double.NaN;
-        this.numberOfEpochsWithoutImprovements = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingEnd(Trainer trainer) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link EarlyStoppingListener}.
-     *
-     * @return a new builder
+     * A builder for a {@link EarlyStoppingListener}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** A builder for a {@link EarlyStoppingListener}. */
     public static final class Builder {
+
         private final double objectiveSuccess;
+
         private int minEpochs;
+
         private long maxMillis;
+
         private double earlyStopPctImprovement;
+
         private int epochPatience;
+
         private String monitoredMetric;
 
-        /** Constructs a {@link Builder} with default values. */
+        /**
+         * Constructs a {@link Builder} with default values.
+         */
         public Builder() {
             this.objectiveSuccess = 0;
             this.minEpochs = 0;
@@ -190,87 +150,32 @@ public final class EarlyStoppingListener implements TrainingListener {
             this.monitoredMetric = "validateLoss";
         }
 
-        /**
-         * Set the minimum # epochs, defaults to 0.
-         *
-         * @param minEpochs the minimum # epochs
-         * @return this builder
-         */
         public Builder optMinEpochs(int minEpochs) {
-            this.minEpochs = minEpochs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the maximum duration a training run should take, defaults to Long.MAX_VALUE in ms.
-         *
-         * @param duration the maximum duration a training run should take
-         * @return this builder
-         */
         public Builder optMaxDuration(Duration duration) {
-            this.maxMillis = duration.toMillis();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the maximum # milliseconds a training run should take, defaults to Long.MAX_VALUE.
-         *
-         * @param maxMillis the maximum # milliseconds a training run should take
-         * @return this builder
-         */
         public Builder optMaxMillis(int maxMillis) {
-            this.maxMillis = maxMillis;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Consider early stopping if not x% improvement, defaults to 0.
-         *
-         * @param earlyStopPctImprovement the percentage improvement to consider early stopping,
-         *     must be between 0 and 100.
-         * @return this builder
-         */
         public Builder optEarlyStopPctImprovement(double earlyStopPctImprovement) {
-            this.earlyStopPctImprovement = earlyStopPctImprovement;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Stop if insufficient improvement for x epochs in a row, defaults to 0.
-         *
-         * @param epochPatience the number of epochs without improvement to consider stopping, must
-         *     be greater than 0.
-         * @return this builder
-         */
         public Builder optEpochPatience(int epochPatience) {
-            this.epochPatience = epochPatience;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the name of the metric to monitor for early stopping.
-         *
-         * @param metricName the name of the metric (e.g., "validateLoss", "trainAccuracy", etc.)
-         * @return this builder instance
-         */
         public Builder optMonitoredMetric(String metricName) {
-            this.monitoredMetric = metricName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link EarlyStoppingListener} with the specified values.
-         *
-         * @return a new {@link EarlyStoppingListener}
-         */
         public EarlyStoppingListener build() {
-            return new EarlyStoppingListener(
-                    objectiveSuccess,
-                    minEpochs,
-                    maxMillis,
-                    earlyStopPctImprovement,
-                    epochPatience,
-                    monitoredMetric);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -279,7 +184,9 @@ public final class EarlyStoppingListener implements TrainingListener {
      * early.
      */
     public static class EarlyStoppedException extends RuntimeException {
+
         private static final long serialVersionUID = 1L;
+
         private final int stopEpoch;
 
         /**
@@ -293,13 +200,8 @@ public final class EarlyStoppingListener implements TrainingListener {
             this.stopEpoch = stopEpoch;
         }
 
-        /**
-         * Gets the epoch at which training was stopped early.
-         *
-         * @return the epoch at which training was stopped early.
-         */
         public int getStopEpoch() {
-            return stopEpoch;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

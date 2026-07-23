@@ -20,8 +20,11 @@ package ai.djl.training.tracker;
 public class PolynomialDecayTracker implements Tracker {
 
     private float baseValue;
+
     private float endLearningRate;
+
     private int decaySteps;
+
     private float power;
 
     /**
@@ -42,85 +45,49 @@ public class PolynomialDecayTracker implements Tracker {
         this.power = builder.power;
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        int step = Math.max(0, Math.min(numUpdate, decaySteps));
-        return (float)
-                ((baseValue - endLearningRate) * Math.pow(1.0 - (double) step / decaySteps, power)
-                        + endLearningRate);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a new builder.
-     *
-     * @return a new builder
+     * Builder for PolynomialDecayTracker.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** Builder for PolynomialDecayTracker. */
     public static final class Builder {
 
         private float baseValue;
+
         private float endLearningRate = Float.NaN;
+
         private int decaySteps = -1;
+
         private float power = 1f;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the initial value after no steps.
-         *
-         * @param baseValue the initial value
-         * @return this {@code Builder}
-         */
         public Builder setBaseValue(float baseValue) {
-            this.baseValue = baseValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the learning rate at which to end rate decay.
-         *
-         * @param endLearningRate the learning rate at which to end rate decay.
-         * @return this builder
-         */
         public Builder setEndLearningRate(float endLearningRate) {
-            this.endLearningRate = endLearningRate;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the number of training steps to decay learning rate in.
-         *
-         * @param decaySteps the number of training steps to decay learning rate in
-         * @return this builder
-         */
         public Builder setDecaySteps(int decaySteps) {
-            this.decaySteps = decaySteps;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the power of the polynomial to decay by.
-         *
-         * @param power the power of the polynomial to decay by.
-         * @return this builder
-         */
         public Builder optPower(float power) {
-            this.power = power;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a PolynomialDecayTracker.
-         *
-         * @return a PolynomialDecayTracker
-         */
         public PolynomialDecayTracker build() {
-            return new PolynomialDecayTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

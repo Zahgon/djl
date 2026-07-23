@@ -17,19 +17,25 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.function.BiFunction;
 
-/** Add time feature by frequency. */
+/**
+ * Add time feature by frequency.
+ */
 public class AddTimeFeature implements TimeSeriesTransform {
 
     private FieldName startField;
+
     private FieldName targetField;
+
     private FieldName outputField;
+
     private List<BiFunction<NDManager, List<LocalDateTime>, NDArray>> timeFeatures;
+
     private int predictionLength;
+
     String freq;
 
     /**
@@ -42,13 +48,7 @@ public class AddTimeFeature implements TimeSeriesTransform {
      * @param predictionLength prediction length
      * @param freq prediction frequency
      */
-    public AddTimeFeature(
-            FieldName startField,
-            FieldName targetField,
-            FieldName outputField,
-            List<BiFunction<NDManager, List<LocalDateTime>, NDArray>> timeFeatures,
-            int predictionLength,
-            String freq) {
+    public AddTimeFeature(FieldName startField, FieldName targetField, FieldName outputField, List<BiFunction<NDManager, List<LocalDateTime>, NDArray>> timeFeatures, int predictionLength, String freq) {
         this.startField = startField;
         this.targetField = targetField;
         this.outputField = outputField;
@@ -57,18 +57,8 @@ public class AddTimeFeature implements TimeSeriesTransform {
         this.freq = freq;
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        Feature.addTimeFeature(
-                manager,
-                startField,
-                targetField,
-                outputField,
-                timeFeatures,
-                predictionLength,
-                freq,
-                data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

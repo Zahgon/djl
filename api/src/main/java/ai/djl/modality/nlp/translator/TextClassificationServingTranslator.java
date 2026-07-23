@@ -41,48 +41,18 @@ public class TextClassificationServingTranslator implements NoBatchifyTranslator
         this.translator = translator;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws Exception {
-        translator.prepare(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Input input) throws Exception {
-        if (input.getContent().isEmpty()) {
-            throw new TranslateException("Input data is empty.");
-        }
-
-        TextPrompt prompt = TextPrompt.parseInput(input);
-        if (prompt.isBatch()) {
-            ctx.setAttachment("batch", Boolean.TRUE);
-            return translator.batchProcessInput(ctx, prompt.getBatch());
-        }
-
-        NDList ret = translator.processInput(ctx, prompt.getText());
-        Batchifier batchifier = translator.getBatchifier();
-        if (batchifier != null) {
-            NDList[] batch = {ret};
-            return batchifier.batchify(batch);
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Output processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        Output output = new Output();
-        output.addProperty("Content-Type", "application/json");
-        if (ctx.getAttachment("batch") != null) {
-            output.add(BytesSupplier.wrapAsJson(translator.batchProcessOutput(ctx, list)));
-        } else {
-            Batchifier batchifier = translator.getBatchifier();
-            if (batchifier != null) {
-                list = batchifier.unbatchify(list)[0];
-            }
-            output.add(translator.processOutput(ctx, list));
-        }
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

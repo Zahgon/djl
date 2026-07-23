@@ -23,37 +23,25 @@ import ai.djl.training.Trainer;
 public class EpochTrainingListener extends TrainingListenerAdapter {
 
     private long epochTime;
+
     private int numEpochs;
 
-    /** {@inheritDoc} */
     @Override
     public void onEpoch(Trainer trainer) {
-        Metrics metrics = trainer.getMetrics();
-        if (metrics != null) {
-            metrics.addMetric("epoch", System.nanoTime() - epochTime);
-        }
-        epochTime = System.nanoTime();
-        numEpochs++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBegin(Trainer trainer) {
-        epochTime = System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingEnd(Trainer trainer) {
-        trainer.getModel().setProperty("Epoch", Integer.toString(numEpochs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of epochs.
-     *
-     * @return the number of epochs
-     */
     public int getNumEpochs() {
-        return numEpochs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

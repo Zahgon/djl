@@ -18,7 +18,6 @@ import ai.djl.modality.cv.util.NDImageUtils;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.training.dataset.RandomAccessDataset;
-
 import java.io.IOException;
 import java.util.Optional;
 
@@ -42,15 +41,7 @@ public abstract class ImageDataset extends RandomAccessDataset {
     }
 
     protected NDArray getRecordImage(NDManager manager, long index) throws IOException {
-        NDArray image = getImage(index).toNDArray(manager, flag);
-
-        // Resize the image if the image size is fixed
-        Optional<Integer> width = getImageWidth();
-        Optional<Integer> height = getImageHeight();
-        if (width.isPresent() && height.isPresent()) {
-            image = NDImageUtils.resize(image, width.get(), height.get());
-        }
-        return image;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,15 +53,8 @@ public abstract class ImageDataset extends RandomAccessDataset {
      */
     protected abstract Image getImage(long index) throws IOException;
 
-    /**
-     * Returns the number of channels in the images in the dataset.
-     *
-     * <p>For example, RGB would be 3 channels while grayscale only uses 1 channel.
-     *
-     * @return the number of channels in the images in the dataset
-     */
     public int getImageChannels() {
-        return flag.numChannels();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,8 +77,7 @@ public abstract class ImageDataset extends RandomAccessDataset {
      * @param <T> the builder type
      */
     @SuppressWarnings("rawtypes")
-    public abstract static class BaseBuilder<T extends BaseBuilder<T>>
-            extends RandomAccessDataset.BaseBuilder<T> {
+    public abstract static class BaseBuilder<T extends BaseBuilder<T>> extends RandomAccessDataset.BaseBuilder<T> {
 
         Image.Flag flag;
 
@@ -102,15 +85,8 @@ public abstract class ImageDataset extends RandomAccessDataset {
             flag = Image.Flag.COLOR;
         }
 
-        /**
-         * Sets the optional color mode flag.
-         *
-         * @param flag the color mode flag
-         * @return this builder
-         */
         public T optFlag(Image.Flag flag) {
-            this.flag = flag;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

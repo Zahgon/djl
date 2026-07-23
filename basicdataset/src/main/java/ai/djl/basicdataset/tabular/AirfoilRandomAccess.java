@@ -19,9 +19,7 @@ import ai.djl.repository.Artifact;
 import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
 import ai.djl.util.Progress;
-
 import org.apache.commons.csv.CSVFormat;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Arrays;
@@ -36,14 +34,15 @@ import java.util.List;
 public final class AirfoilRandomAccess extends CsvDataset {
 
     private static final String ARTIFACT_ID = "airfoil";
+
     private static final String VERSION = "1.0";
 
-    private static final String[] COLUMNS = {
-        "freq", "aoa", "chordlen", "freestreamvel", "ssdt", "ssoundpres"
-    };
+    private static final String[] COLUMNS = { "freq", "aoa", "chordlen", "freestreamvel", "ssdt", "ssoundpres" };
 
     private MRL mrl;
+
     private Usage usage;
+
     private boolean prepared;
 
     /**
@@ -57,175 +56,86 @@ public final class AirfoilRandomAccess extends CsvDataset {
         mrl = builder.getMrl();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact);
-
-        Path root = mrl.getRepository().getResourceDirectory(artifact);
-        Path csvFile;
-        switch (usage) {
-            case TRAIN:
-                csvFile = root.resolve("airfoil_self_noise.dat");
-                break;
-            case TEST:
-                throw new UnsupportedOperationException("Test data not available.");
-            case VALIDATION:
-            default:
-                throw new UnsupportedOperationException("Validation data not available.");
-        }
-
-        csvUrl = csvFile.toUri().toURL();
-        super.prepare(progress);
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> getColumnNames() {
-        return Arrays.asList(COLUMNS).subList(0, 5);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link AirfoilRandomAccess}.
-     *
-     * @return a new builder
+     * A builder to construct a {@link AirfoilRandomAccess}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** A builder to construct a {@link AirfoilRandomAccess}. */
     public static final class Builder extends CsvBuilder<Builder> {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         Usage usage;
+
         boolean normalize;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
             artifactId = ARTIFACT_ID;
             usage = Usage.TRAIN;
-            csvFormat =
-                    CSVFormat.TDF
-                            .builder()
-                            .setHeader(COLUMNS)
-                            .setIgnoreHeaderCase(true)
-                            .setTrim(true)
-                            .get();
+            csvFormat = CSVFormat.TDF.builder().setHeader(COLUMNS).setIgnoreHeaderCase(true).setTrim(true).get();
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the new usage
-         * @return this builder
-         */
         public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if normalize the dataset.
-         *
-         * @param normalize true to normalize the dataset
-         * @return the builder
-         */
         public Builder optNormalize(boolean normalize) {
-            this.normalize = normalize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the available features of this dataset.
-         *
-         * @return a list of feature names
-         */
         public List<String> getAvailableFeatures() {
-            return Arrays.asList(COLUMNS);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a feature to the features set.
-         *
-         * @param name the name of the feature
-         * @return this builder
-         */
         public Builder addFeature(String name) {
-            return addFeature(new Feature(name, true));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public AirfoilRandomAccess build() {
-            if (features.isEmpty()) {
-                for (int i = 0; i < 5; ++i) {
-                    addNumericFeature(COLUMNS[i], normalize);
-                }
-            }
-            if (labels.isEmpty()) {
-                addNumericLabel("ssoundpres", normalize);
-            }
-            return new AirfoilRandomAccess(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(Tabular.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -15,13 +15,18 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Tool {
 
     private List<FunctionDeclaration> functionDeclarations;
+
     private GoogleSearch googleSearch;
+
     private GoogleSearchRetrieval googleSearchRetrieval;
+
     private Retrieval retrieval;
 
     Tool(Builder builder) {
@@ -32,81 +37,76 @@ public class Tool {
     }
 
     public List<FunctionDeclaration> getFunctionDeclarations() {
-        return functionDeclarations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GoogleSearch getGoogleSearch() {
-        return googleSearch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GoogleSearchRetrieval getGoogleSearchRetrieval() {
-        return googleSearchRetrieval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Retrieval getRetrieval() {
-        return retrieval;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Tool}. */
+    /**
+     * Builder class for {@code Tool}.
+     */
     public static final class Builder {
 
         List<FunctionDeclaration> functionDeclarations = new ArrayList<>();
+
         GoogleSearch googleSearch;
+
         GoogleSearchRetrieval googleSearchRetrieval;
+
         Retrieval retrieval;
 
         public Builder functionDeclarations(List<FunctionDeclaration> functionDeclarations) {
-            this.functionDeclarations.clear();
-            this.functionDeclarations.addAll(functionDeclarations);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addFunctionDeclaration(FunctionDeclaration functionDeclaration) {
-            this.functionDeclarations.add(functionDeclaration);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addFunctionDeclaration(FunctionDeclaration.Builder functionDeclaration) {
-            this.functionDeclarations.add(functionDeclaration.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder googleSearch(GoogleSearch googleSearch) {
-            this.googleSearch = googleSearch;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder googleSearch(GoogleSearch.Builder googleSearch) {
-            this.googleSearch = googleSearch.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder googleSearchRetrieval(GoogleSearchRetrieval googleSearchRetrieval) {
-            this.googleSearchRetrieval = googleSearchRetrieval;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder googleSearchRetrieval(GoogleSearchRetrieval.Builder googleSearchRetrieval) {
-            this.googleSearchRetrieval = googleSearchRetrieval.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrieval(Retrieval retrieval) {
-            this.retrieval = retrieval;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrieval(Retrieval.Builder retrieval) {
-            this.retrieval = retrieval.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Tool build() {
-            return new Tool(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

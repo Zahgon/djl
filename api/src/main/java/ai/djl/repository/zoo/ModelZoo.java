@@ -19,12 +19,9 @@ import ai.djl.repository.Repository;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Utils;
-
 import com.google.gson.reflect.TypeToken;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
@@ -46,18 +43,21 @@ import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.GZIPInputStream;
 
-/** An interface represents a collection of models. */
+/**
+ * An interface represents a collection of models.
+ */
 public abstract class ModelZoo {
 
-    public static final URI DJL_REPO_URL =
-            URI.create(Utils.getEnvOrSystemProperty("DJL_REPO_URL", "https://mlrepo.djl.ai/"));
+    public static final URI DJL_REPO_URL = URI.create(Utils.getEnvOrSystemProperty("DJL_REPO_URL", "https://mlrepo.djl.ai/"));
 
     private static final Logger logger = LoggerFactory.getLogger(ModelZoo.class);
 
     private static final Map<String, ModelZoo> MODEL_ZOO_MAP = new ConcurrentHashMap<>();
+
     private static final long ONE_DAY = Duration.ofDays(1).toMillis();
 
     private static ModelZooResolver resolver;
+
     private Map<String, ModelLoader> modelLoaders = new ConcurrentHashMap<>();
 
     static {
@@ -77,23 +77,12 @@ public abstract class ModelZoo {
      */
     public abstract String getGroupId();
 
-    /**
-     * Lists the available model families in the ModelZoo.
-     *
-     * @return the list of all available model families
-     */
     public Collection<ModelLoader> getModelLoaders() {
-        return modelLoaders.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link ModelLoader} based on the model name.
-     *
-     * @param name the name of the model
-     * @return the {@link ModelLoader} of the model
-     */
     public ModelLoader getModelLoader(String name) {
-        return modelLoaders.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,202 +93,46 @@ public abstract class ModelZoo {
     public abstract Set<String> getSupportedEngines();
 
     protected final void addModel(MRL mrl) {
-        modelLoaders.put(mrl.getArtifactId(), new BaseModelLoader(mrl));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected final void addModel(ModelLoader loader) {
-        modelLoaders.put(loader.getArtifactId(), loader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@code ModelZooResolver}.
-     *
-     * @param resolver the {@code ModelZooResolver}
-     */
     public static void setModelZooResolver(ModelZooResolver resolver) {
-        ModelZoo.resolver = resolver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Refreshes model zoo.
-     *
-     * @param provider the {@code ZooProvider}
-     */
     public static void registerModelZoo(ZooProvider provider) {
-        ModelZoo zoo = provider.getModelZoo();
-        MODEL_ZOO_MAP.put(zoo.getGroupId(), zoo);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns available model zoos.
-     *
-     * @return a list of model zoo
-     */
     public static Collection<ModelZoo> listModelZoo() {
-        return MODEL_ZOO_MAP.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@code ModelZoo} with the {@code groupId}.
-     *
-     * @param groupId the model zoo group id to check for
-     * @return the {@code ModelZoo} with the {@code groupId}
-     */
     public static ModelZoo getModelZoo(String groupId) {
-        ModelZoo zoo = MODEL_ZOO_MAP.get(groupId);
-        if (zoo == null && resolver != null) {
-            zoo = resolver.resolve(groupId);
-            if (zoo != null) {
-                MODEL_ZOO_MAP.putIfAbsent(groupId, zoo);
-            }
-        }
-        return zoo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns whether a model zoo with the group id is available.
-     *
-     * @param groupId the model zoo group id to check for
-     * @return whether a model zoo with the group id is available
-     */
     public static boolean hasModelZoo(String groupId) {
-        return MODEL_ZOO_MAP.containsKey(groupId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Load the {@link ZooModel} that matches this criteria.
-     *
-     * @param criteria the requirements for the model
-     * @param <I> the input data type for preprocessing
-     * @param <O> the output data type after postprocessing
-     * @return the model that matches the criteria
-     * @throws IOException for various exceptions loading data from the repository
-     * @throws ModelNotFoundException if no model with the specified criteria is found
-     * @throws MalformedModelException if the model data is malformed
-     */
-    public static <I, O> ZooModel<I, O> loadModel(Criteria<I, O> criteria)
-            throws IOException, ModelNotFoundException, MalformedModelException {
-        return criteria.loadModel();
+    public static <I, O> ZooModel<I, O> loadModel(Criteria<I, O> criteria) throws IOException, ModelNotFoundException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the available {@link Application} and their model artifact metadata.
-     *
-     * @return the available {@link Application} and their model artifact metadata
-     */
     public static Map<Application, List<MRL>> listModels() {
-        return listModels(Criteria.builder().build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the available {@link Application} and their model artifact metadata.
-     *
-     * @param criteria the requirements for the model
-     * @return the available {@link Application} and their model artifact metadata
-     */
     public static Map<Application, List<MRL>> listModels(Criteria<?, ?> criteria) {
-        String artifactId = criteria.getArtifactId();
-        ModelZoo modelZoo = criteria.getModelZoo();
-        String groupId = criteria.getGroupId();
-        String engine = criteria.getEngine();
-        Application application = criteria.getApplication();
-
-        @SuppressWarnings("PMD.UseConcurrentHashMap")
-        Map<Application, List<MRL>> models =
-                new TreeMap<>(Comparator.comparing(Application::getPath));
-        for (ModelZoo zoo : listModelZoo()) {
-            if (modelZoo != null) {
-                if (groupId != null && !modelZoo.getGroupId().equals(groupId)) {
-                    continue;
-                }
-                Set<String> supportedEngine = modelZoo.getSupportedEngines();
-                if (engine != null && !supportedEngine.contains(engine)) {
-                    continue;
-                }
-            }
-            for (ModelLoader loader : zoo.getModelLoaders()) {
-                Application app = loader.getApplication();
-                String loaderArtifactId = loader.getArtifactId();
-                if (artifactId != null && !artifactId.equals(loaderArtifactId)) {
-                    // filter out by model loader artifactId
-                    continue;
-                }
-                if (application != Application.UNDEFINED
-                        && app != Application.UNDEFINED
-                        && !app.matches(application)) {
-                    // filter out ModelLoader by application
-                    continue;
-                }
-                models.compute(
-                        app,
-                        (key, val) -> {
-                            if (val == null) {
-                                val = new ArrayList<>();
-                            }
-                            val.add(loader.getMrl());
-                            return val;
-                        });
-            }
-        }
-        return models;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Map<String, Map<String, Object>> listModels(Repository repo, Application app) {
-        try {
-            String groupId = getGroupId();
-            String path = "model/" + app.getPath() + '/' + groupId.replace('.', '/') + '/';
-            Path dir = Utils.getCacheDir().resolve("cache/repo/" + path);
-            if (Files.notExists(dir)) {
-                Files.createDirectories(dir);
-            } else if (!Files.isDirectory(dir)) {
-                logger.warn("Failed initialize cache directory: {}", dir);
-                return Collections.emptyMap();
-            }
-            Type type = new TypeToken<Map<String, Map<String, Object>>>() {}.getType();
-
-            Path file = dir.resolve("models.json");
-            if (Files.exists(file)) {
-                long lastModified = Files.getLastModifiedTime(file).toMillis();
-                if (Utils.isOfflineMode() || System.currentTimeMillis() - lastModified < ONE_DAY) {
-                    try (Reader reader = Files.newBufferedReader(file)) {
-                        return JsonUtils.GSON.fromJson(reader, type);
-                    }
-                }
-            }
-
-            URI uri = repo.getBaseUri().resolve(path + "models.json.gz");
-            Path tmp = Files.createTempFile(dir, "models", ".tmp");
-            try (GZIPInputStream gis = new GZIPInputStream(Utils.openUrl(uri.toURL()))) {
-                String json = Utils.toString(gis);
-                try (Writer writer = Files.newBufferedWriter(tmp)) {
-                    writer.write(json);
-                }
-                Utils.moveQuietly(tmp, file);
-                return JsonUtils.GSON.fromJson(json, type);
-            } catch (IOException e) {
-                logger.warn("Failed to download Huggingface model zoo index: {}", app);
-                if (Files.exists(file)) {
-                    try (Reader reader = Files.newBufferedReader(file)) {
-                        return JsonUtils.GSON.fromJson(reader, type);
-                    }
-                }
-
-                String resource = app.getPath() + "/" + groupId + ".json";
-                try (InputStream is = ClassLoaderUtils.getResourceAsStream(resource)) {
-                    String json = Utils.toString(is);
-                    try (Writer writer = Files.newBufferedWriter(tmp)) {
-                        writer.write(json);
-                    }
-                    Utils.moveQuietly(tmp, file);
-                    return JsonUtils.GSON.fromJson(json, type);
-                }
-            } finally {
-                Utils.deleteQuietly(tmp);
-            }
-        } catch (IOException e) {
-            logger.warn("Failed load index of models: {}", app, e);
-        }
-
-        return Collections.emptyMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

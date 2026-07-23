@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.examples.inference.nlp;
 
 import ai.djl.ModelException;
@@ -21,10 +20,8 @@ import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 
 /**
@@ -44,38 +41,14 @@ public final class BertQaInference {
 
     private static final Logger logger = LoggerFactory.getLogger(BertQaInference.class);
 
-    private BertQaInference() {}
+    private BertQaInference() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException, ModelException {
-        String answer = BertQaInference.predict();
-        logger.info("Output: {}", answer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String predict() throws IOException, TranslateException, ModelException {
-        String question = "When did BBC Japan start broadcasting?";
-        String paragraph =
-                "BBC Japan was a general entertainment Channel. "
-                        + "Which operated between December 2004 and April 2006. "
-                        + "It ceased operations after its Japanese distributor folded.";
-
-        QAInput input = new QAInput(question, paragraph);
-        logger.info("Paragraph: {}", input.getParagraph());
-        logger.info("Question: {}", input.getQuestion());
-
-        Criteria<QAInput, String> criteria =
-                Criteria.builder()
-                        .setTypes(QAInput.class, String.class)
-                        .optModelUrls(
-                                "djl://ai.djl.huggingface.pytorch/deepset/minilm-uncased-squad2")
-                        .optEngine("PyTorch")
-                        .optTranslatorFactory(new QuestionAnsweringTranslatorFactory())
-                        .optArgument("detail", true)
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<QAInput, String> model = criteria.loadModel();
-                Predictor<QAInput, String> predictor = model.newPredictor()) {
-            return predictor.predict(input);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

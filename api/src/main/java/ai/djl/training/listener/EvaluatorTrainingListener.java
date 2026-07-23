@@ -17,7 +17,6 @@ import ai.djl.metric.Metrics;
 import ai.djl.ndarray.NDList;
 import ai.djl.training.Trainer;
 import ai.djl.training.evaluator.Evaluator;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -43,12 +42,17 @@ import java.util.concurrent.ConcurrentHashMap;
 public class EvaluatorTrainingListener extends TrainingListenerAdapter {
 
     public static final String TRAIN_EPOCH = "train/epoch";
+
     public static final String TRAIN_PROGRESS = "train/progress";
+
     public static final String TRAIN_ALL = "train/all";
+
     public static final String VALIDATE_EPOCH = "validate/epoch";
 
     private int progressUpdateFrequency;
+
     private int progressCounter;
+
     private Map<String, Float> latestEvaluations;
 
     /**
@@ -74,69 +78,19 @@ public class EvaluatorTrainingListener extends TrainingListenerAdapter {
         latestEvaluations = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onEpoch(Trainer trainer) {
-        Metrics metrics = trainer.getMetrics();
-        for (Evaluator evaluator : trainer.getEvaluators()) {
-            float trainValue = evaluator.getAccumulator(TRAIN_EPOCH);
-            float validateValue = evaluator.getAccumulator(VALIDATE_EPOCH);
-            if (metrics != null) {
-                String key = metricName(evaluator, TRAIN_EPOCH);
-                metrics.addMetric(key, trainValue);
-                String validateKey = metricName(evaluator, VALIDATE_EPOCH);
-                metrics.addMetric(validateKey, validateValue);
-            }
-
-            latestEvaluations.put("train_" + evaluator.getName(), trainValue);
-            latestEvaluations.put("validate_" + evaluator.getName(), validateValue);
-
-            if (evaluator == trainer.getLoss()) {
-                latestEvaluations.put("train_loss", trainValue);
-                latestEvaluations.put("validate_loss", validateValue);
-            }
-        }
-        for (Evaluator evaluator : trainer.getEvaluators()) {
-            evaluator.resetAccumulator(TRAIN_EPOCH);
-            evaluator.resetAccumulator(TRAIN_PROGRESS);
-            evaluator.resetAccumulator(TRAIN_ALL);
-            evaluator.resetAccumulator(VALIDATE_EPOCH);
-        }
-        progressCounter = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBatch(Trainer trainer, BatchData batchData) {
-        for (Evaluator evaluator : trainer.getEvaluators()) {
-            evaluator.resetAccumulator(TRAIN_ALL);
-        }
-
-        updateEvaluators(trainer, batchData, new String[] {TRAIN_EPOCH, TRAIN_PROGRESS, TRAIN_ALL});
-        Metrics metrics = trainer.getMetrics();
-        if (metrics != null) {
-            for (Evaluator evaluator : trainer.getEvaluators()) {
-                String key = metricName(evaluator, TRAIN_ALL);
-                float value = evaluator.getAccumulator(TRAIN_ALL);
-                metrics.addMetric(key, value);
-            }
-
-            progressCounter++;
-            if (progressCounter == progressUpdateFrequency) {
-                for (Evaluator evaluator : trainer.getEvaluators()) {
-                    String key = metricName(evaluator, TRAIN_PROGRESS);
-                    float value = evaluator.getAccumulator(TRAIN_PROGRESS);
-                    metrics.addMetric(key, value);
-                }
-                progressCounter = 0;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onValidationBatch(Trainer trainer, BatchData batchData) {
-        updateEvaluators(trainer, batchData, new String[] {VALIDATE_EPOCH});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void updateEvaluators(Trainer trainer, BatchData batchData, String[] accumulators) {
@@ -149,47 +103,16 @@ public class EvaluatorTrainingListener extends TrainingListenerAdapter {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBegin(Trainer trainer) {
-        for (Evaluator evaluator : trainer.getEvaluators()) {
-            evaluator.addAccumulator(TRAIN_EPOCH);
-            evaluator.addAccumulator(TRAIN_PROGRESS);
-            evaluator.addAccumulator(TRAIN_ALL);
-            evaluator.addAccumulator(VALIDATE_EPOCH);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the metric created with the evaluator for the given stage.
-     *
-     * @param evaluator the evaluator to read the metric from
-     * @param stage one of {@link #TRAIN_EPOCH}, {@link #TRAIN_PROGRESS}, or {@link #VALIDATE_EPOCH}
-     * @return the metric name to use
-     */
     public static String metricName(Evaluator evaluator, String stage) {
-        switch (stage) {
-            case TRAIN_EPOCH:
-                return "train_epoch_" + evaluator.getName();
-            case TRAIN_PROGRESS:
-                return "train_progress_" + evaluator.getName();
-            case TRAIN_ALL:
-                return "train_all_" + evaluator.getName();
-            case VALIDATE_EPOCH:
-                return "validate_epoch_" + evaluator.getName();
-            default:
-                throw new IllegalArgumentException("Invalid metric stage");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the latest evaluations.
-     *
-     * <p>The latest evaluations are updated on each epoch.
-     *
-     * @return the latest evaluations
-     */
     public Map<String, Float> getLatestEvaluations() {
-        return latestEvaluations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

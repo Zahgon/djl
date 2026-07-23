@@ -23,9 +23,13 @@ import ai.djl.TrainingDivergedException;
 public final class WarmUpTracker implements Tracker {
 
     Tracker mainTracker;
+
     int warmUpSteps;
+
     float warmUpBeginValue;
+
     float warmUpFinalValue;
+
     Mode warmUpMode;
 
     /**
@@ -41,110 +45,66 @@ public final class WarmUpTracker implements Tracker {
         this.warmUpFinalValue = mainTracker.getNewValue(0);
     }
 
-    /**
-     * Creates a new builder.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     float getWarmUpValue(int numUpdate) {
-        float value = warmUpBeginValue;
-        if (warmUpMode == Mode.LINEAR) {
-            value =
-                    warmUpBeginValue
-                            + (warmUpFinalValue - warmUpBeginValue) * numUpdate / warmUpSteps;
-        }
-        checkValue(value);
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        if (numUpdate < warmUpSteps) {
-            return getWarmUpValue(numUpdate);
-        } else {
-            return mainTracker.getNewValue(numUpdate - warmUpSteps);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void checkValue(float value) {
-        if (Float.isNaN(value)) {
-            throw new TrainingDivergedException("Value is Nan.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct a {@link WarmUpTracker}. */
+    /**
+     * The Builder to construct a {@link WarmUpTracker}.
+     */
     @SuppressWarnings("rawtypes")
     public static final class Builder {
 
         Tracker mainTracker;
+
         int warmUpSteps;
+
         float warmUpBeginValue;
+
         Mode warmUpMode = Mode.LINEAR;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the base value.
-         *
-         * @param mainTracker the tracker to use after warm up ends
-         * @return this {@code Builder}
-         */
         public Builder setMainTracker(Tracker mainTracker) {
-            this.mainTracker = mainTracker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the number of steps until the point the value is updated in warm-up mode.
-         *
-         * @param warmUpSteps the number of steps the value is updated in warm-up mode
-         * @return this {@code Builder}
-         */
         public Builder optWarmUpSteps(int warmUpSteps) {
-            this.warmUpSteps = warmUpSteps;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the value at the beginning of warm-up mode.
-         *
-         * @param warmUpBeginValue the value at the beginning of warm-up mode
-         * @return this {@code Builder}
-         */
         public Builder optWarmUpBeginValue(float warmUpBeginValue) {
-            this.warmUpBeginValue = warmUpBeginValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link Mode} for the {@link WarmUpTracker}.
-         *
-         * @param warmUpMode the {@link Mode} to be set
-         * @return this {@code Builder}
-         */
         public Builder optWarmUpMode(Mode warmUpMode) {
-            this.warmUpMode = warmUpMode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link WarmUpTracker} block.
-         *
-         * @return the {@link WarmUpTracker} block
-         */
         public WarmUpTracker build() {
-            return new WarmUpTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** An enum that enumerates the types of warm-up modes for a {@link WarmUpTracker}. */
+    /**
+     * An enum that enumerates the types of warm-up modes for a {@link WarmUpTracker}.
+     */
     public enum Mode {
-        LINEAR,
-        CONSTANT
+
+        LINEAR, CONSTANT
     }
 }

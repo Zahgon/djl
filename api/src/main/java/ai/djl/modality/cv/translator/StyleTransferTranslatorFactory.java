@@ -16,25 +16,23 @@ import ai.djl.Model;
 import ai.djl.modality.cv.Image;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
-
 import java.io.Serializable;
 import java.util.Map;
 
-/** A {@link TranslatorFactory} that creates a {@link StyleTransferTranslator} instance. */
-public class StyleTransferTranslatorFactory extends BaseImageTranslatorFactory<Image>
-        implements Serializable {
+/**
+ * A {@link TranslatorFactory} that creates a {@link StyleTransferTranslator} instance.
+ */
+public class StyleTransferTranslatorFactory extends BaseImageTranslatorFactory<Image> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     protected Translator<Image, Image> buildBaseTranslator(Model model, Map<String, ?> arguments) {
-        return new StyleTransferTranslator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<Image> getBaseOutputType() {
-        return Image.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

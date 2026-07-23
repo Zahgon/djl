@@ -15,11 +15,14 @@ package ai.djl.genai.anthropic;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Message {
 
     private String role;
+
     private List<Content> content;
 
     Message(Builder builder) {
@@ -28,76 +31,68 @@ public class Message {
     }
 
     public String getRole() {
-        return role;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Content> getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code Message}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder text(String text) {
-        return builder().addContent(Content.text(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder image(byte[] image, String mimeType) {
-        return builder().addContent(Content.image(image, mimeType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder image(String imageUrl) {
-        return builder().addContent(Content.image(imageUrl));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The builder for {@code Message}. */
+    /**
+     * The builder for {@code Message}.
+     */
     public static final class Builder {
 
         String role = "user";
+
         List<Content> content;
 
         public Builder role(String role) {
-            this.role = role;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(List<Content> content) {
-            this.content = content;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addContent(Content.Builder content) {
-            return addContent(content.build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addContent(Content content) {
-            if (this.content == null) {
-                this.content = new ArrayList<>();
-            }
-            this.content.add(content);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder text(String text) {
-            return addContent(Content.text(text));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder image(String imageUrl) {
-            return addContent(Content.image(imageUrl));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder image(byte[] image, String mimeType) {
-            return addContent(Content.image(image, mimeType));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Message build() {
-            return new Message(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

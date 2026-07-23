@@ -18,7 +18,6 @@ import ai.djl.engine.rpc.RpcTranslatorFactory;
 import ai.djl.repository.zoo.DefaultModelZoo;
 import ai.djl.util.Progress;
 import ai.djl.util.Utils;
-
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Path;
@@ -35,6 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class RpcRepository extends AbstractRepository {
 
     private String artifactId;
+
     private String modelName;
 
     RpcRepository(String name, URI uri) {
@@ -52,38 +52,30 @@ public class RpcRepository extends AbstractRepository {
         arguments.put("djl_rpc_uri", uri.toString());
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isRemote() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Metadata locate(MRL mrl) throws IOException {
-        return getMetadata();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Artifact resolve(MRL mrl, Map<String, String> filter) throws IOException {
-        List<Artifact> artifacts = locate(mrl).getArtifacts();
-        if (artifacts.isEmpty()) {
-            return null;
-        }
-        return artifacts.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<MRL> getResources() {
-        MRL mrl = MRL.undefined(this, DefaultModelZoo.GROUP_ID, artifactId);
-        return Collections.singletonList(mrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress) {}
+    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     private synchronized Metadata getMetadata() {
         Artifact artifact = new Artifact();
@@ -92,12 +84,12 @@ public class RpcRepository extends AbstractRepository {
         Map<String, Artifact.Item> files = new ConcurrentHashMap<>();
         Artifact.Item item = new Artifact.Item();
         item.setUri(uri.getPath());
-        item.setName(""); // avoid creating extra folder
+        // avoid creating extra folder
+        item.setName("");
         item.setArtifact(artifact);
         item.setSize(0);
         files.put(artifactId, item);
         artifact.setFiles(files);
-
         Metadata metadata = new Metadata.MatchAllMetadata();
         metadata.setArtifactId(artifactId);
         metadata.setArtifacts(Collections.singletonList(artifact));

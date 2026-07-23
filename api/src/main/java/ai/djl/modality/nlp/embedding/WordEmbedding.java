@@ -52,28 +52,12 @@ public interface WordEmbedding {
      */
     long preprocessWordToEmbed(String word);
 
-    /**
-     * Embeds a word.
-     *
-     * @param manager the manager for the embedding array
-     * @param word the word to embed
-     * @return the embedded word
-     * @throws EmbeddingException if there is an error while trying to embed
-     */
     default NDArray embedWord(NDManager manager, String word) throws EmbeddingException {
-        return embedWord(manager, preprocessWordToEmbed(word));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Embeds the word after preprocessed using {@link #preprocessWordToEmbed(String)}.
-     *
-     * @param manager the manager for the embedding array
-     * @param index the index of the word to embed
-     * @return the embedded word
-     * @throws EmbeddingException if there is an error while trying to embed
-     */
     default NDArray embedWord(NDManager manager, long index) throws EmbeddingException {
-        return embedWord(manager.create(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

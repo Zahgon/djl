@@ -25,9 +25,12 @@ import ai.djl.nn.Activation;
 public class HingeLoss extends Loss {
 
     private int margin;
+
     private float weight;
 
-    /** Calculates Hinge loss. */
+    /**
+     * Calculates Hinge loss.
+     */
     public HingeLoss() {
         this("HingeLoss");
     }
@@ -54,15 +57,8 @@ public class HingeLoss extends Loss {
         this.weight = weight;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList label, NDList prediction) {
-        NDArray pred = prediction.singletonOrThrow();
-        NDArray labelReshaped = label.singletonOrThrow().reshape(pred.getShape());
-        NDArray loss = Activation.relu(NDArrays.sub(margin, labelReshaped.mul(pred)));
-        if (weight != 1) {
-            loss = loss.mul(weight);
-        }
-        return loss.mean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

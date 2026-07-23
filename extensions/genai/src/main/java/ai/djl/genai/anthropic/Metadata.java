@@ -14,7 +14,9 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Metadata {
 
@@ -26,30 +28,26 @@ public class Metadata {
     }
 
     public String getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Metadata}.
-     *
-     * @return a new builder
+     * The builder for {@code Metadata}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code Metadata}. */
     public static final class Builder {
 
         String userId;
 
         public Builder userId(String userId) {
-            this.userId = userId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Metadata build() {
-            return new Metadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

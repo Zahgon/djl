@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.distribution;
 
 import ai.djl.ndarray.NDArray;
@@ -39,27 +38,8 @@ public class DistributionLoss extends Loss {
         this.distrOutput = distrOutput;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        Distribution.DistributionBuilder<?> builder = distrOutput.distributionBuilder();
-        builder.setDistrArgs(predictions);
-        if (predictions.contains("scale")) {
-            builder.optScale(predictions.get("scale"));
-        }
-        if (predictions.contains("loc")) {
-            builder.optLoc(predictions.get("loc"));
-        }
-
-        NDArray loss = builder.build().logProb(labels.singletonOrThrow()).mul(-1);
-
-        if (predictions.contains("loss_weights")) {
-            NDArray lossWeights = predictions.get("loss_weights");
-            NDArray weightedValue =
-                    NDArrays.where(lossWeights.neq(0), loss.mul(lossWeights), loss.zerosLike());
-            NDArray sumWeights = lossWeights.sum().maximum(1f);
-            loss = weightedValue.sum().div(sumWeights);
-        }
-        return loss;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

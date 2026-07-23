@@ -16,7 +16,6 @@ import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
 import org.apache.commons.io.input.CloseShieldInputStream;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -24,44 +23,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
-/** Utilities for working with zip files. */
+/**
+ * Utilities for working with zip files.
+ */
 public final class TarUtils {
 
-    private TarUtils() {}
+    private TarUtils() {
+    }
 
-    /**
-     * Un-compress a tar ball from InputStream.
-     *
-     * @param is the InputStream
-     * @param dir the target directory
-     * @param gzip if the bar ball is gzip
-     * @throws IOException for failures to untar the input directory
-     */
     public static void untar(InputStream is, Path dir, boolean gzip) throws IOException {
-        InputStream bis;
-        if (gzip) {
-            bis = new GzipCompressorInputStream(new BufferedInputStream(is));
-        } else {
-            bis = new BufferedInputStream(is);
-        }
-        bis = CloseShieldInputStream.wrap(bis);
-        try (TarArchiveInputStream tis = new TarArchiveInputStream(bis)) {
-            TarArchiveEntry entry;
-            while ((entry = tis.getNextEntry()) != null) {
-                String entryName = entry.getName();
-                ZipUtils.validateArchiveEntry(entryName, dir);
-                Path file = dir.resolve(entryName).toAbsolutePath();
-                if (entry.isDirectory()) {
-                    Files.createDirectories(file);
-                } else {
-                    Path parentFile = file.getParent();
-                    if (parentFile == null) {
-                        throw new AssertionError("Parent path should never be null: " + file);
-                    }
-                    Files.createDirectories(parentFile);
-                    Files.copy(tis, file, StandardCopyOption.REPLACE_EXISTING);
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,7 +14,6 @@ package ai.djl.repository;
 
 import ai.djl.Application;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -68,105 +67,36 @@ import java.util.Map;
  */
 public interface Repository {
 
-    /**
-     * Creates a new instance of a repository with a name and url.
-     *
-     * @param name the repository name
-     * @param path the repository location
-     * @return the new repository
-     */
     static Repository newInstance(String name, Path path) {
-        return RepositoryFactoryImpl.getFactory().newInstance(name, path.toUri());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new instance of a repository with a name and url.
-     *
-     * @param name the repository name
-     * @param url the repository location
-     * @return the new repository
-     */
     static Repository newInstance(String name, String url) {
-        return RepositoryFactoryImpl.getFactory().newInstance(name, URI.create(url));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Registers a {@link RepositoryFactory} to handle the specified url scheme.
-     *
-     * @param factory the {@link RepositoryFactory} to be registered
-     */
     static void registerRepositoryFactory(RepositoryFactory factory) {
-        RepositoryFactoryImpl.registerRepositoryFactory(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a model {@code MRL} with specified application.
-     *
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @return a model {@code MRL}
-     */
     default MRL model(Application application, String groupId, String artifactId) {
-        return model(application, groupId, artifactId, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a model {@code MRL} with specified application.
-     *
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @param version the resource version
-     * @return a model {@code MRL}
-     */
     default MRL model(Application application, String groupId, String artifactId, String version) {
-        return MRL.model(this, application, groupId, artifactId, version, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a model {@code MRL} with specified application.
-     *
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @param version the resource version
-     * @param artifactName the desired artifact name
-     * @return a model {@code MRL}
-     */
-    default MRL model(
-            Application application,
-            String groupId,
-            String artifactId,
-            String version,
-            String artifactName) {
-        return MRL.model(this, application, groupId, artifactId, version, artifactName);
+    default MRL model(Application application, String groupId, String artifactId, String version, String artifactName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a dataset {@code MRL} with specified application.
-     *
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @return a dataset {@code MRL}
-     */
     default MRL dataset(Application application, String groupId, String artifactId) {
-        return dataset(application, groupId, artifactId, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a dataset {@code MRL} with specified application.
-     *
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @param version the resource version
-     * @return a dataset {@code MRL}
-     */
-    default MRL dataset(
-            Application application, String groupId, String artifactId, String version) {
-        return MRL.dataset(this, application, groupId, artifactId, version);
+    default MRL dataset(Application application, String groupId, String artifactId, String version) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,14 +169,8 @@ public interface Repository {
      */
     String[] listDirectory(Artifact.Item item, String path) throws IOException;
 
-    /**
-     * Prepares the artifact for use.
-     *
-     * @param artifact the artifact to prepare
-     * @throws IOException if it failed to prepare
-     */
     default void prepare(Artifact artifact) throws IOException {
-        prepare(artifact, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -266,15 +190,8 @@ public interface Repository {
      */
     Path getCacheDirectory() throws IOException;
 
-    /**
-     * Returns the resource directory for the an artifact.
-     *
-     * @param artifact the artifact whose resource directory to return
-     * @return the resource directory path
-     * @throws IOException if it failed to ensure the creation of the cache directory
-     */
     default Path getResourceDirectory(Artifact artifact) throws IOException {
-        return getCacheDirectory().resolve(artifact.getResourceUri().getPath());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

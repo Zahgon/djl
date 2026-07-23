@@ -13,10 +13,8 @@
 package ai.djl.modality.cv;
 
 import ai.djl.ndarray.NDArray;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -36,11 +34,7 @@ public abstract class ImageFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(ImageFactory.class);
 
-    private static final String[] FACTORIES = {
-        "ai.djl.opencv.OpenCVImageFactory",
-        "ai.djl.modality.cv.BufferedImageFactory",
-        "ai.djl.android.core.BitmapImageFactory"
-    };
+    private static final String[] FACTORIES = { "ai.djl.opencv.OpenCVImageFactory", "ai.djl.modality.cv.BufferedImageFactory", "ai.djl.android.core.BitmapImageFactory" };
 
     private static final Pattern URL_PATTERN = Pattern.compile("^data:image/\\w+;base64,(.+)");
 
@@ -53,8 +47,7 @@ public abstract class ImageFactory {
         }
         for (int i = index; i < FACTORIES.length; ++i) {
             try {
-                Class<? extends ImageFactory> clazz =
-                        Class.forName(FACTORIES[i]).asSubclass(ImageFactory.class);
+                Class<? extends ImageFactory> clazz = Class.forName(FACTORIES[i]).asSubclass(ImageFactory.class);
                 return clazz.getConstructor().newInstance();
             } catch (ReflectiveOperationException | ExceptionInInitializerError e) {
                 logger.trace("", e);
@@ -63,22 +56,12 @@ public abstract class ImageFactory {
         throw new IllegalStateException("Create new ImageFactory failed!");
     }
 
-    /**
-     * Gets new instance of Image factory from the provided factory implementation.
-     *
-     * @return {@link ImageFactory}
-     */
     public static ImageFactory getInstance() {
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets a custom instance of {@code ImageFactory}.
-     *
-     * @param factory a custom instance of {@code ImageFactory}
-     */
     public static void setImageFactory(ImageFactory factory) {
-        ImageFactory.factory = factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,41 +73,12 @@ public abstract class ImageFactory {
      */
     public abstract Image fromFile(Path path) throws IOException;
 
-    /**
-     * Gets {@link Image} from URL.
-     *
-     * @param url the URL to load from
-     * @return {@link Image}
-     * @throws IOException URL is not valid.
-     */
     public Image fromUrl(URL url) throws IOException {
-        try (InputStream is = url.openStream()) {
-            return fromInputStream(is);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets {@link Image} from string representation.
-     *
-     * @param url the String represent URL or base64 encoded image to load from
-     * @return {@link Image}
-     * @throws IOException URL is not valid.
-     */
     public Image fromUrl(String url) throws IOException {
-        Matcher m = URL_PATTERN.matcher(url);
-        if (m.matches()) {
-            // url="data:image/png;base64,..."
-            byte[] buf = Base64.getDecoder().decode(m.group(1));
-            try (InputStream is = new ByteArrayInputStream(buf)) {
-                return fromInputStream(is);
-            }
-        }
-
-        URI uri = URI.create(url);
-        if (uri.isAbsolute()) {
-            return fromUrl(uri.toURL());
-        }
-        return fromFile(Paths.get(url));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

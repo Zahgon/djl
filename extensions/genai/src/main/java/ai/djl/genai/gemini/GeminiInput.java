@@ -20,19 +20,26 @@ import ai.djl.genai.gemini.types.Part;
 import ai.djl.genai.gemini.types.SafetySetting;
 import ai.djl.genai.gemini.types.Tool;
 import ai.djl.genai.gemini.types.ToolConfig;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/** A class presents the Gemini input. */
+/**
+ * A class presents the Gemini input.
+ */
 public class GeminiInput {
 
     private List<Content> contents;
+
     private GenerationConfig generationConfig;
+
     private Content systemInstruction;
+
     private List<SafetySetting> safetySettings;
+
     private List<Tool> tools;
+
     private ToolConfig toolConfig;
+
     private String cachedContent;
 
     GeminiInput(Builder builder) {
@@ -45,238 +52,107 @@ public class GeminiInput {
         this.cachedContent = builder.cachedContent;
     }
 
-    /**
-     * Returns the contents.
-     *
-     * @return the contents
-     */
     public List<Content> getContents() {
-        return contents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the generation config.
-     *
-     * @return the generation config
-     */
     public GenerationConfig getGenerationConfig() {
-        return generationConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the system instruction.
-     *
-     * @return the system instruction
-     */
     public Content getSystemInstruction() {
-        return systemInstruction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the safety settings.
-     *
-     * @return the safety settings
-     */
     public List<SafetySetting> getSafetySettings() {
-        return safetySettings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the tools.
-     *
-     * @return the tools
-     */
     public List<Tool> getTools() {
-        return tools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the toolConfig.
-     *
-     * @return the toolConfig
-     */
     public ToolConfig getToolConfig() {
-        return toolConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the cachedContent.
-     *
-     * @return the cachedContent
-     */
     public String getCachedContent() {
-        return cachedContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code GeminiInput}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with text content.
-     *
-     * @param text the text content
-     * @return a new builder
-     */
     public static Builder text(String text) {
-        return text(text, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with text content and configuration.
-     *
-     * @param text the text content
-     * @param config the generation config
-     * @return a new builder
-     */
     public static Builder text(String text, GenerationConfig config) {
-        return builder().addText(text).generationConfig(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with the file uri content.
-     *
-     * @param text the file uri
-     * @param mimeType the mime type
-     * @return a new builder
-     */
     public static Builder fileUri(String text, String mimeType) {
-        return builder().addUri(text, mimeType);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder bytes(byte[] bytes, String mimeType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder with the inline data content.
-     *
-     * @param bytes the bytes of the inline data
-     * @param mimeType the mime type
-     * @return a new builder
+     * The builder for {@code GeminiInput}.
      */
-    public static Builder bytes(byte[] bytes, String mimeType) {
-        return builder().addBytes(bytes, mimeType);
-    }
-
-    /** The builder for {@code GeminiInput}. */
     public static final class Builder {
 
         List<Content> contents = new ArrayList<>();
+
         GenerationConfig generationConfig;
+
         Content systemInstruction;
+
         List<SafetySetting> safetySettings;
+
         List<Tool> tools;
+
         ToolConfig toolConfig;
 
         String cachedContent;
 
-        /**
-         * Sets the contents.
-         *
-         * @param contents the contents
-         * @return the builder
-         */
         public Builder contents(List<Content> contents) {
-            this.contents.clear();
-            this.contents.addAll(contents);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the content.
-         *
-         * @param content the content
-         * @return the builder
-         */
         public Builder addContent(Content content) {
-            contents.add(content);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the content.
-         *
-         * @param content the content builder
-         * @return the builder
-         */
         public Builder addContent(Content.Builder content) {
-            return addContent(content.build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the text content.
-         *
-         * @param text the text
-         * @return the builder
-         */
         public Builder addText(String text) {
-            return addText(text, "user");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the text content with the role.
-         *
-         * @param text the text
-         * @param role the role
-         * @return the builder
-         */
         public Builder addText(String text, String role) {
-            return addContent(Content.text(text).role(role));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the model.
-         *
-         * @param fileUri the fileUri
-         * @param mimeType the mimeType
-         * @return the builder
-         */
         public Builder addUri(String fileUri, String mimeType) {
-            FileData.Builder file = FileData.builder().fileUri(fileUri).mimeType(mimeType);
-            Part.Builder part = Part.builder().fileData(file);
-            return addContent(Content.builder().addPart(part).role("user"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the inline data.
-         *
-         * @param bytes the bytes
-         * @param mimeType the mimeType
-         * @return the builder
-         */
         public Builder addBytes(byte[] bytes, String mimeType) {
-            Blob.Builder file = Blob.builder().data(bytes).mimeType(mimeType);
-            Part.Builder part = Part.builder().inlineData(file);
-            return addContent(Content.builder().addPart(part).role("user"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the generation config.
-         *
-         * @param generationConfig the generationConfig
-         * @return the builder
-         */
         public Builder generationConfig(GenerationConfig generationConfig) {
-            this.generationConfig = generationConfig;
-            if (generationConfig != null) {
-                this.cachedContent = generationConfig.getCachedContent();
-                this.safetySettings = generationConfig.getSafetySettings();
-                this.systemInstruction = generationConfig.getSystemInstruction();
-                this.toolConfig = generationConfig.getToolConfig();
-                this.tools = generationConfig.getTools();
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the {@code GeminiInput} instance.
-         *
-         * @return the {@code GeminiInput} instance
-         */
         public GeminiInput build() {
-            return new GeminiInput(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

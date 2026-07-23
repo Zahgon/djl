@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.loss;
 
 import ai.djl.ndarray.NDArray;
@@ -26,7 +25,9 @@ import ai.djl.ndarray.NDManager;
 public class ElasticNetWeightDecay extends Loss {
 
     private float lambda1;
+
     private float lambda2;
+
     private NDList parameters;
 
     /**
@@ -85,17 +86,8 @@ public class ElasticNetWeightDecay extends Loss {
         return ((w.square()).sum());
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList label, NDList prediction) {
-
-        NDManager manager = parameters.getManager();
-        NDArray sum1 = manager.create(0.0f);
-        NDArray sum2 = manager.create(0.0f);
-        for (NDArray wi : parameters) {
-            sum1.addi(l1(wi));
-            sum2.addi(l2(wi));
-        }
-        return sum1.muli(lambda1).addi(sum2.muli(lambda2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,10 +25,8 @@ import ai.djl.nn.core.Linear;
 import ai.djl.training.initializer.Initializer;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.TranslatorContext;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -40,81 +38,29 @@ public class StreamingTest {
 
     @Test
     public void testSequential() throws TranslateException {
-        try (Model model = Model.newInstance("test")) {
-            SequentialBlock block = new SequentialBlock();
-            block.add(Linear.builder().setUnits(1).build());
-            block.add(Linear.builder().setUnits(1).build());
-            model.setBlock(block);
-
-            block.setInitializer(Initializer.ONES, Type.WEIGHT);
-            block.initialize(model.getNDManager(), DataType.FLOAT64, new Shape(1, 1));
-
-            try (Predictor<Double, Iterator<Double>> predictor =
-                    model.newPredictor(new TestTranslator())) {
-                Assert.assertTrue(predictor.supportsStreaming());
-
-                // Test iterative streaming
-                List<Double> results = new ArrayList<>(3);
-                predictor.streamingPredict(1.0).getIterativeOutput().forEachRemaining(results::add);
-                Assert.assertEquals(results, Arrays.asList(1.0, 1.0));
-
-                // Test async streaming
-                StreamOutput<Iterator<Double>> so = predictor.streamingPredict(1.0);
-                results = new ArrayList<>(3);
-                Iterator<Double> id = so.getAsyncOutput();
-                so.computeAsyncOutput();
-                id.forEachRemaining(results::add);
-                Assert.assertEquals(results, Arrays.asList(1.0, 1.0));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final class TestTranslator
-            implements StreamingTranslator<Double, Iterator<Double>> {
+    private static final class TestTranslator implements StreamingTranslator<Double, Iterator<Double>> {
 
-        /** {@inheritDoc} */
         @Override
         public NDList processInput(TranslatorContext ctx, Double input) {
-            return new NDList(ctx.getNDManager().create(input));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Iterator<Double> processOutput(TranslatorContext ctx, NDList list) {
-            return Arrays.stream(list.singletonOrThrow().toDoubleArray()).iterator();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public StreamOutput<Iterator<Double>> processStreamOutput(
-                TranslatorContext ctx, Stream<NDList> list) {
-            return new StreamOutput<>() {
-                List<Double> outList;
-
-                @Override
-                protected Iterator<Double> buildAsyncOutput() {
-                    outList = new ArrayList<>();
-                    return new TestListIterator<>(outList);
-                }
-
-                @Override
-                protected void computeAsyncOutputInternal(Iterator<Double> output) {
-                    list.forEach(
-                            d -> {
-                                outList.add(d.singletonOrThrow().getDouble());
-                            });
-                }
-
-                @Override
-                public Iterator<Double> getIterativeOutputInternal() {
-                    return list.mapToDouble(l -> l.singletonOrThrow().getDouble()).iterator();
-                }
-            };
+        public StreamOutput<Iterator<Double>> processStreamOutput(TranslatorContext ctx, Stream<NDList> list) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Support getSupport() {
-            return Support.BOTH;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -126,6 +72,7 @@ public class StreamingTest {
     private static class TestListIterator<E> implements Iterator<E> {
 
         List<E> lst;
+
         int index;
 
         public TestListIterator(List<E> lst) {
@@ -134,12 +81,12 @@ public class StreamingTest {
 
         @Override
         public boolean hasNext() {
-            return lst.size() > index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public E next() {
-            return lst.get(index++);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

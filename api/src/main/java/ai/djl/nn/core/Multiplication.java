@@ -23,7 +23,6 @@ import ai.djl.nn.Parameter;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
 import ai.djl.util.Preconditions;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -60,6 +59,7 @@ public class Multiplication extends AbstractBlock {
     private static final byte VERSION = 1;
 
     private long units;
+
     private long inputFeatures;
 
     private Shape inputShape;
@@ -69,127 +69,68 @@ public class Multiplication extends AbstractBlock {
     Multiplication(Builder builder) {
         super(VERSION);
         units = builder.units;
-        weight =
-                addParameter(
-                        Parameter.builder()
-                                .setName("weight")
-                                .setType(Parameter.Type.WEIGHT)
-                                .build());
+        weight = addParameter(Parameter.builder().setName("weight").setType(Parameter.Type.WEIGHT).build());
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        Device device = input.getDevice();
-        NDArray weightArr = parameterStore.getValue(weight, device, training);
-        return multiply(input, weightArr);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputs) {
-        return new Shape[] {new Shape(units).addAll(inputs[0])};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeInput() {
-        return new PairList<>(
-                Collections.singletonList("linearInput"), Collections.singletonList(inputShape));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void beforeInitialize(Shape... inputShapes) {
-        super.beforeInitialize(inputShapes);
-        Preconditions.checkArgument(inputShapes.length == 1, "Linear block only support 1 input");
-        Shape input = inputShapes[0];
-        inputFeatures = input.slice(1).size();
-        inputShape = input.slice(0, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Shape[] inputShapes) {
-        Shape input = inputShapes[0];
-        weight.setShape(new Shape(units, 1).addAll(input.slice(1)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void saveMetadata(DataOutputStream os) throws IOException {
-        os.writeLong(units);
-        os.writeLong(inputFeatures);
-        os.write(inputShape.getEncoded());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        if (loadVersion == VERSION) {
-            units = is.readLong();
-            inputFeatures = is.readLong();
-        } else {
-            throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
-        inputShape = Shape.decode(is);
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies an element-wise multiplication to the incoming data.
-     *
-     * @param input The incoming data
-     * @param weight The weight of this block
-     * @return element-wise multiplication of input and weight using broadcasting rules
-     */
     public NDList multiply(NDArray input, NDArray weight) {
-        NDArray resultArr = input.mul(weight);
-        return new NDList(resultArr);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Linear}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link Multiplication} type of {@link Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link Multiplication} type of {@link Block}. */
     public static final class Builder {
 
         private long units;
 
-        Builder() {}
-
-        /**
-         * Sets the number of output channels.
-         *
-         * @param units the number of desired output channels
-         * @return this Builder
-         */
-        public Builder setUnits(long units) {
-            this.units = units;
-            return this;
+        Builder() {
         }
 
-        /**
-         * Returns the constructed {@code Linear}.
-         *
-         * @return the constructed {@code Linear}
-         * @throws IllegalArgumentException if all required parameters (outChannels) have not been
-         *     set
-         */
+        public Builder setUnits(long units) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public Multiplication build() {
-            Preconditions.checkArgument(units > 0, "You must specify unit");
-            return new Multiplication(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

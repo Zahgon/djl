@@ -20,9 +20,8 @@ import ai.djl.repository.zoo.ZooProvider;
  */
 public class PtZooProvider implements ZooProvider {
 
-    /** {@inheritDoc} */
     @Override
     public ModelZoo getModelZoo() {
-        return new PtModelZoo();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

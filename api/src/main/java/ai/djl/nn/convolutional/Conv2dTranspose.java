@@ -40,206 +40,71 @@ import ai.djl.util.Preconditions;
  */
 public class Conv2dTranspose extends Deconvolution {
 
-    private static final LayoutType[] EXPECTED_LAYOUT = {
-        LayoutType.BATCH, LayoutType.CHANNEL, LayoutType.HEIGHT, LayoutType.WIDTH
-    };
+    private static final LayoutType[] EXPECTED_LAYOUT = { LayoutType.BATCH, LayoutType.CHANNEL, LayoutType.HEIGHT, LayoutType.WIDTH };
 
     private static final String STRING_LAYOUT = "NCHW";
+
     private static final int NUM_DIMENSIONS = 4;
 
     Conv2dTranspose(Builder builder) {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected LayoutType[] getExpectedLayout() {
-        return EXPECTED_LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected String getStringLayout() {
-        return STRING_LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected int numDimensions() {
-        return NUM_DIMENSIONS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @return the output of the conv2dTranspose operation
-     */
     public static NDList conv2dTranspose(NDArray input, NDArray weight) {
-        return conv2dTranspose(
-                input,
-                weight,
-                null,
-                new Shape(1, 1),
-                new Shape(0, 0),
-                new Shape(0, 0),
-                new Shape(1, 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @return the output of the conv2dTranspose operation
-     */
     public static NDList conv2dTranspose(NDArray input, NDArray weight, NDArray bias) {
-        return conv2dTranspose(
-                input,
-                weight,
-                bias,
-                new Shape(1, 1),
-                new Shape(0, 0),
-                new Shape(0, 0),
-                new Shape(1, 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the deconvolving kernel: Shape(height, width)
-     * @return the output of the conv2dTranspose operation
-     */
-    public static NDList conv2dTranspose(
-            NDArray input, NDArray weight, NDArray bias, Shape stride) {
-        return conv2dTranspose(
-                input, weight, bias, stride, new Shape(0, 0), new Shape(0, 0), new Shape(1, 1));
+    public static NDList conv2dTranspose(NDArray input, NDArray weight, NDArray bias, Shape stride) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the deconvolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @return the output of the conv2dTranspose operation
-     */
-    public static NDList conv2dTranspose(
-            NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding) {
-        return conv2dTranspose(
-                input, weight, bias, stride, padding, new Shape(0, 0), new Shape(1, 1));
+    public static NDList conv2dTranspose(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the deconvolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @param outPadding Controls the amount of implicit zero-paddings on both sides of the output
-     *     for outputPadding number of points for each dimension.
-     * @return the output of the conv2dTranspose operation
-     */
-    public static NDList conv2dTranspose(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape outPadding) {
-        return conv2dTranspose(input, weight, bias, stride, padding, outPadding, new Shape(1, 1));
+    public static NDList conv2dTranspose(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape outPadding) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the deconvolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @param outPadding Controls the amount of implicit zero-paddings on both sides of the output
-     *     for outputPadding number of points for each dimension.
-     * @param dilation the spacing between kernel elements: Shape(height, width)
-     * @return the output of the conv2dTranspose operation
-     */
-    public static NDList conv2dTranspose(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape outPadding,
-            Shape dilation) {
-        return conv2dTranspose(input, weight, bias, stride, padding, outPadding, dilation, 1);
+    public static NDList conv2dTranspose(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape outPadding, Shape dilation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the deconvolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @param outPadding Controls the amount of implicit zero-paddings on both sides of the output
-     *     for outputPadding number of points for each dimension. Shape(height, width)
-     * @param dilation the spacing between kernel elements: Shape(height, width)
-     * @param groups split input into groups: input channel(input.size(1)) should be divisible by
-     *     the number of groups
-     * @return the output of the conv2dTranspose operation
-     */
-    public static NDList conv2dTranspose(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape outPadding,
-            Shape dilation,
-            int groups) {
-        Preconditions.checkArgument(
-                input.getShape().dimension() == 4 && weight.getShape().dimension() == 4,
-                "the shape of input or weight doesn't match the conv2dTranspose");
-        Preconditions.checkArgument(
-                stride.dimension() == 2
-                        && padding.dimension() == 2
-                        && outPadding.dimension() == 2
-                        && dilation.dimension() == 2,
-                "the shape of stride or padding or dilation doesn't match the conv2dTranspose");
-        return Deconvolution.deconvolution(
-                input, weight, bias, stride, padding, outPadding, dilation, groups);
+    public static NDList conv2dTranspose(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape outPadding, Shape dilation, int groups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code Conv2dTranspose}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct a {@link Conv2dTranspose} type of {@link Block}. */
+    /**
+     * The Builder to construct a {@link Conv2dTranspose} type of {@link Block}.
+     */
     public static final class Builder extends DeconvolutionBuilder<Builder> {
 
-        /** Creates a builder that can build a {@link Conv2dTranspose} block. */
+        /**
+         * Creates a builder that can build a {@link Conv2dTranspose} block.
+         */
         Builder() {
             stride = new Shape(1, 1);
             padding = new Shape(0, 0);
@@ -247,20 +112,13 @@ public class Conv2dTranspose extends Deconvolution {
             dilation = new Shape(1, 1);
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Conv2dTranspose} block.
-         *
-         * @return the {@link Conv2dTranspose} block
-         */
         public Conv2dTranspose build() {
-            validate();
-            return new Conv2dTranspose(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -13,7 +13,6 @@
 package ai.djl.modality.audio;
 
 import ai.djl.modality.cv.ImageFactory;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -21,7 +20,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 import java.nio.file.Path;
-
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -36,62 +34,38 @@ import javax.sound.sampled.UnsupportedAudioFileException;
  */
 public class SampledAudioFactory extends AudioFactory {
 
-    /** {@inheritDoc} */
     @Override
     public AudioFactory setChannels(int channel) {
-        if (channel != 0) {
-            throw new UnsupportedOperationException("SampledAudioFactory only support 1 channel.");
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public AudioFactory setSampleRate(int sampleRate) {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public AudioFactory setSampleFormat(int sampleFormat) {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Audio fromFile(Path path) throws IOException {
-        try (AudioInputStream ais = AudioSystem.getAudioInputStream(path.toFile())) {
-            AudioFormat format = ais.getFormat();
-            byte[] bytes = read(ais);
-            float[] floats = bytesToFloats(bytes, format.isBigEndian());
-            return new Audio(floats, format.getSampleRate(), format.getChannels());
-        } catch (UnsupportedAudioFileException e) {
-            throw new IOException("Unsupported Audio file", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Audio fromInputStream(InputStream is) throws IOException {
-        try (AudioInputStream ais = AudioSystem.getAudioInputStream(new BufferedInputStream(is))) {
-            AudioFormat format = ais.getFormat();
-            byte[] bytes = read(ais);
-            float[] floats = bytesToFloats(bytes, format.isBigEndian());
-            return new Audio(floats, format.getSampleRate(), format.getChannels());
-        } catch (UnsupportedAudioFileException e) {
-            throw new IOException("Unsupported Audio file", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private byte[] read(AudioInputStream ais) throws IOException {
         AudioFormat format = ais.getFormat();
         int frameSize = format.getFrameSize();
-
         // Some audio formats may have unspecified frame size
         if (frameSize == AudioSystem.NOT_SPECIFIED) {
             frameSize = 1;
         }
-
         int size = (int) ais.getFrameLength() * frameSize;
         byte[] ret = new byte[size];
         byte[] buf = new byte[1024];
@@ -109,7 +83,6 @@ public class SampledAudioFactory extends AudioFactory {
         ShortBuffer buffer = ByteBuffer.wrap(bytes).order(order).asShortBuffer();
         short[] shorts = new short[buffer.capacity()];
         buffer.get(shorts);
-
         // Feed in float values between -1.0f and 1.0f.
         float[] floats = new float[shorts.length];
         for (int i = 0; i < shorts.length; i++) {

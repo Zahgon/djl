@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GoogleTypeDate {
 
     private Integer day;
+
     private Integer month;
+
     private Integer year;
 
     GoogleTypeDate(Builder builder) {
@@ -27,45 +31,46 @@ public class GoogleTypeDate {
     }
 
     public Integer getDay() {
-        return day;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMonth() {
-        return month;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getYear() {
-        return year;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GoogleTypeDate}. */
+    /**
+     * Builder class for {@code GoogleTypeDate}.
+     */
     public static final class Builder {
 
         Integer day;
+
         Integer month;
+
         Integer year;
 
         public Builder day(Integer day) {
-            this.day = day;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder month(Integer month) {
-            this.month = month;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder year(Integer year) {
-            this.year = year;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GoogleTypeDate build() {
-            return new GoogleTypeDate(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

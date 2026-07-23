@@ -12,10 +12,13 @@
  */
 package ai.djl.huggingface.tokenizers.jni;
 
-/** A class holds character span information. */
+/**
+ * A class holds character span information.
+ */
 public class CharSpan {
 
     private final int start;
+
     private final int end;
 
     /**
@@ -29,21 +32,11 @@ public class CharSpan {
         this.end = end;
     }
 
-    /**
-     * Returns the start position.
-     *
-     * @return the start position
-     */
     public int getStart() {
-        return start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the end position.
-     *
-     * @return the end position
-     */
     public int getEnd() {
-        return end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

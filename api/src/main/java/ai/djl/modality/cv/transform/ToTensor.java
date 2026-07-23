@@ -24,9 +24,8 @@ import ai.djl.translate.Transform;
  */
 public class ToTensor implements Transform {
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.toTensor(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

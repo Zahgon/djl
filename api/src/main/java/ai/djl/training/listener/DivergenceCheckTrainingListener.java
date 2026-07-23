@@ -16,17 +16,13 @@ import ai.djl.TrainingDivergedException;
 import ai.djl.training.Trainer;
 import ai.djl.training.loss.Loss;
 
-/** {@link TrainingListener} that gives early warning if your training has failed by divergence. */
+/**
+ * {@link TrainingListener} that gives early warning if your training has failed by divergence.
+ */
 public class DivergenceCheckTrainingListener extends TrainingListenerAdapter {
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBatch(Trainer trainer, BatchData batchData) {
-        Loss trainingLoss = trainer.getLoss();
-        if (Float.isNaN(trainingLoss.getAccumulator(EvaluatorTrainingListener.TRAIN_ALL))) {
-            throw new TrainingDivergedException(
-                    "The Loss became NaN, try reduce learning rate,add clipGradient option to your"
-                            + " optimizer, check input data and loss calculation.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,7 +18,6 @@ import ai.djl.modality.cv.output.Rectangle;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.translate.TranslatorContext;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -38,87 +37,31 @@ public class SingleShotDetectionTranslator extends ObjectDetectionTranslator {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     public DetectedObjects processOutput(TranslatorContext ctx, NDList list) {
-        float[] classIds = list.get(0).toFloatArray();
-        float[] probabilities = list.get(1).toFloatArray();
-        NDArray boundingBoxes = list.get(2);
-
-        List<String> retNames = new ArrayList<>();
-        List<Double> retProbs = new ArrayList<>();
-        List<BoundingBox> retBB = new ArrayList<>();
-
-        for (int i = 0; i < classIds.length; ++i) {
-            int classId = (int) classIds[i];
-            double probability = probabilities[i];
-            // classId starts from 0, -1 means background
-            if (classId >= 0 && probability > threshold) {
-                if (classId >= classes.size()) {
-                    throw new AssertionError("Unexpected index: " + classId);
-                }
-                String className = classes.get(classId);
-                float[] box = boundingBoxes.get(i).toFloatArray();
-                // rescale box coordinates by width and height
-                double x = width > 0 ? box[0] / width : box[0];
-                double y = height > 0 ? box[1] / height : box[1];
-                double w = width > 0 ? box[2] / width - x : box[2] - x;
-                double h = height > 0 ? box[3] / height - y : box[3] - y;
-                Rectangle rect;
-                if (applyRatio) {
-                    rect = new Rectangle(x / width, y / height, w / width, h / height);
-                } else {
-                    rect = new Rectangle(x, y, w, h);
-                }
-                retNames.add(className);
-                retProbs.add(probability);
-                retBB.add(rect);
-            }
-        }
-
-        return new DetectedObjects(retNames, retProbs, retBB);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code SingleShotDetectionTranslator}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code SingleShotDetectionTranslator} with specified arguments.
-     *
-     * @param arguments arguments to specify builder options
-     * @return a new builder
+     * The builder for SSD translator.
      */
-    public static Builder builder(Map<String, ?> arguments) {
-        Builder builder = new Builder();
-        builder.configPreProcess(arguments);
-        builder.configPostProcess(arguments);
-
-        return builder;
-    }
-
-    /** The builder for SSD translator. */
     public static class Builder extends ObjectDetectionBuilder<Builder> {
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         public SingleShotDetectionTranslator build() {
-            validate();
-            return new SingleShotDetectionTranslator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

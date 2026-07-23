@@ -13,7 +13,6 @@
 package ai.djl.modality.cv;
 
 import ai.djl.ndarray.NDArray;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -39,9 +38,13 @@ import java.util.List;
 public class MultiBoxPrior {
 
     private List<Float> sizes;
+
     private List<Float> ratios;
+
     private List<Float> steps;
+
     private List<Float> offsets;
+
     private boolean clip;
 
     /**
@@ -58,100 +61,54 @@ public class MultiBoxPrior {
         this.clip = builder.clip;
     }
 
-    /**
-     * Generates the anchorBoxes array in the input's manager and device.
-     *
-     * @param input the input whose manager and device to put the generated boxes in
-     * @return the generated boxes
-     */
     public NDArray generateAnchorBoxes(NDArray input) {
-        return input.getNDArrayInternal().multiBoxPrior(sizes, ratios, steps, offsets, clip).head();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code MultiBoxPrior}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link MultiBoxPrior} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link MultiBoxPrior} object. */
     public static final class Builder {
 
         List<Float> sizes = Collections.singletonList(1f);
+
         List<Float> ratios = Collections.singletonList(1f);
+
         List<Float> steps = Arrays.asList(-1f, -1f);
+
         List<Float> offsets = Arrays.asList(0.5f, 0.5f);
+
         boolean clip;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /**
-         * Sets the sizes of the anchor boxes to be generated around each pixel.
-         *
-         * @param sizes the size of the anchor boxes generated around each pixel
-         * @return this {@code Builder}
-         */
         public Builder setSizes(List<Float> sizes) {
-            this.sizes = sizes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the aspect ratios of the anchor boxes to be generated around each pixel.
-         *
-         * @param ratios the aspect ratios of the anchor boxes to be generated around each pixel
-         * @return this {@code Builder}
-         */
         public Builder setRatios(List<Float> ratios) {
-            this.ratios = ratios;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the step across \(x\) and \(y\) dimensions. Defaults to -1 across both dimensions.
-         *
-         * @param steps the step across \(x\) and \(y\) dimensions
-         * @return this {@code Builder}
-         */
         public Builder optSteps(List<Float> steps) {
-            this.steps = steps;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the value of the center-box offsets across \(x\) and \(y\) dimensions. Defaults to
-         * 0.5 across both dimensions.
-         *
-         * @param offsets the value of the center-box offsets across \(x\) and \(y\) dimensions
-         * @return this {@code Builder}
-         */
         public Builder optOffsets(List<Float> offsets) {
-            this.offsets = offsets;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the boolean parameter that indicates whether to clip out-of-boundary boxes. It is
-         * set to {@code false} by default.
-         *
-         * @param clip whether to clip out-of-boundary boxes
-         * @return this {@code Builder}
-         */
         public Builder optClip(boolean clip) {
-            this.clip = clip;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link MultiBoxPrior} block.
-         *
-         * @return the {@link MultiBoxPrior} block
-         */
         public MultiBoxPrior build() {
-            return new MultiBoxPrior(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

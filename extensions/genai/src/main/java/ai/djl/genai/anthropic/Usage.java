@@ -14,7 +14,9 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Usage {
 
@@ -50,90 +52,86 @@ public class Usage {
     }
 
     public CacheCreation getCacheCreation() {
-        return cacheCreation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCacheCreationInputTokens() {
-        return cacheCreationInputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getCacheReadInputTokens() {
-        return cacheReadInputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getInputTokens() {
-        return inputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getOutputTokens() {
-        return outputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ServerToolUse getServerToolUse() {
-        return serverToolUse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getServiceTier() {
-        return serviceTier;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Usage}.
-     *
-     * @return a new builder
+     * The builder for {@code Usage}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code Usage}. */
     public static final class Builder {
 
         CacheCreation cacheCreation;
+
         int cacheCreationInputTokens;
+
         int cacheReadInputTokens;
+
         int inputTokens;
+
         int outputTokens;
+
         ServerToolUse serverToolUse;
+
         String serviceTier;
 
         public Builder cacheCreation(CacheCreation cacheCreation) {
-            this.cacheCreation = cacheCreation;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder cacheCreationInputTokens(int cacheCreationInputTokens) {
-            this.cacheCreationInputTokens = cacheCreationInputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder cacheReadInputTokens(int cacheReadInputTokens) {
-            this.cacheReadInputTokens = cacheReadInputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder inputTokens(int inputTokens) {
-            this.inputTokens = inputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder outputTokens(int outputTokens) {
-            this.outputTokens = outputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder serverToolUse(ServerToolUse serverToolUse) {
-            this.serverToolUse = serverToolUse;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder serviceTier(String serviceTier) {
-            this.serviceTier = serviceTier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Usage build() {
-            return new Usage(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -18,15 +18,18 @@ import ai.djl.nn.ParameterList;
 import ai.djl.nn.SymbolBlock;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** {@code RsSymbolBlock} is the Rust implementation of {@link SymbolBlock}. */
+/**
+ * {@code RsSymbolBlock} is the Rust implementation of {@link SymbolBlock}.
+ */
 public class RsSymbolBlock extends AbstractSymbolBlock implements AutoCloseable {
 
     private AtomicReference<Long> handle;
+
     private String uid;
+
     private RsNDManager manager;
 
     /**
@@ -47,54 +50,22 @@ public class RsSymbolBlock extends AbstractSymbolBlock implements AutoCloseable 
         manager.attachInternal(uid, this);
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        if (inputNames.size() != inputs.size()) {
-            throw new IllegalArgumentException("Input size mismatch, requires: " + inputNames);
-        }
-        try (RsNDManager sub = (RsNDManager) manager.newSubManager()) {
-            long[] inputHandles = new long[inputs.size()];
-            for (int i = 0; i < inputs.size(); i++) {
-                inputHandles[i] = sub.from(inputs.get(i)).getHandle();
-            }
-            long outputHandle = RustLibrary.runInference(handle.get(), inputHandles);
-            RsNDArray output = new RsNDArray(manager, outputHandle);
-            output.attach(inputs.head().getManager());
-            return new NDList(output);
-        }
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        Long pointer = handle.getAndSet(null);
-        if (pointer != null) {
-            manager.detachInternal(uid);
-            manager = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the native Rust pointer.
-     *
-     * @return the pointer
-     */
     public Long getHandle() {
-        Long reference = handle.get();
-        if (reference == null) {
-            throw new IllegalStateException("Rust model handle has been released!");
-        }
-        return reference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        throw new UnsupportedOperationException("Not yet supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,10 +22,8 @@ import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,48 +40,21 @@ public final class MaskDetection {
 
     private static final Logger logger = LoggerFactory.getLogger(MaskDetection.class);
 
-    private MaskDetection() {}
+    private MaskDetection() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        DetectedObjects detection = MaskDetection.predict();
-        logger.info("{}", detection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DetectedObjects predict() throws IOException, ModelException, TranslateException {
-        // To feed in local image, use ImageFactory.getInstance().fromFile(...)
-        String imageUrl = "https://resources.djl.ai/images/face_mask_detection/face_mask.png";
-        Image img = ImageFactory.getInstance().fromUrl(imageUrl);
-
-        // modelUrl can be replaced to local onnx model file
-        String modelUrl = "https://resources.djl.ai/demo/onnxruntime/face_mask_detection.zip";
-        Criteria<String, DetectedObjects> criteria =
-                Criteria.builder()
-                        .setTypes(String.class, DetectedObjects.class)
-                        .optModelUrls(modelUrl)
-                        .optEngine("OnnxRuntime")
-                        .optTranslatorFactory(new YoloV5TranslatorFactory())
-                        .optProgress(new ProgressBar())
-                        .optArgument("optApplyRatio", true) // post process
-                        .optArgument("rescale", true) // post process
-                        .build();
-
-        try (ZooModel<String, DetectedObjects> model = criteria.loadModel()) {
-            try (Predictor<String, DetectedObjects> predictor = model.newPredictor()) {
-                DetectedObjects detection = predictor.predict(imageUrl);
-                String outputDir = "build/output";
-                saveBoundingBoxImage(img, detection, outputDir);
-                return detection;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void saveBoundingBoxImage(Image img, DetectedObjects detection, String outputDir)
-            throws IOException {
+    private static void saveBoundingBoxImage(Image img, DetectedObjects detection, String outputDir) throws IOException {
         Path outputPath = Paths.get(outputDir);
         Files.createDirectories(outputPath);
-
         img.drawBoundingBoxes(detection);
-
         Path imagePath = outputPath.resolve("face_mask_result.png");
         // OpenJDK can't save jpg with alpha channel
         img.save(Files.newOutputStream(imagePath), "png");

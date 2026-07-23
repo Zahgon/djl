@@ -29,7 +29,6 @@ import ai.djl.translate.Translator;
 import ai.djl.util.PairList;
 import ai.djl.util.Utils;
 import ai.djl.util.passthrough.PassthroughNDManager;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,7 +50,9 @@ public class FtModel implements Model {
     FtAbstractBlock block;
 
     private Path modelDir;
+
     private String modelName;
+
     private Map<String, String> properties;
 
     /**
@@ -64,56 +65,14 @@ public class FtModel implements Model {
         properties = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(Path modelPath, String prefix, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        if (Files.notExists(modelPath)) {
-            throw new FileNotFoundException(
-                    "Model directory doesn't exist: " + modelPath.toAbsolutePath());
-        }
-        modelDir = modelPath.toAbsolutePath();
-        Path modelFile = findModelFile(prefix);
-        if (modelFile == null) {
-            modelFile = findModelFile(modelDir.toFile().getName());
-            if (modelFile == null) {
-                throw new FileNotFoundException("No .ftz or .bin file found in : " + modelPath);
-            }
-        }
-
-        String modelFilePath = modelFile.toString();
-        FtWrapper fta = FtWrapper.newInstance();
-        if (!fta.checkModel(modelFilePath)) {
-            throw new MalformedModelException("Malformed FastText model file:" + modelFilePath);
-        }
-        fta.loadModel(modelFilePath);
-
-        if (options != null) {
-            for (Map.Entry<String, ?> entry : options.entrySet()) {
-                properties.put(entry.getKey(), entry.getValue().toString());
-            }
-        }
-        String modelType = fta.getModelType();
-        properties.put("model-type", modelType);
-
-        if ("sup".equals(modelType)) {
-            String labelPrefix =
-                    properties.getOrDefault(
-                            "label-prefix", FtTextClassification.DEFAULT_LABEL_PREFIX);
-            block = new FtTextClassification(fta, labelPrefix);
-            modelDir = block.getModelFile();
-        } else if ("cbow".equals(modelType) || "sg".equals(modelType)) {
-            block = new FtWordEmbeddingBlock(fta);
-            modelDir = block.getModelFile();
-        } else {
-            throw new MalformedModelException("Unexpected FastText model type: " + modelType);
-        }
+    public void load(Path modelPath, String prefix, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void load(InputStream modelStream, Map<String, ?> options) {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Path findModelFile(String prefix) {
@@ -147,138 +106,108 @@ public class FtModel implements Model {
         return modelFile;
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void save(Path modelDir, String newModelName) {}
+    public void save(Path modelDir, String newModelName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** {@inheritDoc} */
     @Override
     public Path getModelPath() {
-        return modelDir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public FtAbstractBlock getBlock() {
-        return block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setBlock(Block block) {
-        if (!(block instanceof FtAbstractBlock)) {
-            throw new IllegalArgumentException("Expected a FtAbstractBlock Block");
-        }
-        this.block = (FtAbstractBlock) block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getName() {
-        return modelName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Trainer newTrainer(TrainingConfig trainingConfig) {
-        throw new UnsupportedOperationException(
-                "FastText only supports training using the FtAbstractBlocks");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public <I, O> Predictor<I, O> newPredictor(Translator<I, O> translator, Device device) {
-        return new Predictor<>(this, translator, device, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void setDataType(DataType dataType) {}
+    public void setDataType(DataType dataType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** {@inheritDoc} */
     @Override
     public DataType getDataType() {
-        return DataType.UNKNOWN;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeInput() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeOutput() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] getArtifactNames() {
-        return Utils.EMPTY_ARRAY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public <T> T getArtifact(String name, Function<InputStream, T> function) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public URL getArtifact(String artifactName) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public InputStream getArtifactAsStream(String name) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager getNDManager() {
-        return PassthroughNDManager.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setProperty(String key, String value) {
-        properties.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getProperty(String key) {
-        return properties.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Map<String, String> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        block.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("Model (\n\tName: ").append(modelName);
-        if (modelDir != null) {
-            sb.append("\n\tModel location: ").append(modelDir.toAbsolutePath());
-        }
-        for (Map.Entry<String, String> entry : properties.entrySet()) {
-            sb.append("\n\t").append(entry.getKey()).append(": ").append(entry.getValue());
-        }
-        sb.append("\n)");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

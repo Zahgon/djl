@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ToolConfig {
 
     private FunctionCallingConfig functionCallingConfig;
+
     private RetrievalConfig retrievalConfig;
 
     ToolConfig(Builder builder) {
@@ -25,45 +28,44 @@ public class ToolConfig {
     }
 
     public FunctionCallingConfig getFunctionCallingConfig() {
-        return functionCallingConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RetrievalConfig getRetrievalConfig() {
-        return retrievalConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code ToolConfig}. */
+    /**
+     * Builder class for {@code ToolConfig}.
+     */
     public static final class Builder {
 
         FunctionCallingConfig functionCallingConfig;
+
         RetrievalConfig retrievalConfig;
 
         public Builder functionCallingConfig(FunctionCallingConfig functionCallingConfig) {
-            this.functionCallingConfig = functionCallingConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder functionCallingConfig(FunctionCallingConfig.Builder functionCallingConfig) {
-            this.functionCallingConfig = functionCallingConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrievalConfig(RetrievalConfig retrievalConfig) {
-            this.retrievalConfig = retrievalConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrievalConfig(RetrievalConfig.Builder retrievalConfig) {
-            this.retrievalConfig = retrievalConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ToolConfig build() {
-            return new ToolConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

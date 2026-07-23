@@ -18,12 +18,17 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
 
-/** Use the {@link ai.djl.ndarray.NDArrays#concat(NDList)} to vstack data. */
+/**
+ * Use the {@link ai.djl.ndarray.NDArrays#concat(NDList)} to vstack data.
+ */
 public class VstackFeatures implements TimeSeriesTransform {
 
     private FieldName outputField;
+
     private FieldName[] inputFields;
+
     private boolean dropInputs;
+
     private boolean hStack;
 
     /**
@@ -34,8 +39,7 @@ public class VstackFeatures implements TimeSeriesTransform {
      * @param dropInputs whether to remove the input fields
      * @param hStack use hStack
      */
-    public VstackFeatures(
-            FieldName outputField, FieldName[] inputFields, boolean dropInputs, boolean hStack) {
+    public VstackFeatures(FieldName outputField, FieldName[] inputFields, boolean dropInputs, boolean hStack) {
         this.outputField = outputField;
         this.inputFields = inputFields;
         this.dropInputs = dropInputs;
@@ -52,10 +56,8 @@ public class VstackFeatures implements TimeSeriesTransform {
         this(outputField, inputFields, true, false);
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        Convert.vstackFeatures(outputField, inputFields, dropInputs, hStack, data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

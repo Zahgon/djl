@@ -16,85 +16,40 @@ import ai.djl.Model;
 import ai.djl.modality.cv.translator.ImageClassificationTranslatorFactory;
 import ai.djl.ndarray.NDList;
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** A default implementation of {@link TranslatorFactory}. */
+/**
+ * A default implementation of {@link TranslatorFactory}.
+ */
 public class DefaultTranslatorFactory implements TranslatorFactory {
 
     protected Map<Pair<Type, Type>, Translator<?, ?>> translators;
-    private ServingTranslatorFactory servingTranslatorFactory = new ServingTranslatorFactory();
-    private ImageClassificationTranslatorFactory imageClassificationTranslatorFactory =
-            new ImageClassificationTranslatorFactory();
 
-    /**
-     * Registers a {@link Translator} with the {@code TranslatorFactory}.
-     *
-     * @param input the input data type
-     * @param output the output data type
-     * @param translator the {@code Translator} to be registered
-     * @param <I> the model input type
-     * @param <O> the model output type
-     */
-    public <I, O> void registerTranslator(
-            Class<I> input, Class<O> output, Translator<I, O> translator) {
-        if (translators == null) {
-            translators = new ConcurrentHashMap<>();
-        }
-        translators.put(new Pair<>(input, output), translator);
+    private ServingTranslatorFactory servingTranslatorFactory = new ServingTranslatorFactory();
+
+    private ImageClassificationTranslatorFactory imageClassificationTranslatorFactory = new ImageClassificationTranslatorFactory();
+
+    public <I, O> void registerTranslator(Class<I> input, Class<O> output, Translator<I, O> translator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        Set<Pair<Type, Type>> set = new HashSet<>();
-        if (translators != null) {
-            set.addAll(translators.keySet());
-        }
-        set.add(new Pair<>(NDList.class, NDList.class));
-        return set;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isSupported(Class<?> input, Class<?> output) {
-        if (input == NDList.class && output == NDList.class) {
-            return true;
-        }
-        if (translators != null && translators.containsKey(new Pair<Type, Type>(input, output))) {
-            return true;
-        }
-        return servingTranslatorFactory.isSupported(input, output)
-                || imageClassificationTranslatorFactory.isSupported(input, output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments)
-            throws TranslateException {
-        if (translators != null) {
-            Translator<?, ?> translator = translators.get(new Pair<Type, Type>(input, output));
-            if (translator != null) {
-                return (Translator<I, O>) translator;
-            }
-        }
-
-        if (input == NDList.class && output == NDList.class) {
-            return (Translator<I, O>) new NoopTranslator();
-        }
-        if (servingTranslatorFactory.isSupported(input, output)) {
-            return servingTranslatorFactory.newInstance(input, output, model, arguments);
-        }
-        if (imageClassificationTranslatorFactory.isSupported(input, output)) {
-            return imageClassificationTranslatorFactory.newInstance(
-                    input, output, model, arguments);
-        }
-        return null;
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

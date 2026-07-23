@@ -19,7 +19,9 @@ package ai.djl.modality.audio;
 public class Audio {
 
     private float[] data;
+
     private float sampleRate;
+
     private int channels;
 
     /**
@@ -44,30 +46,15 @@ public class Audio {
         this.channels = channels;
     }
 
-    /**
-     * Returns the float array data.
-     *
-     * @return The float array data.
-     */
     public float[] getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the sample rate.
-     *
-     * @return sample rate.
-     */
     public float getSampleRate() {
-        return sampleRate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of channels of an audio file.
-     *
-     * @return the number of channels of an audio file
-     */
     public int getChannels() {
-        return channels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

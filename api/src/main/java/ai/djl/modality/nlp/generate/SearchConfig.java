@@ -19,14 +19,22 @@ package ai.djl.modality.nlp.generate;
 public class SearchConfig {
 
     private int k;
+
     private float alpha;
+
     private int beam;
+
     private int maxSeqLength;
+
     private long padTokenId;
+
     private long eosTokenId;
+
     private boolean suffixPadding;
 
-    /** Constructs a new {@code ContrastiveSearchConfig} instance with default values. */
+    /**
+     * Constructs a new {@code ContrastiveSearchConfig} instance with default values.
+     */
     public SearchConfig() {
         this.k = 4;
         this.alpha = 0.6f;
@@ -36,120 +44,55 @@ public class SearchConfig {
         this.padTokenId = 50256;
     }
 
-    /**
-     * Returns the value of the k.
-     *
-     * @return the value of k
-     */
     public int getK() {
-        return k;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value for the topk choice.
-     *
-     * @param k the value for topk choice
-     */
     public void setK(int k) {
-        this.k = k;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the alpha.
-     *
-     * @return the value of alpha
-     */
     public float getAlpha() {
-        return alpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value of alpha the penalty for repetition.
-     *
-     * @param alpha the value of the penalty for repetition
-     */
     public void setAlpha(float alpha) {
-        this.alpha = alpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the beam.
-     *
-     * @return the value of beam
-     */
     public int getBeam() {
-        return beam;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value of beam size.
-     *
-     * @param beam the value of beam size
-     */
     public void setBeam(int beam) {
-        this.beam = beam;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the maxSeqLength.
-     *
-     * @return the value of maxSeqLength
-     */
     public int getMaxSeqLength() {
-        return maxSeqLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value of max sequence length.
-     *
-     * @param maxSeqLength the value max sequence length
-     */
     public void setMaxSeqLength(int maxSeqLength) {
-        this.maxSeqLength = maxSeqLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the padTokenId.
-     *
-     * @return the value of padTokenId
-     */
     public long getPadTokenId() {
-        return padTokenId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value of padTokenId.
-     *
-     * @param padTokenId the token id for padding
-     */
     public void setPadTokenId(long padTokenId) {
-        this.padTokenId = padTokenId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the eosTokenId.
-     *
-     * @return the value of eosTokenId
-     */
     public long getEosTokenId() {
-        return eosTokenId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the suffixPadding.
-     *
-     * @return the value of suffixPadding
-     */
     public boolean isSuffixPadding() {
-        return suffixPadding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value of suffixPadding or rightPadding.
-     *
-     * @param suffixPadding whether the padding is from right
-     */
     public void setSuffixPadding(boolean suffixPadding) {
-        this.suffixPadding = suffixPadding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

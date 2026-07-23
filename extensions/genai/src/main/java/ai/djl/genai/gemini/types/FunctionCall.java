@@ -14,12 +14,16 @@ package ai.djl.genai.gemini.types;
 
 import java.util.Map;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class FunctionCall {
 
     private Map<String, Object> args;
+
     private String id;
+
     private String name;
 
     FunctionCall(Builder builder) {
@@ -29,45 +33,46 @@ public class FunctionCall {
     }
 
     public Map<String, Object> getArgs() {
-        return args;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code FunctionCall}. */
+    /**
+     * Builder class for {@code FunctionCall}.
+     */
     public static final class Builder {
 
         Map<String, Object> args;
+
         String id;
+
         String name;
 
         public Builder args(Map<String, Object> args) {
-            this.args = args;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FunctionCall build() {
-            return new FunctionCall(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

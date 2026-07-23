@@ -14,7 +14,6 @@ package ai.djl.training.evaluator;
 
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -37,6 +36,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public abstract class Evaluator {
 
     private String name;
+
     protected Map<String, Long> totalInstances;
 
     /**
@@ -49,13 +49,8 @@ public abstract class Evaluator {
         totalInstances = new ConcurrentHashMap<>();
     }
 
-    /**
-     * Returns the name of this {@code Evaluator}.
-     *
-     * @return the name of this {@code Evaluator}
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,23 +69,8 @@ public abstract class Evaluator {
      */
     public abstract void addAccumulator(String key);
 
-    /**
-     * Updates the evaluator with the given keys based on a {@link NDList} of labels and
-     * predictions.
-     *
-     * <p>This is a synchronized operation. You should only call it at the end of a batch or epoch.
-     *
-     * <p>This is an alternative to @{link {@link #updateAccumulator(String, NDList, NDList)}} that
-     * may be more efficient when updating multiple accumulators at once.
-     *
-     * @param keys the keys of all the accumulators to update
-     * @param labels a {@code NDList} of labels
-     * @param predictions a {@code NDList} of predictions
-     */
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        for (String key : keys) {
-            updateAccumulator(key, labels, predictions);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,41 +100,11 @@ public abstract class Evaluator {
      */
     public abstract float getAccumulator(String key);
 
-    /**
-     * Checks if the two input {@code NDArray} have the same length or shape.
-     *
-     * @param labels a {@code NDArray} of labels
-     * @param predictions a {@code NDArray} of predictions
-     * @param checkDimOnly whether to check for first dimension only
-     */
     protected void checkLabelShapes(NDArray labels, NDArray predictions, boolean checkDimOnly) {
-        if (labels.getShape().get(0) != predictions.getShape().get(0)) {
-            throw new IllegalArgumentException(
-                    "The size of labels("
-                            + labels.size()
-                            + ") does not match that of predictions("
-                            + predictions.size()
-                            + ")");
-        }
-        if (!checkDimOnly) {
-            if (!labels.getShape().equals(predictions.getShape())) {
-                throw new IllegalArgumentException(
-                        "The shape of labels("
-                                + labels.getShape()
-                                + ") does not match that of predictions("
-                                + predictions.getShape()
-                                + ")");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks the length of NDArrays.
-     *
-     * @param labels a {@code NDArray} of labels
-     * @param predictions a {@code NDArray} of predictions
-     */
     protected void checkLabelShapes(NDArray labels, NDArray predictions) {
-        checkLabelShapes(labels, predictions, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

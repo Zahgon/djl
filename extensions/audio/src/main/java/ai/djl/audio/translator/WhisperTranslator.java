@@ -25,9 +25,7 @@ import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.reflect.TypeToken;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
@@ -47,71 +45,31 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WhisperTranslator implements NoBatchifyTranslator<Audio, String> {
 
     private static final Map<Character, Byte> BYTES_DECODER = bpeDecoder();
+
     private List<AudioProcessor> processors;
+
     private Vocabulary vocabulary;
 
-    /** Constructs a new instance of {@code WhisperTranslator}. */
+    /**
+     * Constructs a new instance of {@code WhisperTranslator}.
+     */
     public WhisperTranslator() {
         processors = new ArrayList<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        Path path = ctx.getModel().getModelPath();
-        Path melFile = path.resolve("mel_80_filters.npz");
-
-        processors.add(new PadOrTrim(480000));
-        // Use model's NDManager
-        NDManager modelManager = ctx.getModel().getNDManager();
-        processors.add(LogMelSpectrogram.newInstance(melFile, 80, modelManager));
-
-        Map<String, Integer> vocab;
-        Map<String, Integer> added;
-        Type type = new TypeToken<Map<String, Integer>>() {}.getType();
-        try (Reader reader = Files.newBufferedReader(path.resolve("vocab.json"))) {
-            vocab = JsonUtils.GSON.fromJson(reader, type);
-        }
-        try (Reader reader = Files.newBufferedReader(path.resolve("added_tokens.json"))) {
-            added = JsonUtils.GSON.fromJson(reader, type);
-        }
-        String[] result = new String[vocab.size() + added.size()];
-        vocab.forEach((key, value) -> result[value] = key);
-        added.forEach((key, value) -> result[value] = key);
-        vocabulary = new DefaultVocabulary(Arrays.asList(result));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Audio input) throws Exception {
-        NDArray samples = ctx.getNDManager().create(input.getData());
-        for (AudioProcessor processor : processors) {
-            samples = processor.extractFeatures(samples.getManager(), samples);
-        }
-        samples = samples.expandDims(0);
-        NDArray placeholder = ctx.getNDManager().create("");
-        placeholder.setName("module_method:generate");
-        return new NDList(samples, placeholder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        NDArray result = list.singletonOrThrow();
-        StringBuilder sb = new StringBuilder();
-        for (long ele : result.toLongArray()) {
-            sb.append(vocabulary.getToken(ele));
-            if ("<|endoftext|>".equals(vocabulary.getToken(ele))) {
-                break;
-            }
-        }
-        byte[] buf = new byte[sb.length()];
-        for (int i = 0; i < sb.length(); ++i) {
-            char c = sb.charAt(i);
-            buf[i] = BYTES_DECODER.get(c);
-        }
-
-        return new String(buf, StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +93,6 @@ public class WhisperTranslator implements NoBatchifyTranslator<Audio, String> {
         for (char i = '®'; i <= 'ÿ'; ++i) {
             map.put(i, (byte) i);
         }
-
         int n = 0;
         for (char i = 0; i < 256; ++i) {
             if (!map.containsKey(i)) {

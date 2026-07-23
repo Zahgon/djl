@@ -10,40 +10,31 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.dataset;
 
 import ai.djl.basicdataset.tabular.utils.Featurizer;
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/** A utility class provides helper functions to create {@link TimeFeaturizer}. */
+/**
+ * A utility class provides helper functions to create {@link TimeFeaturizer}.
+ */
 public final class TimeFeaturizers {
 
-    private TimeFeaturizers() {}
+    private TimeFeaturizers() {
+    }
 
-    /**
-     * Construct a {@link PatternTimeFeaturizer}.
-     *
-     * @param datePattern the pattern that dates are found in the data table column
-     * @return a new instance of {@link PatternTimeFeaturizer}
-     */
     public static Featurizer getPatternTimeFeaturizer(String datePattern) {
-        return new PatternTimeFeaturizer(datePattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Featurizer getConstantTimeFeaturizer(LocalDateTime dateTime) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Construct a {@link ConstantTimeFeaturizer}.
-     *
-     * @param dateTime the date time to return for all
-     * @return a new instance of {@link ConstantTimeFeaturizer}
+     * A featurizer implemented for feature of date type.
      */
-    public static Featurizer getConstantTimeFeaturizer(LocalDateTime dateTime) {
-        return new ConstantTimeFeaturizer(dateTime);
-    }
-
-    /** A featurizer implemented for feature of date type. */
     public static final class PatternTimeFeaturizer implements TimeFeaturizer {
 
         String datePattern;
@@ -57,14 +48,15 @@ public final class TimeFeaturizers {
             this.datePattern = datePattern;
         }
 
-        /** {@inheritDoc} */
         @Override
         public LocalDateTime featurize(String input) {
-            return LocalDateTime.parse(input, DateTimeFormatter.ofPattern(datePattern));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** A featurizer always return a constant date. */
+    /**
+     * A featurizer always return a constant date.
+     */
     public static final class ConstantTimeFeaturizer implements TimeFeaturizer {
 
         LocalDateTime dateTime;
@@ -78,10 +70,9 @@ public final class TimeFeaturizers {
             this.dateTime = LocalDateTime.from(dateTime);
         }
 
-        /** {@inheritDoc} */
         @Override
         public LocalDateTime featurize(String input) {
-            return dateTime;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

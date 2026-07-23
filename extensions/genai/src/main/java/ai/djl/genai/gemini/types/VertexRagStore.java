@@ -15,15 +15,22 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class VertexRagStore {
 
     private List<String> ragCorpora;
+
     private List<VertexRagStoreRagResource> ragResources;
+
     private RagRetrievalConfig ragRetrievalConfig;
+
     private Integer similarityTopK;
+
     private Boolean storeContext;
+
     private Double vectorDistanceThreshold;
 
     VertexRagStore(Builder builder) {
@@ -36,91 +43,88 @@ public class VertexRagStore {
     }
 
     public List<String> getRagCorpora() {
-        return ragCorpora;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<VertexRagStoreRagResource> getRagResources() {
-        return ragResources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RagRetrievalConfig getRagRetrievalConfig() {
-        return ragRetrievalConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getSimilarityTopK() {
-        return similarityTopK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getStoreContext() {
-        return storeContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getVectorDistanceThreshold() {
-        return vectorDistanceThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code VertexRagStore}. */
+    /**
+     * Builder class for {@code VertexRagStore}.
+     */
     public static final class Builder {
 
         List<String> ragCorpora;
+
         List<VertexRagStoreRagResource> ragResources = new ArrayList<>();
+
         RagRetrievalConfig ragRetrievalConfig;
+
         Integer similarityTopK;
+
         Boolean storeContext;
+
         Double vectorDistanceThreshold;
 
         public Builder ragCorpora(List<String> ragCorpora) {
-            this.ragCorpora = ragCorpora;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ragResources(List<VertexRagStoreRagResource> ragResources) {
-            this.ragResources.clear();
-            this.ragResources.addAll(ragResources);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addRagResource(VertexRagStoreRagResource ragResource) {
-            this.ragResources.add(ragResource);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addRagResource(VertexRagStoreRagResource.Builder ragResource) {
-            this.ragResources.add(ragResource.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ragRetrievalConfig(RagRetrievalConfig ragRetrievalConfig) {
-            this.ragRetrievalConfig = ragRetrievalConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ragRetrievalConfig(RagRetrievalConfig.Builder ragRetrievalConfig) {
-            this.ragRetrievalConfig = ragRetrievalConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder similarityTopK(Integer similarityTopK) {
-            this.similarityTopK = similarityTopK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder storeContext(Boolean storeContext) {
-            this.storeContext = storeContext;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder vectorDistanceThreshold(Double vectorDistanceThreshold) {
-            this.vectorDistanceThreshold = vectorDistanceThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public VertexRagStore build() {
-            return new VertexRagStore(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

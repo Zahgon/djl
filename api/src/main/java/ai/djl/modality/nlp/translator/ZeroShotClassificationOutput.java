@@ -12,11 +12,15 @@
  */
 package ai.djl.modality.nlp.translator;
 
-/** A class that represents a {@code ZeroShotClassificationOutput} object. */
+/**
+ * A class that represents a {@code ZeroShotClassificationOutput} object.
+ */
 public class ZeroShotClassificationOutput {
 
     private String sequence;
+
     private String[] labels;
+
     private double[] scores;
 
     /**
@@ -32,30 +36,15 @@ public class ZeroShotClassificationOutput {
         this.scores = scores;
     }
 
-    /**
-     * Returns the input text.
-     *
-     * @return the input text
-     */
     public String getSequence() {
-        return sequence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the labels in sorted order.
-     *
-     * @return the labels in sorted order
-     */
     public String[] getLabels() {
-        return labels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the scores of the labels.
-     *
-     * @return the scores of the labels
-     */
     public double[] getScores() {
-        return scores;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

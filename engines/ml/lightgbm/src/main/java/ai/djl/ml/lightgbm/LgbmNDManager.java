@@ -20,7 +20,6 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
-
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -28,7 +27,9 @@ import java.nio.DoubleBuffer;
 import java.nio.FloatBuffer;
 import java.nio.file.Path;
 
-/** {@code LgbmNDManager} is the LightGBM implementation of {@link NDManager}. */
+/**
+ * {@code LgbmNDManager} is the LightGBM implementation of {@link NDManager}.
+ */
 public class LgbmNDManager extends BaseNDManager {
 
     private static final LgbmNDManager SYSTEM_MANAGER = new SystemManager();
@@ -38,83 +39,47 @@ public class LgbmNDManager extends BaseNDManager {
     }
 
     static LgbmNDManager getSystemManager() {
-        return SYSTEM_MANAGER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer allocateDirect(int capacity) {
-        return ByteBuffer.allocateDirect(capacity).order(ByteOrder.nativeOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public LgbmNDArray from(NDArray array) {
-        if (array == null || array instanceof LgbmNDArray) {
-            return (LgbmNDArray) array;
-        }
-        LgbmNDArray result =
-                (LgbmNDArray) create(array.toByteBuffer(), array.getShape(), array.getDataType());
-        result.setName(array.getName());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newSubManager(Device device) {
-        LgbmNDManager manager = new LgbmNDManager(this, device);
-        attachInternal(manager.uid, manager);
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        return Engine.getEngine(LgbmEngine.ENGINE_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray create(Buffer data, Shape shape, DataType dataType) {
-        if (data instanceof ByteBuffer) {
-            // output only NDArray
-            return new LgbmNDArray(this, alternativeManager, (ByteBuffer) data, shape, dataType);
-        } else if (data instanceof FloatBuffer && dataType == DataType.FLOAT32) {
-            ByteBuffer bb = allocateDirect(data.capacity() * 4);
-            bb.asFloatBuffer().put((FloatBuffer) data);
-            bb.rewind();
-            return new LgbmNDArray(this, alternativeManager, bb, shape, dataType);
-        } else if (data instanceof DoubleBuffer && dataType == DataType.FLOAT64) {
-            ByteBuffer bb = allocateDirect(data.capacity() * 8);
-            bb.asDoubleBuffer().put((DoubleBuffer) data);
-            bb.rewind();
-            return new LgbmNDArray(this, alternativeManager, bb, shape, dataType);
-        }
-        if (alternativeManager != null) {
-            return alternativeManager.create(data, shape, dataType);
-        }
-        throw new UnsupportedOperationException(
-                "LgbmNDArray only supports float32 and float64. Please pass either a ByteBuffer, a"
-                        + " FloatBuffer with Float32, or a DoubleBuffer with Float64.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList load(Path path) {
-        return new NDList(new LgbmDataset(this, null, path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        super.close();
-        if (alternativeManager != null) {
-            alternativeManager.close();
-            alternativeManager = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The SystemManager is the root {@link LgbmNDManager} of which all others are children. */
+    /**
+     * The SystemManager is the root {@link LgbmNDManager} of which all others are children.
+     */
     private static final class SystemManager extends LgbmNDManager implements SystemNDManager {
 
         SystemManager() {

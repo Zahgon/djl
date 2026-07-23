@@ -40,63 +40,32 @@ import ai.djl.training.tracker.Tracker;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.Pipeline;
 import ai.djl.translate.TranslateException;
-
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
-
 import java.io.IOException;
 import java.util.Arrays;
 
-/** This example features sample usage of a variety of optimizers to train Cifar10. */
+/**
+ * This example features sample usage of a variety of optimizers to train Cifar10.
+ */
 public final class TrainWithOptimizers {
 
-    private TrainWithOptimizers() {}
-
-    public static void main(String[] args)
-            throws IOException, ParseException, ModelException, TranslateException {
-        TrainWithOptimizers.runExample(args);
+    private TrainWithOptimizers() {
     }
 
-    public static TrainingResult runExample(String[] args)
-            throws IOException, ParseException, ModelException, TranslateException {
-        OptimizerArguments arguments =
-                (OptimizerArguments) new OptimizerArguments().parseArgs(args);
+    public static void main(String[] args) throws IOException, ParseException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        try (Model model = getModel(arguments)) {
-            // get training dataset
-            RandomAccessDataset trainDataset = getDataset(Dataset.Usage.TRAIN, arguments);
-            RandomAccessDataset validationDataset = getDataset(Dataset.Usage.TEST, arguments);
-
-            // setup training configuration
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-
-                /*
-                 * CIFAR10 is 32x32 image and pre processed into NCHW NDArray.
-                 * 1st axis is batch axis, we can use 1 for initialization.
-                 */
-                Shape inputShape = new Shape(1, 3, Cifar10.IMAGE_HEIGHT, Cifar10.IMAGE_WIDTH);
-
-                // initialize trainer with proper input shape
-                trainer.initialize(inputShape);
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainDataset, validationDataset);
-
-                return trainer.getTrainingResult();
-            }
-        }
+    public static TrainingResult runExample(String[] args) throws IOException, ParseException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Model getModel(Arguments arguments) throws IOException, ModelException {
         boolean preTrained = arguments.isPreTrained();
-        Criteria.Builder<Image, Classifications> builder =
-                Criteria.builder()
-                        .setTypes(Image.class, Classifications.class)
-                        .optEngine(arguments.getEngine())
-                        .optProgress(new ProgressBar());
+        Criteria.Builder<Image, Classifications> builder = Criteria.builder().setTypes(Image.class, Classifications.class).optEngine(arguments.getEngine()).optProgress(new ProgressBar());
         // imperative resnet50
         if (preTrained) {
             builder.optModelUrls("djl://ai.djl.zoo/resnet/0.0.2/resnetv1");
@@ -105,12 +74,7 @@ public final class TrainWithOptimizers {
         } else {
             // construct new ResNet50 without pre-trained weights
             Model model = Model.newInstance("resnetv1", arguments.getEngine());
-            Block resNet50 =
-                    ResNetV1.builder()
-                            .setImageShape(new Shape(3, Cifar10.IMAGE_HEIGHT, Cifar10.IMAGE_WIDTH))
-                            .setNumLayers(50)
-                            .setOutSize(10)
-                            .build();
+            Block resNet50 = ResNetV1.builder().setImageShape(new Shape(3, Cifar10.IMAGE_HEIGHT, Cifar10.IMAGE_WIDTH)).setNumLayers(50).setOutSize(10).build();
             model.setBlock(resNet50);
             return model;
         }
@@ -119,52 +83,31 @@ public final class TrainWithOptimizers {
     private static DefaultTrainingConfig setupTrainingConfig(OptimizerArguments arguments) {
         String outputDir = arguments.getOutputDir();
         SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir, "resnetv1");
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    float accuracy = result.getValidateEvaluation("Accuracy");
-                    model.setProperty("Accuracy", String.format("%.5f", accuracy));
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
-        return new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                .addEvaluator(new Accuracy())
-                .optOptimizer(setupOptimizer(arguments))
-                .optDevices(arguments.getMaxGpus())
-                .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                .addTrainingListeners(listener);
+        listener.setSaveModelCallback(trainer -> {
+            TrainingResult result = trainer.getTrainingResult();
+            Model model = trainer.getModel();
+            float accuracy = result.getValidateEvaluation("Accuracy");
+            model.setProperty("Accuracy", String.format("%.5f", accuracy));
+            model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
+        });
+        return new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss()).addEvaluator(new Accuracy()).optOptimizer(setupOptimizer(arguments)).optDevices(arguments.getMaxGpus()).addTrainingListeners(TrainingListener.Defaults.logging(outputDir)).addTrainingListeners(listener);
     }
 
     private static Optimizer setupOptimizer(OptimizerArguments arguments) {
         String optimizerName = arguments.getOptimizer();
         int batchSize = arguments.getBatchSize();
-        switch (optimizerName) {
+        switch(optimizerName) {
             case "sgd":
                 // epoch number to change learning rate
                 int[] epochs;
                 if (arguments.isPreTrained()) {
-                    epochs = new int[] {2, 5, 8};
+                    epochs = new int[] { 2, 5, 8 };
                 } else {
-                    epochs = new int[] {20, 60, 90, 120, 180};
+                    epochs = new int[] { 20, 60, 90, 120, 180 };
                 }
                 int[] steps = Arrays.stream(epochs).map(k -> k * 60000 / batchSize).toArray();
-                Tracker learningRateTracker =
-                        Tracker.warmUp()
-                                .optWarmUpBeginValue(1e-4f)
-                                .optWarmUpSteps(200)
-                                .setMainTracker(
-                                        Tracker.multiFactor()
-                                                .setSteps(steps)
-                                                .setBaseValue(1e-3f)
-                                                .optFactor((float) Math.sqrt(.1f))
-                                                .build())
-                                .build();
-                return Optimizer.sgd()
-                        .setLearningRateTracker(learningRateTracker)
-                        .optWeightDecays(0.001f)
-                        .optClipGrad(5f)
-                        .build();
+                Tracker learningRateTracker = Tracker.warmUp().optWarmUpBeginValue(1e-4f).optWarmUpSteps(200).setMainTracker(Tracker.multiFactor().setSteps(steps).setBaseValue(1e-3f).optFactor((float) Math.sqrt(.1f)).build()).build();
+                return Optimizer.sgd().setLearningRateTracker(learningRateTracker).optWeightDecays(0.001f).optClipGrad(5f).build();
             case "adam":
                 return Optimizer.adam().build();
             default:
@@ -172,19 +115,9 @@ public final class TrainWithOptimizers {
         }
     }
 
-    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments)
-            throws IOException {
-        Pipeline pipeline =
-                new Pipeline(
-                        new ToTensor(),
-                        new Normalize(Cifar10.NORMALIZE_MEAN, Cifar10.NORMALIZE_STD));
-        Cifar10 cifar10 =
-                Cifar10.builder()
-                        .optUsage(usage)
-                        .setSampling(arguments.getBatchSize(), true)
-                        .optLimit(arguments.getLimit())
-                        .optPipeline(pipeline)
-                        .build();
+    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments) throws IOException {
+        Pipeline pipeline = new Pipeline(new ToTensor(), new Normalize(Cifar10.NORMALIZE_MEAN, Cifar10.NORMALIZE_STD));
+        Cifar10 cifar10 = Cifar10.builder().optUsage(usage).setSampling(arguments.getBatchSize(), true).optLimit(arguments.getLimit()).optPipeline(pipeline).build();
         cifar10.prepare(new ProgressBar());
         return cifar10;
     }
@@ -193,33 +126,21 @@ public final class TrainWithOptimizers {
 
         private String optimizer;
 
-        public OptimizerArguments() {}
+        public OptimizerArguments() {
+        }
 
         @Override
         protected void setCmd(CommandLine cmd) {
-            super.setCmd(cmd);
-            if (cmd.hasOption("optimizer")) {
-                optimizer = cmd.getOptionValue("optimizer");
-            } else {
-                optimizer = "adam";
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Options getOptions() {
-            Options options = super.getOptions();
-            options.addOption(
-                    Option.builder("z")
-                            .longOpt("optimizer")
-                            .hasArg()
-                            .argName("OPTIMIZER")
-                            .desc("The optimizer to use.")
-                            .build());
-            return options;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getOptimizer() {
-            return optimizer;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

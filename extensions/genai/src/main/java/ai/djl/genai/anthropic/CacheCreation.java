@@ -14,7 +14,9 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class CacheCreation {
 
@@ -30,40 +32,36 @@ public class CacheCreation {
     }
 
     public int getEphemeral1hInputTokens() {
-        return ephemeral1hInputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getEphemeral5mInputTokens() {
-        return ephemeral5mInputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code CacheCreation}.
-     *
-     * @return a new builder
+     * The builder for {@code CacheCreation}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code CacheCreation}. */
     public static final class Builder {
 
         int ephemeral1hInputTokens;
+
         int ephemeral5mInputTokens;
 
         public Builder ephemeral1hInputTokens(int ephemeral1hInputTokens) {
-            this.ephemeral1hInputTokens = ephemeral1hInputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ephemeral5mInputTokens(int ephemeral5mInputTokens) {
-            this.ephemeral5mInputTokens = ephemeral5mInputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CacheCreation build() {
-            return new CacheCreation(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

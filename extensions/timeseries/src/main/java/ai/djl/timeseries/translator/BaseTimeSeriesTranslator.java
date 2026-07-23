@@ -17,13 +17,15 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.translate.ArgumentsUtil;
 import ai.djl.translate.Batchifier;
 import ai.djl.translate.Translator;
-
 import java.util.Map;
 
-/** Built-in {@code Translator} that provides default TimeSeriesTranslator config process. */
+/**
+ * Built-in {@code Translator} that provides default TimeSeriesTranslator config process.
+ */
 public abstract class BaseTimeSeriesTranslator implements Translator<TimeSeriesData, Forecast> {
 
     protected int predictionLength;
+
     protected int contextLength;
 
     protected String freq;
@@ -42,10 +44,9 @@ public abstract class BaseTimeSeriesTranslator implements Translator<TimeSeriesD
         this.contextLength = builder.contextLength;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,41 +55,31 @@ public abstract class BaseTimeSeriesTranslator implements Translator<TimeSeriesD
      * @param <T> the concrete builder type
      */
     public abstract static class BaseBuilder<T extends BaseBuilder<T>> {
+
         protected Batchifier batchifier = Batchifier.STACK;
+
         protected int predictionLength;
+
         protected int contextLength;
 
         protected String freq;
 
-        /**
-         * Sets the {@link Batchifier} for the {@link Translator}.
-         *
-         * @param batchifier the {@link Batchifier} to be set
-         * @return this builder
-         */
         public T optBachifier(Batchifier batchifier) {
-            this.batchifier = batchifier;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T self();
 
-        protected void validate() {}
-
-        protected void configPreProcess(Map<String, ?> arguments) {
-            this.freq = ArgumentsUtil.stringValue(arguments, "freq", "D");
-            this.predictionLength = ArgumentsUtil.intValue(arguments, "prediction_length");
-            if (predictionLength <= 0) {
-                throw new IllegalArgumentException(
-                        "The value of `prediction_length` should be > 0");
-            }
-            this.contextLength =
-                    ArgumentsUtil.intValue(arguments, "context_length", predictionLength);
-            if (arguments.containsKey("batchifier")) {
-                batchifier = Batchifier.fromString((String) arguments.get("batchifier"));
-            }
+        protected void validate() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        protected void configPostProcess(Map<String, ?> arguments) {}
+        protected void configPreProcess(Map<String, ?> arguments) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        protected void configPostProcess(Map<String, ?> arguments) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 }

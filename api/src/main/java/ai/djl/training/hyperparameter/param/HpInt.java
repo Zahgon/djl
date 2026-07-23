@@ -14,10 +14,13 @@ package ai.djl.training.hyperparameter.param;
 
 import ai.djl.util.RandomUtils;
 
-/** A {@link Hyperparameter} for an integer. */
+/**
+ * A {@link Hyperparameter} for an integer.
+ */
 public class HpInt extends Hyperparameter<Integer> {
 
     int lower;
+
     int upper;
 
     /**
@@ -33,16 +36,13 @@ public class HpInt extends Hyperparameter<Integer> {
         this.upper = upper;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Integer random() {
-        int range = upper - lower;
-        return RandomUtils.nextInt(range) + lower;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return "HPInt{" + "lower=" + lower + ", upper=" + upper + ", name='" + name + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

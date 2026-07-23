@@ -32,81 +32,41 @@ import ai.djl.training.loss.YOLOv3Loss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.Pipeline;
 import ai.djl.translate.TranslateException;
-
 import java.io.IOException;
 
 public final class TrainPikachuWithYOLOV3 {
-    private TrainPikachuWithYOLOV3() {}
 
-    public static void main(String[] args)
-            throws IOException, TranslateException, MalformedModelException {
-        TrainPikachuWithYOLOV3.runExample(args);
+    private TrainPikachuWithYOLOV3() {
+    }
+
+    public static void main(String[] args) throws IOException, TranslateException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        try (Model model = Model.newInstance("pikachu-yolov3", arguments.getEngine())) {
-            model.setBlock(YOLOV3.builder().setNumClasses(1).build());
-            RandomAccessDataset trainingSet = getDataset(Dataset.Usage.TRAIN, arguments);
-            RandomAccessDataset validateSet = getDataset(Dataset.Usage.TEST, arguments);
-
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-
-                Shape inputShape = new Shape(1, 3, 256, 256);
-                trainer.initialize(inputShape);
-
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainingSet, validateSet);
-
-                return trainer.getTrainingResult();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments)
-            throws IOException {
+    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments) throws IOException {
         Pipeline pipeline = new Pipeline(new ToTensor());
-        PikachuDetection pikachuDetection =
-                PikachuDetection.builder()
-                        .optUsage(usage)
-                        .optLimit(arguments.getLimit())
-                        .optPipeline(pipeline)
-                        .setSampling(8, true)
-                        .build();
+        PikachuDetection pikachuDetection = PikachuDetection.builder().optUsage(usage).optLimit(arguments.getLimit()).optPipeline(pipeline).setSampling(8, true).build();
         pikachuDetection.prepare(new ProgressBar());
-
         return pikachuDetection;
     }
 
     private static DefaultTrainingConfig setupTrainingConfig(Arguments arguments) {
         String outputDir = arguments.getOutputDir();
         SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
+        listener.setSaveModelCallback(trainer -> {
+            TrainingResult result = trainer.getTrainingResult();
+            Model model = trainer.getModel();
+            model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
+        });
         float[] anchorsArray = YOLOv3Loss.getPresetAnchors();
         for (int i = 0; i < anchorsArray.length; i++) {
-            anchorsArray[i] = anchorsArray[i] * 256 / 416; // reshaping into the
+            // reshaping into the
+            anchorsArray[i] = anchorsArray[i] * 256 / 416;
         }
-
-        return new DefaultTrainingConfig(
-                        YOLOv3Loss.builder()
-                                .setNumClasses(1)
-                                .setInputShape(new Shape(256, 256))
-                                .setAnchorsArray(anchorsArray)
-                                .build())
-                .optDevices(arguments.getMaxGpus())
-                .addTrainingListeners(TrainingListener.Defaults.basic())
-                .addTrainingListeners(listener);
+        return new DefaultTrainingConfig(YOLOv3Loss.builder().setNumClasses(1).setInputShape(new Shape(256, 256)).setAnchorsArray(anchorsArray).build()).optDevices(arguments.getMaxGpus()).addTrainingListeners(TrainingListener.Defaults.basic()).addTrainingListeners(listener);
     }
 }

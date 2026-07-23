@@ -23,7 +23,6 @@ import ai.djl.training.dataset.Dataset;
 import ai.djl.training.dataset.RawDataset;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.nio.file.Path;
 
@@ -34,12 +33,15 @@ import java.nio.file.Path;
 public class WikiText2 implements RawDataset<Path> {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "wikitext-2";
 
     private Dataset.Usage usage;
+
     private Path root;
 
     private MRL mrl;
+
     private boolean prepared;
 
     WikiText2(Builder builder) {
@@ -47,83 +49,41 @@ public class WikiText2 implements RawDataset<Path> {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a builder to build a {@link WikiText2}.
-     *
-     * @return a new {@link WikiText2.Builder} object
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the dataset for use with tracked progress.
-     *
-     * @param progress the progress tracker
-     * @throws IOException for various exceptions depending on the dataset
-     */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Artifact.Item item;
-        item = artifact.getFiles().get("wikitext-2");
-        String path;
-        switch (usage) {
-            case TRAIN:
-                path = "wikitext-2/wiki.train.tokens";
-                break;
-            case TEST:
-                path = "wikitext-2/wiki.test.tokens";
-                break;
-            case VALIDATION:
-                path = "wikitext-2/wiki.valid.tokens";
-                break;
-            default:
-                throw new UnsupportedOperationException("Unsupported usage type.");
-        }
-
-        root = mrl.getRepository().getFile(item, path).toAbsolutePath();
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Fetches an iterator that can iterate through the {@link Dataset}. This method is not
-     * implemented for the WikiText2 dataset because the WikiText2 dataset is not suitable for
-     * iteration. If the method is called, it will directly return {@code null}.
-     *
-     * @param manager the dataset to iterate through
-     * @return an {@link Iterable} of {@link Batch} that contains batches of data from the dataset
-     */
     @Override
     public Iterable<Batch> getData(NDManager manager) throws IOException, TranslateException {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Path getData() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Get data from the WikiText2 dataset. This method will directly return the whole dataset.
-     *
-     * @return a {@link Path} object locating the WikiText2 dataset file
+     * A builder to construct a {@link WikiText2} .
      */
-    @Override
-    public Path getData() throws IOException {
-        prepare(null);
-        return root;
-    }
-
-    /** A builder to construct a {@link WikiText2} . */
     public static final class Builder {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         Dataset.Usage usage;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -131,67 +91,28 @@ public class WikiText2 implements RawDataset<Path> {
             usage = Dataset.Usage.TRAIN;
         }
 
-        /**
-         * Sets the optional repository for the dataset.
-         *
-         * @param repository the new repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage for the dataset.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
         public Builder optUsage(Dataset.Usage usage) {
-            this.usage = usage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a new {@link WikiText2} object.
-         *
-         * @return the new {@link WikiText2} object
-         */
         public WikiText2 build() {
-            return new WikiText2(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(Application.NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

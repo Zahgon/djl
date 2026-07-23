@@ -15,7 +15,6 @@ package ai.djl.inference.streaming;
 import ai.djl.ndarray.NDList;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.util.stream.Stream;
 
 /**
@@ -37,8 +36,7 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
      * @throws Exception if an error occurs during processing output
      */
     @SuppressWarnings("PMD.SignatureDeclareThrowsException")
-    StreamOutput<O> processStreamOutput(TranslatorContext ctx, Stream<NDList> list)
-            throws Exception;
+    StreamOutput<O> processStreamOutput(TranslatorContext ctx, Stream<NDList> list) throws Exception;
 
     /**
      * Returns what kind of {@link StreamOutput} this {@link StreamingTranslator} supports.
@@ -47,24 +45,12 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
      */
     Support getSupport();
 
-    /**
-     * Returns whether the {@link StreamingTranslator} supports iterative output.
-     *
-     * @return whether the {@link StreamingTranslator} supports iterative output
-     * @see StreamOutput#getIterativeOutput()
-     */
     default boolean supportsIterative() {
-        return getSupport().iterative();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns whether the {@link StreamingTranslator} supports iterative output.
-     *
-     * @return whether the {@link StreamingTranslator} supports iterative output
-     * @see StreamOutput#getAsyncOutput()
-     */
     default boolean supportsAsync() {
-        return getSupport().async();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,28 +74,13 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
      * @param <O> the output type
      */
     abstract class StreamOutput<O> {
+
         private O output;
+
         private boolean computed;
 
-        /**
-         * Returns a template object to be used with the async output.
-         *
-         * <p>This should only be an empty data structure until {@link #computeAsyncOutput()} is
-         * called.
-         *
-         * @return a template object to be used with the async output
-         */
         public final O getAsyncOutput() {
-            if (output != null) {
-                throw new IllegalStateException("The StreamOutput can only be gotten once");
-            }
-            if (computed) {
-                throw new IllegalStateException(
-                        "Attempted to getAsyncOutput, but has already called getIterativeOutput."
-                                + " Only one kind of output can be used.");
-            }
-            output = buildAsyncOutput();
-            return output;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -119,20 +90,8 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
          */
         protected abstract O buildAsyncOutput();
 
-        /**
-         * Computes the actual value and stores it in the object returned earlier by {@link
-         * #getAsyncOutput()}.
-         */
         public final void computeAsyncOutput() {
-            if (output == null) {
-                throw new IllegalStateException(
-                        "Before calling computeAsyncOutput, you must first getAsyncOutput");
-            }
-            if (computed) {
-                throw new IllegalStateException("Attempted to computeAsyncOutput multiple times.");
-            }
-            computed = true;
-            computeAsyncOutputInternal(output);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -143,22 +102,8 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
          */
         protected abstract void computeAsyncOutputInternal(O output);
 
-        /**
-         * Returns an iterative streamable output.
-         *
-         * @return an iterative streamable output
-         */
         public final O getIterativeOutput() {
-            if (output != null) {
-                throw new IllegalStateException(
-                        "Can't call getIterativeOutput after already using getAsyncOutput.");
-            }
-            if (computed) {
-                throw new IllegalStateException(
-                        "Attempted to getIterativeOutput multiple times. getIterativeOutput can"
-                                + " only be called once");
-            }
-            return getIterativeOutputInternal();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -169,18 +114,26 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
         public abstract O getIterativeOutputInternal();
     }
 
-    /** What types of {@link StreamOutput}s are supported by a {@link StreamingTranslator}. */
+    /**
+     * What types of {@link StreamOutput}s are supported by a {@link StreamingTranslator}.
+     */
     enum Support {
-        /** Supports {@link #iterative()} but not {@link #async()}. */
+
+        /**
+         * Supports {@link #iterative()} but not {@link #async()}.
+         */
         ITERATIVE(true, false),
-
-        /** Supports {@link #async()} but not {@link #iterative()}. */
+        /**
+         * Supports {@link #async()} but not {@link #iterative()}.
+         */
         ASYNC(false, true),
-
-        /** Supports both {@link #iterative()} and {@link #async()}. */
+        /**
+         * Supports both {@link #iterative()} and {@link #async()}.
+         */
         BOTH(true, true);
 
         private boolean iterative;
+
         private boolean async;
 
         Support(boolean iterative, boolean async) {
@@ -188,24 +141,12 @@ public interface StreamingTranslator<I, O> extends Translator<I, O> {
             this.async = async;
         }
 
-        /**
-         * Returns whether the {@link StreamingTranslator} supports iterative output.
-         *
-         * @return whether the {@link StreamingTranslator} supports iterative output
-         * @see StreamOutput#getIterativeOutput()
-         */
         public boolean iterative() {
-            return iterative;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns whether the {@link StreamingTranslator} supports iterative output.
-         *
-         * @return whether the {@link StreamingTranslator} supports iterative output
-         * @see StreamOutput#getAsyncOutput()
-         */
         public boolean async() {
-            return async;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

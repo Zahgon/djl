@@ -14,7 +14,6 @@ package ai.djl.mxnet.jna;
 
 import com.sun.jna.Memory;
 import com.sun.jna.Pointer;
-
 import java.nio.charset.Charset;
 
 /**
@@ -44,35 +43,15 @@ final class NativeString {
         pointer.setByte(data.length, (byte) 0);
     }
 
-    /**
-     * Acquires a pooled {@code NativeString} object if available, otherwise a new instance is
-     * created.
-     *
-     * @param string the string value
-     * @param encoding the charset encoding
-     * @return a {@code NativeString} object
-     */
     public static NativeString of(String string, Charset encoding) {
-        byte[] data = string.getBytes(encoding);
-        NativeString array = POOL.acquire();
-        if (array != null && array.pointer.size() > data.length) {
-            array.setData(data);
-            return array;
-        }
-        return new NativeString(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Recycles this instance and return it back to the pool. */
     public void recycle() {
-        POOL.recycle(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the peer pointer.
-     *
-     * @return the peer pointer
-     */
     public Pointer getPointer() {
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

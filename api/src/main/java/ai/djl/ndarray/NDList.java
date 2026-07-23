@@ -17,10 +17,8 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Pair;
-
 import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
@@ -55,8 +53,11 @@ public class NDList extends ArrayList<NDArray> implements NDResource, BytesSuppl
 
     private static final long serialVersionUID = 1L;
 
-    /** Constructs an empty NDList. */
-    public NDList() {}
+    /**
+     * Constructs an empty NDList.
+     */
+    public NDList() {
+    }
 
     /**
      * Constructs an empty NDList with the specified initial capacity.
@@ -86,86 +87,12 @@ public class NDList extends ArrayList<NDArray> implements NDResource, BytesSuppl
         super(other);
     }
 
-    /**
-     * Decodes NDList from byte array.
-     *
-     * @param manager manager assigned to {@link NDArray}
-     * @param byteArray byte array to load from
-     * @return {@code NDList}
-     */
     public static NDList decode(NDManager manager, byte[] byteArray) {
-        if (byteArray.length < 9) {
-            throw new IllegalArgumentException("Invalid input length: " + byteArray.length);
-        }
-        try {
-            if (byteArray[0] == 'P' && byteArray[1] == 'K') {
-                return decodeNumpy(manager, new ByteArrayInputStream(byteArray));
-            } else if (byteArray[0] == (byte) 0x93
-                    && byteArray[1] == 'N'
-                    && byteArray[2] == 'U'
-                    && byteArray[3] == 'M') {
-                return new NDList(
-                        NDSerializer.decodeNumpy(manager, new ByteArrayInputStream(byteArray)));
-            } else if (byteArray[8] == '{') {
-                return decodeSafetensors(manager, new ByteArrayInputStream(byteArray));
-            }
-
-            ByteBuffer bb = ByteBuffer.wrap(byteArray);
-
-            int size = bb.getInt();
-            if (size < 0) {
-                throw new IllegalArgumentException("Invalid NDList size: " + size);
-            }
-            NDList list = new NDList();
-            for (int i = 0; i < size; i++) {
-                list.add(i, NDSerializer.decode(manager, bb));
-            }
-            return list;
-        } catch (IOException | BufferUnderflowException e) {
-            throw new IllegalArgumentException("Invalid NDArray input", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Decodes NDList from {@link InputStream}.
-     *
-     * @param manager manager assigned to {@link NDArray}
-     * @param is input stream contains the ndlist information
-     * @return {@code NDList}
-     */
     public static NDList decode(NDManager manager, InputStream is) {
-        try {
-            DataInputStream dis = new DataInputStream(is);
-            byte[] magic = new byte[9];
-            dis.readFully(magic);
-
-            PushbackInputStream pis = new PushbackInputStream(is, 9);
-            pis.unread(magic);
-            if (magic[0] == 'P' && magic[1] == 'K') {
-                // assume this is npz file
-                return decodeNumpy(manager, pis);
-            } else if (magic[0] == (byte) 0x93
-                    && magic[1] == 'N'
-                    && magic[2] == 'U'
-                    && magic[3] == 'M') {
-                return new NDList(NDSerializer.decodeNumpy(manager, pis));
-            } else if (magic[8] == '{') {
-                return decodeSafetensors(manager, pis);
-            }
-
-            dis = new DataInputStream(pis);
-            int size = dis.readInt();
-            if (size < 0) {
-                throw new IllegalArgumentException("Invalid NDList size: " + size);
-            }
-            NDList list = new NDList();
-            for (int i = 0; i < size; i++) {
-                list.add(i, manager.decode(dis));
-            }
-            return list;
-        } catch (IOException e) {
-            throw new IllegalArgumentException("Malformed data", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static NDList decodeSafetensors(NDManager manager, InputStream is) throws IOException {
@@ -175,7 +102,6 @@ public class NDList extends ArrayList<NDArray> implements NDResource, BytesSuppl
         } else {
             dis = new DataInputStream(is);
         }
-
         byte[] buf = new byte[8];
         dis.readFully(buf);
         int len = Math.toIntExact(ByteBuffer.wrap(buf).order(ByteOrder.LITTLE_ENDIAN).getLong());
@@ -231,334 +157,126 @@ public class NDList extends ArrayList<NDArray> implements NDResource, BytesSuppl
         return list;
     }
 
-    /**
-     * Returns the first occurrence of the specified element from this NDList if it is present.
-     *
-     * @param name the name of the NDArray
-     * @return the first occurrence
-     */
     public NDArray get(String name) {
-        for (NDArray array : this) {
-            if (name.equals(array.getName())) {
-                return array;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes the first occurrence of the specified element from this NDList if it is present.
-     *
-     * <p>If this list does not contain the element, it is unchanged. More formally, removes the
-     * element with the lowest index {@code i} such that {@code
-     * (o==null&nbsp;?&nbsp;get(i)==null&nbsp;:&nbsp;o.equals(get(i)))} (if such an element exists).
-     *
-     * @param name the name of the NDArray to be removed from this NDList, if present
-     * @return the element that was removed
-     */
     public NDArray remove(String name) {
-        int index = 0;
-        for (NDArray array : this) {
-            if (name.equals(array.getName())) {
-                remove(index);
-                return array;
-            }
-            ++index;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this NDList contains an NDArray with the specified name.
-     *
-     * @param name the name of the NDArray to be removed from this NDList, if present
-     * @return {@code true} if this list contains the specified element
-     */
     public boolean contains(String name) {
-        for (NDArray array : this) {
-            if (name.equals(array.getName())) {
-                return true;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the head index of the NDList.
-     *
-     * @return the head NDArray
-     * @throws IndexOutOfBoundsException if the index is out of range ({@code index &lt; 0 || index
-     *     &gt;= size()})
-     */
     public NDArray head() {
-        return get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the only element if this is a singleton NDList or throws an exception if multiple
-     * elements.
-     *
-     * @return the head NDArray
-     * @throws IndexOutOfBoundsException if the list does not contain exactly one element
-     */
     public NDArray singletonOrThrow() {
-        if (size() != 1) {
-            throw new IndexOutOfBoundsException(
-                    "Incorrect number of elements in NDList.singletonOrThrow: Expected 1 and was "
-                            + size());
-        }
-        return get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends all of the NDArrays in the specified NDList to the end of this NDList, in the order
-     * that they are returned by the specified NDList's iterator.
-     *
-     * @param other the NDList containing NDArray to be added to this list
-     * @return this NDList after the addition
-     */
     public NDList addAll(NDList other) {
-        for (NDArray array : other) {
-            add(array);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a view of the portion of this NDList between the specified fromIndex, inclusive, and
-     * to the end.
-     *
-     * @param fromIndex the start index (inclusive)
-     * @return a view of the portion of this NDList
-     */
     public NDList subNDList(int fromIndex) {
-        return subNDList(fromIndex, size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a view of the portion of this NDList between the specified fromIndex, inclusive, and
-     * toIndex, exclusive.
-     *
-     * @param fromIndex the start index (inclusive)
-     * @param toIndex the end index (exclusive)
-     * @return a view of the portion of this NDList
-     */
     public NDList subNDList(int fromIndex, int toIndex) {
-        return new NDList(subList(fromIndex, toIndex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts all the {@code NDArray} in {@code NDList} to a different {@link Device}.
-     *
-     * @param device the {@link Device} to be set
-     * @param copy set {@code true} if you want to return a copy of the underlying NDArray
-     * @return a new {@code NDList} with the NDArrays on specified {@link Device}
-     */
     public NDList toDevice(Device device, boolean copy) {
-        if (!copy) {
-            // if all arrays in NDList are already on device, return itself
-            if (stream().allMatch(array -> array.getDevice() == device)) {
-                return this;
-            }
-        }
-        NDList newNDList = new NDList(size());
-        forEach(a -> newNDList.add(a.toDevice(device, copy)));
-        return newNDList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager getManager() {
-        return head().getManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<NDArray> getResourceNDArrays() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void attach(NDManager manager) {
-        forEach(array -> array.attach(manager));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void tempAttach(NDManager manager) {
-        forEach(array -> array.tempAttach(manager));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void detach() {
-        forEach(NDResource::detach);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encodes the NDList to byte array.
-     *
-     * @return the byte array
-     */
     public byte[] encode() {
-        return encode(Encoding.ND_LIST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encodes the NDList to byte array.
-     *
-     * @param encoding encode mode, one of ndlist/npz/safetensor format
-     * @return the byte array
-     */
     public byte[] encode(Encoding encoding) {
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-            encode(baos, encoding);
-            return baos.toByteArray();
-        } catch (IOException e) {
-            throw new AssertionError("NDList is not writable", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes the encoded NDList to {@code OutputStream}.
-     *
-     * @param os the {@code OutputStream} to be written to
-     * @throws IOException if failed on IO operation
-     */
     public void encode(OutputStream os) throws IOException {
-        encode(os, Encoding.ND_LIST);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes the encoded NDList to {@code OutputStream}.
-     *
-     * @param os the {@code OutputStream} to be written to
-     * @param encoding encode mode, one of ndlist/npz/safetensor format
-     * @throws IOException if failed on IO operation
-     */
     public void encode(OutputStream os, Encoding encoding) throws IOException {
-        if (encoding == Encoding.NPZ) {
-            ZipOutputStream zos = new ZipOutputStream(os);
-            int i = 0;
-            for (NDArray nd : this) {
-                String name = nd.getName();
-                if (name == null) {
-                    zos.putNextEntry(new ZipEntry("arr_" + i + ".npy"));
-                    ++i;
-                } else {
-                    zos.putNextEntry(new ZipEntry(name + ".npy"));
-                }
-                NDSerializer.encodeAsNumpy(nd, zos);
-            }
-            zos.finish();
-            zos.flush();
-            return;
-        } else if (encoding == Encoding.SAFETENSORS) {
-            Map<String, SafeTensor> map = new ConcurrentHashMap<>(size());
-            int i = 0;
-            int offset = 0;
-            for (NDArray nd : this) {
-                String name = nd.getName();
-                if (name == null) {
-                    name = "arr_" + i;
-                    ++i;
-                }
-                SafeTensor st = new SafeTensor();
-                st.dtype = nd.getDataType().asSafetensors();
-                st.shape = nd.getShape().getShape();
-                long size = nd.getDataType().getNumOfBytes() * nd.size();
-                int limit = offset + Math.toIntExact(size);
-                st.offsets = new int[] {offset, limit};
-                map.put(name, st);
-                offset = limit;
-            }
-            byte[] json = JsonUtils.GSON.toJson(map).getBytes(StandardCharsets.UTF_8);
-
-            ByteBuffer buf = ByteBuffer.allocate(8);
-            buf.order(ByteOrder.LITTLE_ENDIAN);
-            buf.putLong(0, json.length);
-            os.write(buf.array());
-            os.write(json);
-            for (NDArray nd : this) {
-                os.write(nd.toByteArray());
-            }
-            return;
-        }
-
-        DataOutputStream dos = new DataOutputStream(os);
-        dos.writeInt(size());
-        for (NDArray nd : this) {
-            NDSerializer.encode(nd, dos);
-        }
-        dos.flush();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public byte[] getAsBytes() {
-        return encode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer() {
-        return ByteBuffer.wrap(encode());
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Shape[] getShapes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Gets all of shapes in the {@code NDList}.
-     *
-     * @return shapes in {@code NDList}
+     * An enum represents NDList serialization format.
      */
-    public Shape[] getShapes() {
-        return stream().map(NDArray::getShape).toArray(Shape[]::new);
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    public void close() {
-        forEach(NDArray::close);
-        clear();
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder(200);
-        builder.append("NDList size: ").append(size()).append('\n');
-        int index = 0;
-        for (NDArray array : this) {
-            String name = array.getName();
-            builder.append(index++).append(' ');
-            if (name != null) {
-                builder.append(name);
-            }
-            builder.append(": ")
-                    .append(array.getShape())
-                    .append(' ')
-                    .append(array.getDataType())
-                    .append('\n');
-        }
-        return builder.toString();
-    }
-
-    /** An enum represents NDList serialization format. */
     public enum Encoding {
-        ND_LIST,
-        NPZ,
-        SAFETENSORS
+
+        ND_LIST, NPZ, SAFETENSORS
     }
 
     private static final class SafeTensor {
+
         String dtype;
+
         long[] shape;
 
         @SerializedName("data_offsets")
         int[] offsets;
 
         int size() {
-            return offsets[1] - offsets[0];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

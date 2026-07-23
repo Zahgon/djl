@@ -14,11 +14,15 @@ package ai.djl.training.hyperparameter.param;
 
 import ai.djl.util.RandomUtils;
 
-/** A {@link Hyperparameter} for a float. */
+/**
+ * A {@link Hyperparameter} for a float.
+ */
 public class HpFloat extends Hyperparameter<Float> {
 
     private float lower;
+
     private float upper;
+
     private boolean log;
 
     /**
@@ -37,31 +41,13 @@ public class HpFloat extends Hyperparameter<Float> {
         this.upper = upper;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Float random() {
-        if (log) {
-            float logLower = (float) Math.log(lower);
-            float logUpper = (float) Math.log(upper);
-            return (float) Math.exp(RandomUtils.nextFloat(logLower, logUpper));
-        } else {
-            return RandomUtils.nextFloat(lower, upper);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return "HPReal{"
-                + "lower="
-                + lower
-                + ", upper="
-                + upper
-                + ", log="
-                + log
-                + ", name='"
-                + name
-                + '\''
-                + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

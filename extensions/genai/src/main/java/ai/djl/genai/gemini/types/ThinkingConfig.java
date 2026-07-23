@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ThinkingConfig {
 
     private Boolean includeThoughts;
+
     private Integer thinkingBudget;
 
     ThinkingConfig(Builder builder) {
@@ -25,35 +28,36 @@ public class ThinkingConfig {
     }
 
     public Boolean getIncludeThoughts() {
-        return includeThoughts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getThinkingBudget() {
-        return thinkingBudget;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code ThinkingConfig}. */
+    /**
+     * Builder class for {@code ThinkingConfig}.
+     */
     public static final class Builder {
 
         Boolean includeThoughts;
+
         Integer thinkingBudget;
 
         public Builder includeThoughts(Boolean includeThoughts) {
-            this.includeThoughts = includeThoughts;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thinkingBudget(Integer thinkingBudget) {
-            this.thinkingBudget = thinkingBudget;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ThinkingConfig build() {
-            return new ThinkingConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

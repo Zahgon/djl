@@ -13,14 +13,15 @@
 package ai.djl.ndarray;
 
 import ai.djl.util.JsonUtils;
-
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 
 class BytesSupplierImpl implements BytesSupplier {
 
     private byte[] buf;
+
     private String value;
+
     private Object obj;
 
     BytesSupplierImpl(byte[] buf) {
@@ -35,45 +36,23 @@ class BytesSupplierImpl implements BytesSupplier {
         this.obj = obj;
     }
 
-    /** {@inheritDoc} */
     @Override
     public byte[] getAsBytes() {
-        if (buf == null) {
-            if (value == null) {
-                value = JsonUtils.toJson(obj);
-            }
-            buf = value.getBytes(StandardCharsets.UTF_8);
-        }
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getAsString() {
-        if (value == null) {
-            if (obj != null) {
-                value = JsonUtils.toJson(obj);
-            } else {
-                value = new String(buf, StandardCharsets.UTF_8);
-            }
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Object getAsObject() {
-        if (obj != null) {
-            return obj;
-        } else if (value != null) {
-            return value;
-        }
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer() {
-        return ByteBuffer.wrap(getAsBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

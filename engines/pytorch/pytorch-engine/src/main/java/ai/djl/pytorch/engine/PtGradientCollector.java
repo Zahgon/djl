@@ -10,49 +10,42 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.pytorch.engine;
 
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.pytorch.jni.JniUtils;
 import ai.djl.training.GradientCollector;
-
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** {@code PtGradientCollector} is the PyTorch implementation of {@link GradientCollector}. */
+/**
+ * {@code PtGradientCollector} is the PyTorch implementation of {@link GradientCollector}.
+ */
 public final class PtGradientCollector implements GradientCollector {
 
     private boolean gradModel;
+
     private static AtomicBoolean isCollecting = new AtomicBoolean();
 
-    /** Constructs a new {@code PtGradientCollector} instance. */
+    /**
+     * Constructs a new {@code PtGradientCollector} instance.
+     */
     public PtGradientCollector() {
         gradModel = JniUtils.isGradMode();
         JniUtils.setGradMode(true);
-
         boolean wasCollecting = isCollecting.getAndSet(true);
         if (wasCollecting) {
-            throw new IllegalStateException(
-                    "A PtGradientCollector is already collecting. Only one can be collecting at a"
-                            + " time");
+            throw new IllegalStateException("A PtGradientCollector is already collecting. Only one can be collecting at a" + " time");
         }
-
         // TODO Currently has performance implications and so has been disabled
         // Should fix and re-enable support for PyTorch gradient accumulation
         // See https://github.com/deepjavalibrary/djl/pull/2304
         // zeroGradients();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void backward(NDArray target) {
-        // TODO manager should create the new NDArray on the same device
-        NDArray grad =
-                target.getManager()
-                        .ones(target.getShape(), target.getDataType())
-                        .toDevice(target.getDevice(), false);
-        backward(target, grad, false, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,24 +63,13 @@ public final class PtGradientCollector implements GradientCollector {
         JniUtils.backward((PtNDArray) target, (PtNDArray) grad, keepGraph, createGraph);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void zeroGradients() {
-        NDManager systemManager = PtNDManager.getSystemManager();
-        for (NDArray array : systemManager.getManagedArrays()) {
-            if (array.hasGradient()) {
-                array.getGradient().subi(array.getGradient());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        if (!gradModel) {
-            JniUtils.setGradMode(false);
-        }
-        isCollecting.set(false);
-        // TODO: do some clean up if necessary
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

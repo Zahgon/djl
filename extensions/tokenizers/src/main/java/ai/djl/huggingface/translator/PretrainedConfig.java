@@ -13,10 +13,11 @@
 package ai.djl.huggingface.translator;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.Map;
 
-/** A class representing HuggingFace config.json file. */
+/**
+ * A class representing HuggingFace config.json file.
+ */
 public class PretrainedConfig {
 
     @SerializedName("problem_type")
@@ -24,21 +25,11 @@ public class PretrainedConfig {
 
     Map<String, String> id2label;
 
-    /**
-     * Sets the problem type.
-     *
-     * @param problemType the problem type
-     */
     public void setProblemType(String problemType) {
-        this.problemType = problemType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the id to label map.
-     *
-     * @param id2label the id to label map
-     */
     public void setId2label(Map<String, String> id2label) {
-        this.id2label = id2label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

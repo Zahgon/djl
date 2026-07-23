@@ -25,7 +25,6 @@ import ai.djl.repository.Repository;
 import ai.djl.translate.Pipeline;
 import ai.djl.util.PairList;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -45,14 +44,20 @@ import java.util.Optional;
  * <p>Each image might have different {@link ai.djl.ndarray.types.Shape}s.
  */
 public class CocoDetection extends ObjectDetectionDataset {
+
     // TODO: Add synset logic for coco dataset
     private static final String ARTIFACT_ID = "coco";
+
     private static final String VERSION = "1.0";
 
     private Usage usage;
+
     private List<Path> imagePaths;
+
     private List<PairList<Long, Rectangle>> labels;
+
     private MRL mrl;
+
     private boolean prepared;
 
     CocoDetection(Builder builder) {
@@ -63,69 +68,28 @@ public class CocoDetection extends ObjectDetectionDataset {
         labels = new ArrayList<>();
     }
 
-    /**
-     * Creates a builder to build a {@link CocoDetection}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<Long, Rectangle> getObjects(long index) {
-        return labels.get(Math.toIntExact(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> getClasses() {
-        throw new UnsupportedOperationException(
-                "getClasses() for CocoDetection has not been implemented yet.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Path root = mrl.getRepository().getResourceDirectory(artifact);
-
-        Path jsonFile;
-        switch (usage) {
-            case TRAIN:
-                jsonFile = root.resolve("annotations").resolve("instances_train2017.json");
-                break;
-            case TEST:
-                jsonFile = root.resolve("annotations").resolve("instances_val2017.json");
-                break;
-            case VALIDATION:
-            default:
-                throw new UnsupportedOperationException("Validation data not available.");
-        }
-        CocoUtils coco = new CocoUtils(jsonFile);
-        coco.prepare();
-        List<Long> imageIds = coco.getImageIds();
-        for (long id : imageIds) {
-            Path imagePath = root.resolve(coco.getRelativeImagePath(id));
-            PairList<Long, Rectangle> labelOfImageId = getLabels(coco, id);
-            if (!labelOfImageId.isEmpty()) {
-                imagePaths.add(imagePath);
-                labels.add(labelOfImageId);
-            }
-        }
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return imagePaths.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PairList<Long, Rectangle> getLabels(CocoUtils coco, long imageId) {
@@ -133,7 +97,6 @@ public class CocoDetection extends ObjectDetectionDataset {
         if (annotationIds == null) {
             return new PairList<>();
         }
-
         PairList<Long, Rectangle> label = new PairList<>(annotationIds.size());
         for (long annotationId : annotationIds) {
             CocoMetadata.Annotation annotation = coco.getAnnotationById(annotationId);
@@ -149,31 +112,35 @@ public class CocoDetection extends ObjectDetectionDataset {
 
     @Override
     protected Image getImage(long index) throws IOException {
-        int idx = Math.toIntExact(index);
-        return ImageFactory.getInstance().fromFile(imagePaths.get(idx));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Optional<Integer> getImageWidth() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Optional<Integer> getImageHeight() {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A builder to construct a {@link CocoDetection}. */
+    /**
+     * A builder to construct a {@link CocoDetection}.
+     */
     public static final class Builder extends ImageDataset.BaseBuilder<Builder> {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         Usage usage;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -182,76 +149,33 @@ public class CocoDetection extends ObjectDetectionDataset {
             flag = Image.Flag.COLOR;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the new usage
-         * @return this builder
-         */
         public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the new {@link CocoDetection}.
-         *
-         * @return the new {@link CocoDetection}
-         */
         public CocoDetection build() {
-            if (pipeline == null) {
-                pipeline = new Pipeline(new ToTensor());
-            }
-            return new CocoDetection(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(Application.CV.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

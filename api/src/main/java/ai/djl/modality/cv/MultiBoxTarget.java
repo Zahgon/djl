@@ -39,9 +39,13 @@ import ai.djl.ndarray.NDList;
 public class MultiBoxTarget {
 
     int minNegativeSamples;
+
     private float iouThreshold;
+
     private float negativeMiningRatio;
+
     private float ignoreLabel;
+
     private float negativeMiningThreshold;
 
     /**
@@ -58,112 +62,54 @@ public class MultiBoxTarget {
         this.ignoreLabel = builder.ignoreLabel;
     }
 
-    /**
-     * Computes multi-box training targets.
-     *
-     * @param inputs a NDList of (anchors, labels, and class prediction) in that order
-     * @return an {@link NDList} containing (Bounding box offsets, bounding box masks, class labels)
-     */
     public NDList target(NDList inputs) {
-        if (inputs == null || inputs.size() != 3) {
-            throw new IllegalArgumentException(
-                    "NDList must contain anchors, labels, and class predictions");
-        }
-        return inputs.head()
-                .getNDArrayInternal()
-                .multiBoxTarget(
-                        inputs,
-                        iouThreshold,
-                        ignoreLabel,
-                        negativeMiningRatio,
-                        negativeMiningThreshold,
-                        minNegativeSamples);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code MultiBoxTarget}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link MultiBoxTarget} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link MultiBoxTarget} object. */
     public static final class Builder {
 
         int minNegativeSamples;
+
         float iouThreshold = 0.5f;
+
         float ignoreLabel = -1;
+
         float negativeMiningThreshold = 0.5f;
+
         float negativeMinigRatio = -1;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /**
-         * Sets the minimum number of negative samples.
-         *
-         * @param minNegativeSamples the minimum number of negative samples
-         * @return this {@code Builder}
-         */
         public Builder optMinNegativeSamples(int minNegativeSamples) {
-            this.minNegativeSamples = minNegativeSamples;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the anchor-GroundTruth overlap threshold to be regarded as a positive match.
-         *
-         * @param iouThreshold the anchor-GroundTruth overlap threshold to be regarded as a positive
-         *     match
-         * @return this {@code Builder}
-         */
         public Builder optIouThreshold(float iouThreshold) {
-            this.iouThreshold = iouThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the label for ignored anchors. Defaults to -1.
-         *
-         * @param ignoreLabel the label for ignored anchors
-         * @return this {@code Builder}
-         */
         public Builder optIgnoreLabel(float ignoreLabel) {
-            this.ignoreLabel = ignoreLabel;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the threshold used for negative mining.
-         *
-         * @param negativeMiningThreshold the threshold used for negative mining
-         * @return this {@code Builder}
-         */
         public Builder optNegativeMiningThreshold(float negativeMiningThreshold) {
-            this.negativeMiningThreshold = negativeMiningThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the max negative to positive samples ratio. Use -1 to disable mining. Defaults to
-         * -1.
-         *
-         * @param negativeMinigRatio the max negative to positive samples ratio
-         * @return this {@code Builder}
-         */
         public Builder optNegativeMinigRatio(float negativeMinigRatio) {
-            this.negativeMinigRatio = negativeMinigRatio;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link MultiBoxTarget} block.
-         *
-         * @return the {@link MultiBoxTarget} block
-         */
         public MultiBoxTarget build() {
-            return new MultiBoxTarget(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

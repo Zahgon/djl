@@ -17,10 +17,13 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that fit the size of an image. */
+/**
+ * A {@link Transform} that fit the size of an image.
+ */
 public class CenterFit implements Transform {
 
     private int width;
+
     private int height;
 
     /**
@@ -35,25 +38,8 @@ public class CenterFit implements Transform {
         this.height = height;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        Shape shape = array.getShape();
-        int w = (int) shape.get(1);
-        int h = (int) shape.get(0);
-        if (w > width || h > height) {
-            array = NDImageUtils.centerCrop(array, Math.min(w, width), Math.min(h, height));
-        }
-        int padW = width - w;
-        int padH = height - h;
-        if (padW > 0 || padH > 0) {
-            padW = Math.max(0, padW);
-            padH = Math.max(0, padH);
-            int padW1 = padW / 2;
-            int padH1 = padH / 2;
-            Shape padding = new Shape(0, 0, padW1, padW - padW1, padH1, padH - padH1);
-            array = array.pad(padding, 0);
-        }
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

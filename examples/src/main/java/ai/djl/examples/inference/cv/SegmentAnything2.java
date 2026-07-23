@@ -24,10 +24,8 @@ import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,48 +35,26 @@ public final class SegmentAnything2 {
 
     private static final Logger logger = LoggerFactory.getLogger(SegmentAnything2.class);
 
-    private SegmentAnything2() {}
+    private SegmentAnything2() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        DetectedObjects detection = predict();
-        logger.info("{}", detection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DetectedObjects predict() throws IOException, ModelException, TranslateException {
-        String url =
-                "https://raw.githubusercontent.com/facebookresearch/segment-anything-2/main/notebooks/images/truck.jpg";
-        Image image = ImageFactory.getInstance().fromUrl(url);
-        Sam2Input input =
-                Sam2Input.builder(image).addPoint(575, 750).addBox(425, 600, 700, 875).build();
-
-        Criteria<Sam2Input, DetectedObjects> criteria =
-                Criteria.builder()
-                        .setTypes(Sam2Input.class, DetectedObjects.class)
-                        .optModelUrls("djl://ai.djl.onnxruntime/sam2-hiera-tiny")
-                        // .optModelUrls("djl://ai.djl.pytorch/sam2-hiera-tiny") // for PyTorch
-                        .optTranslatorFactory(new Sam2TranslatorFactory())
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<Sam2Input, DetectedObjects> model = criteria.loadModel();
-                Predictor<Sam2Input, DetectedObjects> predictor = model.newPredictor()) {
-            DetectedObjects detection = predictor.predict(input);
-            showMask(input, detection);
-            return detection;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void showMask(Sam2Input input, DetectedObjects detection) throws IOException {
         Path outputDir = Paths.get("build/output");
         Files.createDirectories(outputDir);
-
         Image img = input.getImage();
         img.drawBoundingBoxes(detection, 0.8f);
         img.drawMarks(input.getPoints());
         for (Rectangle rect : input.getBoxes()) {
             img.drawRectangle(rect, 0xff0000, 6);
         }
-
         Path imagePath = outputDir.resolve("sam2.png");
         img.save(Files.newOutputStream(imagePath), "png");
         logger.info("Segmentation result image has been saved in: {}", imagePath);

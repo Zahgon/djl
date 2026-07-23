@@ -15,12 +15,12 @@ package ai.djl.genai.openai;
 import ai.djl.genai.anthropic.AnthropicOutput;
 import ai.djl.genai.anthropic.StreamAnthropicOutput;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonObject;
-
 import java.util.Iterator;
 
-/** A stream version of {@link ChatOutput}. */
+/**
+ * A stream version of {@link ChatOutput}.
+ */
 public class StreamChatOutput implements Iterable<ChatOutput> {
 
     private transient Iterator<String> output;
@@ -29,43 +29,12 @@ public class StreamChatOutput implements Iterable<ChatOutput> {
         this.output = output;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<ChatOutput> iterator() {
-        return new Iterator<ChatOutput>() {
-
-            /** {@inheritDoc} */
-            @Override
-            public boolean hasNext() {
-                return output.hasNext();
-            }
-
-            /** {@inheritDoc} */
-            @Override
-            public ChatOutput next() {
-                String json = output.next();
-                if (json.isEmpty() || "[DONE]".equals(json)) {
-                    return new ChatOutput();
-                }
-                JsonObject element = JsonUtils.GSON.fromJson(json, JsonObject.class);
-                if (element.has("type")) {
-                    AnthropicOutput.Builder builder = AnthropicOutput.builder();
-                    StreamAnthropicOutput.next(builder, element, output);
-                    AnthropicOutput ant = builder.build();
-                    return ChatOutput.fromAnthropic(ant);
-                }
-                return ChatOutput.fromJson(json);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Customizes schema deserialization.
-     *
-     * @param output the output iterator
-     * @return the deserialized {@code StreamChatOutput} instance
-     */
     public static StreamChatOutput fromJson(Iterator<String> output) {
-        return new StreamChatOutput(output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

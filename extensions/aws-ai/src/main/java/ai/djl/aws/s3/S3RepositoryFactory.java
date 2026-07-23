@@ -14,20 +14,23 @@ package ai.djl.aws.s3;
 
 import ai.djl.repository.Repository;
 import ai.djl.repository.RepositoryFactory;
-
 import software.amazon.awssdk.services.s3.S3Client;
-
 import java.net.URI;
 import java.util.Collections;
 import java.util.Set;
 
-/** A class responsible to create {@link S3Repository} instances. */
+/**
+ * A class responsible to create {@link S3Repository} instances.
+ */
 public class S3RepositoryFactory implements RepositoryFactory {
 
     private S3Client client;
 
-    /** Creates an {@code S3RepositoryFactory}. */
-    public S3RepositoryFactory() {}
+    /**
+     * Creates an {@code S3RepositoryFactory}.
+     */
+    public S3RepositoryFactory() {
+    }
 
     /**
      * Creates an {@code S3RepositoryFactory} instance with the specified {@code S3Client}.
@@ -38,23 +41,13 @@ public class S3RepositoryFactory implements RepositoryFactory {
         this.client = client;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Repository newInstance(String name, URI uri) {
-        String scheme = uri.getScheme();
-        if (!"s3".equalsIgnoreCase(scheme)) {
-            throw new IllegalArgumentException("Invalid s3 url: " + uri);
-        }
-
-        if (client == null) {
-            client = S3Client.create();
-        }
-        return new S3Repository(name, uri, client);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedScheme() {
-        return Collections.singleton("s3");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

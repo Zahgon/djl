@@ -13,11 +13,12 @@
 package ai.djl.translate;
 
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.Set;
 
-/** A set of possible options for {@link Translator}s with different input and output types. */
+/**
+ * A set of possible options for {@link Translator}s with different input and output types.
+ */
 public interface TranslatorOptions {
 
     /**
@@ -28,16 +29,8 @@ public interface TranslatorOptions {
      */
     Set<Pair<Type, Type>> getOptions();
 
-    /**
-     * Returns if the input/output is a supported wrap type.
-     *
-     * @param input the input class
-     * @param output the output class
-     * @return {@code true} if the input/output type is supported
-     * @see #option(Class, Class)
-     */
     default boolean isSupported(Class<?> input, Class<?> output) {
-        return getOptions().contains(new Pair<Type, Type>(input, output));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

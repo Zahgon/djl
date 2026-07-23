@@ -15,10 +15,8 @@ package ai.djl.training.listener;
 import ai.djl.metric.Metric;
 import ai.djl.metric.Metrics;
 import ai.djl.training.Trainer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -38,7 +36,9 @@ public class TimeMeasureTrainingListener extends TrainingListenerAdapter {
     private static final Logger logger = LoggerFactory.getLogger(TimeMeasureTrainingListener.class);
 
     private String outputDir;
+
     private long trainBatchBeginTime;
+
     private long validateBatchBeginTime;
 
     /**
@@ -52,36 +52,24 @@ public class TimeMeasureTrainingListener extends TrainingListenerAdapter {
         validateBatchBeginTime = -1;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onEpoch(Trainer trainer) {
-        trainBatchBeginTime = -1;
-        validateBatchBeginTime = -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBatch(Trainer trainer, BatchData batchData) {
-        if (trainBatchBeginTime != -1) {
-            trainer.addMetric("train", trainBatchBeginTime);
-        }
-        trainBatchBeginTime = System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onValidationBatch(Trainer trainer, BatchData batchData) {
-        if (validateBatchBeginTime != -1) {
-            trainer.addMetric("validate", validateBatchBeginTime);
-        }
-        validateBatchBeginTime = System.nanoTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingEnd(Trainer trainer) {
-        Metrics metrics = trainer.getMetrics();
-        dumpTrainingTimeInfo(metrics, outputDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void dumpTrainingTimeInfo(Metrics metrics, String logDir) {
@@ -102,10 +90,7 @@ public class TimeMeasureTrainingListener extends TrainingListenerAdapter {
         if (metrics == null || metrics.isEmpty()) {
             return;
         }
-
-        try (BufferedWriter writer =
-                Files.newBufferedWriter(
-                        path, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
             for (Metric metric : metrics) {
                 writer.append(metric.toString());
                 writer.newLine();

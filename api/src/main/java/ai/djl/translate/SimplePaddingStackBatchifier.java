@@ -43,31 +43,18 @@ public final class SimplePaddingStackBatchifier implements Batchifier {
         this(0f);
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList batchify(NDList[] inputs) {
-        int numArrays = inputs[0].size();
-        for (int i = 0; i < numArrays; i++) {
-            int axes = inputs[0].get(i).getShape().dimension();
-            for (int j = 0; j < axes; j++) {
-                long maxSize = PaddingStackBatchifier.findMaxSize(inputs, i, j);
-                NDManager manager = inputs[0].getManager();
-                NDArray padArray = manager.create(padding);
-                PaddingStackBatchifier.padArrays(inputs, i, j, padArray, maxSize);
-            }
-        }
-        return Batchifier.STACK.batchify(inputs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList[] unbatchify(NDList inputs) {
-        return Batchifier.STACK.unbatchify(inputs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList[] split(NDList list, int numOfSlices, boolean evenSplit) {
-        return Batchifier.STACK.split(list, numOfSlices, evenSplit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,49 +21,27 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.nn.Activation;
 import ai.djl.nn.recurrent.RNN;
-
 import java.util.List;
 
-/** An internal interface that encapsulates engine specific operations. */
+/**
+ * An internal interface that encapsulates engine specific operations.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public interface NDArrayEx {
 
     /*
     // NDArrays
     */
-
-    /**
-     * Applies reverse division with a scalar - i.e., (n / thisArrayValues).
-     *
-     * @param n the Value to use for reverse division
-     * @return a copy of the array after applying reverse division
-     */
     default NDArray rdiv(Number n) {
-        NDArray array = getArray();
-        NDArray b = array.getManager().create(n).toType(array.getDataType(), false);
-        return rdiv(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies reverse division with a scalar - i.e., (n / thisArrayValues).
-     *
-     * @param b the ndarray to use for reverse division
-     * @return a copy of the array after applying reverse division
-     */
     default NDArray rdiv(NDArray b) {
-        return b.div(getArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies in place reverse division - i.e., (n / thisArrayValues).
-     *
-     * @param n the value to use for reverse division
-     * @return this array after applying reverse division
-     */
     default NDArray rdivi(Number n) {
-        NDArray array = getArray();
-        NDArray b = array.getManager().create(n).toType(array.getDataType(), false);
-        return rdivi(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,78 +52,32 @@ public interface NDArrayEx {
      */
     NDArray rdivi(NDArray b);
 
-    /**
-     * Applies reverse subtraction with duplicates - i.e., (n - thisArrayValues).
-     *
-     * @param n the value to use for reverse subtraction
-     * @return a copy of array after reverse subtraction
-     */
     default NDArray rsub(Number n) {
-        return getArray().sub(n).neg();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies reverse subtraction with duplicates - i.e., (n - thisArrayValues).
-     *
-     * @param b the ndarray to use for reverse subtraction
-     * @return a copy of the array after reverse subtraction
-     */
     default NDArray rsub(NDArray b) {
-        return b.sub(getArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies reverse subtraction in place - i.e., (n - thisArrayValues).
-     *
-     * @param n the value to use for reverse subtraction
-     * @return this array after reverse subtraction
-     */
     default NDArray rsubi(Number n) {
-        return getArray().subi(n).negi();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies reverse subtraction in place - i.e., (n - thisArrayValues).
-     *
-     * @param b the ndarray to use for reverse subtraction
-     * @return this array after reverse subtraction
-     */
     default NDArray rsubi(NDArray b) {
-        return getArray().subi(b).negi();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies reverse remainder of division with a scalar.
-     *
-     * @param n the value to use for reverse division
-     * @return a copy of array after applying reverse division
-     */
     default NDArray rmod(Number n) {
-        NDArray array = getArray();
-        NDArray b = array.getManager().create(n).toType(array.getDataType(), false);
-        return rmod(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies reverse remainder of division.
-     *
-     * @param b the ndarray to use for reverse division
-     * @return a copy of array after applying reverse division
-     */
     default NDArray rmod(NDArray b) {
-        return b.mod(getArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies in place reverse remainder of division with a scalar.
-     *
-     * @param n the value to use for reverse division
-     * @return this array after applying reverse division
-     */
     default NDArray rmodi(Number n) {
-        NDArray array = getArray();
-        NDArray b = array.getManager().create(n).toType(array.getDataType(), false);
-        return rmodi(b);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,16 +88,8 @@ public interface NDArrayEx {
      */
     NDArray rmodi(NDArray b);
 
-    /**
-     * Reverses the power of each element being raised in the {@code NDArray}.
-     *
-     * @param n the value to use for reverse power
-     * @return a copy of array after applying reverse power
-     */
     default NDArray rpow(Number n) {
-        NDArray array = getArray();
-        NDArray b = array.getManager().create(n).toType(array.getDataType(), false);
-        return b.pow(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +103,6 @@ public interface NDArrayEx {
     /*
     // Activations
     */
-
     /**
      * Computes rectified linear activation.
      *
@@ -204,124 +127,49 @@ public interface NDArrayEx {
     NDArray gelu();
 
     default NDArray swish(float beta) {
-        return Activation.sigmoid(getArray().mul(beta)).mul(getArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default NDArray mish() {
-        return getArray().exp().add(1).log2().tanh().mul(getArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
     // Pooling Operations
     */
-
     NDArray maxPool(Shape kernelShape, Shape stride, Shape padding, boolean ceilMode);
 
     NDArray globalMaxPool();
 
-    NDArray avgPool(
-            Shape kernelShape,
-            Shape stride,
-            Shape padding,
-            boolean ceilMode,
-            boolean countIncludePad);
+    NDArray avgPool(Shape kernelShape, Shape stride, Shape padding, boolean ceilMode, boolean countIncludePad);
 
     NDArray globalAvgPool();
 
-    NDArray lpPool(
-            float normType, Shape kernelShape, Shape stride, Shape padding, boolean ceilMode);
+    NDArray lpPool(float normType, Shape kernelShape, Shape stride, Shape padding, boolean ceilMode);
 
     NDArray globalLpPool(float normType);
 
     /*
     // Optimizer
     */
+    void adadeltaUpdate(NDList inputs, NDList weights, float weightDecay, float rescaleGrad, float clipGrad, float rho, float epsilon);
 
-    void adadeltaUpdate(
-            NDList inputs,
-            NDList weights,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float rho,
-            float epsilon);
+    void adagradUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float epsilon);
 
-    void adagradUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float epsilon);
+    void adamUpdate(NDList inputs, NDList weights, float learningRate, float learningRateBiasCorrection, float weightDecay, float rescaleGrad, float clipGrad, float beta1, float beta2, float epsilon, boolean lazyUpdate, boolean adamw);
 
-    void adamUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float learningRateBiasCorrection,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float beta1,
-            float beta2,
-            float epsilon,
-            boolean lazyUpdate,
-            boolean adamw);
+    void nagUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float momentum);
 
-    void nagUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float momentum);
+    void rmspropUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float rho, float momentum, float epsilon, boolean centered);
 
-    void rmspropUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float rho,
-            float momentum,
-            float epsilon,
-            boolean centered);
-
-    void sgdUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float momentum,
-            boolean lazyUpdate);
+    void sgdUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float momentum, boolean lazyUpdate);
 
     /*
     // Neural network
     */
+    NDList convolution(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape dilation, int groups);
 
-    NDList convolution(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape dilation,
-            int groups);
-
-    NDList deconvolution(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape outPadding,
-            Shape dilation,
-            int groups);
+    NDList deconvolution(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape outPadding, Shape dilation, int groups);
 
     NDList linear(NDArray input, NDArray weight, NDArray bias);
 
@@ -333,16 +181,7 @@ public interface NDArrayEx {
 
     NDList layerNorm(NDArray input, Shape normalizedShape, NDArray gamma, NDArray beta, float eps);
 
-    NDList batchNorm(
-            NDArray input,
-            NDArray runningMean,
-            NDArray runningVar,
-            NDArray gamma,
-            NDArray beta,
-            int axis,
-            float momentum,
-            float eps,
-            boolean training);
+    NDList batchNorm(NDArray input, NDArray runningMean, NDArray runningVar, NDArray gamma, NDArray beta, int axis, float momentum, float eps, boolean training);
 
     /**
      * Applies RNN operation to input data.
@@ -362,17 +201,7 @@ public interface NDArrayEx {
      *     feature)
      * @return the output of the operation
      */
-    NDList rnn(
-            NDArray input,
-            NDArray state,
-            NDList params,
-            boolean hasBiases,
-            int numLayers,
-            RNN.Activation activation,
-            double dropRate,
-            boolean training,
-            boolean bidirectional,
-            boolean batchFirst);
+    NDList rnn(NDArray input, NDArray state, NDList params, boolean hasBiases, int numLayers, RNN.Activation activation, double dropRate, boolean training, boolean bidirectional, boolean batchFirst);
 
     /**
      * Applies GRU operation to input data.
@@ -391,16 +220,7 @@ public interface NDArrayEx {
      *     feature)
      * @return the output of the operation
      */
-    NDList gru(
-            NDArray input,
-            NDArray state,
-            NDList params,
-            boolean hasBiases,
-            int numLayers,
-            double dropRate,
-            boolean training,
-            boolean bidirectional,
-            boolean batchFirst);
+    NDList gru(NDArray input, NDArray state, NDList params, boolean hasBiases, int numLayers, double dropRate, boolean training, boolean bidirectional, boolean batchFirst);
 
     /**
      * Applies LSTM operation to input data.
@@ -419,70 +239,17 @@ public interface NDArrayEx {
      *     feature)
      * @return the output of the operation
      */
-    NDList lstm(
-            NDArray input,
-            NDList states,
-            NDList params,
-            boolean hasBiases,
-            int numLayers,
-            double dropRate,
-            boolean training,
-            boolean bidirectional,
-            boolean batchFirst);
+    NDList lstm(NDArray input, NDList states, NDList params, boolean hasBiases, int numLayers, double dropRate, boolean training, boolean bidirectional, boolean batchFirst);
 
     /*
     // Image and CV
     */
-
-    /**
-     * Normalizes a NDArray of shape CHW or NCHW with mean and standard deviation.
-     *
-     * <p>Given mean `(m1, ..., mn)` and std `(s\ :sub:`1`\ , ..., s\ :sub:`n`)` for `n` channels,
-     * this transform normalizes each channel of the input tensor with: output[i] = (input[i] - m\
-     * :sub:`i`\ ) / s\ :sub:`i`
-     *
-     * @param mean the mean value for each channel
-     * @param std the standard deviation for each channel
-     * @return the result of normalization
-     */
     default NDArray normalize(float[] mean, float[] std) {
-        NDManager manager = getArray().getManager();
-        int dim = getArray().getShape().dimension();
-        Shape shape = (dim == 3) ? new Shape(3, 1, 1) : new Shape(1, 3, 1, 1);
-        try (NDArray meanArr = manager.create(mean, shape);
-                NDArray stdArr = manager.create(std, shape)) {
-            return getArray().sub(meanArr).divi(stdArr);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default NDArray toTensor() {
-        NDManager manager = getArray().getManager();
-        try (NDManager subManager = manager.newSubManager()) {
-            NDArray array = getArray();
-            array.attach(subManager);
-
-            NDArray result = array;
-            int dim = result.getShape().dimension();
-            if (dim == 3) {
-                result = result.expandDims(0);
-            }
-            // For Apple Silicon MPS it is important not to switch to 64-bit float here
-            if (result.getDataType() == DataType.FLOAT32) {
-                result = result.div(255.0f).transpose(0, 3, 1, 2);
-            } else {
-                result = result.div(255.0).transpose(0, 3, 1, 2);
-            }
-            if (dim == 3) {
-                result = result.squeeze(0);
-            }
-            // The network by default takes float32
-            if (!result.getDataType().equals(DataType.FLOAT32)) {
-                result = result.toType(DataType.FLOAT32, false);
-            }
-            array.attach(manager);
-            result.attach(manager);
-            return result;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     NDArray interpolation(long[] size, int mode, boolean alignCorners);
@@ -490,20 +257,7 @@ public interface NDArrayEx {
     NDArray resize(int width, int height, int interpolation);
 
     default NDArray crop(int x, int y, int width, int height) {
-        NDArray array = getArray();
-        StringBuilder sb = new StringBuilder(30);
-        if (array.getShape().dimension() == 4) {
-            sb.append(":,");
-        }
-        sb.append(y)
-                .append(':')
-                .append(y + height)
-                .append(',')
-                .append(x)
-                .append(':')
-                .append(x + width)
-                .append(",:");
-        return array.get(sb.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // TODO: default can be implemented by using np.flip
@@ -524,7 +278,6 @@ public interface NDArrayEx {
     /*
     // Miscellaneous
     */
-
     /**
      * Returns an {@link NDArrayIndexer}.
      *
@@ -568,16 +321,8 @@ public interface NDArrayEx {
      */
     NDArray stack(NDList arrays, int axis);
 
-    /**
-     * Joins a sequence of {@code NDArray}s in {@link NDList} along first axis.
-     *
-     * @param arrays the input {@link NDList}. Each {@code NDArray} in the {@link NDList} must have
-     *     the same shape as the {@code NDArray}
-     * @return the result {@code NDArray}. The stacked {@code NDArray} has one more dimension than
-     *     the {@code NDArray}s in {@link NDList}
-     */
     default NDArray stack(NDList arrays) {
-        return stack(arrays, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -590,15 +335,8 @@ public interface NDArrayEx {
      */
     NDArray concat(NDList arrays, int axis);
 
-    /**
-     * Joins a {@link NDList} along first axis.
-     *
-     * @param arrays a {@link NDList} which have the same shape as the {@code NDArray}, except in
-     *     the dimension corresponding to axis
-     * @return the concatenated {@code NDArray}
-     */
     default NDArray concat(NDList arrays) {
-        return concat(arrays, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -614,13 +352,7 @@ public interface NDArrayEx {
      * @param minNegativeSamples the minimum number of negative samples
      * @return an NDList of (bounding box labels, bounding box masks, class labels)
      */
-    NDList multiBoxTarget(
-            NDList inputs,
-            float iouThreshold,
-            float ignoreLabel,
-            float negativeMiningRatio,
-            float negativeMiningThreshold,
-            int minNegativeSamples);
+    NDList multiBoxTarget(NDList inputs, float iouThreshold, float ignoreLabel, float negativeMiningRatio, float negativeMiningThreshold, int minNegativeSamples);
 
     /**
      * Generate prior(anchor) boxes from data, sizes and ratios.
@@ -632,12 +364,7 @@ public interface NDArrayEx {
      * @param clip Whether to clip out-of-boundary boxes
      * @return an NDList of anchor boxes
      */
-    NDList multiBoxPrior(
-            List<Float> sizes,
-            List<Float> ratios,
-            List<Float> steps,
-            List<Float> offsets,
-            boolean clip);
+    NDList multiBoxPrior(List<Float> sizes, List<Float> ratios, List<Float> steps, List<Float> offsets, boolean clip);
 
     /**
      * Converts multi-box detection predictions.
@@ -651,14 +378,7 @@ public interface NDArrayEx {
      * @param nmsTopK the number of detections to keep before NMS, -1 for no limit
      * @return an NDList
      */
-    NDList multiBoxDetection(
-            NDList inputs,
-            boolean clip,
-            float threshold,
-            int backgroundId,
-            float nmsThreshold,
-            boolean forceSuppress,
-            int nmsTopK);
+    NDList multiBoxDetection(NDList inputs, boolean clip, float threshold, int backgroundId, float nmsThreshold, boolean forceSuppress, int nmsTopK);
 
     /**
      * Get internal {@link NDArray}.

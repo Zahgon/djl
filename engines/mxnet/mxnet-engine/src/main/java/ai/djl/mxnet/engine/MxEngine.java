@@ -25,7 +25,6 @@ import ai.djl.training.LocalParameterServer;
 import ai.djl.training.ParameterServer;
 import ai.djl.training.optimizer.Optimizer;
 import ai.djl.util.Utils;
-
 import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,132 +40,83 @@ import java.nio.file.Paths;
 public final class MxEngine extends Engine {
 
     public static final String ENGINE_NAME = "MXNet";
+
     static final int RANK = 0;
+
     private static final String MXNET_EXTRA_LIBRARY_VERBOSE = "MXNET_EXTRA_LIBRARY_VERBOSE";
 
-    /** Constructs an MXNet Engine. */
-    private MxEngine() {}
+    /**
+     * Constructs an MXNet Engine.
+     */
+    private MxEngine() {
+    }
 
     static Engine newInstance() {
-        try {
-            // Workaround MXNet engine lazy initialization issue
-            JnaUtils.getAllOpNames();
-
-            JnaUtils.setNumpyMode(JnaUtils.NumpyMode.GLOBAL_ON);
-
-            // Workaround MXNet shutdown crash issue
-            Runtime.getRuntime().addShutdownHook(new Thread(JnaUtils::waitAll)); // NOPMD
-
-            // load extra MXNet library
-            String paths = Utils.getEnvOrSystemProperty("MXNET_EXTRA_LIBRARY_PATH");
-            boolean extraLibVerbose =
-                    Boolean.parseBoolean(Utils.getEnvOrSystemProperty(MXNET_EXTRA_LIBRARY_VERBOSE));
-            if (paths != null) {
-                String[] files = paths.split(",");
-                for (String file : files) {
-                    Path path = Paths.get(file);
-                    if (Files.notExists(path)) {
-                        throw new FileNotFoundException("Extra Library not found: " + file);
-                    }
-                    JnaUtils.loadLib(path.toAbsolutePath().toString(), extraLibVerbose);
-                }
-            }
-
-            return new MxEngine();
-        } catch (Throwable t) {
-            throw new EngineException("Failed to load MXNet native library", t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        int version = JnaUtils.getVersion();
-        int major = version / 10000;
-        int minor = version / 100 - major * 100;
-        int patch = version % 100;
-
-        return major + "." + minor + '.' + patch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasCapability(String capability) {
-        return JnaUtils.getFeatures().contains(capability);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public SymbolBlock newSymbolBlock(NDManager manager) {
-        return new MxSymbolBlock(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new MxModel(name, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return MxNDManager.getSystemManager().newSubManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return MxNDManager.getSystemManager().newSubManager(device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public GradientCollector newGradientCollector() {
-        return new MxGradientCollector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterServer newParameterServer(Optimizer optimizer) {
-        return Boolean.getBoolean("ai.djl.use_local_parameter_server")
-                ? new LocalParameterServer(optimizer)
-                : new MxParameterServer(optimizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setRandomSeed(int seed) {
-        super.setRandomSeed(seed);
-        JnaUtils.randomSeed(seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(getEngineName()).append(':').append(getVersion()).append(", capabilities: [\n");
-        for (String feature : JnaUtils.getFeatures()) {
-            sb.append("\t").append(feature).append(",\n"); // NOPMD
-        }
-        sb.append("]\nMXNet Library: ").append(LibUtils.getLibName());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

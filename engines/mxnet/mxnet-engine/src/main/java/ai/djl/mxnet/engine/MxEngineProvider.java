@@ -15,34 +15,28 @@ package ai.djl.mxnet.engine;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code MxEngineProvider} is the MXNet implementation of {@link EngineProvider}. */
+/**
+ * {@code MxEngineProvider} is the MXNet implementation of {@link EngineProvider}.
+ */
 public class MxEngineProvider implements EngineProvider {
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return MxEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        String osName = System.getProperty("os.name");
-        String osArch = System.getProperty("os.arch");
-        if (osName.startsWith("Mac") && "aarch64".equals(osArch)) {
-            // MXNet doesn't support macOS M1
-            return 99;
-        }
-        return MxEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        return InstanceHolder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class InstanceHolder {
+
         static final Engine INSTANCE = MxEngine.newInstance();
     }
 }

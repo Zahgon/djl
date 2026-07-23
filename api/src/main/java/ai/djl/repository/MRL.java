@@ -14,10 +14,8 @@ package ai.djl.repository;
 
 import ai.djl.Application;
 import ai.djl.util.Progress;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
@@ -49,12 +47,19 @@ public final class MRL {
     private static final Logger logger = LoggerFactory.getLogger(MRL.class);
 
     private String type;
+
     private Application application;
+
     private String groupId;
+
     private String artifactId;
+
     private String version;
+
     private String artifactName;
+
     private Repository repository;
+
     private Metadata metadata;
 
     /**
@@ -68,14 +73,7 @@ public final class MRL {
      * @param version the resource version
      * @param artifactName the desired artifact name
      */
-    private MRL(
-            Repository repository,
-            String type,
-            Application application,
-            String groupId,
-            String artifactId,
-            String version,
-            String artifactName) {
+    private MRL(Repository repository, String type, Application application, String groupId, String artifactId, String version, String artifactName) {
         this.repository = repository;
         this.type = type;
         this.application = application;
@@ -85,203 +83,64 @@ public final class MRL {
         this.artifactName = artifactName;
     }
 
-    /**
-     * Creates a model {@code MRL} with specified application.
-     *
-     * @param repository the {@link Repository}
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @param version the resource version
-     * @param artifactName the desired artifact name
-     * @return a model {@code MRL}
-     */
-    public static MRL model(
-            Repository repository,
-            Application application,
-            String groupId,
-            String artifactId,
-            String version,
-            String artifactName) {
-        return new MRL(
-                repository, "model", application, groupId, artifactId, version, artifactName);
+    public static MRL model(Repository repository, Application application, String groupId, String artifactId, String version, String artifactName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a dataset {@code MRL} with specified application.
-     *
-     * @param repository the {@link Repository}
-     * @param application the desired application
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @param version the resource version
-     * @return a dataset {@code MRL}
-     */
-    public static MRL dataset(
-            Repository repository,
-            Application application,
-            String groupId,
-            String artifactId,
-            String version) {
-        return new MRL(repository, "dataset", application, groupId, artifactId, version, null);
+    public static MRL dataset(Repository repository, Application application, String groupId, String artifactId, String version) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a dataset {@code MRL} with specified application.
-     *
-     * @param repository the {@link Repository}
-     * @param groupId the desired groupId
-     * @param artifactId the desired artifactId
-     * @return a dataset {@code MRL}
-     */
     public static MRL undefined(Repository repository, String groupId, String artifactId) {
-        return new MRL(repository, "", Application.UNDEFINED, groupId, artifactId, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the URI to the metadata location (used for {@link Repository} implementations).
-     *
-     * @return the URI to the metadata location
-     */
     public URI toURI() {
-        StringBuilder sb = new StringBuilder();
-        if (!type.isEmpty()) {
-            sb.append(type).append('/');
-        }
-        sb.append(application.getPath())
-                .append('/')
-                .append(groupId.replace('.', '/'))
-                .append('/')
-                .append(artifactId)
-                .append('/');
-
-        return URI.create(sb.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the repository.
-     *
-     * @return the repository
-     */
     public Repository getRepository() {
-        return repository;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the application.
-     *
-     * @return the application
-     */
     public Application getApplication() {
-        return application;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the groupId.
-     *
-     * @return the groupId
-     */
     public String getGroupId() {
-        return groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the artifactId.
-     *
-     * @return the artifactId
-     */
     public String getArtifactId() {
-        return artifactId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the version.
-     *
-     * @return the version
-     */
     public String getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the default artifact.
-     *
-     * @return the default artifact
-     * @throws IOException for various exceptions depending on the specific dataset
-     */
     public Artifact getDefaultArtifact() throws IOException {
-        return repository.resolve(this, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the first artifact that matches a given criteria.
-     *
-     * @param criteria the criteria to match against
-     * @return the first artifact that matches the criteria. Null will be returned if no artifact
-     *     matches
-     * @throws IOException for errors while loading the model
-     */
     public Artifact match(Map<String, String> criteria) throws IOException {
-        List<Artifact> list = search(criteria);
-        if (list.isEmpty()) {
-            return null;
-        }
-        if (artifactName != null) {
-            for (Artifact artifact : list) {
-                if (artifactName.equals(artifact.getName())) {
-                    return artifact;
-                }
-            }
-            return null;
-        }
-        return list.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a list of artifacts in this resource.
-     *
-     * @return a list of artifacts in this resource
-     * @throws IOException for errors while loading the model
-     */
     public List<Artifact> listArtifacts() throws IOException {
-        return getMetadata().getArtifacts().stream()
-                .filter(a -> version == null || version.equals(a.getVersion()))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the artifact is ready for use.
-     *
-     * @param artifact the artifact to prepare
-     * @return {@code true} if the artifact is ready for use
-     * @throws IOException if it failed to prepare
-     */
     public boolean isPrepared(Artifact artifact) throws IOException {
-        return Files.exists(repository.getResourceDirectory(artifact));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the artifact for use.
-     *
-     * @param artifact the artifact to prepare
-     * @throws IOException if it failed to prepare
-     */
     public void prepare(Artifact artifact) throws IOException {
-        prepare(artifact, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the artifact for use with progress tracking.
-     *
-     * @param artifact the artifact to prepare
-     * @param progress the progress tracker
-     * @throws IOException if it failed to prepare
-     */
     public void prepare(Artifact artifact, Progress progress) throws IOException {
-        if (artifact != null) {
-            logger.debug("Preparing artifact: {}, {}", repository.getName(), artifact);
-            repository.prepare(artifact, progress);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -305,9 +164,8 @@ public final class MRL {
         return metadata;
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return "djl://" + groupId + '/' + artifactId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,19 +24,25 @@ public final class ProgressBar implements Progress {
     private static final int TOTAL_BAR_LENGTH = 40;
 
     private String message;
+
     private String trailingMessage;
+
     private long max;
+
     private long progress;
+
     private int currentPercent;
+
     private char progressChar = getProgressChar();
+
     private boolean disableProgressBar;
 
-    /** Creates an instance of {@code ProgressBar} with a maximum value of 1. */
+    /**
+     * Creates an instance of {@code ProgressBar} with a maximum value of 1.
+     */
     public ProgressBar() {
         max = 1;
-        disableProgressBar =
-                Boolean.parseBoolean(Utils.getEnvOrSystemProperty("DJL_DISABLE_PROGRESS_BAR"))
-                        || Boolean.getBoolean("disableProgressBar");
+        disableProgressBar = Boolean.parseBoolean(Utils.getEnvOrSystemProperty("DJL_DISABLE_PROGRESS_BAR")) || Boolean.getBoolean("disableProgressBar");
     }
 
     /**
@@ -65,76 +71,30 @@ public final class ProgressBar implements Progress {
         this.trailingMessage = trailingMessage;
     }
 
-    /** {@inheritDoc} */
     @Override
     public final void reset(String message, long max, String trailingMessage) {
-        this.message = trimMessage(message);
-        this.max = max;
-        this.trailingMessage = trailingMessage;
-        currentPercent = 0;
-        progress = 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void start(long initialProgress) {
-        update(initialProgress);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void end() {
-        update(max - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void increment(long increment) {
-        update(progress + increment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("PMD.SystemPrintln")
     public void update(long progress, String additionalMessage) {
-        if (disableProgressBar || max <= 1) {
-            return;
-        }
-
-        this.progress = progress;
-        if (additionalMessage == null) {
-            additionalMessage = trailingMessage;
-        }
-        int percent = (int) ((progress + 1) * 100 / max);
-        percent = Math.min(percent, 100);
-        if (percent == currentPercent && percent > 0) {
-            // no need to refresh
-            return;
-        }
-
-        currentPercent = percent;
-        StringBuilder sb = new StringBuilder(100);
-        sb.append('\r').append(message).append(':');
-        for (int i = 0; i < 12 - message.length(); ++i) {
-            sb.append(' ');
-        }
-        sb.append(String.format("%3d", percent)).append("% |");
-        for (int i = 0; i < TOTAL_BAR_LENGTH; ++i) {
-            if (i <= percent * TOTAL_BAR_LENGTH / 100) {
-                sb.append(progressChar);
-            } else {
-                sb.append(' ');
-            }
-        }
-        sb.append('|');
-        if (additionalMessage != null) {
-            sb.append(' ').append(additionalMessage);
-        }
-        if (percent == 100) {
-            System.out.println(sb);
-        } else {
-            System.out.print(sb);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String trimMessage(String message) {

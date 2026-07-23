@@ -20,67 +20,51 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.translate.TranslatorFactory;
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
-/** A {@link TranslatorFactory} that creates a {@link GloveWordEmbeddingTranslator} instance. */
+/**
+ * A {@link TranslatorFactory} that creates a {@link GloveWordEmbeddingTranslator} instance.
+ */
 public class GloveWordEmbeddingTranslatorFactory implements TranslatorFactory {
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return Collections.singleton(new Pair<>(String.class, NDList.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
-        if (!isSupported(input, output)) {
-            throw new IllegalArgumentException("Unsupported input/output types.");
-        }
-        String unknownToken = ArgumentsUtil.stringValue(arguments, "unknownToken");
-        return (Translator<I, O>) new GloveWordEmbeddingTranslator(unknownToken);
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class GloveWordEmbeddingTranslator implements Translator<String, NDList> {
 
         private String unknownToken;
+
         private Embedding<String> embedding;
 
         public GloveWordEmbeddingTranslator(String unknownToken) {
             this.unknownToken = unknownToken;
         }
 
-        /** {@inheritDoc} */
         @Override
         @SuppressWarnings("unchecked")
         public void prepare(TranslatorContext ctx) {
-            try {
-                embedding = (Embedding<String>) ctx.getBlock();
-            } catch (ClassCastException e) {
-                throw new IllegalArgumentException("The model was not an embedding", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList processOutput(TranslatorContext ctx, NDList list) {
-            list.detach();
-            return list;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList processInput(TranslatorContext ctx, String input) {
-            if (embedding.hasItem(input)) {
-                return new NDList(ctx.getNDManager().create(embedding.embed(input)));
-            }
-            return new NDList(ctx.getNDManager().create(embedding.embed(unknownToken)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

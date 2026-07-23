@@ -13,26 +13,35 @@
 package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.Base64;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Content {
 
     private String type;
+
     private String text;
+
     private Source source;
+
     private String signature;
+
     private String thinking;
+
     private String id;
+
     private String name;
+
     private Object input;
 
     @SerializedName("tool_use_id")
     private String toolUseId;
 
     private WebSearchContent content;
+
     private Integer index;
 
     Content(Builder builder) {
@@ -50,149 +59,142 @@ public class Content {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Source getSource() {
-        return source;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSignature() {
-        return signature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getThinking() {
-        return thinking;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getInput() {
-        return input;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getToolUseId() {
-        return toolUseId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public WebSearchContent getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code Content}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder text(String text) {
-        return builder().type("text").text(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder image(String imageUrl) {
-        Source.Builder sb = Source.builder().type("url").url(imageUrl);
-        return builder().type("image").source(sb.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder image(byte[] image, String mimeType) {
-        String data = Base64.getEncoder().encodeToString(image);
-        Source.Builder sb = Source.builder().type("base64").mediaType(mimeType).data(data);
-        return builder().type("image").source(sb.build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The builder for {@code Content}. */
+    /**
+     * The builder for {@code Content}.
+     */
     public static final class Builder {
 
         String type;
+
         String text;
+
         Source source;
+
         String signature;
+
         String thinking;
+
         String id;
+
         String name;
+
         Object input;
+
         String toolUseId;
+
         WebSearchContent content;
+
         Integer index;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder source(Source source) {
-            this.source = source;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder source(Source.Builder source) {
-            return source(source.build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder signature(String signature) {
-            this.signature = signature;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thinking(String thinking) {
-            this.thinking = thinking;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder input(Object input) {
-            this.input = input;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder toolUseId(String toolUseId) {
-            this.toolUseId = toolUseId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(WebSearchContent content) {
-            this.content = content;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder index(Integer index) {
-            this.index = index;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Content build() {
-            return new Content(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

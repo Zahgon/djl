@@ -20,9 +20,7 @@ import ai.djl.repository.Artifact;
 import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
 import ai.djl.util.Progress;
-
 import org.apache.commons.csv.CSVFormat;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -41,10 +39,13 @@ import java.util.List;
 public class DailyDelhiClimate extends CsvDataset {
 
     private static final String ARTIFACT_ID = "daily-delhi-climate";
+
     private static final String VERSION = "3.0";
 
     private Usage usage;
+
     private MRL mrl;
+
     private boolean prepared;
 
     DailyDelhiClimate(Builder builder) {
@@ -53,173 +54,77 @@ public class DailyDelhiClimate extends CsvDataset {
         mrl = builder.getMrl();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-
-        Path root = mrl.getRepository().getResourceDirectory(artifact);
-        Path csvFile;
-        switch (usage) {
-            case TRAIN:
-                csvFile = root.resolve("DailyDelhiClimateTrain.csv");
-                break;
-            case TEST:
-                csvFile = root.resolve("DailyDelhiClimateTest.csv");
-                break;
-            case VALIDATION:
-            default:
-                throw new UnsupportedOperationException("Validation data not available.");
-        }
-
-        csvUrl = csvFile.toUri().toURL();
-        super.prepare(progress);
-        prepared = true;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link DailyDelhiClimate}.
-     *
-     * @return a new builder
+     * A builder to construct a {@link DailyDelhiClimate}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** A builder to construct a {@link DailyDelhiClimate}. */
     public static final class Builder extends CsvBuilder<Builder> {
 
         Repository repository;
-        String groupId;
-        String artifactId;
-        Usage usage;
-        List<String> featureArray =
-                new ArrayList<>(
-                        Arrays.asList(
-                                "date", "meantemp", "humidity", "wind_speed", "meanpressure"));
 
-        /** Constructs a new builder. */
+        String groupId;
+
+        String artifactId;
+
+        Usage usage;
+
+        List<String> featureArray = new ArrayList<>(Arrays.asList("date", "meantemp", "humidity", "wind_speed", "meanpressure"));
+
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
             artifactId = ARTIFACT_ID;
             usage = Usage.TRAIN;
-            csvFormat =
-                    CSVFormat.DEFAULT
-                            .builder()
-                            .setHeader()
-                            .setSkipHeaderRecord(true)
-                            .setIgnoreHeaderCase(true)
-                            .setTrim(true)
-                            .get();
+            csvFormat = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).setIgnoreHeaderCase(true).setTrim(true).get();
         }
 
-        /**
-         * Returns this {code Builder} object.
-         *
-         * @return this {@code BaseBuilder}
-         */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the new usage
-         * @return this builder
-         */
         public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a feature to the features set.
-         *
-         * @param name the name of the feature
-         * @return this builder
-         */
         public Builder addFeature(String name) {
-            if ("date".equals(name)) {
-                return addFeature(
-                        new Feature(name, Featurizers.getEpochDayFeaturizer("yyyy-MM-dd")));
-            } else {
-                return addNumericFeature(name);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the available features of this dataset.
-         *
-         * @return a list of feature names
-         */
         public List<String> getAvailableFeatures() {
-            return featureArray;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the new {@link DailyDelhiClimate}.
-         *
-         * @return the new {@link DailyDelhiClimate}
-         */
         @Override
         public DailyDelhiClimate build() {
-            if (features.isEmpty()) {
-                for (String name : featureArray) {
-                    addFeature(name);
-                }
-            }
-            return new DailyDelhiClimate(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(Tabular.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

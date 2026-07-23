@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.tensorflow.zoo;
 
 import ai.djl.repository.zoo.ModelZoo;
@@ -22,9 +21,8 @@ import ai.djl.repository.zoo.ZooProvider;
  */
 public class TfZooProvider implements ZooProvider {
 
-    /** {@inheritDoc} */
     @Override
     public ModelZoo getModelZoo() {
-        return new TfModelZoo();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

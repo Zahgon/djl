@@ -25,7 +25,6 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
 import ai.djl.training.dataset.RandomAccessDataset;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -43,12 +42,17 @@ import java.util.List;
 public abstract class TextDataset extends RandomAccessDataset {
 
     protected TextData sourceTextData;
+
     protected TextData targetTextData;
+
     protected NDManager manager;
+
     protected Usage usage;
 
     protected MRL mrl;
+
     protected boolean prepared;
+
     protected List<Sample> samples;
 
     /**
@@ -59,99 +63,44 @@ public abstract class TextDataset extends RandomAccessDataset {
      */
     public TextDataset(Builder<?> builder) {
         super(builder);
-        sourceTextData =
-                new TextData(
-                        TextData.getDefaultConfiguration().update(builder.sourceConfiguration));
-        targetTextData =
-                new TextData(
-                        TextData.getDefaultConfiguration().update(builder.targetConfiguration));
+        sourceTextData = new TextData(TextData.getDefaultConfiguration().update(builder.sourceConfiguration));
+        targetTextData = new TextData(TextData.getDefaultConfiguration().update(builder.targetConfiguration));
         manager = builder.manager;
         manager.setName("textDataset");
         usage = builder.usage;
     }
 
-    /**
-     * Gets the word embedding used while pre-processing the dataset. This method must be called
-     * after preprocess has been called on this instance.
-     *
-     * @param source whether to get source or target text embedding
-     * @return the text embedding
-     */
     public TextEmbedding getTextEmbedding(boolean source) {
-        TextData textData = source ? sourceTextData : targetTextData;
-        return textData.getTextEmbedding();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the {@link DefaultVocabulary} built while preprocessing the text data.
-     *
-     * @param source whether to get source or target vocabulary
-     * @return the {@link DefaultVocabulary}
-     */
     public Vocabulary getVocabulary(boolean source) {
-        TextData textData = source ? sourceTextData : targetTextData;
-        return textData.getVocabulary();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the raw textual input.
-     *
-     * @param index the index of the text input
-     * @param source whether to get text from source or target
-     * @return the raw text
-     */
     public String getRawText(long index, boolean source) {
-        TextData textData = source ? sourceTextData : targetTextData;
-        return textData.getRawText(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the processed textual input.
-     *
-     * @param index the index of the text input
-     * @param source whether to get text from source or target
-     * @return the processed text
-     */
     public List<String> getProcessedText(long index, boolean source) {
-        TextData textData = source ? sourceTextData : targetTextData;
-        return textData.getProcessedText(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a list of sample information.
-     *
-     * @return a list of sample information
-     */
     public List<Sample> getSamples() {
-        if (samples == null) {
-            samples = new ArrayList<>();
-            for (int i = 0; i < size(); i++) {
-                List<String> text = getProcessedText(i, true);
-                samples.add(new Sample(i, text.size()));
-            }
-            samples.sort(Comparator.comparingInt(o -> o.sentenceLength));
-        }
-        return samples;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void preprocess(List<String> newTextData, boolean source) throws EmbeddingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Performs pre-processing steps on text data such as tokenising, applying {@link
-     * ai.djl.modality.nlp.preprocess.TextProcessor}s, creating vocabulary, and word embeddings.
-     *
-     * @param newTextData list of all unprocessed sentences in the dataset
-     * @param source whether the text data provided is source or target
-     * @throws EmbeddingException if there is an error while embedding input
+     * A class stores {@code TextDataset} sample information.
      */
-    protected void preprocess(List<String> newTextData, boolean source) throws EmbeddingException {
-        TextData textData = source ? sourceTextData : targetTextData;
-        textData.preprocess(
-                manager, newTextData.subList(0, (int) Math.min(limit, newTextData.size())));
-    }
-
-    /** A class stores {@code TextDataset} sample information. */
     public static final class Sample {
 
         private int sentenceLength;
+
         private long index;
 
         /**
@@ -165,125 +114,69 @@ public abstract class TextDataset extends RandomAccessDataset {
             this.sentenceLength = sentenceLength;
         }
 
-        /**
-         * Returns the sentence length.
-         *
-         * @return the sentence length
-         */
         public int getSentenceLength() {
-            return sentenceLength;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the sample index.
-         *
-         * @return the sample index
-         */
         public long getIndex() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** Abstract Builder that helps build a {@link TextDataset}. */
+    /**
+     * Abstract Builder that helps build a {@link TextDataset}.
+     */
     public abstract static class Builder<T extends Builder<T>> extends BaseBuilder<T> {
 
         TextData.Configuration sourceConfiguration = new Configuration();
+
         TextData.Configuration targetConfiguration = new Configuration();
+
         NDManager manager = Engine.getInstance().newBaseManager();
 
         protected Repository repository;
+
         protected String groupId;
+
         protected String artifactId;
+
         protected Usage usage;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         protected Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
             usage = Usage.TRAIN;
         }
 
-        /**
-         * Sets the {@link TextData.Configuration} to use for the source text data.
-         *
-         * @param sourceConfiguration the {@link TextData.Configuration}
-         * @return this builder
-         */
         public T setSourceConfiguration(Configuration sourceConfiguration) {
-            this.sourceConfiguration = sourceConfiguration;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link TextData.Configuration} to use for the target text data.
-         *
-         * @param targetConfiguration the {@link TextData.Configuration}
-         * @return this builder
-         */
         public T setTargetConfiguration(Configuration targetConfiguration) {
-            this.targetConfiguration = targetConfiguration;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional manager for the dataset (default follows engine default).
-         *
-         * @param manager the manager
-         * @return this builder
-         */
         public T optManager(NDManager manager) {
-            this.manager = manager.newSubManager();
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
         public T optUsage(Usage usage) {
-            this.usage = usage;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public T optRepository(Repository repository) {
-            this.repository = repository;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public T optGroupId(String groupId) {
-            this.groupId = groupId;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public T optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

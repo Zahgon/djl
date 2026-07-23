@@ -14,7 +14,6 @@ package ai.djl.repository;
 
 import ai.djl.Application;
 import ai.djl.repository.zoo.DefaultModelZoo;
-
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,312 +36,160 @@ import java.util.stream.Collectors;
 public class Metadata {
 
     private String metadataVersion;
+
     private String resourceType;
+
     private String application;
+
     protected String groupId;
+
     protected String artifactId;
+
     private String name;
+
     private String description;
+
     private String website;
+
     protected Map<String, License> licenses;
+
     protected List<Artifact> artifacts;
+
     private Date lastUpdated;
+
     private transient Application applicationClass;
+
     private transient URI repositoryUri;
 
-    /**
-     * Returns the artifacts matching the version and property requirements.
-     *
-     * @param versionRange the version range for the artifact
-     * @param filter the property filter
-     * @return the matching artifacts
-     */
     public List<Artifact> search(VersionRange versionRange, Map<String, String> filter) {
-        List<Artifact> results = versionRange.matches(artifacts);
-        if (filter == null) {
-            return results;
-        }
-
-        return results.stream().filter(a -> a.hasProperties(filter)).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the metadata format version.
-     *
-     * @return the metadata format version
-     */
     public String getMetadataVersion() {
-        return metadataVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the metadata format version.
-     *
-     * @param metadataVersion the new version
-     */
     public void setMetadataVersion(String metadataVersion) {
-        this.metadataVersion = metadataVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the resource type.
-     *
-     * @return the resource type
-     */
     public String getResourceType() {
-        return resourceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the resource type.
-     *
-     * @param resourceType the resource type
-     */
     public void setResourceType(String resourceType) {
-        this.resourceType = resourceType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the groupId.
-     *
-     * @return the groupId
-     */
     public String getGroupId() {
-        return groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the groupId.
-     *
-     * @param groupId the new groupId
-     */
     public void setGroupId(String groupId) {
-        this.groupId = groupId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the artifactId.
-     *
-     * @return the artifactId
-     */
     public String getArtifactId() {
-        return artifactId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the artifactId.
-     *
-     * @param artifactId the new artifactId
-     */
     public void setArtifactId(String artifactId) {
-        this.artifactId = artifactId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the metadata-level name.
-     *
-     * @return the metadata-level name
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the metadata-level name.
-     *
-     * @param name the new metadata-level name
-     */
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the description.
-     *
-     * @return the description
-     */
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the description.
-     *
-     * @param description the description
-     */
     public void setDescription(String description) {
-        this.description = description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the website.
-     *
-     * @return the website
-     */
     public String getWebsite() {
-        return website;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the website.
-     *
-     * @param website the website
-     */
     public void setWebsite(String website) {
-        this.website = website;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link Application}.
-     *
-     * @return the {@link Application}
-     */
     public Application getApplication() {
-        if (applicationClass == null && application != null) {
-            applicationClass = Application.of(application);
-        }
-        return applicationClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@link Application}.
-     *
-     * @param application {@link Application}
-     */
     public final void setApplication(Application application) {
-        this.applicationClass = application;
-        this.application = application.getPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link License}.
-     *
-     * @return licenses in this metadata
-     */
     public Map<String, License> getLicenses() {
-        return licenses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@link License}.
-     *
-     * @param licenses {@link License}
-     */
     public void setLicense(Map<String, License> licenses) {
-        this.licenses = licenses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds one {@link License}.
-     *
-     * @param license {@link License}
-     */
     public void addLicense(License license) {
-        if (licenses == null) {
-            licenses = new ConcurrentHashMap<>();
-        }
-        licenses.put(license.getId(), license);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all the artifacts in the metadata.
-     *
-     * @return the artifacts in the metadata
-     */
     public List<Artifact> getArtifacts() {
-        return artifacts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the artifacts for the metadata.
-     *
-     * @param artifacts the new artifacts
-     */
     public void setArtifacts(List<Artifact> artifacts) {
-        this.artifacts = artifacts;
-        for (Artifact artifact : artifacts) {
-            artifact.setMetadata(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds one artifact for the metadata.
-     *
-     * @param artifact the new artifact
-     */
     public void addArtifact(Artifact artifact) {
-        if (artifacts == null) {
-            artifacts = new ArrayList<>();
-        }
-        artifacts.add(artifact);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the last update date for the metadata.
-     *
-     * @return the last update date
-     */
     public Date getLastUpdated() {
-        return lastUpdated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the last update date for the metadata.
-     *
-     * @param lastUpdated the new last update date
-     */
     public void setLastUpdated(Date lastUpdated) {
-        this.lastUpdated = lastUpdated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the URI to the repository storing the metadata.
-     *
-     * @return the URI to the repository storing the metadata
-     */
     public URI getRepositoryUri() {
-        return repositoryUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the repository URI.
-     *
-     * @param repositoryUri the new URI
-     */
     public void setRepositoryUri(URI repositoryUri) {
-        this.repositoryUri = repositoryUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public final void init(Map<String, String> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Restores artifacts state.
-     *
-     * <p>This call is required after the metadata is restored back from JSON.
-     *
-     * @param arguments the override arguments
+     * A {@code Metadata} class that matches all any search criteria.
      */
-    public final void init(Map<String, String> arguments) {
-        if (artifacts != null) {
-            for (Artifact artifact : artifacts) {
-                artifact.setMetadata(this);
-                artifact.getArguments().putAll(arguments);
-            }
-        }
-    }
-
-    /** A {@code Metadata} class that matches all any search criteria. */
     public static final class MatchAllMetadata extends Metadata {
 
-        /** Creates a {@code MatchAllMetadata} instance. */
+        /**
+         * Creates a {@code MatchAllMetadata} instance.
+         */
         public MatchAllMetadata() {
             groupId = DefaultModelZoo.GROUP_ID;
             artifacts = Collections.emptyList();
             setApplication(Application.UNDEFINED);
         }
 
-        /** {@inheritDoc} */
         @Override
         public List<Artifact> search(VersionRange versionRange, Map<String, String> filter) {
-            return getArtifacts();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

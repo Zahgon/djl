@@ -27,10 +27,8 @@ import ai.djl.translate.Translator;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
@@ -50,357 +48,171 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
-/** {@code BaseModel} is the basic implementation of {@link Model}. */
+/**
+ * {@code BaseModel} is the basic implementation of {@link Model}.
+ */
 public abstract class BaseModel implements Model {
 
     private static final Logger logger = LoggerFactory.getLogger(BaseModel.class);
+
     private static final int MODEL_VERSION = 1;
 
     protected Path modelDir;
+
     protected Block block;
+
     protected String modelName;
+
     protected NDManager manager;
+
     protected DataType dataType;
+
     protected boolean wasLoaded;
+
     protected PairList<String, Shape> inputData;
+
     protected Map<String, Object> artifacts = new ConcurrentHashMap<>();
+
     protected Map<String, String> properties = new ConcurrentHashMap<>();
 
     protected BaseModel(String modelName) {
         this.modelName = modelName;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Block getBlock() {
-        return block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setBlock(Block block) {
-        wasLoaded = false;
-        this.block = block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getName() {
-        return modelName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager getNDManager() {
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Trainer newTrainer(TrainingConfig trainingConfig) {
-        throw new UnsupportedOperationException("Not supported!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public <I, O> Predictor<I, O> newPredictor(Translator<I, O> translator, Device device) {
-        return new Predictor<>(this, translator, device, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setDataType(DataType dataType) {
-        this.dataType = dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public DataType getDataType() {
-        return dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(InputStream is, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        throw new UnsupportedOperationException("Not supported!");
+    public void load(InputStream is, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        manager.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeInput() {
-        if (inputData == null) {
-            inputData = block.describeInput();
-        }
-        return inputData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeOutput() {
-        if (block instanceof SymbolBlock) {
-            return ((SymbolBlock) block).describeOutput();
-        }
-        // create fake input to calculate output shapes
-        NDList input = new NDList();
-        for (Pair<String, Shape> pair : describeInput()) {
-            input.add(manager.ones(pair.getValue()));
-        }
-        List<String> outputNames = new ArrayList<>();
-        NDList output = block.forward(new ParameterStore(manager, true), input, false);
-        Shape[] outputShapes = output.stream().map(NDArray::getShape).toArray(Shape[]::new);
-        for (int i = 0; i < outputShapes.length; i++) {
-            outputNames.add("output" + i);
-        }
-        return new PairList<>(outputNames, Arrays.asList(outputShapes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] getArtifactNames() {
-        throw new UnsupportedOperationException("Not supported!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @SuppressWarnings("unchecked")
     @Override
     public <T> T getArtifact(String name, Function<InputStream, T> function) throws IOException {
-        try {
-            Object artifact =
-                    artifacts.computeIfAbsent(
-                            name,
-                            v -> {
-                                try (InputStream is = getArtifactAsStream(name)) {
-                                    return function.apply(is);
-                                } catch (IOException e) {
-                                    throw new IllegalStateException(e);
-                                }
-                            });
-            return (T) artifact;
-        } catch (RuntimeException e) {
-            Throwable t = e.getCause();
-            if (t instanceof IOException) {
-                throw (IOException) e.getCause(); // NOPMD
-            }
-            throw e;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public URL getArtifact(String artifactName) throws IOException {
-        if (artifactName == null) {
-            throw new IllegalArgumentException("artifactName cannot be null");
-        }
-        Path file = modelDir.resolve(artifactName);
-        if (Files.exists(file) && Files.isReadable(file)) {
-            return file.toUri().toURL();
-        }
-        throw new FileNotFoundException("File not found: " + file);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public InputStream getArtifactAsStream(String name) throws IOException {
-        URL url = getArtifact(name);
-        return new BufferedInputStream(url.openStream());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setProperty(String key, String value) {
-        properties.put(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getProperty(String key) {
-        return properties.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Map<String, String> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setModelDir(Path modelDir) {
-        this.modelDir = Utils.getNestedModelDir(modelDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void loadBlock(String prefix, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        boolean hasParameter = true;
-        if (options != null) {
-            String paramOption = (String) options.get("hasParameter");
-            if (paramOption != null) {
-                hasParameter = Boolean.parseBoolean(paramOption);
-            }
-        }
-        if (hasParameter) {
-            Path paramFile = paramPathResolver(prefix, options);
-            if (paramFile == null) {
-                throw new IOException(
-                        "Parameter file not found in: "
-                                + modelDir
-                                + ". If you only specified model path, make sure path name"
-                                + " match your saved model file name.");
-            }
-            readParameters(paramFile, options);
-        }
+    protected void loadBlock(String prefix, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void save(Path modelPath, String newModelName) throws IOException {
-        if (newModelName == null || newModelName.isEmpty()) {
-            newModelName = modelName;
-        }
-        if (Files.notExists(modelPath)) {
-            Files.createDirectories(modelPath);
-        }
-
-        if (block == null || !block.isInitialized()) {
-            throw new IllegalStateException("Model has not be trained or loaded yet.");
-        }
-
-        String epochValue = getProperty("Epoch");
-        int epoch =
-                epochValue == null
-                        ? Utils.getCurrentEpoch(modelPath, newModelName) + 1
-                        : Integer.parseInt(epochValue);
-
-        String fileName = String.format(Locale.ROOT, "%s-%04d.params", newModelName, epoch);
-        Path paramFile = modelPath.resolve(fileName);
-        try (DataOutputStream dos =
-                new DataOutputStream(new BufferedOutputStream(Files.newOutputStream(paramFile)))) {
-            dos.writeBytes("DJL@");
-            dos.writeInt(MODEL_VERSION);
-            dos.writeUTF(newModelName);
-            dos.writeUTF(dataType.name());
-            inputData = block.describeInput();
-            dos.writeInt(inputData.size());
-            for (Pair<String, Shape> desc : inputData) {
-                String name = desc.getKey();
-                if (name == null) {
-                    dos.writeUTF("");
-                } else {
-                    dos.writeUTF(name);
-                }
-                dos.write(desc.getValue().getEncoded());
-            }
-
-            dos.writeInt(properties.size());
-            for (Map.Entry<String, String> entry : properties.entrySet()) {
-                dos.writeUTF(entry.getKey());
-                dos.writeUTF(entry.getValue());
-            }
-
-            block.saveParameters(dos);
-        }
-        modelDir = modelPath.toAbsolutePath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getModelPath() {
-        return modelDir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append("Model (\n\tName: ").append(modelName);
-        if (modelDir != null) {
-            sb.append("\n\tModel location: ").append(modelDir.toAbsolutePath());
-        }
-        sb.append("\n\tData Type: ").append(dataType);
-        for (Map.Entry<String, String> entry : properties.entrySet()) {
-            sb.append("\n\t").append(entry.getKey()).append(": ").append(entry.getValue());
-        }
-        sb.append("\n)");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @SuppressWarnings("deprecation")
     @Override
     protected void finalize() throws Throwable {
-        if (manager.isOpen()) {
-            logger.warn("Model: {} was not closed explicitly.", modelName);
-            manager.close();
-        }
-        super.finalize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Path paramPathResolver(String prefix, Map<String, ?> options) throws IOException {
-        Object epochOption = null;
-        if (options != null) {
-            epochOption = options.get("epoch");
-        }
-        int epoch;
-        if (epochOption == null) {
-            epoch = Utils.getCurrentEpoch(modelDir, prefix);
-            if (epoch == -1) {
-                return null;
-            }
-        } else {
-            epoch = Integer.parseInt(epochOption.toString());
-        }
-
-        return modelDir.resolve(String.format(Locale.ROOT, "%s-%04d.params", prefix, epoch));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected boolean readParameters(Path paramFile, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        logger.debug("Try to load model from {}", paramFile);
-        return readParameters(Files.newInputStream(paramFile), options);
+    protected boolean readParameters(Path paramFile, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected boolean readParameters(InputStream paramStream, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        try (DataInputStream dis = new DataInputStream(new BufferedInputStream(paramStream))) {
-            byte[] buf = new byte[4];
-            dis.readFully(buf);
-            if (!"DJL@".equals(new String(buf, StandardCharsets.US_ASCII))) {
-                return false;
-            }
-
-            int version = dis.readInt();
-            if (version != MODEL_VERSION) {
-                throw new IOException("Unsupported model version: " + version);
-            }
-
-            String savedModelName = dis.readUTF();
-            logger.debug("Loading saved model: {} parameter", savedModelName);
-
-            dataType = DataType.valueOf(dis.readUTF());
-
-            int numberOfInputs = dis.readInt();
-            inputData = new PairList<>();
-            for (int i = 0; i < numberOfInputs; ++i) {
-                String inputName = dis.readUTF(); // input name
-                Shape shape = Shape.decode(dis);
-                inputData.add(inputName, shape);
-            }
-
-            int numberOfProperties = dis.readInt();
-            for (int i = 0; i < numberOfProperties; ++i) {
-                String key = dis.readUTF();
-                String value = dis.readUTF();
-                properties.put(key, value);
-            }
-
-            block.loadParameters(manager, dis);
-            logger.debug("DJL model loaded successfully");
-        }
-        return true;
+    protected boolean readParameters(InputStream paramStream, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

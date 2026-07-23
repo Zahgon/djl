@@ -13,10 +13,11 @@
 package ai.djl.genai.gemini;
 
 import ai.djl.util.JsonUtils;
-
 import java.util.Iterator;
 
-/** A stream version of {@link GeminiOutput}. */
+/**
+ * A stream version of {@link GeminiOutput}.
+ */
 public class StreamGeminiOutput implements Iterable<GeminiOutput> {
 
     private transient Iterator<String> output;
@@ -25,36 +26,12 @@ public class StreamGeminiOutput implements Iterable<GeminiOutput> {
         this.output = output;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<GeminiOutput> iterator() {
-        return new Iterator<GeminiOutput>() {
-
-            /** {@inheritDoc} */
-            @Override
-            public boolean hasNext() {
-                return output.hasNext();
-            }
-
-            /** {@inheritDoc} */
-            @Override
-            public GeminiOutput next() {
-                String json = output.next();
-                if (json.isEmpty()) {
-                    return new GeminiOutput(null, null, null, null, null);
-                }
-                return JsonUtils.GSON.fromJson(json, GeminiOutput.class);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Customizes schema deserialization.
-     *
-     * @param output the output iterator
-     * @return the deserialized {@code StreamGeminiOutput} instance
-     */
     public static StreamGeminiOutput fromJson(Iterator<String> output) {
-        return new StreamGeminiOutput(output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

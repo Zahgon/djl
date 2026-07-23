@@ -18,10 +18,8 @@ import ai.djl.metric.Metrics;
 import ai.djl.metric.Unit;
 import ai.djl.training.Trainer;
 import ai.djl.util.cuda.CudaUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedWriter;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -50,8 +48,11 @@ public class MemoryTrainingListener extends TrainingListenerAdapter {
 
     private String outputDir;
 
-    /** Constructs a {@link MemoryTrainingListener} that does not output data to a file. */
-    public MemoryTrainingListener() {}
+    /**
+     * Constructs a {@link MemoryTrainingListener} that does not output data to a file.
+     */
+    public MemoryTrainingListener() {
+    }
 
     /**
      * Constructs a {@link MemoryTrainingListener} that outputs data in the given directory.
@@ -66,98 +67,31 @@ public class MemoryTrainingListener extends TrainingListenerAdapter {
         this.outputDir = outputDir;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingBatch(Trainer trainer, BatchData batchData) {
-        Metrics metrics = trainer.getMetrics();
-        collectMemoryInfo(metrics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onValidationBatch(Trainer trainer, BatchData batchData) {
-        Metrics metrics = trainer.getMetrics();
-        collectMemoryInfo(metrics);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void onTrainingEnd(Trainer trainer) {
-        Metrics metrics = trainer.getMetrics();
-        dumpMemoryInfo(metrics, outputDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Collects memory information. In order to collect metrics, the {@link Trainer} must set
-     * metrics. Monitor the metrics by enabling the following flag in the command line arguments:
-     * -Dcollect-memory=true
-     *
-     * @param metrics {@link Metrics} to store memory information
-     */
     public static void collectMemoryInfo(Metrics metrics) {
-        if (metrics != null && Boolean.getBoolean("collect-memory")) {
-            MemoryMXBean memBean = ManagementFactory.getMemoryMXBean();
-            MemoryUsage heap = memBean.getHeapMemoryUsage();
-            MemoryUsage nonHeap = memBean.getNonHeapMemoryUsage();
-
-            long heapUsed = heap.getUsed();
-            long nonHeapUsed = nonHeap.getUsed();
-            getProcessInfo(metrics);
-
-            metrics.addMetric("Heap", heapUsed, Unit.BYTES);
-            metrics.addMetric("NonHeap", nonHeapUsed, Unit.BYTES);
-            int gpuCount = CudaUtils.getGpuCount();
-
-            // CudaUtils.getGpuMemory() will allocates memory on GPUs if CUDA runtime is not
-            // initialized.
-            for (int i = 0; i < gpuCount; ++i) {
-                Device device = Device.gpu(i);
-                MemoryUsage mem = CudaUtils.getGpuMemory(device);
-                metrics.addMetric("GPU-" + i, mem.getCommitted(), Unit.BYTES);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Dump memory metrics into log directory.
-     *
-     * @param metrics metrics contains memory information
-     * @param logDir output log directory
-     */
     public static void dumpMemoryInfo(Metrics metrics, String logDir) {
-        if (metrics == null || logDir == null) {
-            return;
-        }
-
-        try {
-            Path dir = Paths.get(logDir);
-            Files.createDirectories(dir);
-            Path file = dir.resolve("memory.log");
-            try (BufferedWriter writer =
-                    Files.newBufferedWriter(
-                            file, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
-                List<Metric> list = new ArrayList<>();
-                list.addAll(metrics.getMetric("Heap"));
-                list.addAll(metrics.getMetric("NonHeap"));
-                list.addAll(metrics.getMetric("cpu"));
-                list.addAll(metrics.getMetric("rss"));
-                int gpuCount = CudaUtils.getGpuCount();
-                for (int i = 0; i < gpuCount; ++i) {
-                    list.addAll(metrics.getMetric("GPU-" + i));
-                }
-                for (Metric metric : list) {
-                    writer.append(metric.toString());
-                    writer.newLine();
-                }
-            }
-        } catch (IOException e) {
-            logger.error("Failed dump memory log", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void getProcessInfo(Metrics metrics) {
-        if (System.getProperty("os.name").startsWith("Linux")
-                || System.getProperty("os.name").startsWith("Mac")) {
+        if (System.getProperty("os.name").startsWith("Linux") || System.getProperty("os.name").startsWith("Mac")) {
             // This solution only work for Linux like system.
             RuntimeMXBean mxBean = ManagementFactory.getRuntimeMXBean();
             String pid = mxBean.getName().split("@")[0];

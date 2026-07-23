@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.basicmodelzoo.cv.classification;
 
 import ai.djl.ndarray.types.Shape;
@@ -30,246 +29,54 @@ import ai.djl.nn.pooling.Pool;
  * <p>see https://arxiv.org/pdf/1704.04861.pdf for more information about MobileNet
  */
 public final class MobileNetV1 {
-    static final int[] FILTERS = {32, 64, 128, 128, 256, 256, 512, 512, 1024, 1024};
 
-    private MobileNetV1() {}
+    static final int[] FILTERS = { 32, 64, 128, 128, 256, 256, 512, 512, 1024, 1024 };
 
-    /**
-     * Builds a {@link Block} that represent a depthWise-pointWise Unit used in the implementation
-     * of the MobileNet Model.
-     *
-     * @param inputChannels number of inputChannels, used for depthWise Kernel
-     * @param outputChannels number of outputChannels, used for pointWise kernel
-     * @param stride control the stride of depthWise Kernel
-     * @param builder add the builder to obtain batchNormMomentum
-     * @return a {@link Block} that represent a depthWise-pointWise Unit
-     */
-    public static Block depthSeparableConv2d(
-            int inputChannels, int outputChannels, int stride, Builder builder) {
-        // depthWise does not include bias
-        SequentialBlock depthWise = new SequentialBlock();
-        depthWise
-                .add(
-                        Conv2d.builder()
-                                .setKernelShape(
-                                        new Shape(3, 3)) // the kernel size of depthWise is always 3
-                                .optBias(false)
-                                .optPadding(new Shape(1, 1)) // padding = same
-                                .optStride(new Shape(stride, stride)) // stride is either 2 or 1
-                                .optGroups(
-                                        inputChannels) // depthWise with 1 filter per input channel
-                                .setFilters(inputChannels)
-                                .build())
-                .add( // add a batchNorm
-                        BatchNorm.builder()
-                                .optEpsilon(2E-5f)
-                                .optMomentum(builder.batchNormMomentum)
-                                .build())
-                .add(Activation.reluBlock());
-
-        SequentialBlock pointWise = new SequentialBlock();
-        pointWise
-                .add(
-                        Conv2d.builder()
-                                .setKernelShape(new Shape(1, 1)) // no padding or stride
-                                .setFilters(outputChannels)
-                                .optBias(false)
-                                .build())
-                .add(
-                        BatchNorm.builder()
-                                .optEpsilon(2E-5f)
-                                .optMomentum(builder.batchNormMomentum)
-                                .build())
-                .add(Activation.reluBlock());
-
-        return depthWise.add(pointWise); // two blocks are merged together
+    private MobileNetV1() {
     }
 
-    /**
-     * Creates a new {@link Block} of {@link MobileNetV1} with the arguments from the given {@link
-     * Builder}.
-     *
-     * @param builder the {@link Builder} with the necessary arguments
-     * @return a {@link Block} that represents the required MobileNet model
-     */
+    public static Block depthSeparableConv2d(int inputChannels, int outputChannels, int stride, Builder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public static Block mobilenet(Builder builder) {
-        // no bias in MobileNet
-        SequentialBlock mobileNet = new SequentialBlock();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        mobileNet
-                .add(
-                        // conv1
-                        new SequentialBlock()
-                                .add(
-                                        Conv2d.builder()
-                                                .setKernelShape(new Shape(3, 3))
-                                                .optBias(false)
-                                                .optStride(new Shape(2, 2))
-                                                .optPadding(new Shape(1, 1)) // padding = 'same'
-                                                .setFilters(
-                                                        (int)
-                                                                (FILTERS[0]
-                                                                        * builder.widthMultiplier))
-                                                .build())
-                                .add(
-                                        BatchNorm.builder()
-                                                .optEpsilon(2E-5f)
-                                                .optMomentum(builder.batchNormMomentum)
-                                                .build())
-                                .add(Activation.reluBlock()))
-                // separable conv1
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[0] * builder.widthMultiplier),
-                                (int) (FILTERS[1] * builder.widthMultiplier),
-                                1,
-                                builder))
-                // separable conv2
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[1] * builder.widthMultiplier),
-                                (int) (FILTERS[2] * builder.widthMultiplier),
-                                2,
-                                builder))
-                // separable conv3
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[2] * builder.widthMultiplier),
-                                (int) (FILTERS[3] * builder.widthMultiplier),
-                                1,
-                                builder))
-                // separable conv4
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[3] * builder.widthMultiplier),
-                                (int) (FILTERS[4] * builder.widthMultiplier),
-                                2,
-                                builder))
-                // separable conv5
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[4] * builder.widthMultiplier),
-                                (int) (FILTERS[5] * builder.widthMultiplier),
-                                1,
-                                builder))
-                // separable conv6
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[5] * builder.widthMultiplier),
-                                (int) (FILTERS[6] * builder.widthMultiplier),
-                                2,
-                                builder))
-                // separable conv7*5
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[6] * builder.widthMultiplier),
-                                (int) (FILTERS[7] * builder.widthMultiplier),
-                                1,
-                                builder))
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[6] * builder.widthMultiplier),
-                                (int) (FILTERS[7] * builder.widthMultiplier),
-                                1,
-                                builder))
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[6] * builder.widthMultiplier),
-                                (int) (FILTERS[7] * builder.widthMultiplier),
-                                1,
-                                builder))
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[6] * builder.widthMultiplier),
-                                (int) (FILTERS[7] * builder.widthMultiplier),
-                                1,
-                                builder))
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[6] * builder.widthMultiplier),
-                                (int) (FILTERS[7] * builder.widthMultiplier),
-                                1,
-                                builder))
-                // separable conv8
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[7] * builder.widthMultiplier),
-                                (int) (FILTERS[8] * builder.widthMultiplier),
-                                2,
-                                builder))
-                // separable conv9
-                .add(
-                        depthSeparableConv2d(
-                                (int) (FILTERS[8] * builder.widthMultiplier),
-                                (int) (FILTERS[9] * builder.widthMultiplier),
-                                1,
-                                builder)) // maybe the paper goes wrong here
-                // AveragePool
-                .add(Pool.globalAvgPool2dBlock())
-                // FC
-                .add(Linear.builder().setUnits(builder.outSize).build());
-
-        return mobileNet;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link MobileNetV1}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link MobileNetV1} object.
      */
-    public static Builder builder() {
-        return new MobileNetV1.Builder();
-    }
-
-    /** The Builder to construct a {@link MobileNetV1} object. */
     public static final class Builder {
 
         float batchNormMomentum = 0.9f;
-        float widthMultiplier = 1f; // width multiplier(also named alpha) defined in the paper
-        long outSize = 10; // 10 as default for basic datasets like cifar-10 or mnist
 
-        Builder() {}
+        // width multiplier(also named alpha) defined in the paper
+        float widthMultiplier = 1f;
 
-        /**
-         * Sets the widthMultiplier of MobileNet.
-         *
-         * @param widthMultiplier the widthMultiplier of MobileNet
-         * @return this {@code Builder}
-         */
+        // 10 as default for basic datasets like cifar-10 or mnist
+        long outSize = 10;
+
+        Builder() {
+        }
+
         public Builder optWidthMultiplier(float widthMultiplier) {
-            this.widthMultiplier = widthMultiplier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the momentum of batchNorm layer.
-         *
-         * @param batchNormMomentum the momentum
-         * @return this {@code Builder}
-         */
         public Builder optBatchNormMomentum(float batchNormMomentum) {
-            this.batchNormMomentum = batchNormMomentum;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the size of the output.
-         *
-         * @param outSize the output size
-         * @return this {@code Builder}
-         */
         public Builder setOutSize(long outSize) {
-            this.outSize = outSize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link MobileNetV1} block.
-         *
-         * @return the {@link MobileNetV1} block
-         */
         public Block build() {
-            return mobilenet(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

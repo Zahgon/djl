@@ -17,19 +17,15 @@ import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-/** {@code PunctuationSeparator} separates punctuation into a separate token. */
+/**
+ * {@code PunctuationSeparator} separates punctuation into a separate token.
+ */
 public class PunctuationSeparator implements TextProcessor {
-    private static final Pattern PATTERN =
-            Pattern.compile(
-                    "\\s+|(?<=[\\p{Punct}\\p{IsPunctuation}])|(?=[\\p{Punct}\\p{IsPunctuation}])");
 
-    /** {@inheritDoc} */
+    private static final Pattern PATTERN = Pattern.compile("\\s+|(?<=[\\p{Punct}\\p{IsPunctuation}])|(?=[\\p{Punct}\\p{IsPunctuation}])");
+
     @Override
     public List<String> preprocess(List<String> tokens) {
-        return tokens.stream()
-                .map(PATTERN::split)
-                .flatMap(Arrays::stream)
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

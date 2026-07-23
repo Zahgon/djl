@@ -14,7 +14,9 @@ package ai.djl.ndarray.index.dim;
 
 import ai.djl.ndarray.NDArray;
 
-/** An {@code NDIndexElement} to return values based on a mask binary NDArray. */
+/**
+ * An {@code NDIndexElement} to return values based on a mask binary NDArray.
+ */
 public class NDIndexBooleans implements NDIndexElement {
 
     private NDArray index;
@@ -28,18 +30,12 @@ public class NDIndexBooleans implements NDIndexElement {
         this.index = index;
     }
 
-    /**
-     * Returns the mask binary {@code NDArray}.
-     *
-     * @return the mask binary {@code NDArray}
-     */
     public NDArray getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return index.getShape().dimension();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

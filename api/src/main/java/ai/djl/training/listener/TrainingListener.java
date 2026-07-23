@@ -16,7 +16,6 @@ import ai.djl.Device;
 import ai.djl.ndarray.NDList;
 import ai.djl.training.Trainer;
 import ai.djl.training.dataset.Batch;
-
 import java.util.Map;
 
 /**
@@ -72,104 +71,37 @@ public interface TrainingListener {
      */
     void onTrainingEnd(Trainer trainer);
 
-    /** Contains default {@link TrainingListener} sets. */
+    /**
+     * Contains default {@link TrainingListener} sets.
+     */
     interface Defaults {
 
-        /**
-         * A basic {@link TrainingListener} set with the minimal recommended functionality.
-         *
-         * <p>This contains:
-         *
-         * <ul>
-         *   <li>{@link EpochTrainingListener}
-         *   <li>{@link EvaluatorTrainingListener}
-         *   <li>{@link DivergenceCheckTrainingListener}
-         * </ul>
-         *
-         * @return the new set of listeners
-         */
         static TrainingListener[] basic() {
-            return new TrainingListener[] {
-                new EpochTrainingListener(),
-                new EvaluatorTrainingListener(),
-                new DivergenceCheckTrainingListener()
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * A default {@link TrainingListener} set including batch output logging.
-         *
-         * <p>This contains:
-         *
-         * <ul>
-         *   <li>Everything from {@link Defaults#basic()}
-         *   <li>{@link LoggingTrainingListener}
-         * </ul>
-         *
-         * @return the new set of listeners
-         */
         static TrainingListener[] logging() {
-            return new TrainingListener[] {
-                new EpochTrainingListener(),
-                new EvaluatorTrainingListener(),
-                new DivergenceCheckTrainingListener(),
-                new LoggingTrainingListener()
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * A default {@link TrainingListener} set including batch output logging.
-         *
-         * <p>This has the same listeners as {@link Defaults#logging()}, but reduces the logging
-         * frequency.
-         *
-         * @param frequency the frequency of epoch to print out
-         * @return the new set of listeners
-         */
         static TrainingListener[] logging(int frequency) {
-            return new TrainingListener[] {
-                new EpochTrainingListener(),
-                new EvaluatorTrainingListener(),
-                new DivergenceCheckTrainingListener(),
-                new LoggingTrainingListener(frequency)
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * A default {@link TrainingListener} set including batch output logging and output
-         * directory.
-         *
-         * <p>This contains:
-         *
-         * <ul>
-         *   <li>Everything from {@link Defaults#logging()}
-         *   <li>{@link MemoryTrainingListener}
-         *   <li>{@link TimeMeasureTrainingListener}
-         * </ul>
-         *
-         * @param outputDir the output directory to store created log files. Can't be null
-         * @return the new set of listeners
-         */
         static TrainingListener[] logging(String outputDir) {
-            if (outputDir == null) {
-                throw new IllegalArgumentException("The output directory can't be null");
-            }
-            return new TrainingListener[] {
-                new EpochTrainingListener(),
-                new MemoryTrainingListener(outputDir),
-                new EvaluatorTrainingListener(),
-                new DivergenceCheckTrainingListener(),
-                new LoggingTrainingListener(),
-                new TimeMeasureTrainingListener(outputDir)
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** A class to pass data from the batch into the training listeners. */
+    /**
+     * A class to pass data from the batch into the training listeners.
+     */
     class BatchData {
 
         private Batch batch;
+
         private Map<Device, NDList> labels;
+
         private Map<Device, NDList> predictions;
 
         /**
@@ -185,31 +117,16 @@ public interface TrainingListener {
             this.predictions = predictions;
         }
 
-        /**
-         * Returns the original batch.
-         *
-         * @return the original batch
-         */
         public Batch getBatch() {
-            return batch;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the labels for each device.
-         *
-         * @return the labels for each device
-         */
         public Map<Device, NDList> getLabels() {
-            return labels;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the predictions for each device.
-         *
-         * @return the predictions for each device
-         */
         public Map<Device, NDList> getPredictions() {
-            return predictions;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

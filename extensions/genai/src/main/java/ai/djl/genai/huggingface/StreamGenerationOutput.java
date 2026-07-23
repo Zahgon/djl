@@ -13,10 +13,11 @@
 package ai.djl.genai.huggingface;
 
 import ai.djl.util.JsonUtils;
-
 import java.util.Iterator;
 
-/** A stream version of {@link GenerationOutput}. */
+/**
+ * A stream version of {@link GenerationOutput}.
+ */
 public class StreamGenerationOutput implements Iterable<GenerationOutput> {
 
     private transient Iterator<String> output;
@@ -25,36 +26,12 @@ public class StreamGenerationOutput implements Iterable<GenerationOutput> {
         this.output = output;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<GenerationOutput> iterator() {
-        return new Iterator<GenerationOutput>() {
-
-            /** {@inheritDoc} */
-            @Override
-            public boolean hasNext() {
-                return output.hasNext();
-            }
-
-            /** {@inheritDoc} */
-            @Override
-            public GenerationOutput next() {
-                String json = output.next();
-                if (json.isEmpty()) {
-                    return new GenerationOutput(null, null, null);
-                }
-                return JsonUtils.GSON.fromJson(json, GenerationOutput.class);
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Customizes schema deserialization.
-     *
-     * @param output the output iterator
-     * @return the deserialized {@code StreamGenerationOutput} instance
-     */
     public static StreamGenerationOutput fromJson(Iterator<String> output) {
-        return new StreamGenerationOutput(output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

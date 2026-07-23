@@ -16,7 +16,6 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDArrays;
 import ai.djl.ndarray.NDList;
 import ai.djl.util.Pair;
-
 import java.util.List;
 
 /**
@@ -47,58 +46,34 @@ public abstract class AbstractCompositeLoss extends Loss {
      * @param predictions the predictions input to the composite loss
      * @return a pair of the (labels, predictions) inputs to the component loss
      */
-    protected abstract Pair<NDList, NDList> inputForComponent(
-            int componentIndex, NDList labels, NDList predictions);
+    protected abstract Pair<NDList, NDList> inputForComponent(int componentIndex, NDList labels, NDList predictions);
 
-    /**
-     * Returns the component losses that make up the composite loss.
-     *
-     * @return the component losses that make up the composite loss
-     */
     public List<Loss> getComponents() {
-        return components;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        NDArray[] lossComponents = new NDArray[components.size()];
-        for (int i = 0; i < components.size(); i++) {
-            Pair<NDList, NDList> inputs = inputForComponent(i, labels, predictions);
-            lossComponents[i] = components.get(i).evaluate(inputs.getKey(), inputs.getValue());
-        }
-        return NDArrays.add(lossComponents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addAccumulator(String key) {
-        for (Loss component : components) {
-            component.addAccumulator(key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        for (int i = 0; i < components.size(); i++) {
-            Pair<NDList, NDList> inputs = inputForComponent(i, labels, predictions);
-            components.get(i).updateAccumulators(keys, inputs.getKey(), inputs.getValue());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void resetAccumulator(String key) {
-        for (Loss component : components) {
-            component.resetAccumulator(key);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getAccumulator(String key) {
-        return (float)
-                components.stream().mapToDouble(component -> component.getAccumulator(key)).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

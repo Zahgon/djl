@@ -13,11 +13,9 @@
 package ai.djl.basicdataset.tabular;
 
 import ai.djl.util.Progress;
-
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,11 +29,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
-/** {@code CsvDataset} represents the dataset that stored in a .csv file. */
+/**
+ * {@code CsvDataset} represents the dataset that stored in a .csv file.
+ */
 public class CsvDataset extends TabularDataset {
 
     protected URL csvUrl;
+
     protected CSVFormat csvFormat;
+
     protected List<CSVRecord> csvRecords;
 
     protected CsvDataset(CsvBuilder<?> builder) {
@@ -44,27 +46,19 @@ public class CsvDataset extends TabularDataset {
         csvFormat = builder.csvFormat;
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getCell(long rowIndex, String featureName) {
-        CSVRecord record = csvRecords.get(Math.toIntExact(rowIndex));
-        return record.get(featureName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return csvRecords.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        try (Reader reader = new InputStreamReader(getCsvStream(), StandardCharsets.UTF_8)) {
-            CSVParser csvParser = CSVParser.parse(reader, csvFormat);
-            csvRecords = csvParser.getRecords();
-        }
-        prepareFeaturizers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private InputStream getCsvStream() throws IOException {
@@ -74,88 +68,43 @@ public class CsvDataset extends TabularDataset {
         return new BufferedInputStream(csvUrl.openStream());
     }
 
-    /**
-     * Creates a builder to build a {@link AmesRandomAccess}.
-     *
-     * @return a new builder
-     */
     public static CsvBuilder<?> builder() {
-        return new CsvBuilder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getColumnNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the column names of the CSV file.
-     *
-     * @return a list of column name
+     * Used to build a {@link CsvDataset}.
      */
-    public List<String> getColumnNames() {
-        if (csvRecords.isEmpty()) {
-            return Collections.emptyList();
-        }
-        return csvRecords.get(0).getParser().getHeaderNames();
-    }
-
-    /** Used to build a {@link CsvDataset}. */
     public static class CsvBuilder<T extends CsvBuilder<T>> extends TabularDataset.BaseBuilder<T> {
 
         protected URL csvUrl;
+
         protected CSVFormat csvFormat;
 
-        /** {@inheritDoc} */
         @Override
         @SuppressWarnings("unchecked")
         protected T self() {
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional CSV file path.
-         *
-         * @param csvFile the CSV file path
-         * @return this builder
-         */
         public T optCsvFile(Path csvFile) {
-            try {
-                this.csvUrl = csvFile.toAbsolutePath().toUri().toURL();
-            } catch (MalformedURLException e) {
-                throw new IllegalArgumentException("Invalid file path: " + csvFile, e);
-            }
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional CSV file URL.
-         *
-         * @param csvUrl the CSV file URL
-         * @return this builder
-         */
         public T optCsvUrl(String csvUrl) {
-            try {
-                this.csvUrl = new URL(csvUrl);
-            } catch (MalformedURLException e) {
-                throw new IllegalArgumentException("Invalid url: " + csvUrl, e);
-            }
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the CSV file format.
-         *
-         * @param csvFormat the {@code CSVFormat}
-         * @return this builder
-         */
         public T setCsvFormat(CSVFormat csvFormat) {
-            this.csvFormat = csvFormat;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the new {@link CsvDataset}.
-         *
-         * @return the new {@link CsvDataset}
-         */
         public CsvDataset build() {
-            return new CsvDataset(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

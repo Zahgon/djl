@@ -12,17 +12,13 @@
  */
 package ai.djl.util;
 
-/** An interface that allows tracking the progress of a task. */
+/**
+ * An interface that allows tracking the progress of a task.
+ */
 public interface Progress {
 
-    /**
-     * Resets the progress tracking indicators, and sets the message and max to the given values.
-     *
-     * @param message the message to be shown
-     * @param max the max value that the progress tracking indicator can take
-     */
     default void reset(String message, long max) {
-        reset(message, max, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,7 +37,9 @@ public interface Progress {
      */
     void start(long initialProgress);
 
-    /** Updates the tracking indicators to indicate that the task is complete. */
+    /**
+     * Updates the tracking indicators to indicate that the task is complete.
+     */
     void end();
 
     /**
@@ -51,13 +49,8 @@ public interface Progress {
      */
     void increment(long increment);
 
-    /**
-     * Updates the progress tracking indicator to the given value.
-     *
-     * @param progress the value of the progress tracking indicator
-     */
     default void update(long progress) {
-        update(progress, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

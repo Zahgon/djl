@@ -35,15 +35,13 @@ public class HpVal<T> extends Hyperparameter<T> {
         this.value = value;
     }
 
-    /** {@inheritDoc} */
     @Override
     public T random() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return "HPVal{" + "value=" + value + ", name='" + name + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

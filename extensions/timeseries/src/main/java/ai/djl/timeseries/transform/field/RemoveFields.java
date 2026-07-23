@@ -16,10 +16,11 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
-
 import java.util.List;
 
-/** Remove the field names. */
+/**
+ * Remove the field names.
+ */
 public class RemoveFields implements TimeSeriesTransform {
 
     private final List<FieldName> fieldNames;
@@ -33,10 +34,8 @@ public class RemoveFields implements TimeSeriesTransform {
         this.fieldNames = fieldNames;
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        Field.removeFields(fieldNames, data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

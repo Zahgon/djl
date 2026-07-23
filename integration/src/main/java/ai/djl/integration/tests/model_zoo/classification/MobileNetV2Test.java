@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.integration.tests.model_zoo.classification;
 
 import ai.djl.Model;
@@ -32,62 +31,12 @@ import ai.djl.training.initializer.Initializer;
 import ai.djl.training.loss.Loss;
 import ai.djl.translate.Batchifier;
 import ai.djl.util.PairList;
-
 import org.testng.annotations.Test;
 
 public class MobileNetV2Test {
 
     @Test
     public void testTrain() {
-        TrainingConfig config =
-                new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                        .optDevices(TestUtils.getDevices(2))
-                        .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-        Block mobilenet = MobileNetV2.builder().setOutSize(10).build();
-        try (Model model = Model.newInstance("mobilenet", TestUtils.getEngine())) {
-            model.setBlock(mobilenet);
-            try (Trainer trainer = model.newTrainer(config)) {
-                int batchSize = 1;
-                Shape inputShape = new Shape(batchSize, 3, 224, 224);
-                trainer.initialize(inputShape);
-                NDManager manager = trainer.getManager();
-                NDArray input = manager.randomUniform(0, 1, inputShape);
-                NDArray label = manager.ones(new Shape(batchSize, 1));
-                Batch batch =
-                        new Batch(
-                                manager.newSubManager(),
-                                new NDList(input),
-                                new NDList(label),
-                                batchSize,
-                                Batchifier.STACK,
-                                Batchifier.STACK,
-                                0,
-                                0);
-                PairList<String, Parameter> parameters = mobilenet.getParameters();
-                EasyTrain.trainBatch(trainer, batch);
-                trainer.step();
-
-                NDArray expectedAtIndex0 =
-                        manager.ones(new Shape(32, 3, 1, 1)); // 32*3*1*1 for first layer
-                NDArray expectedAtIndex5 =
-                        manager.ones(new Shape(32, 32, 1, 1)); // 32*32*1*1 for pointWiseLayer1
-                NDArray expectedAtIndex10 =
-                        manager.ones(new Shape(32, 1, 3, 3)); // 32*1*3*3 for depthWiseLayer1
-                NDArray expectedAtIndex260 =
-                        manager.ones(
-                                new Shape(
-                                        1280, 320, 1,
-                                        1)); // 1280*320*1*1  for pointWiseLayer at last
-
-                Assertions.assertAlmostEquals(
-                        parameters.get(0).getValue().getArray(), expectedAtIndex0);
-                Assertions.assertAlmostEquals(
-                        parameters.get(5).getValue().getArray(), expectedAtIndex5);
-                Assertions.assertAlmostEquals(
-                        parameters.get(10).getValue().getArray(), expectedAtIndex10);
-                Assertions.assertAlmostEquals(
-                        parameters.get(260).getValue().getArray(), expectedAtIndex260);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

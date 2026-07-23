@@ -20,7 +20,6 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.ArgumentsUtil;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
@@ -45,103 +44,48 @@ public class SemanticSegmentationTranslator extends BaseImageTranslator<Category
         this.synsetLoader = builder.synsetLoader;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        if (classes == null) {
-            classes = synsetLoader.load(ctx.getModel());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public CategoryMask processOutput(TranslatorContext ctx, NDList list) {
-        // scores contains the probabilities of each pixel being a certain object
-        float[] scores = list.get(1).toFloatArray();
-        Shape shape = list.get(1).getShape();
-        int width = (int) shape.get(2);
-        int height = (int) shape.get(1);
-        int[][] mask = new int[height][width];
-
-        int imageSize = width * height;
-
-        // Build mask array
-        int numOfClasses = classes.size();
-        for (int h = 0; h < height; h++) {
-            for (int w = 0; w < width; w++) {
-                int index = h * width + w;
-                int maxi = 0;
-                double maxnum = -Double.MAX_VALUE;
-                for (int i = 0; i < numOfClasses; ++i) {
-                    // get score for each i at the h,w pixel of the image
-                    float score = scores[i * imageSize + index];
-                    if (score > maxnum) {
-                        maxnum = score;
-                        maxi = i;
-                    }
-                }
-                mask[h][w] = maxi;
-            }
-        }
-        return new CategoryMask(classes, mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code SemanticSegmentationTranslator}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code SemanticSegmentationTranslator} with specified arguments.
-     *
-     * @param arguments arguments to specify builder options
-     * @return a new builder
+     * The builder for Semantic Segmentation translator.
      */
-    public static Builder builder(Map<String, ?> arguments) {
-        Builder builder = new Builder();
-
-        builder.configPreProcess(arguments);
-        builder.configPostProcess(arguments);
-
-        return builder;
-    }
-
-    /** The builder for Semantic Segmentation translator. */
     public static class Builder extends ClassificationBuilder<Builder> {
+
         int shortEdge = 600;
+
         int maxEdge = 1000;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected void configPostProcess(Map<String, ?> arguments) {
-            super.configPostProcess(arguments);
-            shortEdge = ArgumentsUtil.intValue(arguments, "shortEdge", 600);
-            maxEdge = ArgumentsUtil.intValue(arguments, "maxEdge", 1000);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         public SemanticSegmentationTranslator build() {
-            validate();
-            ResizeShort resize = new ResizeShort(shortEdge, maxEdge, Image.Interpolation.BILINEAR);
-            pipeline.insert(0, null, resize);
-
-            return new SemanticSegmentationTranslator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

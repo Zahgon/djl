@@ -14,13 +14,16 @@ package ai.djl.genai.openai;
 
 import java.io.Serializable;
 
-/** A data class represents chat completion schema. */
+/**
+ * A data class represents chat completion schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Tool implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private String type;
+
     private Function function;
 
     Tool(Builder builder) {
@@ -29,64 +32,48 @@ public class Tool implements Serializable {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Function getFunction() {
-        return function;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new function {@code Tool}.
-     *
-     * @param function the function for the tool
-     * @return a new {@code Tool} instance
-     */
     public static Tool of(Function function) {
-        return builder().type("function").function(function).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new function {@code Tool}.
-     *
-     * @param function the function for the tool
-     * @return a new {@code Tool} instance
-     */
     public static Tool of(Function.Builder function) {
-        return builder().type("function").function(function).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Tool}.
-     *
-     * @return a new builder
+     * The builder for {@code Tool}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code Tool}. */
     public static final class Builder {
 
         String type;
+
         Function function;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder function(Function function) {
-            this.function = function;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder function(Function.Builder function) {
-            return function(function.build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Tool build() {
-            return new Tool(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

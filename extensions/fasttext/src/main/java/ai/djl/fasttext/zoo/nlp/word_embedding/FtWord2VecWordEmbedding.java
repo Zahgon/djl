@@ -21,10 +21,13 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.repository.zoo.ZooModel;
 
-/** An implementation of {@link WordEmbedding} for FastText word embeddings. */
+/**
+ * An implementation of {@link WordEmbedding} for FastText word embeddings.
+ */
 public class FtWord2VecWordEmbedding implements WordEmbedding {
 
     private FtAbstractBlock embedding;
+
     private Vocabulary vocabulary;
 
     /**
@@ -37,11 +40,9 @@ public class FtWord2VecWordEmbedding implements WordEmbedding {
         if (model instanceof ZooModel) {
             model = ((ZooModel<?, ?>) model).getWrappedModel();
         }
-
         if (!(model instanceof FtModel)) {
             throw new IllegalArgumentException("The FtWord2VecWordEmbedding requires an FtModel");
         }
-
         this.embedding = ((FtModel) model).getBlock();
         this.vocabulary = vocabulary;
     }
@@ -57,38 +58,28 @@ public class FtWord2VecWordEmbedding implements WordEmbedding {
         this.vocabulary = vocabulary;
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean vocabularyContains(String word) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long preprocessWordToEmbed(String word) {
-        return vocabulary.getIndex(word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embedWord(NDArray index) {
-        return embedWord(index.getManager(), index.toLongArray()[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embedWord(NDManager manager, long index) {
-        String word = vocabulary.getToken(index);
-        float[] buf = embedding.embedWord(word);
-        return manager.create(buf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String unembedWord(NDArray word) {
-        if (!word.isScalar()) {
-            throw new IllegalArgumentException("NDArray word must be scalar index");
-        }
-        return vocabulary.getToken(word.toLongArray()[0]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

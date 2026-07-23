@@ -14,11 +14,12 @@ package ai.djl.fasttext.jni;
 
 import ai.djl.modality.Classifications;
 import ai.djl.util.NativeResource;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/** A class containing utilities to interact with the fastText JNI layer. */
+/**
+ * A class containing utilities to interact with the fastText JNI layer.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public final class FtWrapper extends NativeResource<Long> {
 
@@ -37,62 +38,39 @@ public final class FtWrapper extends NativeResource<Long> {
     }
 
     public static FtWrapper newInstance() {
-        if (libraryStatus != null) {
-            throw libraryStatus;
-        }
-        return new FtWrapper();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void loadModel(String modelFilePath) {
-        FastTextLibrary.LIB.loadModel(getHandle(), modelFilePath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean checkModel(String modelFilePath) {
-        return FastTextLibrary.LIB.checkModel(modelFilePath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void unloadModel() {
-        FastTextLibrary.LIB.unloadModel(getHandle());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getModelType() {
-        return FastTextLibrary.LIB.getModelType(getHandle());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Classifications predictProba(String text, int topK, String labelPrefix) {
-        int cap = topK != -1 ? topK : 10;
-        ArrayList<String> labels = new ArrayList<>(cap);
-        ArrayList<Float> probs = new ArrayList<>(cap);
-
-        int size = FastTextLibrary.LIB.predictProba(getHandle(), text, topK, labels, probs);
-
-        List<String> classes = new ArrayList<>(size);
-        List<Double> probabilities = new ArrayList<>(size);
-        for (int i = 0; i < size; ++i) {
-            String label = labels.get(i);
-            if (label.startsWith(labelPrefix)) {
-                label = label.substring(labelPrefix.length());
-            }
-            classes.add(label);
-            probabilities.add((double) probs.get(i));
-        }
-        return new Classifications(classes, probabilities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float[] getWordVector(String word) {
-        return FastTextLibrary.LIB.getWordVector(getHandle(), word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void runCmd(String[] args) {
-        FastTextLibrary.LIB.runCmd(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        Long pointer = handle.getAndSet(null);
-        if (pointer != null) {
-            FastTextLibrary.LIB.freeFastText(pointer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

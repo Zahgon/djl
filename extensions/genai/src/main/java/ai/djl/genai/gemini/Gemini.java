@@ -14,12 +14,17 @@ package ai.djl.genai.gemini;
 
 import ai.djl.util.Utils;
 
-/** Utility class to hold the Gemini models url. */
+/**
+ * Utility class to hold the Gemini models url.
+ */
 public final class Gemini {
 
     public static final Gemini GEMINI_2_5_PRO = new Gemini("gemini-2.5-pro");
+
     public static final Gemini GEMINI_2_5_FLASH = new Gemini("gemini-2.5-flash");
+
     public static final Gemini GEMINI_2_0_FLASH = new Gemini("gemini-2.0-flash");
+
     public static final Gemini GEMINI_2_0_FLASH_LITE = new Gemini("gemini-2.0-flash-lite");
 
     private String model;
@@ -28,151 +33,47 @@ public final class Gemini {
         this.model = model;
     }
 
-    /**
-     * Returns the model name.
-     *
-     * @return the model name.
-     */
     public String name() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the chatcompletions compatible endpoint URL.
-     *
-     * @return the chatcompletions compatible endpoint URL
-     */
     public String getChatCompletionsUrl() {
-        return getUrl(false, true, false, null, null, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the chatcompletions compatible endpoint URL with override base URL.
-     *
-     * @return the chatcompletions compatible endpoint URL with override base URL
-     */
     public String getChatCompletionsUrl(String baseUrl) {
-        return getUrl(false, true, false, null, null, null, baseUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model's endpoint URL.
-     *
-     * @return the model's endpoint URL
-     */
     public String getUrl() {
-        return getUrl(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model's streaming endpoint URL.
-     *
-     * @return the model's streaming endpoint URL
-     */
     public String getUrl(boolean stream) {
-        return getUrl(stream, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model's streaming endpoint URL on Vertex.
-     *
-     * @return the model's streaming endpoint URL on Vertex
-     */
     public String getUrl(boolean stream, boolean useVertex) {
-        return getUrl(stream, false, useVertex, null, null, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the endpoint URL with override base URL.
-     *
-     * @return the endpoint URL with override base URL
-     */
     public String getUrl(String baseUrl) {
-        return getUrl(false, false, false, null, null, null, baseUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the endpoint URL with override base URL.
-     *
-     * @return the endpoint URL with override base URL
-     */
     public String getUrl(String baseUrl, boolean stream) {
-        return getUrl(stream, false, true, null, null, null, baseUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model's endpoint URL with specified project and location.
-     *
-     * @return the model's endpoint URL with specified project and location
-     */
     public String getUrl(boolean stream, String project, String location) {
-        return getUrl(stream, project, location, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the vertex model's endpoint URL with specified project, location and api version.
-     *
-     * @return the vertex model's endpoint URL with specified project, location and api version
-     */
     public String getUrl(boolean stream, String project, String location, String apiVersion) {
-        return getUrl(stream, false, true, project, location, apiVersion, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    String getUrl(
-            boolean stream,
-            boolean chatCompletions,
-            boolean useVertex,
-            String project,
-            String location,
-            String apiVersion,
-            String baseUrl) {
-        if (location == null) {
-            location = Utils.getEnvOrSystemProperty("REGION", "global");
-        }
-        if (project == null) {
-            project = Utils.getEnvOrSystemProperty("PROJECT");
-        }
-        if (baseUrl == null) {
-            if (useVertex && !"global".equals(location)) {
-                baseUrl = "https://" + location + "-generativelanguage.googleapis.com";
-            } else {
-                baseUrl = "https://generativelanguage.googleapis.com";
-            }
-        }
-        StringBuilder sb = new StringBuilder(baseUrl);
-        sb.append('/');
-        if (chatCompletions) {
-            if (apiVersion == null) {
-                apiVersion = "v1beta";
-            }
-            sb.append(apiVersion).append("/openai/chat/completions");
-            return sb.toString();
-        } else if (useVertex) {
-            if (project == null) {
-                throw new IllegalArgumentException("project is required.");
-            }
-            if (apiVersion == null) {
-                apiVersion = "v1";
-            }
-            sb.append(apiVersion)
-                    .append("/projects/")
-                    .append(project)
-                    .append("/locations/")
-                    .append(location)
-                    .append("/publishers/google/models/")
-                    .append(model)
-                    .append(':');
-        } else {
-            if (apiVersion == null) {
-                apiVersion = "v1beta";
-            }
-            sb.append(apiVersion).append("/models/").append(model).append(':');
-        }
-        if (stream) {
-            sb.append("streamGenerateContent?alt=sse");
-        } else {
-            sb.append("generateContent");
-        }
-        return sb.toString();
+    String getUrl(boolean stream, boolean chatCompletions, boolean useVertex, String project, String location, String apiVersion, String baseUrl) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@ import ai.djl.modality.cv.MultiBoxTarget;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.util.Pair;
-
 import java.util.Arrays;
 
 /**
@@ -29,44 +28,16 @@ public class SingleShotDetectionLoss extends AbstractCompositeLoss {
 
     private MultiBoxTarget multiBoxTarget = MultiBoxTarget.builder().build();
 
-    /** Base class for metric with abstract update methods. */
+    /**
+     * Base class for metric with abstract update methods.
+     */
     public SingleShotDetectionLoss() {
         super("SingleShotDetectionLoss");
-        components =
-                Arrays.asList(
-                        Loss.softmaxCrossEntropyLoss("ClassLoss"), Loss.l1Loss("BoundingBoxLoss"));
+        components = Arrays.asList(Loss.softmaxCrossEntropyLoss("ClassLoss"), Loss.l1Loss("BoundingBoxLoss"));
     }
 
-    /**
-     * Calculate loss between label and prediction.
-     *
-     * @param labels target labels. Must contain (offsetLabels, masks, classlabels). This is
-     *     returned by MultiBoxTarget function
-     * @param predictions predicted labels (class prediction, offset prediction)
-     * @return loss value
-     */
     @Override
-    protected Pair<NDList, NDList> inputForComponent(
-            int componentIndex, NDList labels, NDList predictions) {
-        NDArray anchors = predictions.get(0);
-        NDArray classPredictions = predictions.get(1);
-        NDList targets =
-                multiBoxTarget.target(
-                        new NDList(anchors, labels.head(), classPredictions.transpose(0, 2, 1)));
-
-        switch (componentIndex) {
-            case 0: // ClassLoss
-                NDArray classLabels = targets.get(2);
-                return new Pair<>(new NDList(classLabels), new NDList(classPredictions));
-            case 1: // BoundingBoxLoss
-                NDArray boundingBoxPredictions = predictions.get(2);
-                NDArray boundingBoxLabels = targets.get(0);
-                NDArray boundingBoxMasks = targets.get(1);
-                return new Pair<>(
-                        new NDList(boundingBoxLabels.mul(boundingBoxMasks)),
-                        new NDList(boundingBoxPredictions.mul(boundingBoxMasks)));
-            default:
-                throw new IllegalArgumentException("Invalid component index");
-        }
+    protected Pair<NDList, NDList> inputForComponent(int componentIndex, NDList labels, NDList predictions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

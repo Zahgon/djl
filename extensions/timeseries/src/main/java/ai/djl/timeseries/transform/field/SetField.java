@@ -18,10 +18,13 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
 
-/** Use the preset value for input field names. */
+/**
+ * Use the preset value for input field names.
+ */
 public class SetField implements TimeSeriesTransform {
 
     private final FieldName outputField;
+
     private final NDArray value;
 
     /**
@@ -35,11 +38,8 @@ public class SetField implements TimeSeriesTransform {
         this.value = value;
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        NDArray copyValue = value.duplicate();
-        Field.setField(outputField, copyValue, data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

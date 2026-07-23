@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.initializer;
 
 import ai.djl.ndarray.NDArray;
@@ -27,7 +26,9 @@ public class NormalInitializer implements Initializer {
 
     private float sigma;
 
-    /** Creates an instance of {@code NormalInitializer} with a default sigma of 0.01. */
+    /**
+     * Creates an instance of {@code NormalInitializer} with a default sigma of 0.01.
+     */
     public NormalInitializer() {
         this.sigma = 0.01f;
     }
@@ -41,9 +42,8 @@ public class NormalInitializer implements Initializer {
         this.sigma = sigma;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray initialize(NDManager manager, Shape shape, DataType dataType) {
-        return manager.randomNormal(0.0f, sigma, shape, dataType, manager.getDevice());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

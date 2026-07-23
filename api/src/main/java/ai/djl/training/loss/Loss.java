@@ -14,7 +14,6 @@ package ai.djl.training.loss;
 
 import ai.djl.ndarray.NDList;
 import ai.djl.training.evaluator.Evaluator;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -49,375 +48,148 @@ public abstract class Loss extends Evaluator {
         totalLoss = new ConcurrentHashMap<>();
     }
 
-    /**
-     * Returns a new instance of {@link L1Loss} with default weight and batch axis.
-     *
-     * @return a new instance of {@link L1Loss}
-     */
     public static L1Loss l1Loss() {
-        return new L1Loss();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L1Loss} with default weight and batch axis.
-     *
-     * @param name the name of the loss
-     * @return a new instance of {@link L1Loss}
-     */
     public static L1Loss l1Loss(String name) {
-        return new L1Loss(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L1Loss} with given weight.
-     *
-     * @param name the name of the loss
-     * @param weight the weight to apply on loss value, default 1
-     * @return a new instance of {@link L1Loss}
-     */
     public static L1Loss l1Loss(String name, float weight) {
-        return new L1Loss(name, weight);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link QuantileL1Loss} with given quantile.
-     *
-     * @param quantile the quantile position of the data to focus on
-     * @return a new instance of {@link QuantileL1Loss}
-     */
     public static QuantileL1Loss quantileL1Loss(float quantile) {
-        return new QuantileL1Loss(quantile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link QuantileL1Loss} with given quantile.
-     *
-     * @param name the name of the loss
-     * @param quantile the quantile position of the data to focus on
-     * @return a new instance of {@link QuantileL1Loss}
-     */
     public static QuantileL1Loss quantileL1Loss(String name, float quantile) {
-        return new QuantileL1Loss(name, quantile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L2Loss} with default weight and batch axis.
-     *
-     * @return a new instance of {@link L2Loss}
-     */
     public static L2Loss l2Loss() {
-        return new L2Loss();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L2Loss} with default weight and batch axis.
-     *
-     * @param name the name of the loss
-     * @return a new instance of {@link L2Loss}
-     */
     public static L2Loss l2Loss(String name) {
-        return new L2Loss(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L2Loss} with given weight and batch axis.
-     *
-     * @param name the name of the loss
-     * @param weight the weight to apply on loss value, default 1
-     * @return a new instance of {@link L2Loss}
-     */
     public static L2Loss l2Loss(String name, float weight) {
-        return new L2Loss(name, weight);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link SigmoidBinaryCrossEntropyLoss} with default arguments.
-     *
-     * @return a new instance of {@link SigmoidBinaryCrossEntropyLoss}
-     */
     public static SigmoidBinaryCrossEntropyLoss sigmoidBinaryCrossEntropyLoss() {
-        return new SigmoidBinaryCrossEntropyLoss();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link SigmoidBinaryCrossEntropyLoss} with default arguments.
-     *
-     * @param name the name of the loss
-     * @return a new instance of {@link SigmoidBinaryCrossEntropyLoss}
-     */
     public static SigmoidBinaryCrossEntropyLoss sigmoidBinaryCrossEntropyLoss(String name) {
-        return new SigmoidBinaryCrossEntropyLoss(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link SigmoidBinaryCrossEntropyLoss} with the given arguments.
-     *
-     * @param name the name of the loss
-     * @param weight the weight to apply on the loss value, default 1
-     * @param fromSigmoid whether the input is from the output of sigmoid, default false
-     * @return a new instance of {@link SigmoidBinaryCrossEntropyLoss}
-     */
-    public static SigmoidBinaryCrossEntropyLoss sigmoidBinaryCrossEntropyLoss(
-            String name, float weight, boolean fromSigmoid) {
-        return new SigmoidBinaryCrossEntropyLoss(name, weight, fromSigmoid);
+    public static SigmoidBinaryCrossEntropyLoss sigmoidBinaryCrossEntropyLoss(String name, float weight, boolean fromSigmoid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link SoftmaxCrossEntropyLoss} with default arguments.
-     *
-     * @return a new instance of {@link SoftmaxCrossEntropyLoss}
-     */
     public static SoftmaxCrossEntropyLoss softmaxCrossEntropyLoss() {
-        return new SoftmaxCrossEntropyLoss();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link SoftmaxCrossEntropyLoss} with default arguments.
-     *
-     * @param name the name of the loss
-     * @return a new instance of {@link SoftmaxCrossEntropyLoss}
-     */
     public static SoftmaxCrossEntropyLoss softmaxCrossEntropyLoss(String name) {
-        return new SoftmaxCrossEntropyLoss(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link SoftmaxCrossEntropyLoss} with the given arguments.
-     *
-     * @param name the name of the loss
-     * @param weight the weight to apply on the loss value, default 1
-     * @param classAxis the axis that represents the class probabilities, default -1
-     * @param sparseLabel whether labels are integer array or probabilities, default true
-     * @param fromLogit whether labels are log probabilities or un-normalized numbers
-     * @return a new instance of {@link SoftmaxCrossEntropyLoss}
-     */
-    public static SoftmaxCrossEntropyLoss softmaxCrossEntropyLoss(
-            String name, float weight, int classAxis, boolean sparseLabel, boolean fromLogit) {
-        return new SoftmaxCrossEntropyLoss(name, weight, classAxis, sparseLabel, fromLogit);
+    public static SoftmaxCrossEntropyLoss softmaxCrossEntropyLoss(String name, float weight, int classAxis, boolean sparseLabel, boolean fromLogit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link MaskedSoftmaxCrossEntropyLoss} with default arguments.
-     *
-     * @return a new instance of {@link MaskedSoftmaxCrossEntropyLoss}
-     */
     public static MaskedSoftmaxCrossEntropyLoss maskedSoftmaxCrossEntropyLoss() {
-        return new MaskedSoftmaxCrossEntropyLoss();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link MaskedSoftmaxCrossEntropyLoss} with default arguments.
-     *
-     * @param name the name of the loss
-     * @return a new instance of {@link MaskedSoftmaxCrossEntropyLoss}
-     */
     public static MaskedSoftmaxCrossEntropyLoss maskedSoftmaxCrossEntropyLoss(String name) {
-        return new MaskedSoftmaxCrossEntropyLoss(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link MaskedSoftmaxCrossEntropyLoss} with the given arguments.
-     *
-     * @param name the name of the loss
-     * @param weight the weight to apply on the loss value, default 1
-     * @param classAxis the axis that represents the class probabilities, default -1
-     * @param sparseLabel whether labels are integer array or probabilities, default true
-     * @param fromLogit whether labels are log probabilities or un-normalized numbers
-     * @return a new instance of {@link MaskedSoftmaxCrossEntropyLoss}
-     */
-    public static MaskedSoftmaxCrossEntropyLoss maskedSoftmaxCrossEntropyLoss(
-            String name, float weight, int classAxis, boolean sparseLabel, boolean fromLogit) {
-        return new MaskedSoftmaxCrossEntropyLoss(name, weight, classAxis, sparseLabel, fromLogit);
+    public static MaskedSoftmaxCrossEntropyLoss maskedSoftmaxCrossEntropyLoss(String name, float weight, int classAxis, boolean sparseLabel, boolean fromLogit) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link HingeLoss} with default arguments.
-     *
-     * @return a new instance of {@link HingeLoss}
-     */
     public static HingeLoss hingeLoss() {
-        return new HingeLoss();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link HingeLoss} with default arguments.
-     *
-     * @param name the name of the loss
-     * @return a new instance of {@link HingeLoss}
-     */
     public static HingeLoss hingeLoss(String name) {
-        return new HingeLoss(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link HingeLoss} with the given arguments.
-     *
-     * @param name the name of the loss
-     * @param margin the margin in hinge loss. Defaults to 1.0
-     * @param weight the weight to apply on loss value, default 1
-     * @return a new instance of {@link HingeLoss}
-     */
     public static HingeLoss hingeLoss(String name, int margin, float weight) {
-        return new HingeLoss(name, margin, weight);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L1WeightDecay} with default weight and name.
-     *
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link L1WeightDecay}
-     */
     public static L1WeightDecay l1WeightedDecay(NDList parameters) {
-        return new L1WeightDecay(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L1WeightDecay} with default weight.
-     *
-     * @param name the name of the weight decay
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link L1WeightDecay}
-     */
     public static L1WeightDecay l1WeightedDecay(String name, NDList parameters) {
-        return new L1WeightDecay(name, parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L1WeightDecay}.
-     *
-     * @param name the name of the weight decay
-     * @param weight the weight to apply on weight decay value, default 1
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link L1WeightDecay}
-     */
     public static L1WeightDecay l1WeightedDecay(String name, float weight, NDList parameters) {
-        return new L1WeightDecay(name, parameters, weight);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L2WeightDecay} with default weight and name.
-     *
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link L2WeightDecay}
-     */
     public static L2WeightDecay l2WeightedDecay(NDList parameters) {
-        return new L2WeightDecay(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L2WeightDecay} with default weight.
-     *
-     * @param name the name of the weight decay
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link L2WeightDecay}
-     */
     public static L2WeightDecay l2WeightedDecay(String name, NDList parameters) {
-        return new L2WeightDecay(name, parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link L2WeightDecay}.
-     *
-     * @param name the name of the weight decay
-     * @param weight the weight to apply on weight decay value, default 1
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link L2WeightDecay}
-     */
     public static L2WeightDecay l2WeightedDecay(String name, float weight, NDList parameters) {
-        return new L2WeightDecay(name, parameters, weight);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link ElasticNetWeightDecay} with default weight and name.
-     *
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link ElasticNetWeightDecay}
-     */
     public static ElasticNetWeightDecay elasticNetWeightedDecay(NDList parameters) {
-        return new ElasticNetWeightDecay(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link ElasticNetWeightDecay} with default weight.
-     *
-     * @param name the name of the weight decay
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link ElasticNetWeightDecay}
-     */
     public static ElasticNetWeightDecay elasticNetWeightedDecay(String name, NDList parameters) {
-        return new ElasticNetWeightDecay(name, parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link ElasticNetWeightDecay}.
-     *
-     * @param name the name of the weight decay
-     * @param weight the weight to apply on weight decay values, default 1
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link ElasticNetWeightDecay}
-     */
-    public static ElasticNetWeightDecay elasticNetWeightedDecay(
-            String name, float weight, NDList parameters) {
-        return new ElasticNetWeightDecay(name, parameters, weight);
+    public static ElasticNetWeightDecay elasticNetWeightedDecay(String name, float weight, NDList parameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link ElasticNetWeightDecay}.
-     *
-     * @param name the name of the weight decay
-     * @param weight1 the weight to apply on weight decay L1 value, default 1
-     * @param weight2 the weight to apply on weight decay L2 value, default 1
-     * @param parameters holds the model weights that will be penalized
-     * @return a new instance of {@link ElasticNetWeightDecay}
-     */
-    public static ElasticNetWeightDecay elasticNetWeightedDecay(
-            String name, float weight1, float weight2, NDList parameters) {
-        return new ElasticNetWeightDecay(name, parameters, weight1, weight2);
+    public static ElasticNetWeightDecay elasticNetWeightedDecay(String name, float weight1, float weight2, NDList parameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addAccumulator(String key) {
-        totalInstances.put(key, 0L);
-        totalLoss.put(key, 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulator(String key, NDList labels, NDList predictions) {
-        updateAccumulators(new String[] {key}, labels, predictions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        // this is a synchronized operation, only call it at end of batch or epoch
-        float update = evaluate(labels, predictions).sum().getFloat();
-        for (String key : keys) {
-            totalInstances.compute(key, (k, v) -> v + 1);
-            totalLoss.compute(key, (k, v) -> v + update);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void resetAccumulator(String key) {
-        totalInstances.compute(key, (k, v) -> 0L);
-        totalLoss.compute(key, (k, v) -> 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getAccumulator(String key) {
-        Long total = totalInstances.get(key);
-        if (total == null) {
-            throw new IllegalArgumentException("No loss found at that path");
-        }
-
-        if (total == 0) {
-            return Float.NaN;
-        }
-
-        return totalLoss.get(key) / totalInstances.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

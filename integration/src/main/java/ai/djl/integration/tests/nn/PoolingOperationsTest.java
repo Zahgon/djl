@@ -26,356 +26,101 @@ import ai.djl.training.Trainer;
 import ai.djl.training.TrainingConfig;
 import ai.djl.training.initializer.Initializer;
 import ai.djl.training.loss.Loss;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class PoolingOperationsTest {
 
-    TrainingConfig config =
-            new DefaultTrainingConfig(Loss.l2Loss())
-                    .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
+    TrainingConfig config = new DefaultTrainingConfig(Loss.l2Loss()).optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
 
     @Test
     public void testMaxPool1d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.maxPool1dBlock(new Shape(2)));
-            // Look for a max pool value 5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2));
-                data.set(new NDIndex(1, 1, 1), 5);
-                NDArray expected = manager.ones(new Shape(2, 2, 1));
-                expected.set(new NDIndex(1, 1, 0), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testMaxPool2d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.maxPool2dBlock(new Shape(2, 2)));
-            // Look for a max pool value 5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1), 5);
-                NDArray expected = manager.ones(new Shape(2, 2, 1, 1));
-                expected.set(new NDIndex(1, 1, 0, 0), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testMaxPool3d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.maxPool3dBlock(new Shape(2, 2, 2)));
-            // Look for a max pool value 5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1, 1), 5);
-                NDArray expected = manager.ones(new Shape(2, 2, 1, 1, 1));
-                expected.set(new NDIndex(1, 1, 0, 0, 0), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalMaxPool1d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalMaxPool1dBlock());
-            // Look for a max pool value 5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2));
-                data.set(new NDIndex(1, 1, 1), 5);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.set(new NDIndex(1, 1), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalMaxPool2d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalMaxPool2dBlock());
-            // Look for a max pool value 5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1), 5);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.set(new NDIndex(1, 1), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalMaxPool3d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalMaxPool3dBlock());
-            // Look for a max pool value 5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1, 1), 5);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.set(new NDIndex(1, 1), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testAvgPool1d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.avgPool1dBlock(new Shape(2)));
-            // Look for a average pool value 1.5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2));
-                data.set(new NDIndex(1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2, 1));
-                expected.set(new NDIndex(1, 1, 0), 1.5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testAvgPool2d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.avgPool2dBlock(new Shape(2, 2)));
-            // Look for a average pool value 1.25
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2, 1, 1));
-                expected.set(new NDIndex(1, 1, 0, 0), 1.25);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testAvgPool3d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.avgPool3dBlock(new Shape(2, 2, 2)));
-            // Look for a average pool value 1.125
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2, 1, 1, 1));
-                expected.set(new NDIndex(1, 1, 0, 0, 0), 1.125);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalAvgPool1d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalAvgPool1dBlock());
-            // Look for a average pool value 1.5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2));
-                data.set(new NDIndex(1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.set(new NDIndex(1, 1), 1.5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalAvgPool2d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalAvgPool2dBlock());
-            // Look for a average pool value 1.5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.set(new NDIndex(1, 1), 1.25);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalAvgPool3d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalAvgPool3dBlock());
-            // Look for a average pool value 1.5
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.set(new NDIndex(1, 1), 1.125);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testLpPool1d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.lpPool1dBlock(1, new Shape(2)));
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2));
-                data.set(new NDIndex(1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2, 1));
-                expected.muli(2);
-                expected.set(new NDIndex(1, 1, 0), 3);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testLpPool2d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.lpPool2dBlock(1, new Shape(2, 2)));
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2, 1, 1));
-                expected.muli(4);
-                expected.set(new NDIndex(1, 1, 0, 0), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // lpPool3d is not supported in PyTorch engine
     @Test(expectedExceptions = IllegalArgumentException.class)
     public void testLpPool3d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.lpPool3dBlock(1, new Shape(2, 2, 2)));
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2, 1, 1, 1));
-                expected.muli(8);
-                expected.set(new NDIndex(1, 1, 0, 0, 0), 9);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalLpPool1d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalLpPool1dBlock(1));
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2));
-                data.set(new NDIndex(1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.muli(2);
-                expected.set(new NDIndex(1, 1), 3);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalLpPool2d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalLpPool2dBlock(1));
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.muli(4);
-                expected.set(new NDIndex(1, 1), 5);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testGlobalLpPool3d() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Pool.globalLpPool3dBlock(1));
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(2, 2, 2, 2, 2));
-
-                NDManager manager = trainer.getManager();
-                NDArray data = manager.ones(new Shape(2, 2, 2, 2, 2));
-                data.set(new NDIndex(1, 1, 1, 1, 1), 2);
-                NDArray expected = manager.ones(new Shape(2, 2));
-                expected.muli(8);
-                expected.set(new NDIndex(1, 1), 9);
-                NDArray result = trainer.forward(new NDList(data)).singletonOrThrow();
-                Assert.assertEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

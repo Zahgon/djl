@@ -16,35 +16,62 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GenerationConfig {
 
     private Boolean audioTimestamp;
+
     private transient String cachedContent;
+
     private Integer candidateCount;
+
     private Float frequencyPenalty;
+
     private Map<String, String> labels;
+
     private Integer logprobs;
+
     private Integer maxOutputTokens;
+
     private MediaResolution mediaResolution;
+
     private ModelSelectionConfig modelSelectionConfig;
+
     private Float presencePenalty;
+
     private Object responseJsonSchema;
+
     private Boolean responseLogprobs;
+
     private String responseMimeType;
+
     private List<String> responseModalities;
+
     private Schema responseSchema;
+
     private transient List<SafetySetting> safetySettings;
+
     private Integer seed;
+
     private SpeechConfig speechConfig;
+
     private List<String> stopSequences;
+
     private transient Content systemInstruction;
+
     private Float temperature;
+
     private ThinkingConfig thinkingConfig;
+
     private transient ToolConfig toolConfig;
+
     private transient List<Tool> tools;
+
     private Float topK;
+
     private Float topP;
 
     GenerationConfig(Builder builder) {
@@ -77,331 +104,320 @@ public class GenerationConfig {
     }
 
     public Boolean getAudioTimestamp() {
-        return audioTimestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCachedContent() {
-        return cachedContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getCandidateCount() {
-        return candidateCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getFrequencyPenalty() {
-        return frequencyPenalty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getLabels() {
-        return labels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getLogprobs() {
-        return logprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getMaxOutputTokens() {
-        return maxOutputTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MediaResolution getMediaResolution() {
-        return mediaResolution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ModelSelectionConfig getModelSelectionConfig() {
-        return modelSelectionConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getPresencePenalty() {
-        return presencePenalty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getResponseJsonSchema() {
-        return responseJsonSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getResponseLogprobs() {
-        return responseLogprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResponseMimeType() {
-        return responseMimeType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getResponseModalities() {
-        return responseModalities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Schema getResponseSchema() {
-        return responseSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<SafetySetting> getSafetySettings() {
-        return safetySettings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getSeed() {
-        return seed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SpeechConfig getSpeechConfig() {
-        return speechConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getStopSequences() {
-        return stopSequences;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Content getSystemInstruction() {
-        return systemInstruction;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getTemperature() {
-        return temperature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ThinkingConfig getThinkingConfig() {
-        return thinkingConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ToolConfig getToolConfig() {
-        return toolConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Tool> getTools() {
-        return tools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getTopK() {
-        return topK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getTopP() {
-        return topP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GenerationConfig}. */
+    /**
+     * Builder class for {@code GenerationConfig}.
+     */
     public static final class Builder {
 
         Boolean audioTimestamp;
+
         String cachedContent;
+
         Integer candidateCount;
+
         Float frequencyPenalty;
+
         Map<String, String> labels;
+
         Integer logprobs;
+
         Integer maxOutputTokens;
+
         MediaResolution mediaResolution;
+
         ModelSelectionConfig modelSelectionConfig;
+
         Float presencePenalty;
+
         Object responseJsonSchema;
+
         Boolean responseLogprobs;
+
         String responseMimeType;
+
         List<String> responseModalities;
+
         Schema responseSchema;
+
         List<SafetySetting> safetySettings = new ArrayList<>();
+
         Integer seed;
+
         SpeechConfig speechConfig;
+
         List<String> stopSequences;
+
         Content systemInstruction;
+
         Float temperature;
+
         ThinkingConfig thinkingConfig;
+
         ToolConfig toolConfig;
+
         List<Tool> tools = new ArrayList<>();
+
         Float topK;
+
         Float topP;
 
         public Builder audioTimestamp(Boolean audioTimestamp) {
-            this.audioTimestamp = audioTimestamp;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder cachedContent(String cachedContent) {
-            this.cachedContent = cachedContent;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder candidateCount(Integer candidateCount) {
-            this.candidateCount = candidateCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder frequencyPenalty(Float frequencyPenalty) {
-            this.frequencyPenalty = frequencyPenalty;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder labels(Map<String, String> labels) {
-            this.labels = labels;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder logprobs(Integer logprobs) {
-            this.logprobs = logprobs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maxOutputTokens(Integer maxOutputTokens) {
-            this.maxOutputTokens = maxOutputTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder mediaResolution(MediaResolution mediaResolution) {
-            this.mediaResolution = mediaResolution;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder modelSelectionConfig(ModelSelectionConfig modelSelectionConfig) {
-            this.modelSelectionConfig = modelSelectionConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder modelSelectionConfig(ModelSelectionConfig.Builder modelSelectionConfig) {
-            this.modelSelectionConfig = modelSelectionConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder presencePenalty(Float presencePenalty) {
-            this.presencePenalty = presencePenalty;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseJsonSchema(Object responseJsonSchema) {
-            this.responseJsonSchema = responseJsonSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseLogprobs(Boolean responseLogprobs) {
-            this.responseLogprobs = responseLogprobs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseMimeType(String responseMimeType) {
-            this.responseMimeType = responseMimeType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseModalities(List<String> responseModalities) {
-            this.responseModalities = responseModalities;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseSchema(Schema responseSchema) {
-            this.responseSchema = responseSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseSchema(Schema.Builder responseSchema) {
-            this.responseSchema = responseSchema.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder safetySettings(List<SafetySetting> safetySettings) {
-            this.safetySettings.clear();
-            this.safetySettings.addAll(safetySettings);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addSafetySetting(SafetySetting safetySetting) {
-            this.safetySettings.add(safetySetting);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addSafetySetting(SafetySetting.Builder safetySetting) {
-            this.safetySettings.add(safetySetting.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder seed(Integer seed) {
-            this.seed = seed;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder speechConfig(SpeechConfig speechConfig) {
-            this.speechConfig = speechConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder speechConfig(SpeechConfig.Builder speechConfig) {
-            this.speechConfig = speechConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder stopSequences(List<String> stopSequences) {
-            this.stopSequences = stopSequences;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder systemInstruction(Content systemInstruction) {
-            this.systemInstruction = systemInstruction;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder systemInstruction(Content.Builder systemInstruction) {
-            this.systemInstruction = systemInstruction.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder systemInstruction(String systemInstruction) {
-            return this.systemInstruction(Content.text(systemInstruction));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder temperature(Float temperature) {
-            this.temperature = temperature;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thinkingConfig(ThinkingConfig thinkingConfig) {
-            this.thinkingConfig = thinkingConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thinkingConfig(ThinkingConfig.Builder thinkingConfig) {
-            this.thinkingConfig = thinkingConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder toolConfig(ToolConfig toolConfig) {
-            this.toolConfig = toolConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder toolConfig(ToolConfig.Builder toolConfig) {
-            this.toolConfig = toolConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder tools(List<Tool> tools) {
-            this.tools.clear();
-            this.tools.addAll(tools);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addTool(Tool tool) {
-            this.tools.add(tool);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addTool(Tool.Builder tool) {
-            this.tools.add(tool.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder topK(Float topK) {
-            this.topK = topK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder topP(Float topP) {
-            this.topP = topP;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GenerationConfig build() {
-            return new GenerationConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

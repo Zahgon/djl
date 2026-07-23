@@ -10,19 +10,21 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.block;
 
 import ai.djl.ndarray.types.Shape;
 import ai.djl.nn.AbstractBlock;
 import ai.djl.util.Preconditions;
 
-/** An abstract class used to scale data. */
+/**
+ * An abstract class used to scale data.
+ */
 public abstract class Scaler extends AbstractBlock {
 
     private static final byte VERSION = 1;
 
     protected int dim;
+
     protected boolean keepDim;
 
     Scaler(ScalerBuilder<?> builder) {
@@ -31,21 +33,9 @@ public abstract class Scaler extends AbstractBlock {
         keepDim = builder.keepDim;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        Shape inputShape = inputShapes[0];
-        Shape outputShape = new Shape();
-        for (int i = 0; i < inputShape.dimension(); i++) {
-            if (i != dim) {
-                outputShape = outputShape.add(inputShape.get(i));
-            } else {
-                if (keepDim) {
-                    outputShape = outputShape.add(1L);
-                }
-            }
-        }
-        return new Shape[] {inputShape, outputShape};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,39 +46,19 @@ public abstract class Scaler extends AbstractBlock {
     public abstract static class ScalerBuilder<T extends ScalerBuilder<T>> {
 
         protected int dim;
+
         protected boolean keepDim;
 
-        /**
-         * Set the dim to scale.
-         *
-         * @param dim which dim to scale
-         * @return this Builder
-         */
         public T setDim(int dim) {
-            this.dim = dim;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set whether to keep dim. Defaults to false;
-         *
-         * @param keepDim whether to keep dim
-         * @return this Builder
-         */
         public T optKeepDim(boolean keepDim) {
-            this.keepDim = keepDim;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Validates that the required arguments are set.
-         *
-         * @throws IllegalArgumentException if the required arguments are illegal
-         */
         protected void validate() {
-            Preconditions.checkArgument(
-                    dim > 0,
-                    "Cannot compute scale along dim = 0 (batch dimension), please provide dim > 0");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T self();

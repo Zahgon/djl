@@ -23,7 +23,6 @@ import ai.djl.training.Trainer;
 import ai.djl.training.TrainingConfig;
 import ai.djl.translate.Translator;
 import ai.djl.util.PairList;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -41,6 +40,7 @@ import java.util.function.Function;
 public class ZooModel<I, O> implements Model {
 
     private Model model;
+
     private Translator<I, O> translator;
 
     /**
@@ -54,179 +54,134 @@ public class ZooModel<I, O> implements Model {
         this.translator = translator;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void load(Path modelPath, String prefix, Map<String, ?> options) {
-        throw new IllegalArgumentException("ZooModel should not be re-loaded.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void load(InputStream modelStream, Map<String, ?> options) throws IOException {
-        throw new IllegalArgumentException("ZooModel should not be re-loaded.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the wrapped model.
-     *
-     * @return the wrapped model
-     */
     public Model getWrappedModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void save(Path modelPath, String modelName) throws IOException {
-        model.save(modelPath, modelName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getModelPath() {
-        return model.getModelPath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Block getBlock() {
-        return model.getBlock();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setBlock(Block block) {
-        model.setBlock(block);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getName() {
-        return model.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getProperty(String key) {
-        return model.getProperty(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setProperty(String key, String value) {
-        model.setProperty(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Map<String, String> getProperties() {
-        return model.getProperties();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Trainer newTrainer(TrainingConfig trainingConfig) {
-        return model.newTrainer(trainingConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new Predictor based on the model with the default translator.
-     *
-     * @return an instance of {@code Predictor}
-     */
     public Predictor<I, O> newPredictor() {
-        return newPredictor(translator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new Predictor based on the model with the default translator and a specified
-     * device.
-     *
-     * @param device the device to use for prediction
-     * @return an instance of {@code Predictor}
-     */
     public Predictor<I, O> newPredictor(Device device) {
-        return model.newPredictor(translator, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public <P, Q> Predictor<P, Q> newPredictor(Translator<P, Q> translator, Device device) {
-        return model.newPredictor(translator, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the default translator.
-     *
-     * @return the default translator
-     */
     public Translator<I, O> getTranslator() {
-        return translator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeInput() {
-        return model.describeInput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeOutput() {
-        return model.describeOutput();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] getArtifactNames() {
-        return model.getArtifactNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public <T> T getArtifact(String name, Function<InputStream, T> function) throws IOException {
-        return model.getArtifact(name, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public URL getArtifact(String name) throws IOException {
-        return model.getArtifact(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public InputStream getArtifactAsStream(String name) throws IOException {
-        return model.getArtifactAsStream(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager getNDManager() {
-        return model.getNDManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setDataType(DataType dataType) {
-        model.setDataType(dataType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public DataType getDataType() {
-        return model.getDataType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void cast(DataType dataType) {
-        model.cast(dataType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        model.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

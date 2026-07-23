@@ -19,7 +19,6 @@ import ai.djl.pytorch.engine.PtEngine;
 import ai.djl.repository.RemoteRepository;
 import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.ModelZoo;
-
 import java.util.Collections;
 import java.util.Set;
 
@@ -30,18 +29,13 @@ import java.util.Set;
 public class PtModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("PyTorch", DJL_REPO_URL);
+
     public static final String GROUP_ID = "ai.djl.pytorch";
 
     PtModelZoo() {
-        addModel(
-                REPOSITORY.model(
-                        CV.ACTION_RECOGNITION,
-                        GROUP_ID,
-                        "Human-Action-Recognition-VIT-Base-patch16-224",
-                        "0.0.1"));
+        addModel(REPOSITORY.model(CV.ACTION_RECOGNITION, GROUP_ID, "Human-Action-Recognition-VIT-Base-patch16-224", "0.0.1"));
         addModel(REPOSITORY.model(CV.IMAGE_CLASSIFICATION, GROUP_ID, "resnet", "0.0.1"));
-        addModel(
-                REPOSITORY.model(CV.IMAGE_CLASSIFICATION, GROUP_ID, "resnet18_embedding", "0.0.1"));
+        addModel(REPOSITORY.model(CV.IMAGE_CLASSIFICATION, GROUP_ID, "resnet18_embedding", "0.0.1"));
         addModel(REPOSITORY.model(CV.INSTANCE_SEGMENTATION, GROUP_ID, "yolo11n-seg", "0.0.1"));
         addModel(REPOSITORY.model(CV.INSTANCE_SEGMENTATION, GROUP_ID, "yolov8n-seg", "0.0.1"));
         addModel(REPOSITORY.model(CV.MASK_GENERATION, GROUP_ID, "sam2-hiera-tiny", "0.0.1"));
@@ -52,9 +46,7 @@ public class PtModelZoo extends ModelZoo {
         addModel(REPOSITORY.model(CV.OBJECT_DETECTION, GROUP_ID, "yolov8n", "0.0.1"));
         addModel(REPOSITORY.model(CV.POSE_ESTIMATION, GROUP_ID, "yolo11n-pose", "0.0.1"));
         addModel(REPOSITORY.model(CV.POSE_ESTIMATION, GROUP_ID, "yolov8n-pose", "0.0.1"));
-        addModel(
-                REPOSITORY.model(
-                        CV.ZERO_SHOT_OBJECT_DETECTION, GROUP_ID, "yolov8s-worldv2", "0.0.1"));
+        addModel(REPOSITORY.model(CV.ZERO_SHOT_OBJECT_DETECTION, GROUP_ID, "yolov8s-worldv2", "0.0.1"));
         addModel(REPOSITORY.model(NLP.QUESTION_ANSWER, GROUP_ID, "bertqa", "0.0.1"));
         addModel(REPOSITORY.model(NLP.SENTIMENT_ANALYSIS, GROUP_ID, "distilbert", "0.0.1"));
         addModel(REPOSITORY.model(CV.IMAGE_GENERATION, GROUP_ID, "biggan-deep", "0.0.1"));
@@ -63,15 +55,13 @@ public class PtModelZoo extends ModelZoo {
         addModel(REPOSITORY.model(TimeSeries.FORECASTING, GROUP_ID, "deepar", "0.0.1"));
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Collections.singleton(PtEngine.ENGINE_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

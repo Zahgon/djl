@@ -44,76 +44,27 @@ public class GRU extends RecurrentBlock {
         gates = 3;
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArrayEx ex = inputs.head().getNDArrayInternal();
-        Device device = inputs.head().getDevice();
-        NDList gruParams = new NDList();
-        for (Parameter parameter : parameters.values()) {
-            gruParams.add(parameterStore.getValue(parameter, device, training));
-        }
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        NDArray input = inputs.head();
-        if (inputs.size() == 1) {
-            int batchIndex = batchFirst ? 0 : 1;
-            inputs.add(
-                    input.getManager()
-                            .zeros(
-                                    new Shape(
-                                            (long) numLayers * getNumDirections(),
-                                            input.size(batchIndex),
-                                            stateSize)));
-        }
-        NDList outputs =
-                ex.gru(
-                        input,
-                        inputs.get(1),
-                        gruParams,
-                        hasBiases,
-                        numLayers,
-                        dropRate,
-                        training,
-                        bidirectional,
-                        batchFirst);
-        if (returnState) {
-            return outputs;
-        }
-        outputs.stream().skip(1).forEach(NDArray::close);
-        return new NDList(outputs.get(0));
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link GRU}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link GRU} type of {@link Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link GRU} type of {@link Block}. */
     public static final class Builder extends BaseBuilder<Builder> {
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link GRU} block.
-         *
-         * @return the {@link GRU} block
-         */
         public GRU build() {
-            Preconditions.checkArgument(
-                    stateSize > 0 && numLayers > 0, "Must set stateSize and numStackedLayers");
-            return new GRU(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

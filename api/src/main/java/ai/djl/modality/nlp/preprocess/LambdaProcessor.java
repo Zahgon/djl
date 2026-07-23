@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
  * <p>The function can only support single input and output.
  */
 public class LambdaProcessor implements TextProcessor {
+
     private Function<String, String> processor;
 
     /**
@@ -33,9 +34,8 @@ public class LambdaProcessor implements TextProcessor {
         this.processor = processor;
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(List<String> tokens) {
-        return tokens.stream().map(processor).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

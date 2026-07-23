@@ -16,7 +16,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** A nestable set of {@link Hyperparameter}s. */
+/**
+ * A nestable set of {@link Hyperparameter}s.
+ */
 public final class HpSet extends Hyperparameter<HpSet> {
 
     private Map<String, Hyperparameter<?>> hyperParams;
@@ -45,38 +47,21 @@ public final class HpSet extends Hyperparameter<HpSet> {
         hyperParams = new ConcurrentHashMap<>();
     }
 
-    /**
-     * Adds a hyperparameter to the set.
-     *
-     * @param hparam the hyperparameter to add
-     */
     public void add(Hyperparameter<?> hparam) {
-        hyperParams.put(hparam.getName(), hparam);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the hyperparameter in the set with the given name.
-     *
-     * @param name the name of the hyperparameter to return
-     * @return the hyperparameter
-     */
     public Hyperparameter<?> getHParam(String name) {
-        return hyperParams.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public HpSet random() {
-        HpSet rand = new HpSet(name);
-        for (Hyperparameter<?> hparam : hyperParams.values()) {
-            rand.add(new HpVal<>(hparam.getName(), hparam.random()));
-        }
-        return rand;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return "HPSet{" + "hyperParams=" + hyperParams + ", name='" + name + '\'' + '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

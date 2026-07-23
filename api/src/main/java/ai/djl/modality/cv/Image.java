@@ -19,7 +19,6 @@ import ai.djl.modality.cv.output.Point;
 import ai.djl.modality.cv.output.Rectangle;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
@@ -87,14 +86,8 @@ public interface Image {
      */
     Image duplicate();
 
-    /**
-     * Converts image to a RGB {@link NDArray}.
-     *
-     * @param manager a {@link NDManager} to create the new NDArray with
-     * @return {@link NDArray}
-     */
     default NDArray toNDArray(NDManager manager) {
-        return toNDArray(manager, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,13 +115,8 @@ public interface Image {
      */
     List<BoundingBox> findBoundingBoxes();
 
-    /**
-     * Draws the bounding boxes on the image.
-     *
-     * @param detections the object detection results
-     */
     default void drawBoundingBoxes(DetectedObjects detections) {
-        drawBoundingBoxes(detections, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,16 +135,8 @@ public interface Image {
      */
     void drawRectangle(Rectangle rect, int rgb, int thickness);
 
-    /**
-     * Draws a mark on the image.
-     *
-     * @param points as list of {@code Point}
-     */
     default void drawMarks(List<Point> points) {
-        int w = getWidth();
-        int h = getHeight();
-        int size = Math.min(w, h) / 50;
-        drawMarks(points, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,59 +162,27 @@ public interface Image {
      */
     void drawImage(Image overlay, boolean resize);
 
-    /**
-     * Creates a star shape.
-     *
-     * @param point the coordinate
-     * @param radius the radius
-     * @return the polygon points
-     */
     default int[][] createStar(Point point, int radius) {
-        int[][] ret = new int[2][10];
-        double midX = point.getX();
-        double midY = point.getY();
-        double[] ratio = {radius, radius * 0.38196601125};
-
-        double delta = Math.PI / 5;
-        for (int i = 0; i < 10; ++i) {
-            double angle = i * delta;
-            double r = ratio[i % 2];
-            double x = Math.cos(angle) * r;
-            double y = Math.sin(angle) * r;
-
-            ret[0][i] = (int) (x + midX);
-            ret[1][i] = (int) (y + midY);
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Flag indicates the color channel options for images. */
+    /**
+     * Flag indicates the color channel options for images.
+     */
     enum Flag {
-        GRAYSCALE,
-        COLOR;
 
-        /**
-         * Returns the number of channels for this flag.
-         *
-         * @return the number of channels for this flag
-         */
+        GRAYSCALE, COLOR;
+
         public int numChannels() {
-            switch (this) {
-                case GRAYSCALE:
-                    return 1;
-                case COLOR:
-                    return 3;
-                default:
-                    throw new IllegalArgumentException("Invalid FLAG");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** Interpolation indicates the Interpolation options for resizinig an image. */
+    /**
+     * Interpolation indicates the Interpolation options for resizinig an image.
+     */
     enum Interpolation {
-        NEAREST,
-        BILINEAR,
-        AREA,
-        BICUBIC
+
+        NEAREST, BILINEAR, AREA, BICUBIC
     }
 }

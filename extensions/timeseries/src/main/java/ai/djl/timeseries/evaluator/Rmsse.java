@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.evaluator;
 
 import ai.djl.ndarray.NDArray;
@@ -19,15 +18,18 @@ import ai.djl.ndarray.NDList;
 import ai.djl.timeseries.distribution.output.DistributionOutput;
 import ai.djl.training.evaluator.Evaluator;
 import ai.djl.util.Pair;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** A class used to calculate Root Mean Squared Scaled Error. */
+/**
+ * A class used to calculate Root Mean Squared Scaled Error.
+ */
 public class Rmsse extends Evaluator {
 
     private DistributionOutput distributionOutput;
+
     private int axis;
+
     private Map<String, Float> totalLoss;
 
     /**
@@ -62,72 +64,36 @@ public class Rmsse extends Evaluator {
     }
 
     protected Pair<Long, NDArray> evaluateHelper(NDList labels, NDList predictions) {
-        NDArray label = labels.head();
-        NDArray prediction =
-                distributionOutput.distributionBuilder().setDistrArgs(predictions).build().mean();
-
-        checkLabelShapes(label, prediction);
-        NDArray meanSquare = label.sub(prediction).square().mean(new int[] {axis});
-        NDArray scaleDenom =
-                label.get(":, 1:").sub(label.get(":, :-1")).square().mean(new int[] {axis});
-
-        NDArray rmsse = meanSquare.div(scaleDenom).sqrt();
-        rmsse = NDArrays.where(scaleDenom.eq(0), rmsse.onesLike(), rmsse);
-        long total = rmsse.countNonzero().getLong();
-
-        return new Pair<>(total, rmsse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        return evaluateHelper(labels, predictions).getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addAccumulator(String key) {
-        totalInstances.put(key, 0L);
-        totalLoss.put(key, 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulator(String key, NDList labels, NDList predictions) {
-        updateAccumulators(new String[] {key}, labels, predictions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        Pair<Long, NDArray> update = evaluateHelper(labels, predictions);
-        for (String key : keys) {
-            totalInstances.compute(key, (k, v) -> v + update.getKey());
-            totalLoss.compute(
-                    key,
-                    (k, v) -> {
-                        try (NDArray array = update.getValue().sum()) {
-                            return v + array.getFloat();
-                        }
-                    });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void resetAccumulator(String key) {
-        totalInstances.compute(key, (k, v) -> 0L);
-        totalLoss.compute(key, (k, v) -> 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getAccumulator(String key) {
-        Long total = totalInstances.get(key);
-        if (total == null || total == 0) {
-            return Float.NaN;
-        }
-
-        return totalLoss.get(key) / totalInstances.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

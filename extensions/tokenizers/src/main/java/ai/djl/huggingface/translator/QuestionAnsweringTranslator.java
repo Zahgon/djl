@@ -25,27 +25,27 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.PairList;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** The translator for Huggingface question answering model. */
+/**
+ * The translator for Huggingface question answering model.
+ */
 public class QuestionAnsweringTranslator implements Translator<QAInput, String> {
 
     private HuggingFaceTokenizer tokenizer;
+
     private boolean includeTokenTypes;
+
     private boolean int32;
+
     private Batchifier batchifier;
+
     private boolean detail;
 
-    QuestionAnsweringTranslator(
-            HuggingFaceTokenizer tokenizer,
-            boolean includeTokenTypes,
-            boolean int32,
-            Batchifier batchifier,
-            boolean detail) {
+    QuestionAnsweringTranslator(HuggingFaceTokenizer tokenizer, boolean includeTokenTypes, boolean int32, Batchifier batchifier, boolean detail) {
         this.tokenizer = tokenizer;
         this.includeTokenTypes = includeTokenTypes;
         this.int32 = int32;
@@ -53,54 +53,29 @@ public class QuestionAnsweringTranslator implements Translator<QAInput, String> 
         this.detail = detail;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, QAInput input) {
-        Encoding encoding = tokenizer.encode(input.getQuestion(), input.getParagraph());
-        ctx.setAttachment("encoding", encoding);
-        return encoding.toNDList(ctx.getNDManager(), includeTokenTypes, int32);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList batchProcessInput(TranslatorContext ctx, List<QAInput> inputs) {
-        NDManager manager = ctx.getNDManager();
-        PairList<String, String> pair = new PairList<>(inputs.size());
-        for (QAInput input : inputs) {
-            pair.add(input.getQuestion(), input.getParagraph());
-        }
-        Encoding[] encodings = tokenizer.batchEncode(pair);
-        ctx.setAttachment("encodings", encodings);
-        NDList[] batch = new NDList[encodings.length];
-        for (int i = 0; i < encodings.length; ++i) {
-            batch[i] = encodings[i].toNDList(manager, includeTokenTypes, int32);
-        }
-        return batchifier.batchify(batch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String processOutput(TranslatorContext ctx, NDList list) {
-        Encoding encoding = (Encoding) ctx.getAttachment("encoding");
-        return decode(list, encoding);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> batchProcessOutput(TranslatorContext ctx, NDList list) {
-        NDList[] batch = batchifier.unbatchify(list);
-        Encoding[] encodings = (Encoding[]) ctx.getAttachment("encodings");
-        List<String> ret = new ArrayList<>(batch.length);
-        for (int i = 0; i < encodings.length; ++i) {
-            ret.add(decode(batch[i], encodings[i]));
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String decode(NDList list, Encoding encoding) {
@@ -111,7 +86,6 @@ public class QuestionAnsweringTranslator implements Translator<QAInput, String> 
             startLogits = startLogits.duplicate();
             endLogits = endLogits.duplicate();
         }
-
         // Exclude non-context tokens (question tokens and special tokens)
         // sequenceId: -1 = special tokens, 0 = question, 1 = context
         long[] sequenceIds = encoding.getSequenceIds();
@@ -125,38 +99,27 @@ public class QuestionAnsweringTranslator implements Translator<QAInput, String> 
         NDIndex ndIndex = new NDIndex("{}", list.getManager().create(idx));
         startLogits.set(ndIndex, -100000f);
         endLogits.set(ndIndex, -100000f);
-
         if (detail) {
             // normalize with safety check for division by zero
             startLogits = startLogits.sub(startLogits.max()).exp();
             float startSum = startLogits.sum().getFloat();
             if (startSum <= 0) {
-                throw new IllegalArgumentException(
-                        "No valid answer span found in context. "
-                                + "Ensure the paragraph/context contains relevant information.");
+                throw new IllegalArgumentException("No valid answer span found in context. " + "Ensure the paragraph/context contains relevant information.");
             }
             startLogits = startLogits.div(startSum);
-
             endLogits = endLogits.sub(endLogits.max()).exp();
             float endSum = endLogits.sum().getFloat();
             if (endSum <= 0) {
-                throw new IllegalArgumentException(
-                        "No valid answer span found in context. "
-                                + "Ensure the paragraph/context contains relevant information.");
+                throw new IllegalArgumentException("No valid answer span found in context. " + "Ensure the paragraph/context contains relevant information.");
             }
             endLogits = endLogits.div(endSum);
         }
-
         int startIdx = (int) startLogits.argMax().getLong();
         int endIdx = (int) endLogits.argMax().getLong();
-
         // Check if valid answer span exists
         if (startLogits.getFloat(startIdx) <= -100000f || endLogits.getFloat(endIdx) <= -100000f) {
-            throw new IllegalArgumentException(
-                    "No valid answer span found in context. "
-                            + "Ensure the paragraph/context contains relevant information.");
+            throw new IllegalArgumentException("No valid answer span found in context. " + "Ensure the paragraph/context contains relevant information.");
         }
-
         if (startIdx > endIdx) {
             int tmp = startIdx;
             startIdx = endIdx;
@@ -172,7 +135,6 @@ public class QuestionAnsweringTranslator implements Translator<QAInput, String> 
         String answer = tokenizer.decode(ids).trim();
         if (detail) {
             float score = startLogits.getFloat(startIdx) * endLogits.getFloat(endIdx);
-
             Map<String, Object> dict = new ConcurrentHashMap<>();
             dict.put("score", score);
             dict.put("start", startIdx);
@@ -183,108 +145,55 @@ public class QuestionAnsweringTranslator implements Translator<QAInput, String> 
         return answer;
     }
 
-    /**
-     * Creates a builder to build a {@code QuestionAnsweringTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @return a new builder
-     */
     public static Builder builder(HuggingFaceTokenizer tokenizer) {
-        return new Builder(tokenizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code QuestionAnsweringTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @param arguments the models' arguments
-     * @return a new builder
+     * The builder for question answering translator.
      */
-    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
-        Builder builder = builder(tokenizer);
-        builder.configure(arguments);
-
-        return builder;
-    }
-
-    /** The builder for question answering translator. */
     public static final class Builder {
 
         private HuggingFaceTokenizer tokenizer;
+
         private boolean includeTokenTypes;
+
         private boolean int32;
+
         private Batchifier batchifier = Batchifier.STACK;
+
         private boolean detail;
 
         Builder(HuggingFaceTokenizer tokenizer) {
             this.tokenizer = tokenizer;
         }
 
-        /**
-         * Sets if include token types for the {@link Translator}.
-         *
-         * @param includeTokenTypes true to include token types
-         * @return this builder
-         */
         public Builder optIncludeTokenTypes(boolean includeTokenTypes) {
-            this.includeTokenTypes = includeTokenTypes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if use int32 datatype for the {@link Translator}.
-         *
-         * @param int32 true to include token types
-         * @return this builder
-         */
         public Builder optInt32(boolean int32) {
-            this.int32 = int32;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link Batchifier} for the {@link Translator}.
-         *
-         * @param batchifier true to include token types
-         * @return this builder
-         */
         public Builder optBatchifier(Batchifier batchifier) {
-            this.batchifier = batchifier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if output detail for the {@link Translator}.
-         *
-         * @param detail true to output detail
-         * @return this builder
-         */
         public Builder optDetail(boolean detail) {
-            this.detail = detail;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the builder with the model arguments.
-         *
-         * @param arguments the model arguments
-         */
         public void configure(Map<String, ?> arguments) {
-            optIncludeTokenTypes(ArgumentsUtil.booleanValue(arguments, "includeTokenTypes"));
-            optInt32(ArgumentsUtil.booleanValue(arguments, "int32"));
-            String batchifierStr = ArgumentsUtil.stringValue(arguments, "batchifier", "stack");
-            optDetail(ArgumentsUtil.booleanValue(arguments, "detail"));
-            optBatchifier(Batchifier.fromString(batchifierStr));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         public QuestionAnsweringTranslator build() {
-            return new QuestionAnsweringTranslator(
-                    tokenizer, includeTokenTypes, int32, batchifier, detail);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

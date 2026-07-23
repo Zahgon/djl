@@ -16,7 +16,6 @@ import ai.djl.Device;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.internal.NDArrayEx;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -29,8 +28,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Adadelta extends Optimizer {
 
     private float rho;
+
     private float epsilon;
+
     private Map<String, Map<Device, NDArray>> accumG;
+
     private Map<String, Map<Device, NDArray>> accumDelta;
 
     /**
@@ -46,71 +48,38 @@ public class Adadelta extends Optimizer {
         accumDelta = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray weight, NDArray grad) {
-        float weightDecay = getWeightDecay();
-        NDList inputs =
-                new NDList(
-                        weight,
-                        grad,
-                        withDefaultState(
-                                accumG, parameterId, weight.getDevice(), k -> weight.zerosLike()),
-                        withDefaultState(
-                                accumDelta,
-                                parameterId,
-                                weight.getDevice(),
-                                k -> weight.zerosLike()));
-
-        NDList weights = new NDList(weight);
-
-        NDArrayEx ex = weight.getNDArrayInternal();
-        ex.adadeltaUpdate(inputs, weights, weightDecay, rescaleGrad, clipGrad, rho, epsilon);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link Adadelta} object. */
+    /**
+     * The Builder to construct an {@link Adadelta} object.
+     */
     public static final class Builder extends OptimizerBuilder<Builder> {
 
         private float rho = 0.9f;
+
         private float epsilon = 1e-8f;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the rho for {@link Adadelta}.
-         *
-         * @param rho the value of rho
-         * @return this {@code Builder}
-         */
         public Builder optRho(float rho) {
-            this.rho = rho;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets \(epsilon\) - a small quantity for numerical stability.
-         *
-         * @param epsilon a small quantity for numerical stability
-         * @return this {@code Builder}
-         */
         public Adadelta.Builder optEpsilon(float epsilon) {
-            this.epsilon = epsilon;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Adadelta} block.
-         *
-         * @return the {@link Adadelta} block
-         */
         public Adadelta build() {
-            return new Adadelta(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

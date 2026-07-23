@@ -21,10 +21,8 @@ import ai.djl.modality.cv.translator.YoloPoseTranslatorFactory;
 import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,41 +40,23 @@ public final class PoseEstimation {
 
     private static final Logger logger = LoggerFactory.getLogger(PoseEstimation.class);
 
-    private PoseEstimation() {}
+    private PoseEstimation() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        Joints[] joints = predict();
-        logger.info("{}", Arrays.toString(joints));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Joints[] predict() throws IOException, ModelException, TranslateException {
-        Path imageFile = Paths.get("src/test/resources/pose_soccer.png");
-        Image img = ImageFactory.getInstance().fromFile(imageFile);
-
-        // Use DJL PyTorch model zoo model
-        Criteria<Image, Joints[]> criteria =
-                Criteria.builder()
-                        .setTypes(Image.class, Joints[].class)
-                        .optModelUrls("djl://ai.djl.pytorch/yolo11n-pose")
-                        .optTranslatorFactory(new YoloPoseTranslatorFactory())
-                        .build();
-
-        try (ZooModel<Image, Joints[]> pose = criteria.loadModel();
-                Predictor<Image, Joints[]> predictor = pose.newPredictor()) {
-            Joints[] allJoints = predictor.predict(img);
-            saveJointsImage(img, allJoints);
-            return allJoints;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void saveJointsImage(Image img, Joints[] allJoints) throws IOException {
         Path outputDir = Paths.get("build/output");
         Files.createDirectories(outputDir);
-
         for (Joints joints : allJoints) {
             img.drawJoints(joints);
         }
-
         Path imagePath = outputDir.resolve("joints.png");
         // Must use png format because you can't save as jpg with an alpha channel
         img.save(Files.newOutputStream(imagePath), "png");

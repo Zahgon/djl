@@ -19,7 +19,6 @@ import ai.djl.mxnet.engine.MxEngine;
 import ai.djl.repository.RemoteRepository;
 import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.ModelZoo;
-
 import java.util.Collections;
 import java.util.Set;
 
@@ -30,6 +29,7 @@ import java.util.Set;
 public class MxModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("MXNet", DJL_REPO_URL);
+
     public static final String GROUP_ID = "ai.djl.mxnet";
 
     MxModelZoo() {
@@ -57,15 +57,13 @@ public class MxModelZoo extends ModelZoo {
         addModel(REPOSITORY.model(TimeSeries.FORECASTING, GROUP_ID, "deepar", "0.0.1"));
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Collections.singleton(MxEngine.ENGINE_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

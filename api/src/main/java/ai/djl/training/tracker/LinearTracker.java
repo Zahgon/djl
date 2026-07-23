@@ -23,7 +23,9 @@ import ai.djl.util.Preconditions;
 public class LinearTracker implements Tracker {
 
     private float baseValue;
+
     private float slope;
+
     private int maxUpdates;
 
     /**
@@ -37,129 +39,55 @@ public class LinearTracker implements Tracker {
         this.maxUpdates = builder.maxUpdates;
     }
 
-    /**
-     * Creates a new builder.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        if (numUpdate > maxUpdates) {
-            numUpdate = maxUpdates;
-        }
-        return baseValue + numUpdate * slope;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link LinearTracker} object. */
+    /**
+     * The Builder to construct an {@link LinearTracker} object.
+     */
     public static final class Builder {
 
         float baseValue;
+
         float slope;
+
         Float min;
+
         Float max;
+
         Integer maxUpdates;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the initial value after no steps.
-         *
-         * @param baseValue the initial value
-         * @return this {@code Builder}
-         */
         public Builder setBaseValue(float baseValue) {
-            this.baseValue = baseValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the value of the linear slope.
-         *
-         * <p>Use a positive number for an increasing value and negative for decreasing.
-         *
-         * @param slope the value of the linear slope
-         * @return this {@code Builder}
-         */
         public Builder optSlope(float slope) {
-            this.slope = slope;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the maximum value for a positive slope.
-         *
-         * <p>This is equivalent to the max updates. Only one can be set.
-         *
-         * @param max the max value
-         * @return this {@code Builder}
-         */
         public Builder optMaxValue(float max) {
-            this.max = max;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the minimum value for a negative slope.
-         *
-         * <p>This is equivalent to the max updates. Only one can be set.
-         *
-         * @param min the minimum value
-         * @return this {@code Builder}
-         */
         public Builder optMinValue(float min) {
-            this.min = min;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the maximum number of updates after which the value should remain constant.
-         *
-         * @param maxUpdates the maximum number of updates after which the value should remain
-         *     constant
-         * @return this {@code Builder}
-         */
         public Builder optMaxUpdates(int maxUpdates) {
-            this.maxUpdates = maxUpdates;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link LinearTracker} block.
-         *
-         * @return the {@link LinearTracker} block
-         */
         public LinearTracker build() {
-            Preconditions.checkArgument(slope != 0, "You must set a slope");
-            Preconditions.checkArgument(
-                    min == null || max == null, "You can not set both a max value and a min value");
-
-            if (max != null) {
-                Preconditions.checkArgument(
-                        maxUpdates == null, "You can not set both maxUpdates and a max value");
-                Preconditions.checkArgument(
-                        slope > 0, "The slope must be positive for a max value");
-                Preconditions.checkArgument(
-                        max > baseValue, "The max must be greater than the base value");
-                maxUpdates = Math.round((max - baseValue) / slope);
-            } else if (min != null) {
-                Preconditions.checkArgument(
-                        maxUpdates == null, "You can not set both maxUpdates and a min value");
-                Preconditions.checkArgument(
-                        slope < 0, "The slope must be negative for a min value");
-                Preconditions.checkArgument(
-                        min < baseValue, "The min must be smaller than the base value");
-                maxUpdates = -Math.round((baseValue - min) / slope);
-            } else if (maxUpdates == null) {
-                // Default to no max if none set
-                maxUpdates = Integer.MAX_VALUE;
-            }
-
-            return new LinearTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

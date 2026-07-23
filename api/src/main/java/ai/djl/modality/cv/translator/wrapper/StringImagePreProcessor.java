@@ -35,10 +35,8 @@ public class StringImagePreProcessor implements PreProcessor<String> {
         this.preProcessor = preProcessor;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, String input) throws Exception {
-        Image image = ImageFactory.getInstance().fromUrl(input);
-        return preProcessor.processInput(ctx, image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

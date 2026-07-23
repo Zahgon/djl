@@ -38,7 +38,6 @@ import ai.djl.training.loss.SimpleCompositeLoss;
 import ai.djl.training.loss.SoftmaxCrossEntropyLoss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import java.io.IOException;
 
 /**
@@ -50,114 +49,54 @@ import java.io.IOException;
  */
 public final class TrainCaptcha {
 
-    private TrainCaptcha() {}
+    private TrainCaptcha() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException {
-        TrainCaptcha.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        try (Model model = Model.newInstance("captcha", arguments.getEngine())) {
-            model.setBlock(getBlock());
-
-            // get training and validation dataset
-            RandomAccessDataset trainingSet = getDataset(Usage.TRAIN, arguments);
-            RandomAccessDataset validateSet = getDataset(Usage.VALIDATION, arguments);
-
-            // setup training configuration
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-
-                Shape inputShape =
-                        new Shape(1, 1, CaptchaDataset.IMAGE_HEIGHT, CaptchaDataset.IMAGE_WIDTH);
-
-                // initialize trainer with proper input shape
-                trainer.initialize(inputShape);
-
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainingSet, validateSet);
-
-                return trainer.getTrainingResult();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static DefaultTrainingConfig setupTrainingConfig(Arguments arguments) {
         String outputDir = arguments.getOutputDir();
         SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    float accuracy = result.getValidateEvaluation("acc_digit_0");
-                    model.setProperty("Accuracy", String.format("%.5f", accuracy));
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
+        listener.setSaveModelCallback(trainer -> {
+            TrainingResult result = trainer.getTrainingResult();
+            Model model = trainer.getModel();
+            float accuracy = result.getValidateEvaluation("acc_digit_0");
+            model.setProperty("Accuracy", String.format("%.5f", accuracy));
+            model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
+        });
         SimpleCompositeLoss loss = new SimpleCompositeLoss();
         for (int i = 0; i < CaptchaDataset.CAPTCHA_LENGTH; i++) {
             loss.addLoss(new IndexLoss(new SoftmaxCrossEntropyLoss("loss_digit_" + i), i));
         }
-
-        DefaultTrainingConfig config =
-                new DefaultTrainingConfig(loss)
-                        .optDevices(arguments.getMaxGpus())
-                        .addEvaluators(loss.getComponents())
-                        .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                        .addTrainingListeners(listener);
-
+        DefaultTrainingConfig config = new DefaultTrainingConfig(loss).optDevices(arguments.getMaxGpus()).addEvaluators(loss.getComponents()).addTrainingListeners(TrainingListener.Defaults.logging(outputDir)).addTrainingListeners(listener);
         for (int i = 0; i < CaptchaDataset.CAPTCHA_LENGTH; i++) {
             config.addEvaluator(new IndexEvaluator(new Accuracy("acc_digit_" + i), i));
         }
-
         return config;
     }
 
-    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments)
-            throws IOException {
-        CaptchaDataset dataset =
-                CaptchaDataset.builder()
-                        .optUsage(usage)
-                        .setSampling(arguments.getBatchSize(), true)
-                        .optLimit(arguments.getLimit())
-                        .build();
+    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments) throws IOException {
+        CaptchaDataset dataset = CaptchaDataset.builder().optUsage(usage).setSampling(arguments.getBatchSize(), true).optLimit(arguments.getLimit()).build();
         dataset.prepare(new ProgressBar());
         return dataset;
     }
 
     private static Block getBlock() {
-        Block resnet =
-                ResNetV1.builder()
-                        .setNumLayers(50)
-                        .setImageShape(
-                                new Shape(
-                                        1, CaptchaDataset.IMAGE_HEIGHT, CaptchaDataset.IMAGE_WIDTH))
-                        .setOutSize(CaptchaDataset.CAPTCHA_OPTIONS * CaptchaDataset.CAPTCHA_LENGTH)
-                        .build();
-
-        return new SequentialBlock()
-                .add(resnet)
-                .add(
-                        resnetOutputList -> {
-                            NDArray resnetOutput = resnetOutputList.singletonOrThrow();
-                            NDList splitOutput =
-                                    resnetOutput
-                                            .reshape(
-                                                    -1,
-                                                    CaptchaDataset.CAPTCHA_LENGTH,
-                                                    CaptchaDataset.CAPTCHA_OPTIONS)
-                                            .split(CaptchaDataset.CAPTCHA_LENGTH, 1);
-
-                            NDList output = new NDList(CaptchaDataset.CAPTCHA_LENGTH);
-                            for (NDArray outputDigit : splitOutput) {
-                                output.add(outputDigit.squeeze(1));
-                            }
-                            return output;
-                        });
+        Block resnet = ResNetV1.builder().setNumLayers(50).setImageShape(new Shape(1, CaptchaDataset.IMAGE_HEIGHT, CaptchaDataset.IMAGE_WIDTH)).setOutSize(CaptchaDataset.CAPTCHA_OPTIONS * CaptchaDataset.CAPTCHA_LENGTH).build();
+        return new SequentialBlock().add(resnet).add(resnetOutputList -> {
+            NDArray resnetOutput = resnetOutputList.singletonOrThrow();
+            NDList splitOutput = resnetOutput.reshape(-1, CaptchaDataset.CAPTCHA_LENGTH, CaptchaDataset.CAPTCHA_OPTIONS).split(CaptchaDataset.CAPTCHA_LENGTH, 1);
+            NDList output = new NDList(CaptchaDataset.CAPTCHA_LENGTH);
+            for (NDArray outputDigit : splitOutput) {
+                output.add(outputDigit.squeeze(1));
+            }
+            return output;
+        });
     }
 }

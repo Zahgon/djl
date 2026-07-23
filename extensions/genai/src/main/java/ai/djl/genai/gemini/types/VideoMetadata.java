@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class VideoMetadata {
 
     private String endOffset;
+
     private Double fps;
+
     private String startOffset;
 
     VideoMetadata(Builder builder) {
@@ -27,45 +31,46 @@ public class VideoMetadata {
     }
 
     public String getEndOffset() {
-        return endOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getFps() {
-        return fps;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartOffset() {
-        return startOffset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code VideoMetadata}. */
+    /**
+     * Builder class for {@code VideoMetadata}.
+     */
     public static final class Builder {
 
         String endOffset;
+
         Double fps;
+
         String startOffset;
 
         public Builder endOffset(String endOffset) {
-            this.endOffset = endOffset;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder fps(Double fps) {
-            this.fps = fps;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder startOffset(String startOffset) {
-            this.startOffset = startOffset;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public VideoMetadata build() {
-            return new VideoMetadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -17,7 +17,6 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.internal.NDArrayEx;
 import ai.djl.training.tracker.ParameterTracker;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -38,7 +37,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Sgd extends Optimizer {
 
     private ParameterTracker learningRateTracker;
+
     private float momentum;
+
     private Map<String, Map<Device, NDArray>> momentumStates;
 
     /**
@@ -53,75 +54,38 @@ public class Sgd extends Optimizer {
         momentumStates = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray weight, NDArray grad) {
-        // TODO: Support Mixed precision Sparse
-        float weightDecay = getWeightDecay();
-        float learningRate = learningRateTracker.getNewValue(parameterId, updateCount(parameterId));
-        NDList inputs;
-        if (momentum != 0f) {
-            NDArray state =
-                    withDefaultState(
-                            momentumStates,
-                            parameterId,
-                            weight.getDevice(),
-                            k -> weight.zerosLike());
-            inputs = new NDList(weight, grad, state);
-        } else {
-            inputs = new NDList(weight, grad);
-        }
-        NDList weights = new NDList(weight);
-
-        NDArrayEx ex = weight.getNDArrayInternal();
-        ex.sgdUpdate(
-                inputs, weights, learningRate, weightDecay, rescaleGrad, clipGrad, momentum, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link Sgd} object. */
+    /**
+     * The Builder to construct an {@link Sgd} object.
+     */
     public static final class Builder extends OptimizerBuilder<Builder> {
 
         ParameterTracker learningRateTracker;
+
         float momentum;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link ParameterTracker} for this optimizer.
-         *
-         * @param learningRateTracker the {@link ParameterTracker} to be set
-         * @return this {@code Builder}
-         */
         public Builder setLearningRateTracker(ParameterTracker learningRateTracker) {
-            this.learningRateTracker = learningRateTracker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the momentum for {@link Sgd}.
-         *
-         * @param momentum the value of momentum
-         * @return this {@code Builder}
-         */
         public Builder optMomentum(float momentum) {
-            this.momentum = momentum;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Sgd} block.
-         *
-         * @return the {@link Sgd} block
-         */
         public Sgd build() {
-            Objects.requireNonNull(learningRateTracker, "No lrTracker set");
-            return new Sgd(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -15,11 +15,12 @@ package ai.djl.modality.nlp.translator;
 import ai.djl.modality.Input;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonParseException;
 import com.google.gson.annotations.SerializedName;
 
-/** A class that represents a {@code ZeroShotClassificationInput} object. */
+/**
+ * A class that represents a {@code ZeroShotClassificationInput} object.
+ */
 public class ZeroShotClassificationInput {
 
     private String text;
@@ -62,63 +63,30 @@ public class ZeroShotClassificationInput {
      * @param multiLabel true to classify multiple labels
      * @param hypothesisTemplate the custom template
      */
-    public ZeroShotClassificationInput(
-            String text, String[] candidates, boolean multiLabel, String hypothesisTemplate) {
+    public ZeroShotClassificationInput(String text, String[] candidates, boolean multiLabel, String hypothesisTemplate) {
         this.text = text;
         this.candidates = candidates;
         this.multiLabel = multiLabel;
         this.hypothesisTemplate = hypothesisTemplate;
     }
 
-    /**
-     * Returns the {@code ZeroShotClassificationInput} from the {@link Input}.
-     *
-     * @param input the input object
-     * @return the {@code ZeroShotClassificationInput} from the {@link Input}
-     * @throws TranslateException if the input is invalid
-     */
     public static ZeroShotClassificationInput parseInput(Input input) throws TranslateException {
-        String text = input.getData().getAsString();
-        try {
-            return JsonUtils.GSON.fromJson(text, ZeroShotClassificationInput.class);
-        } catch (JsonParseException e) {
-            throw new TranslateException("Input is not a valid json.", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the text.
-     *
-     * @return the text to be classified
-     */
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the candidate labels.
-     *
-     * @return the candidate labels
-     */
     public String[] getCandidates() {
-        return candidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if to classify multiple labels.
-     *
-     * @return {@code true} if to classify multiple labels
-     */
     public boolean isMultiLabel() {
-        return multiLabel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the custom template.
-     *
-     * @return the custom template
-     */
     public String getHypothesisTemplate() {
-        return hypothesisTemplate == null ? "This example is {}." : hypothesisTemplate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -30,230 +30,42 @@ import ai.djl.repository.zoo.ModelNotFoundException;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.translate.DeferredTranslatorFactory;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 
 public final class TextGeneration {
 
     private static final Logger logger = LoggerFactory.getLogger(TextGeneration.class);
 
-    private TextGeneration() {}
-
-    public static void main(String[] args)
-            throws ModelNotFoundException,
-                    MalformedModelException,
-                    IOException,
-                    TranslateException {
-        String ret1 = generateTextWithPyTorchGreedy();
-        logger.info("{}", ret1);
-        String[] ret2 = generateTextWithPyTorchContrastive();
-        logger.info("{}", ret2[0]);
-        String[] ret3 = generateTextWithPyTorchBeam();
-        logger.info("{}", ret3[0]);
+    private TextGeneration() {
     }
 
-    public static String generateTextWithPyTorchGreedy()
-            throws ModelNotFoundException,
-                    MalformedModelException,
-                    IOException,
-                    TranslateException {
-        SearchConfig config = new SearchConfig();
-        config.setMaxSeqLength(60);
-
-        // You can use src/main/python/trace_gpt2.py to trace gpt2 model
-        String url = "https://djl-misc.s3.amazonaws.com/test/models/gpt2/gpt2_pt.zip";
-
-        Criteria<NDList, CausalLMOutput> criteria =
-                Criteria.builder()
-                        .setTypes(NDList.class, CausalLMOutput.class)
-                        .optModelUrls(url)
-                        .optEngine("PyTorch")
-                        .optTranslatorFactory(new DeferredTranslatorFactory())
-                        .build();
-        String input = "DeepMind Company is";
-
-        try (ZooModel<NDList, CausalLMOutput> model = criteria.loadModel();
-                Predictor<NDList, CausalLMOutput> predictor = model.newPredictor();
-                NDManager manager = model.getNDManager().newSubManager();
-                HuggingFaceTokenizer tokenizer = HuggingFaceTokenizer.newInstance("gpt2")) {
-
-            TextGenerator generator = new TextGenerator(predictor, "greedy", config);
-
-            Encoding encoding = tokenizer.encode(input);
-            long[] inputIds = encoding.getIds();
-            NDArray inputIdArray = manager.create(inputIds).expandDims(0);
-
-            NDArray output = generator.generate(inputIdArray);
-            long[] outputIds = output.toLongArray();
-            return tokenizer.decode(outputIds);
-        }
+    public static void main(String[] args) throws ModelNotFoundException, MalformedModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String[] generateTextWithPyTorchContrastive()
-            throws ModelNotFoundException,
-                    MalformedModelException,
-                    IOException,
-                    TranslateException {
-        SearchConfig config = new SearchConfig();
-        config.setMaxSeqLength(60);
-        long padTokenId = 220;
-        config.setPadTokenId(padTokenId);
-
-        String url = "https://djl-misc.s3.amazonaws.com/test/models/gpt2/gpt2_pt.zip";
-
-        Criteria<NDList, CausalLMOutput> criteria =
-                Criteria.builder()
-                        .setTypes(NDList.class, CausalLMOutput.class)
-                        .optModelUrls(url)
-                        .optEngine("PyTorch")
-                        .optTranslatorFactory(new DeferredTranslatorFactory())
-                        .build();
-        String[] inputs = {"DeepMind Company is", "Memories follow me left and right. I can"};
-
-        try (ZooModel<NDList, CausalLMOutput> model = criteria.loadModel();
-                Predictor<NDList, CausalLMOutput> predictor = model.newPredictor();
-                NDManager manager = model.getNDManager().newSubManager();
-                HuggingFaceTokenizer tokenizer = HuggingFaceTokenizer.newInstance("gpt2")) {
-
-            TextGenerator generator = new TextGenerator(predictor, "contrastive", config);
-            NDArray inputIdArray = encodeWithPadding(manager, tokenizer, inputs, padTokenId);
-
-            NDArray outputs = generator.generate(inputIdArray);
-            return decodeWithOffset(tokenizer, outputs, generator.getPositionOffset());
-        }
+    public static String generateTextWithPyTorchGreedy() throws ModelNotFoundException, MalformedModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String[] generateTextWithPyTorchBeam()
-            throws ModelNotFoundException,
-                    MalformedModelException,
-                    IOException,
-                    TranslateException {
-        SearchConfig config = new SearchConfig();
-        config.setMaxSeqLength(60);
-        long padTokenId = 220;
-        config.setPadTokenId(padTokenId);
-
-        String url = "https://djl-misc.s3.amazonaws.com/test/models/gpt2/gpt2_pt.zip";
-
-        Criteria<NDList, CausalLMOutput> criteria =
-                Criteria.builder()
-                        .setTypes(NDList.class, CausalLMOutput.class)
-                        .optModelUrls(url)
-                        .optEngine("PyTorch")
-                        .optTranslatorFactory(new DeferredTranslatorFactory())
-                        .build();
-        String[] inputs = {"DeepMind Company is", "Memories follow me left and right. I can"};
-
-        try (ZooModel<NDList, CausalLMOutput> model = criteria.loadModel();
-                Predictor<NDList, CausalLMOutput> predictor = model.newPredictor();
-                NDManager manager = model.getNDManager().newSubManager();
-                HuggingFaceTokenizer tokenizer = HuggingFaceTokenizer.newInstance("gpt2")) {
-
-            TextGenerator generator = new TextGenerator(predictor, "beam", config);
-            NDArray inputIdArray = encodeWithPadding(manager, tokenizer, inputs, padTokenId);
-
-            NDArray outputs = generator.generate(inputIdArray);
-            return decodeWithOffset(
-                    tokenizer, outputs, generator.getPositionOffset().repeat(0, config.getBeam()));
-        }
+    public static String[] generateTextWithPyTorchContrastive() throws ModelNotFoundException, MalformedModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String[] generateTextWithOnnxRuntimeBeam()
-            throws ModelException, IOException, TranslateException {
-        SearchConfig config = new SearchConfig();
-        config.setMaxSeqLength(60);
-        long padTokenId = 220;
-        config.setPadTokenId(padTokenId);
-
-        // The model is converted optimum:
-        // https://huggingface.co/docs/optimum/main/en/exporters/onnx/usage_guides/export_a_model#exporting-a-model-using-past-keysvalues-in-the-decoder
-        /*
-         * optimum-cli export onnx --model gpt2 gpt2_onnx/
-         *
-         * from transformers import AutoTokenizer
-         * from optimum.onnxruntime import ORTModelForCausalLM
-         *
-         * tokenizer = AutoTokenizer.from_pretrained("./gpt2_onnx/")
-         * model = ORTModelForCausalLM.from_pretrained("./gpt2_onnx/")
-         * inputs = tokenizer("My name is Arthur and I live in", return_tensors="pt")
-         * gen_tokens = model.generate(**inputs)
-         * print(tokenizer.batch_decode(gen_tokens))
-         */
-        String url = "https://djl-misc.s3.amazonaws.com/test/models/gpt2/gpt2_onnx.zip";
-
-        Criteria<NDList, CausalLMOutput> criteria =
-                Criteria.builder()
-                        .setTypes(NDList.class, CausalLMOutput.class)
-                        .optModelUrls(url)
-                        .optEngine("OnnxRuntime")
-                        .optTranslatorFactory(new DeferredTranslatorFactory())
-                        .build();
-        String[] inputs = {"DeepMind Company is"};
-
-        try (ZooModel<NDList, CausalLMOutput> model = criteria.loadModel();
-                Predictor<NDList, CausalLMOutput> predictor = model.newPredictor();
-                NDManager manager = model.getNDManager().newSubManager();
-                HuggingFaceTokenizer tokenizer = HuggingFaceTokenizer.newInstance("gpt2")) {
-
-            TextGenerator generator = new TextGenerator(predictor, "beam", config);
-            NDArray inputIdArray = encodeWithPadding(manager, tokenizer, inputs, padTokenId);
-
-            NDArray outputs = generator.generate(inputIdArray);
-            return decodeWithOffset(
-                    tokenizer, outputs, generator.getPositionOffset().repeat(0, config.getBeam()));
-        }
+    public static String[] generateTextWithPyTorchBeam() throws ModelNotFoundException, MalformedModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static NDArray encodeWithPadding(
-            NDManager manager, HuggingFaceTokenizer tokenizer, String[] inputs, long padTokenId) {
-        NDArray inputIdArray = null;
-        for (String input : inputs) {
-            long[] inputIds = tokenizer.encode(input).getIds();
-            NDArray deltaInputIdArray = manager.create(inputIds).expandDims(0);
-            if (inputIdArray == null) {
-                inputIdArray = deltaInputIdArray;
-            } else {
-                if (inputIdArray.getShape().get(1) > deltaInputIdArray.getShape().get(1)) {
-                    // pad deltaInputIdArray
-                    long batchSize = deltaInputIdArray.getShape().get(0);
-                    long deltaSeqLength =
-                            inputIdArray.getShape().get(1) - deltaInputIdArray.getShape().get(1);
-                    deltaInputIdArray =
-                            manager.full(
-                                            new Shape(batchSize, deltaSeqLength),
-                                            padTokenId,
-                                            DataType.INT64)
-                                    .concat(deltaInputIdArray, 1);
-                } else if (inputIdArray.getShape().get(1) < deltaInputIdArray.getShape().get(1)) {
-                    // pad inputIdArray
-                    long batchSize = inputIdArray.getShape().get(0);
-                    long deltaSeqLength =
-                            deltaInputIdArray.getShape().get(1) - inputIdArray.getShape().get(1);
-                    inputIdArray =
-                            manager.full(
-                                            new Shape(batchSize, deltaSeqLength),
-                                            padTokenId,
-                                            DataType.INT64)
-                                    .concat(inputIdArray, 1);
-                }
-                inputIdArray = inputIdArray.concat(deltaInputIdArray, 0);
-            }
-        }
-        return inputIdArray;
+    public static String[] generateTextWithOnnxRuntimeBeam() throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static String[] decodeWithOffset(
-            HuggingFaceTokenizer tokenizer, NDArray outputIds, NDArray offset) {
-        long batchSize = outputIds.getShape().get(0);
-        String[] outputs = new String[(int) batchSize];
-        for (int i = 0; i < batchSize; i++) {
-            long startIndex = offset.getLong(i);
-            long[] outputId = outputIds.get("{},{}:", i, startIndex).toLongArray();
-            outputs[i] = tokenizer.decode(outputId);
-        }
-        return outputs;
+    public static NDArray encodeWithPadding(NDManager manager, HuggingFaceTokenizer tokenizer, String[] inputs, long padTokenId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static String[] decodeWithOffset(HuggingFaceTokenizer tokenizer, NDArray outputIds, NDArray offset) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

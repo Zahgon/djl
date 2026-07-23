@@ -21,21 +21,19 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslatorContext;
 
-/** Built-in {@code Translator} that provides preprocessing and postprocessing for StyleTransfer. */
+/**
+ * Built-in {@code Translator} that provides preprocessing and postprocessing for StyleTransfer.
+ */
 public class StyleTransferTranslator implements NoBatchifyTranslator<Image, Image> {
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Image input) {
-        NDArray image = switchFormat(input.toNDArray(ctx.getNDManager())).expandDims(0);
-        return new NDList(image.toType(DataType.FLOAT32, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image processOutput(TranslatorContext ctx, NDList list) {
-        NDArray output = list.get(0).duplicate().addi(1).muli(128);
-        return ImageFactory.getInstance().fromNDArray(output.squeeze());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDArray switchFormat(NDArray array) {

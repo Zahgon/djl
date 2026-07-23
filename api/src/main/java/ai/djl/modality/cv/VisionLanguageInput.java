@@ -15,18 +15,19 @@ package ai.djl.modality.cv;
 import ai.djl.modality.Input;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.annotations.SerializedName;
-
 import java.io.IOException;
 
-/** The input container for a vision language model. */
+/**
+ * The input container for a vision language model.
+ */
 public class VisionLanguageInput {
 
     private Image image;
+
     private String text;
 
     @SerializedName("candidate_labels")
@@ -63,115 +64,46 @@ public class VisionLanguageInput {
      * @param candidates the candidate labels
      * @param hypothesisTemplate the hypothesis template
      */
-    public VisionLanguageInput(
-            Image image, String text, String[] candidates, String hypothesisTemplate) {
+    public VisionLanguageInput(Image image, String text, String[] candidates, String hypothesisTemplate) {
         this.image = image;
         this.text = text;
         this.candidates = candidates;
         this.hypothesisTemplate = hypothesisTemplate;
     }
 
-    /**
-     * Returns the {@code ImageTextInput} from the {@link Input}.
-     *
-     * @param input the input object
-     * @return the {@code ImageTextInput} from the {@link Input}
-     * @throws TranslateException if the input is invalid
-     * @throws IOException if failed to load image
-     */
-    public static VisionLanguageInput parseInput(Input input)
-            throws TranslateException, IOException {
-        String data = input.getData().getAsString();
-        try {
-            JsonObject obj = JsonUtils.GSON.fromJson(data, JsonObject.class);
-            JsonElement url = obj.get("image");
-            if (url == null) {
-                url = obj.get("image_url");
-            }
-            if (url == null) {
-                throw new TranslateException("Missing \"image\" parameter in input.");
-            }
-            Image img = ImageFactory.getInstance().fromUrl(url.getAsString());
-            String text = JsonUtils.GSON.fromJson(obj.get("text"), String.class);
-            String[] candidates =
-                    JsonUtils.GSON.fromJson(obj.get("candidate_labels"), String[].class);
-            String hypothesisTemplate =
-                    JsonUtils.GSON.fromJson(obj.get("hypothesis_template"), String.class);
-            return new VisionLanguageInput(img, text, candidates, hypothesisTemplate);
-        } catch (JsonParseException e) {
-            throw new TranslateException("Input is not a valid json.", e);
-        }
+    public static VisionLanguageInput parseInput(Input input) throws TranslateException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the image input.
-     *
-     * @return the image input
-     */
     public Image getImage() {
-        return image;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the image input.
-     *
-     * @param image the image input
-     */
     public void setImage(Image image) {
-        this.image = image;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the prompt text.
-     *
-     * @return the prompt text
-     */
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the prompt text.
-     *
-     * @param text the prompt text
-     */
     public void setText(String text) {
-        this.text = text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the candidate labels.
-     *
-     * @return the candidate labels
-     */
     public String[] getCandidates() {
-        return candidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the candidate labels.
-     *
-     * @param candidates the candidate labels
-     */
     public void setCandidates(String[] candidates) {
-        this.candidates = candidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the hypothesis template.
-     *
-     * @return the hypothesis template
-     */
     public String getHypothesisTemplate() {
-        return hypothesisTemplate == null ? "This is a photo of {}." : hypothesisTemplate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the hypothesis template.
-     *
-     * @param hypothesisTemplate the hypothesis template
-     */
     public void setHypothesisTemplate(String hypothesisTemplate) {
-        this.hypothesisTemplate = hypothesisTemplate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

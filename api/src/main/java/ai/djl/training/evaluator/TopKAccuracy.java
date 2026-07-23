@@ -17,7 +17,6 @@ import ai.djl.ndarray.NDArrays;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.util.Pair;
-
 import java.util.stream.IntStream;
 
 /**
@@ -56,45 +55,8 @@ public class TopKAccuracy extends AbstractAccuracy {
         this("Top_" + topK + "_Accuracy", topK);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Pair<Long, NDArray> accuracyHelper(NDList labels, NDList predictions) {
-        NDArray label = labels.head();
-        NDArray prediction = predictions.head();
-        // number of labels and predictions should be the same
-        checkLabelShapes(label, prediction);
-        // ascending by default
-        NDArray topKPrediction = prediction.argSort(axis).toType(DataType.INT64, false);
-        int numDims = topKPrediction.getShape().dimension();
-        NDArray numCorrect;
-        if (numDims == 1) {
-            numCorrect = topKPrediction.flatten().eq(label.flatten()).countNonzero();
-        } else if (numDims == 2) {
-            int numClasses = (int) topKPrediction.getShape().get(1);
-            topK = Math.min(topK, numClasses);
-            numCorrect =
-                    NDArrays.add(
-                            IntStream.range(0, topK)
-                                    .mapToObj(
-                                            j -> {
-                                                // get from last index as argSort is ascending
-                                                NDArray jPrediction =
-                                                        topKPrediction.get(
-                                                                ":, {}", numClasses - j - 1);
-                                                return jPrediction
-                                                        .flatten()
-                                                        .eq(
-                                                                label.flatten()
-                                                                        .toType(
-                                                                                DataType.INT64,
-                                                                                false))
-                                                        .countNonzero();
-                                            })
-                                    .toArray(NDArray[]::new));
-        } else {
-            throw new IllegalArgumentException("Prediction should be less than 2 dimensions");
-        }
-        long total = label.getShape().get(0);
-        return new Pair<>(total, numCorrect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

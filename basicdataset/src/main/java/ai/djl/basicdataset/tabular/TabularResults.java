@@ -14,7 +14,9 @@ package ai.djl.basicdataset.tabular;
 
 import java.util.List;
 
-/** A list of results from running a tabular model. */
+/**
+ * A list of results from running a tabular model.
+ */
 public class TabularResults {
 
     private List<TabularResult> results;
@@ -28,54 +30,29 @@ public class TabularResults {
         this.results = results;
     }
 
-    /**
-     * Returns the result for the given feature index.
-     *
-     * @param index the feature/label index
-     * @return the result
-     */
     public TabularResult getFeature(int index) {
-        return results.get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the result for the given feature name.
-     *
-     * @param name the feature/label name
-     * @return the result
-     */
     public TabularResult getFeature(String name) {
-        for (TabularResult result : results) {
-            if (result.getName().equals(name)) {
-                return result;
-            }
-        }
-        throw new IllegalArgumentException(
-                "The TabularResults does not contain a result with name " + name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all of the {@link TabularResult}.
-     *
-     * @return all of the {@link TabularResult}
-     */
     public List<TabularResult> getAll() {
-        return results;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the number of results.
-     *
-     * @return the number of results
+     * A single result corresponding to a single feature.
      */
-    public int size() {
-        return results.size();
-    }
-
-    /** A single result corresponding to a single feature. */
     public static final class TabularResult {
 
         private String name;
+
         private Object result;
 
         /**
@@ -89,22 +66,12 @@ public class TabularResults {
             this.result = result;
         }
 
-        /**
-         * Returns the result (feature) name.
-         *
-         * @return the result (feature) name
-         */
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the computed result.
-         *
-         * @return the computed result
-         */
         public Object getResult() {
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

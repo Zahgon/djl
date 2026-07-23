@@ -10,11 +10,9 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.transform;
 
 import ai.djl.ndarray.NDArray;
-
 import java.util.List;
 
 /**
@@ -27,7 +25,9 @@ import java.util.List;
 public abstract class InstanceSampler {
 
     protected int axis;
+
     protected int minPast;
+
     protected int minFuture;
 
     /**
@@ -43,17 +43,8 @@ public abstract class InstanceSampler {
         this.minFuture = minFuture;
     }
 
-    /**
-     * Returns the sampled indices bounds.
-     *
-     * @param ts the time series
-     * @return the indices bound
-     */
     public int[] getBounds(NDArray ts) {
-        int start = minPast;
-        int posAxis = axis < 0 ? ts.getShape().dimension() + axis : axis;
-        int end = (int) ts.getShape().get(posAxis) - minFuture;
-        return new int[] {start, end};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

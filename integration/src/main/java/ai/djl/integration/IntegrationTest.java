@@ -13,7 +13,6 @@
 package ai.djl.integration;
 
 import ai.djl.integration.util.Arguments;
-
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.HelpFormatter;
@@ -27,7 +26,6 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
@@ -64,39 +62,11 @@ public class IntegrationTest {
     }
 
     public static void main(String[] args) {
-        new IntegrationTest(IntegrationTest.class).runTests(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean runTests(String[] args) {
-        Options options = Arguments.getOptions();
-        try {
-            DefaultParser parser = new DefaultParser();
-            CommandLine cmd = parser.parse(options, args, null, false);
-            Arguments arguments = new Arguments(cmd);
-
-            Duration duration = Duration.ofMinutes(arguments.getDuration());
-            List<TestClass> tests = listTests(arguments, source);
-
-            boolean testsPassed = true;
-            while (!duration.isNegative()) {
-                long begin = System.currentTimeMillis();
-
-                testsPassed = testsPassed && runTests(tests);
-
-                long delta = System.currentTimeMillis() - begin;
-                duration = duration.minus(Duration.ofMillis(delta));
-            }
-            return testsPassed;
-        } catch (ParseException e) {
-            HelpFormatter formatter = new HelpFormatter();
-            formatter.setLeftPadding(1);
-            formatter.setWidth(120);
-            formatter.printHelp(e.getMessage(), options);
-            return false;
-        } catch (Throwable t) {
-            logger.error("Unexpected error", t);
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean runTests(List<TestClass> tests) {
@@ -104,13 +74,11 @@ public class IntegrationTest {
         for (TestClass testClass : tests) {
             logger.info("Running test {} ...", testClass.getName());
             int testCount = testClass.getTestCount();
-
             try {
                 if (!testClass.beforeClass()) {
                     totals.merge(TestResult.FAILED, testCount, Integer::sum);
                     continue;
                 }
-
                 for (int i = 0; i < testCount; ++i) {
                     TestResult result = testClass.runTest(i);
                     totals.merge(result, 1, Integer::sum);
@@ -119,7 +87,6 @@ public class IntegrationTest {
                 testClass.afterClass();
             }
         }
-
         int totalFailed = totals.getOrDefault(TestResult.FAILED, 0);
         int totalPassed = totals.getOrDefault(TestResult.SUCCESS, 0);
         int totalSkipped = totals.getOrDefault(TestResult.SKIPPED, 0);
@@ -138,8 +105,7 @@ public class IntegrationTest {
         return totalFailed == 0;
     }
 
-    private static List<TestClass> listTests(Arguments arguments, Class<?> source)
-            throws IOException, ReflectiveOperationException, URISyntaxException {
+    private static List<TestClass> listTests(Arguments arguments, Class<?> source) throws IOException, ReflectiveOperationException, URISyntaxException {
         String className = arguments.getClassName();
         String methodName = arguments.getMethodName();
         List<TestClass> tests = new ArrayList<>();
@@ -165,20 +131,17 @@ public class IntegrationTest {
         return tests;
     }
 
-    private static Optional<TestClass> getTestsInClass(Class<?> clazz, String methodName)
-            throws ReflectiveOperationException {
+    private static Optional<TestClass> getTestsInClass(Class<?> clazz, String methodName) throws ReflectiveOperationException {
         if (clazz.getConstructors().length == 0) {
             return Optional.empty();
         }
         Constructor<?> ctor = clazz.getConstructor();
         Object obj = ctor.newInstance();
         TestClass testClass = new TestClass(obj);
-
         for (Method method : clazz.getDeclaredMethods()) {
             Test testMethod = method.getAnnotation(Test.class);
             if (testMethod != null) {
-                if (testMethod.enabled()
-                        && (methodName == null || methodName.equals(method.getName()))) {
+                if (testMethod.enabled() && (methodName == null || methodName.equals(method.getName()))) {
                     testClass.addTestMethod(method);
                 }
                 continue;
@@ -203,37 +166,26 @@ public class IntegrationTest {
                 testClass.addAfterTest(method);
             }
         }
-
         return Optional.of(testClass);
     }
 
-    private static List<Class<?>> listTestClasses(Arguments arguments, Class<?> clazz)
-            throws IOException, ClassNotFoundException, URISyntaxException {
+    private static List<Class<?>> listTestClasses(Arguments arguments, Class<?> clazz) throws IOException, ClassNotFoundException, URISyntaxException {
         URL url = clazz.getProtectionDomain().getCodeSource().getLocation();
         String path = url.getPath();
-
         if (!"file".equalsIgnoreCase(url.getProtocol())) {
             return Collections.emptyList();
         }
-
         List<Class<?>> classList = new ArrayList<>();
-
         Path classPath = Paths.get(url.toURI());
         if (Files.isDirectory(classPath)) {
             try (Stream<Path> stream = Files.walk(classPath)) {
-                Collection<Path> files =
-                        stream.filter(
-                                        p ->
-                                                Files.isRegularFile(p)
-                                                        && p.toString().endsWith(".class"))
-                                .collect(Collectors.toList());
+                Collection<Path> files = stream.filter(p -> Files.isRegularFile(p) && p.toString().endsWith(".class")).collect(Collectors.toList());
                 for (Path file : files) {
                     Path p = classPath.relativize(file);
                     String className = p.toString();
                     className = className.substring(0, className.lastIndexOf('.'));
                     className = className.replace(File.separatorChar, '.');
-                    if (className.startsWith(arguments.getPackageName())
-                            && !className.contains("$")) {
+                    if (className.startsWith(arguments.getPackageName()) && !className.contains("$")) {
                         try {
                             classList.add(Class.forName(className));
                         } catch (ExceptionInInitializerError ignore) {
@@ -262,17 +214,21 @@ public class IntegrationTest {
                 }
             }
         }
-
         return classList;
     }
 
     private static final class TestClass {
 
         private Object object;
+
         private List<Method> testMethods;
+
         private List<Method> beforeClass;
+
         private List<Method> afterClass;
+
         private List<Method> beforeTest;
+
         private List<Method> afterTest;
 
         public TestClass(Object object) {
@@ -285,109 +241,51 @@ public class IntegrationTest {
         }
 
         public void addTestMethod(Method method) {
-            testMethods.add(method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void addBeforeClass(Method method) {
-            beforeClass.add(method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void addAfterClass(Method method) {
-            afterClass.add(method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void addBeforeTest(Method method) {
-            beforeTest.add(method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void addAfterTest(Method method) {
-            afterTest.add(method);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean beforeClass() {
-            try {
-                for (Method method : beforeClass) {
-                    method.invoke(object);
-                }
-                return true;
-            } catch (InvocationTargetException | IllegalAccessException e) {
-                logger.error("", e.getCause());
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void afterClass() {
-            try {
-                for (Method method : afterClass) {
-                    method.invoke(object);
-                }
-            } catch (InvocationTargetException | IllegalAccessException e) {
-                logger.error("", e.getCause());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean beforeTest() {
-            try {
-                for (Method method : beforeTest) {
-                    method.invoke(object);
-                }
-                return true;
-            } catch (InvocationTargetException | IllegalAccessException e) {
-                logger.error("", e.getCause());
-            }
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void afterTest() {
-            try {
-                for (Method method : afterTest) {
-                    method.invoke(object);
-                }
-            } catch (InvocationTargetException | IllegalAccessException e) {
-                logger.error("", e.getCause());
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public TestResult runTest(int index) {
-            if (!beforeTest()) {
-                return TestResult.FAILED;
-            }
-
-            TestResult result;
-            Method method = testMethods.get(index);
-            try {
-                long begin = System.nanoTime();
-                method.invoke(object);
-                String time = String.format("%.3f", (System.nanoTime() - begin) / 1000_0000f);
-                logger.info("Test {}.{} PASSED, duration: {}", getName(), method.getName(), time);
-                result = TestResult.SUCCESS;
-            } catch (IllegalAccessException | InvocationTargetException e) {
-                if (expectedException(method, e)) {
-                    logger.info("Test {}.{} PASSED", getName(), method.getName());
-                    result = TestResult.SUCCESS;
-                } else if (e.getCause() instanceof SkipException) {
-                    logger.info("Test {}.{} SKIPPED", getName(), method.getName());
-                    result = TestResult.SKIPPED;
-                } else if (e.getCause() instanceof UnsupportedOperationException) {
-                    logger.info("Test {}.{} UNSUPPORTED", getName(), method.getName());
-                    logger.trace("", e.getCause());
-                    result = TestResult.UNSUPPORTED;
-                } else {
-                    logger.error("Test {}.{} FAILED", getName(), method.getName(), e.getCause());
-                    result = TestResult.FAILED;
-                }
-            } finally {
-                afterTest();
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getTestCount() {
-            return testMethods.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getName() {
-            return object.getClass().getName();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static boolean expectedException(Method method, Exception e) {
@@ -406,9 +304,7 @@ public class IntegrationTest {
     }
 
     public enum TestResult {
-        SUCCESS,
-        FAILED,
-        SKIPPED,
-        UNSUPPORTED;
+
+        SUCCESS, FAILED, SKIPPED, UNSUPPORTED
     }
 }

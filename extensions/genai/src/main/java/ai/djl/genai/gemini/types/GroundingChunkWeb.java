@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GroundingChunkWeb {
 
     private String domain;
+
     private String title;
+
     private String uri;
 
     GroundingChunkWeb(Builder builder) {
@@ -27,45 +31,46 @@ public class GroundingChunkWeb {
     }
 
     public String getDomain() {
-        return domain;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GroundingChunkWeb}. */
+    /**
+     * Builder class for {@code GroundingChunkWeb}.
+     */
     public static final class Builder {
 
         String domain;
+
         String title;
+
         String uri;
 
         public Builder domain(String domain) {
-            this.domain = domain;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder title(String title) {
-            this.title = title;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder uri(String uri) {
-            this.uri = uri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GroundingChunkWeb build() {
-            return new GroundingChunkWeb(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

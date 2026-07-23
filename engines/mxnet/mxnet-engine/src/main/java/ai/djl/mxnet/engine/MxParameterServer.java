@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.mxnet.engine;
 
 import ai.djl.mxnet.jna.JnaUtils;
@@ -21,17 +20,17 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.training.ParameterServer;
 import ai.djl.training.optimizer.Optimizer;
 import ai.djl.util.NativeResource;
-
 import com.sun.jna.Pointer;
-
 import java.util.Arrays;
 
-/** {@code MxParameterServer} is the MXNet implementation of {@link ParameterServer}. */
+/**
+ * {@code MxParameterServer} is the MXNet implementation of {@link ParameterServer}.
+ */
 public class MxParameterServer extends NativeResource<Pointer> implements ParameterServer {
 
     @SuppressWarnings("PMD.SingularField")
-    // use class field to hold the OptimizerCallback which prevent it from being gc.
-    private OptimizerCallback callback;
+    private OptimizerCallback // use class field to hold the OptimizerCallback which prevent it from being gc.
+    callback;
 
     private int priority;
 
@@ -48,48 +47,28 @@ public class MxParameterServer extends NativeResource<Pointer> implements Parame
         priority = 0;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void init(String parameterId, NDArray[] values) {
-        String[] keys = new String[values.length];
-        Arrays.fill(keys, parameterId);
-        NDList vals = new NDList(values);
-        JnaUtils.parameterStoreInit(getHandle(), values.length, keys, vals);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray[] grads, NDArray[] params) {
-        String[] gradKeys = new String[grads.length];
-        String[] paramKeys = new String[params.length];
-        Arrays.fill(gradKeys, parameterId);
-        Arrays.fill(paramKeys, parameterId);
-        JnaUtils.parameterStorePushPull(
-                getHandle(),
-                grads.length,
-                gradKeys,
-                params.length,
-                paramKeys,
-                new NDList(grads),
-                new NDList(params),
-                -priority);
-        priority++;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Pointer createdKVStore() {
         return JnaUtils.parameterStoreCreate("device");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        Pointer pointer = handle.getAndSet(null);
-        if (pointer != null) {
-            JnaUtils.parameterStoreClose(pointer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A helper to wrap the optimizer so it can be called by the MXNet KVStore. */
+    /**
+     * A helper to wrap the optimizer so it can be called by the MXNet KVStore.
+     */
     private static final class OptimizerCallback implements MxnetLibrary.MXKVStoreStrUpdater {
 
         private Optimizer optimizer;
@@ -98,16 +77,9 @@ public class MxParameterServer extends NativeResource<Pointer> implements Parame
             this.optimizer = optimizer;
         }
 
-        /** {@inheritDoc} */
         @Override
         public void apply(String parameterId, Pointer recv, Pointer local, Pointer handle) {
-            // updater callback arguments order is: index, gradient, weight.
-            try (NDManager manager = MxNDManager.getSystemManager().newSubManager()) {
-                MxNDManager m = (MxNDManager) manager;
-                MxNDArray grad = m.create(recv);
-                MxNDArray weight = m.create(local);
-                optimizer.update(parameterId, weight, grad);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

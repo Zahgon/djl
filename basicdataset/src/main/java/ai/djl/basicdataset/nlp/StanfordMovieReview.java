@@ -21,7 +21,6 @@ import ai.djl.repository.Artifact;
 import ai.djl.repository.MRL;
 import ai.djl.training.dataset.Record;
 import ai.djl.util.Progress;
-
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
@@ -42,9 +41,11 @@ import java.util.List;
 public class StanfordMovieReview extends TextDataset {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "stanford-movie-review";
 
     private List<Boolean> reviewSentiments;
+
     private List<Integer> reviewImdbScore;
 
     /**
@@ -59,62 +60,23 @@ public class StanfordMovieReview extends TextDataset {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a new builder to build a {@link StanfordMovieReview}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException, EmbeddingException {
-        if (prepared) {
-            return;
-        }
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Path cacheDir = mrl.getRepository().getCacheDirectory();
-        URI resourceUri = artifact.getResourceUri();
-        Path root = cacheDir.resolve(resourceUri.getPath()).resolve("aclImdb").resolve("aclImdb");
-
-        Path usagePath;
-        switch (usage) {
-            case TRAIN:
-                usagePath = Paths.get("train");
-                break;
-            case TEST:
-                usagePath = Paths.get("test");
-                break;
-            case VALIDATION:
-            default:
-                throw new UnsupportedOperationException("Validation data not available.");
-        }
-        usagePath = root.resolve(usagePath);
-
-        List<String> reviewTexts = new ArrayList<>();
-        reviewSentiments = new ArrayList<>();
-        reviewImdbScore = new ArrayList<>();
-
-        prepareDataSentiment(usagePath.resolve("pos"), true, reviewTexts);
-        prepareDataSentiment(usagePath.resolve("neg"), false, reviewTexts);
-
-        preprocess(reviewTexts, true);
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void prepareDataSentiment(Path path, boolean sentiment, List<String> reviewTexts)
-            throws IOException {
+    private void prepareDataSentiment(Path path, boolean sentiment, List<String> reviewTexts) throws IOException {
         File dir = path.toFile();
         if (!dir.exists()) {
             throw new IllegalArgumentException("Could not find Stanford Movie Review dataset");
         }
         File[] files = dir.listFiles(File::isFile);
         if (files == null) {
-            throw new IllegalArgumentException(
-                    "Could not find files in Stanford Movie Review dataset");
+            throw new IllegalArgumentException("Could not find files in Stanford Movie Review dataset");
         }
         for (File reviewFile : files) {
             Path reviewPath = reviewFile.toPath();
@@ -126,49 +88,39 @@ public class StanfordMovieReview extends TextDataset {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) {
-        NDList data = new NDList();
-        data.add(sourceTextData.getEmbedding(manager, index));
-        NDList label =
-                new NDList(
-                        manager.create(reviewSentiments.get(Math.toIntExact(index)))
-                                .toType(DataType.INT32, false));
-        return new Record(data, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return sourceTextData.getSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A builder for a {@link StanfordMovieReview}. */
+    /**
+     * A builder for a {@link StanfordMovieReview}.
+     */
     public static class Builder extends TextDataset.Builder<Builder> {
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         public Builder() {
             artifactId = ARTIFACT_ID;
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link StanfordMovieReview}.
-         *
-         * @return the {@link StanfordMovieReview}
-         */
         public StanfordMovieReview build() {
-            return new StanfordMovieReview(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -13,10 +13,8 @@
 package ai.djl.mxnet.jnarator;
 
 import ai.djl.mxnet.jnarator.parser.CParser;
-
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -26,192 +24,85 @@ import java.util.Set;
 public class DataType {
 
     private boolean isConst;
+
     private boolean functionPointer;
+
     private int pointerCount;
-    private StringBuilder type = new StringBuilder(); // NOPMD
+
+    // NOPMD
+    private StringBuilder type = new StringBuilder();
 
     public boolean isConst() {
-        return isConst;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConst() {
-        isConst = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isFunctionPointer() {
-        return functionPointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFunctionPointer(boolean functionPointer) {
-        this.functionPointer = functionPointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPointerCount() {
-        return pointerCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPointerCount(int pointerCount) {
-        this.pointerCount = pointerCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void increasePointerCount() {
-        ++pointerCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(String typeName) {
-        type.setLength(0);
-        type.append(typeName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void appendTypeName(String name) {
-        if (type.length() > 0) {
-            type.append(' ');
-        }
-        type.append(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String map(Map<String, TypeDefine> map, Set<String> structs) {
-        String typeName = type.toString().trim();
-        TypeDefine typeDefine = map.get(typeName);
-        boolean isStruct = structs.contains(typeName);
-        if (typeDefine != null && !typeDefine.isCallBack()) {
-            typeName = typeDefine.getValue();
-
-            String mapped = typeName.replaceAll("const ", "").replaceAll(" const", "");
-            if (typeName.length() - mapped.length() > 0) {
-                isConst = true;
-            }
-            typeName = mapped;
-            mapped = typeName.replaceAll("\\*", "");
-            int count = typeName.length() - mapped.length();
-            pointerCount += count;
-            typeName = mapped;
-            setType(typeName);
-        }
-
-        if (pointerCount > 2) {
-            return "PointerByReference";
-        }
-
-        typeName = baseTypeMapping(typeName);
-
-        if (pointerCount == 2) {
-            if (isConst && "char".equals(typeName)) {
-                return "String[]";
-            }
-            return "PointerByReference";
-        }
-
-        if (pointerCount == 1) {
-            switch (typeName) {
-                case "byte":
-                    return "ByteBuffer";
-                case "NativeSize":
-                    return "NativeSizeByReference";
-                case "int":
-                    if (isConst) {
-                        return "int[]";
-                    }
-                    return "IntBuffer";
-                case "long":
-                    if (isConst) {
-                        return "long[]";
-                    }
-                    return "LongBuffer";
-                case "char":
-                    if (isConst) {
-                        return "String";
-                    }
-                    return "ByteBuffer";
-                case "float":
-                    return "FloatBuffer";
-                case "void":
-                    return "Pointer";
-                default:
-                    if (isStruct) {
-                        return typeName + ".ByReference";
-                    }
-                    return "Pointer";
-            }
-        }
-        return typeName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        if (isConst) {
-            sb.append("const ");
-        }
-        sb.append(type);
-        if (pointerCount > 0) {
-            sb.append(' ');
-            for (int i = 0; i < pointerCount; ++i) {
-                sb.append('*');
-            }
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        DataType dataType = (DataType) o;
-        return type.toString().equals(dataType.type.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int hashCode() {
-        return Objects.hash(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static DataType parse(ParseTree tree) {
-        DataType dataType = new DataType();
-        parseTypeSpec(dataType, tree);
-        return dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<DataType> parseDataTypes(List<CParser.DeclarationSpecifierContext> list) {
-        List<DataType> ret = new ArrayList<>();
-        DataType dataType = new DataType();
-        for (CParser.DeclarationSpecifierContext spec : list) {
-            CParser.TypeQualifierContext qualifier = spec.typeQualifier();
-            if (qualifier != null) {
-                String qualifierName = qualifier.getText();
-                if ("const".equals(qualifierName)) {
-                    dataType.setConst();
-                } else {
-                    dataType.appendTypeName(qualifierName);
-                }
-                continue;
-            }
-
-            CParser.TypeSpecifierContext type = spec.typeSpecifier();
-            parseTypeSpec(dataType, type);
-            ret.add(dataType);
-            dataType = new DataType();
-        }
-
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void parseTypeSpec(DataType dataType, ParseTree tree) {
         if (tree == null) {
             return;
         }
-
         if (tree instanceof CParser.StructOrUnionContext) {
             return;
         }
@@ -221,7 +112,6 @@ public class DataType {
             }
             return;
         }
-
         if (tree instanceof TerminalNode) {
             String value = tree.getText();
             if ("const".equals(value)) {
@@ -233,14 +123,13 @@ public class DataType {
             }
             return;
         }
-
         for (int i = 0; i < tree.getChildCount(); i++) {
             parseTypeSpec(dataType, tree.getChild(i));
         }
     }
 
     private static String baseTypeMapping(String type) {
-        switch (type) {
+        switch(type) {
             case "uint64_t":
             case "int64_t":
             case "long":

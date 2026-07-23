@@ -18,35 +18,34 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.ndarray.types.SparseFormat;
-
 import com.microsoft.ml.lightgbm.SWIGTYPE_p_double;
 import com.microsoft.ml.lightgbm.SWIGTYPE_p_float;
 import com.microsoft.ml.lightgbm.SWIGTYPE_p_void;
 import com.microsoft.ml.lightgbm.lightgbmlib;
 import com.microsoft.ml.lightgbm.lightgbmlibConstants;
-
 import java.nio.ByteBuffer;
 import java.nio.DoubleBuffer;
 import java.nio.FloatBuffer;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** {@code LgbmNDArray} is the LightGBM implementation of {@link NDArray}. */
+/**
+ * {@code LgbmNDArray} is the LightGBM implementation of {@link NDArray}.
+ */
 public class LgbmNDArray extends NDArrayAdapter {
 
     private ByteBuffer data;
+
     private SparseFormat format;
 
     private AtomicReference<SWIGTYPE_p_void> handle;
+
     private int typeConstant;
+
     private AtomicReference<SWIGTYPE_p_float> floatDataRef;
+
     private AtomicReference<SWIGTYPE_p_double> doubleDataRef;
 
-    LgbmNDArray(
-            NDManager manager,
-            NDManager alternativeManager,
-            ByteBuffer data,
-            Shape shape,
-            DataType dataType) {
+    LgbmNDArray(NDManager manager, NDManager alternativeManager, ByteBuffer data, Shape shape, DataType dataType) {
         super(manager, alternativeManager, shape, dataType, NDManager.nextUid());
         this.data = data;
         this.format = SparseFormat.DENSE;
@@ -56,141 +55,49 @@ public class LgbmNDArray extends NDArrayAdapter {
         doubleDataRef = new AtomicReference<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void returnResource(NDManager manager) {
-        detach();
-        this.manager = manager;
-        manager.attachUncappedInternal(getUid(), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the native LightGBM handle to the array.
-     *
-     * @return the native LightGBM handle to the array
-     */
     public SWIGTYPE_p_void getHandle() {
-        if (handle.get() == null) {
-            if (shape.dimension() != 2) {
-                throw new IllegalArgumentException(
-                        "The LightGBM operation can only be performed with a 2-dimensional matrix,"
-                                + " but was passed an NDArray with "
-                                + shape.dimension()
-                                + " dimensions");
-            }
-            int size = Math.toIntExact(size());
-
-            if (getDataType() == DataType.FLOAT32) {
-                typeConstant = lightgbmlibConstants.C_API_DTYPE_FLOAT32;
-                FloatBuffer d1 = toByteBuffer().asFloatBuffer();
-                floatDataRef.set(lightgbmlib.new_floatArray(size));
-                for (int i = 0; i < size; i++) {
-                    lightgbmlib.floatArray_setitem(floatDataRef.get(), i, d1.get(i));
-                }
-                handle.set(lightgbmlib.float_to_voidp_ptr(floatDataRef.get()));
-            } else if (getDataType() == DataType.FLOAT64) {
-                typeConstant = lightgbmlibConstants.C_API_DTYPE_FLOAT64;
-                DoubleBuffer d1 = toByteBuffer().asDoubleBuffer();
-                doubleDataRef.set(lightgbmlib.new_doubleArray(size));
-                for (int i = 0; i < size; i++) {
-                    lightgbmlib.doubleArray_setitem(doubleDataRef.get(), i, d1.get(i));
-                }
-                handle.set(lightgbmlib.double_to_voidp_ptr(doubleDataRef.get()));
-            } else {
-                throw new IllegalArgumentException(
-                        "The LightGBM operation can only be performed with a Float32 or Float64"
-                                + " array, but was given a "
-                                + getDataType());
-            }
-        }
-        return handle.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of data rows (assuming a 2D matrix).
-     *
-     * @return the number of data rows (assuming a 2D matrix)
-     */
     public int getRows() {
-        return Math.toIntExact(shape.get(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of data cols (assuming a 2D matrix).
-     *
-     * @return the number of data cols (assuming a 2D matrix)
-     */
     public int getCols() {
-        return Math.toIntExact(shape.get(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the LightGBM type constant of the array.
-     *
-     * @return the LightGBM type constant of the array
-     */
     public int getTypeConstant() {
-        return typeConstant;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public SparseFormat getSparseFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer(boolean tryDirect) {
-        if (data == null) {
-            throw new UnsupportedOperationException("Cannot obtain value from DMatrix");
-        }
-        data.rewind();
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void intern(NDArray replaced) {
-        LgbmNDArray array = (LgbmNDArray) replaced;
-
-        SWIGTYPE_p_float floatData = floatDataRef.getAndSet(array.floatDataRef.getAndSet(null));
-        if (floatData != null) {
-            lightgbmlib.delete_floatArray(floatData);
-        }
-        SWIGTYPE_p_double doubleData = doubleDataRef.getAndSet(array.doubleDataRef.getAndSet(null));
-        if (doubleData != null) {
-            lightgbmlib.delete_doubleArray(doubleData);
-        }
-        handle.set(array.handle.getAndSet(null));
-        data = array.data;
-        format = array.format;
-        typeConstant = array.typeConstant;
-        shape = array.shape;
-        dataType = array.dataType;
-        replaced.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void detach() {
-        manager.detachInternal(getUid());
-        manager = LgbmNDManager.getSystemManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        super.close();
-        SWIGTYPE_p_float floatData = floatDataRef.getAndSet(null);
-        if (floatData != null) {
-            lightgbmlib.delete_floatArray(floatData);
-        }
-        SWIGTYPE_p_double doubleData = doubleDataRef.getAndSet(null);
-        if (doubleData != null) {
-            lightgbmlib.delete_doubleArray(doubleData);
-        }
-        handle.set(null);
-        data = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

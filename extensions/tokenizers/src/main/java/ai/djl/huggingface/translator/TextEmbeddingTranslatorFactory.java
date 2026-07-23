@@ -26,7 +26,6 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
 import ai.djl.util.Pair;
 import ai.djl.util.StringPair;
-
 import java.io.IOException;
 import java.io.Serializable;
 import java.lang.reflect.Type;
@@ -35,7 +34,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/** A {@link TranslatorFactory} that creates a {@link TextEmbeddingTranslator} instance. */
+/**
+ * A {@link TranslatorFactory} that creates a {@link TextEmbeddingTranslator} instance.
+ */
 public class TextEmbeddingTranslatorFactory implements TranslatorFactory, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -49,55 +50,14 @@ public class TextEmbeddingTranslatorFactory implements TranslatorFactory, Serial
         SUPPORTED_TYPES.add(new Pair<>(Input.class, Output.class));
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return SUPPORTED_TYPES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments)
-            throws TranslateException {
-        Path modelPath = model.getModelPath();
-        try {
-            HuggingFaceTokenizer tokenizer =
-                    HuggingFaceTokenizer.builder(arguments)
-                            .optTokenizerPath(modelPath)
-                            .optManager(model.getNDManager())
-                            .build();
-            if (ArgumentsUtil.booleanValue(arguments, "reranking")) {
-                CrossEncoderTranslator translator =
-                        CrossEncoderTranslator.builder(tokenizer, arguments).build();
-                if (input == StringPair.class && output == float[].class) {
-                    return (Translator<I, O>) translator;
-                } else if (input == Input.class && output == Output.class) {
-                    return (Translator<I, O>) new CrossEncoderServingTranslator(translator);
-                }
-                throw new IllegalArgumentException("Unsupported input/output types.");
-            } else if (ArgumentsUtil.booleanValue(arguments, "sparse")) {
-                SparseRetrievalTranslator translator =
-                        SparseRetrievalTranslator.builder(tokenizer, arguments).build();
-                if (input == String.class && output == EmbeddingOutput.class) {
-                    return (Translator<I, O>) translator;
-                } else if (input == Input.class && output == Output.class) {
-                    return (Translator<I, O>) new SparseRetrievalServingTranslator(translator);
-                }
-                throw new IllegalArgumentException("Unsupported input/output types.");
-            }
-
-            TextEmbeddingTranslator translator =
-                    TextEmbeddingTranslator.builder(tokenizer, arguments).build();
-            if (input == String.class && output == float[].class) {
-                return (Translator<I, O>) translator;
-            } else if (input == Input.class && output == Output.class) {
-                return (Translator<I, O>) new TextEmbeddingServingTranslator(translator);
-            }
-            throw new IllegalArgumentException("Unsupported input/output types.");
-        } catch (IOException e) {
-            throw new TranslateException("Failed to load tokenizer.", e);
-        }
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,18 +14,19 @@ package ai.djl.tablesaw;
 
 import ai.djl.basicdataset.tabular.TabularDataset;
 import ai.djl.util.Progress;
-
 import tech.tablesaw.api.Row;
 import tech.tablesaw.api.Table;
 import tech.tablesaw.io.ReadOptions;
-
 import java.util.Collections;
 import java.util.List;
 
-/** {@code TablesawDataset} represents the dataset that stored in a .csv file. */
+/**
+ * {@code TablesawDataset} represents the dataset that stored in a .csv file.
+ */
 public class TablesawDataset extends TabularDataset {
 
     protected ReadOptions readOptions;
+
     protected Table table;
 
     protected TablesawDataset(TablesawBuilder<?> builder) {
@@ -33,78 +34,48 @@ public class TablesawDataset extends TabularDataset {
         readOptions = builder.readOptions;
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getCell(long rowIndex, String featureName) {
-        Row row = table.row(Math.toIntExact(rowIndex));
-        return row.getString(featureName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return table.rowCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) {
-        table = Table.read().usingOptions(readOptions);
-        prepareFeaturizers();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@link TablesawDataset}.
-     *
-     * @return a new builder
-     */
     public static TablesawBuilder<?> builder() {
-        return new TablesawBuilder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getColumnNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the column names of the Tablesaw file.
-     *
-     * @return a list of column name
+     * Used to build a {@link TablesawDataset}.
      */
-    public List<String> getColumnNames() {
-        if (table.isEmpty()) {
-            return Collections.emptyList();
-        }
-        return table.columnNames();
-    }
-
-    /** Used to build a {@link TablesawDataset}. */
-    public static class TablesawBuilder<T extends TablesawBuilder<T>>
-            extends TabularDataset.BaseBuilder<T> {
+    public static class TablesawBuilder<T extends TablesawBuilder<T>> extends TabularDataset.BaseBuilder<T> {
 
         protected ReadOptions readOptions;
 
-        /** {@inheritDoc} */
         @Override
         @SuppressWarnings("unchecked")
         protected T self() {
-            return (T) this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the reading options.
-         *
-         * @param readOptions the {@code ReadOptions}
-         * @return this builder
-         */
         public T setReadOptions(ReadOptions readOptions) {
-            this.readOptions = readOptions;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the new {@link TablesawDataset}.
-         *
-         * @return the new {@link TablesawDataset}
-         */
         public TablesawDataset build() {
-            return new TablesawDataset(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

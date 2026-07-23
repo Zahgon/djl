@@ -15,11 +15,14 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class LogprobsResult {
 
     private List<LogprobsResultCandidate> chosenCandidates;
+
     private List<LogprobsResultTopCandidates> topCandidates;
 
     LogprobsResult(Builder builder) {
@@ -28,57 +31,52 @@ public class LogprobsResult {
     }
 
     public List<LogprobsResultCandidate> getChosenCandidates() {
-        return chosenCandidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<LogprobsResultTopCandidates> getTopCandidates() {
-        return topCandidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code LogprobsResult}. */
+    /**
+     * Builder class for {@code LogprobsResult}.
+     */
     public static final class Builder {
 
         List<LogprobsResultCandidate> chosenCandidates = new ArrayList<>();
+
         List<LogprobsResultTopCandidates> topCandidates = new ArrayList<>();
 
         public Builder chosenCandidates(List<LogprobsResultCandidate> chosenCandidates) {
-            this.chosenCandidates.clear();
-            this.chosenCandidates.addAll(chosenCandidates);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addChosenCandidate(LogprobsResultCandidate chosenCandidate) {
-            this.chosenCandidates.add(chosenCandidate);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addChosenCandidate(LogprobsResultCandidate.Builder chosenCandidate) {
-            this.chosenCandidates.add(chosenCandidate.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder topCandidates(List<LogprobsResultTopCandidates> topCandidates) {
-            this.topCandidates.clear();
-            this.topCandidates.addAll(topCandidates);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addTopCandidate(LogprobsResultTopCandidates topCandidate) {
-            this.topCandidates.add(topCandidate);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addTopCandidate(LogprobsResultTopCandidates.Builder topCandidate) {
-            this.topCandidates.add(topCandidate.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public LogprobsResult build() {
-            return new LogprobsResult(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

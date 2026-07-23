@@ -23,6 +23,7 @@ import java.util.Objects;
 public class Pair<K, V> {
 
     private K key;
+
     private V value;
 
     /**
@@ -36,40 +37,21 @@ public class Pair<K, V> {
         this.value = value;
     }
 
-    /**
-     * Returns the key of this pair.
-     *
-     * @return the key
-     */
     public K getKey() {
-        return key;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of this pair.
-     *
-     * @return the value
-     */
     public V getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Pair<?, ?> pair = (Pair<?, ?>) o;
-        return Objects.equals(key, pair.key) && value.equals(pair.value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int hashCode() {
-        return Objects.hash(key, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

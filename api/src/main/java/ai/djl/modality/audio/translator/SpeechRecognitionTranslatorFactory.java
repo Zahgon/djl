@@ -17,14 +17,15 @@ import ai.djl.modality.audio.Audio;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
 import ai.djl.util.Pair;
-
 import java.io.Serializable;
 import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/** A {@link TranslatorFactory} that creates a {@link SpeechRecognitionTranslator} instance. */
+/**
+ * A {@link TranslatorFactory} that creates a {@link SpeechRecognitionTranslator} instance.
+ */
 public class SpeechRecognitionTranslatorFactory implements TranslatorFactory, Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -35,20 +36,14 @@ public class SpeechRecognitionTranslatorFactory implements TranslatorFactory, Se
         SUPPORTED_TYPES.add(new Pair<>(Audio.class, String.class));
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return SUPPORTED_TYPES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
-        if (input == Audio.class && output == String.class) {
-            return (Translator<I, O>) new SpeechRecognitionTranslator();
-        }
-        throw new IllegalArgumentException("Unsupported input/output types.");
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

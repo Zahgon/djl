@@ -23,7 +23,6 @@ import ai.djl.nn.Block;
 import ai.djl.nn.Parameter;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.util.Collections;
 
 /**
@@ -36,6 +35,7 @@ public final class IdEmbedding extends AbstractBlock {
     private static final String EMBEDDING_PARAM_NAME = "embedding";
 
     private int dictionarySize;
+
     private int embeddingSize;
 
     private Parameter embedding;
@@ -43,136 +43,51 @@ public final class IdEmbedding extends AbstractBlock {
     private IdEmbedding(Builder builder) {
         this.dictionarySize = builder.dictionarySize;
         this.embeddingSize = builder.embeddingSize;
-        this.embedding =
-                addParameter(
-                        Parameter.builder()
-                                .setName(EMBEDDING_PARAM_NAME)
-                                .setType(Parameter.Type.WEIGHT)
-                                .optShape(new Shape(dictionarySize, embeddingSize))
-                                .build());
+        this.embedding = addParameter(Parameter.builder().setName(EMBEDDING_PARAM_NAME).setType(Parameter.Type.WEIGHT).optShape(new Shape(dictionarySize, embeddingSize)).build());
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[] {inputShapes[0].addAll(new Shape(embeddingSize))};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore ps, NDList inputs, boolean training, PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        try (NDManager scope = NDManager.subManagerOf(input)) {
-            // on info to the right shapes, see: http://beta.mxnet.io/r/api/mx.symbol.gather_nd.html
-            NDArray ids = input.flatten().reshape(1, input.getShape().size());
-            // create the embedding Table
-            NDArray embeddingTable = ps.getValue(embedding, ids.getDevice(), training);
-            scope.tempAttachAll(embeddingTable);
-            // We do not perform a sparse lookup, instead we just project into the table
-            NDArray result = embeddingTable.gatherNd(ids);
-            result.attach(inputs.getManager());
-            // we want the original shape of the input + the last dimension of the embedding
-            Shape targetShape =
-                    input.getShape().addAll(new Shape(embeddingTable.getShape().get(1)));
-            return new NDList(result.reshape(targetShape));
-        }
+    protected NDList forwardInternal(ParameterStore ps, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Turns an array of embeddings of shape (d0 ... dN, E) into an array of log probabilities of
-     * shape (d0 ... dN, D) that shows the probability distribution that a given embedding
-     * corresponds to an entry in the internal embedding table.
-     *
-     * @param parameterStore the parameters store
-     * @param input the embeddings to create log probabilities for
-     * @param training true for a training forward pass
-     * @return log probabilities for each embedding
-     */
     public NDArray probabilities(ParameterStore parameterStore, NDArray input, boolean training) {
-        // reshape input into a matrix
-        NDArray asMatrix = input.reshape(-1, embeddingSize);
-        // get embedding table
-        NDArray embeddingTableTransposed =
-                parameterStore.getValue(embedding, input.getDevice(), training).transpose();
-        embeddingTableTransposed.attach(input.getManager());
-        // Create raw logits by taking the scalar product of the tokens and the embedding table
-        NDArray logitsFlat = asMatrix.dot(embeddingTableTransposed);
-        // turn the logits int negative log probabilities
-        NDArray logProbsFlat = logitsFlat.logSoftmax(1);
-        // turn probs back into original shape
-        Shape targetShape =
-                input.getShape()
-                        .slice(0, input.getShape().dimension() - 1)
-                        .addAll(new Shape(dictionarySize));
-        return logProbsFlat.reshape(targetShape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Quick hack for bert model to acces embedding table, replace by a proper function to calculate
-     * raw logits from embeddings. TODO: replace by function to get logits
-     *
-     * @param ps the parameter store
-     * @param device device to get internal table for
-     * @param training true for a training forward pass
-     * @return this embedding table as an array on the given device
-     */
     public NDArray getValue(ParameterStore ps, Device device, boolean training) {
-        return ps.getValue(embedding, device, training);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void initializeChildBlocks(NDManager manager, DataType dataType, Shape... inputShapes) {
-        inputNames = Collections.singletonList("tokenIds");
-        // nothing else to do, we have no child blocks
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link IdEmbedding} type of {@link Block}. */
+    /**
+     * The Builder to construct an {@link IdEmbedding} type of {@link Block}.
+     */
     public static final class Builder {
 
         private int dictionarySize;
+
         private int embeddingSize;
 
-        /**
-         * Sets the number of ids that should be embedded. Valid ids are 0 to dictionarySize - 1.
-         *
-         * @param dictionarySize the number of ids that should be embedded. Valid ids are 0 to
-         *     dictionarySize - 1.
-         * @return this builder
-         */
         public Builder setDictionarySize(final int dictionarySize) {
-            this.dictionarySize = dictionarySize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the size of the embeddings.
-         *
-         * @param embeddingSize the size of the embeddings.
-         * @return this builder
-         */
         public Builder setEmbeddingSize(final int embeddingSize) {
-            this.embeddingSize = embeddingSize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link IdEmbedding}.
-         *
-         * @return the constructed {@code IdEmbedding}
-         * @throws IllegalArgumentException if all required parameters (items, embeddingSize) have
-         *     not been set
-         */
         public IdEmbedding build() {
-            if (dictionarySize <= 0) {
-                throw new IllegalArgumentException(
-                        "You must specify the dictionary Size for the embedding.");
-            }
-            if (embeddingSize == 0) {
-                throw new IllegalArgumentException("You must specify the embedding size");
-            }
-            return new IdEmbedding(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

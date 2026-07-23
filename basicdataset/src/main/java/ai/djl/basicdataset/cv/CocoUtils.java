@@ -13,7 +13,6 @@
 package ai.djl.basicdataset.cv;
 
 import ai.djl.util.JsonUtils;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -25,15 +24,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** A utility class that assists in loading and parsing the annotations in Coco. */
+/**
+ * A utility class that assists in loading and parsing the annotations in Coco.
+ */
 public class CocoUtils {
 
     private Path annotationPath;
+
     private boolean prepared;
+
     private List<Long> imageIds;
+
     private Map<Long, CocoMetadata.Image> imageMap;
+
     private Map<Long, CocoMetadata.Annotation> annotationMap;
+
     private Map<Long, List<Long>> imageToAnn;
+
     private Map<Long, Integer> categoryIdMap;
 
     CocoUtils(Path annotationPath) {
@@ -45,20 +52,8 @@ public class CocoUtils {
         categoryIdMap = new HashMap<>();
     }
 
-    /**
-     * Prepares and indexes the annotation file in memory.
-     *
-     * @throws IOException if reading the annotation file fails
-     */
     public void prepare() throws IOException {
-        if (!prepared) {
-            CocoMetadata metadata;
-            try (Reader reader = Files.newBufferedReader(annotationPath)) {
-                metadata = JsonUtils.GSON.fromJson(reader, CocoMetadata.class);
-            }
-            createIndex(metadata);
-            prepared = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void createIndex(CocoMetadata metadata) {
@@ -71,12 +66,10 @@ public class CocoUtils {
             imageToAnn.get(imageId).add(id);
             annotationMap.put(id, annotation);
         }
-
         for (CocoMetadata.Image image : metadata.getImages()) {
             imageIds.add(image.getId());
             imageMap.put(image.getId(), image);
         }
-
         // create categoryIndex
         List<Long> categoryIds = new ArrayList<>();
         for (CocoMetadata.Category category : metadata.getCategories()) {
@@ -89,55 +82,23 @@ public class CocoUtils {
         Collections.sort(imageIds);
     }
 
-    /**
-     * Returns all image ids in the annotation file.
-     *
-     * @return all image ids in the annotation file
-     */
     public List<Long> getImageIds() {
-        return imageIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the relative path of an image given an image id.
-     *
-     * @param imageId the image id to retrieve the path for
-     * @return the relative path of an image
-     */
     public Path getRelativeImagePath(long imageId) {
-        CocoMetadata.Image image = imageMap.get(imageId);
-        String[] cocoUrl = image.getCocoUrl().split("/");
-        return Paths.get(cocoUrl[cocoUrl.length - 2])
-                .resolve(Paths.get(cocoUrl[cocoUrl.length - 1]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all ids of the annotation that correspond to a given image id.
-     *
-     * @param imageId the image id to retrieve annotations for
-     * @return all ids of the annotation
-     */
     public List<Long> getAnnotationIdByImageId(long imageId) {
-        return imageToAnn.get(imageId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an {@link CocoMetadata.Annotation} that corresponds to a given annotation id.
-     *
-     * @param annotationId the annotation id to retrieve an annotation for
-     * @return an {@link CocoMetadata.Annotation}
-     */
     public CocoMetadata.Annotation getAnnotationById(long annotationId) {
-        return annotationMap.get(annotationId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the continuous category id given an original category id.
-     *
-     * @param originalCategoryId the original category id to retrieve the continuous category id for
-     * @return the continuous category id
-     */
     public int mapCategoryId(long originalCategoryId) {
-        return categoryIdMap.get(originalCategoryId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

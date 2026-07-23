@@ -18,13 +18,15 @@ import ai.djl.ndarray.NDList;
 import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.TranslatorContext;
-
 import java.io.IOException;
 
-/** The {@link ai.djl.translate.Translator} for model deploy on remote model server. */
+/**
+ * The {@link ai.djl.translate.Translator} for model deploy on remote model server.
+ */
 public class RpcTranslator<I, O> implements NoBatchifyTranslator<I, O> {
 
     private RpcClient client;
+
     private TypeConverter<I, O> converter;
 
     /**
@@ -38,19 +40,13 @@ public class RpcTranslator<I, O> implements NoBatchifyTranslator<I, O> {
         this.converter = converter;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, I input) throws IOException {
-        Input in = converter.toInput(input);
-        Output output = client.send(in);
-        ctx.setAttachment("output", output);
-        return new NDList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public O processOutput(TranslatorContext ctx, NDList list) throws TranslateException {
-        Output output = (Output) ctx.getAttachment("output");
-        return converter.fromOutput(output);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

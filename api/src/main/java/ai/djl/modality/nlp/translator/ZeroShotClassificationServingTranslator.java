@@ -26,8 +26,7 @@ import ai.djl.translate.TranslatorContext;
  * A {@link Translator} that can handle generic zero-shot-classification {@link Input} and {@link
  * Output}.
  */
-public class ZeroShotClassificationServingTranslator
-        implements NoBatchifyTranslator<Input, Output> {
+public class ZeroShotClassificationServingTranslator implements NoBatchifyTranslator<Input, Output> {
 
     private Translator<ZeroShotClassificationInput, ZeroShotClassificationOutput> translator;
 
@@ -36,44 +35,22 @@ public class ZeroShotClassificationServingTranslator
      *
      * @param translator a {@code Translator} processes zero-shot-classification input
      */
-    public ZeroShotClassificationServingTranslator(
-            Translator<ZeroShotClassificationInput, ZeroShotClassificationOutput> translator) {
+    public ZeroShotClassificationServingTranslator(Translator<ZeroShotClassificationInput, ZeroShotClassificationOutput> translator) {
         this.translator = translator;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws Exception {
-        translator.prepare(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Input input) throws Exception {
-        if (input.getContent().isEmpty()) {
-            throw new TranslateException("Input data is empty.");
-        }
-
-        ZeroShotClassificationInput prompt = ZeroShotClassificationInput.parseInput(input);
-        NDList ret = translator.processInput(ctx, prompt);
-        Batchifier batchifier = translator.getBatchifier();
-        if (batchifier != null) {
-            NDList[] batch = {ret};
-            return batchifier.batchify(batch);
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Output processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        Output output = new Output();
-        output.addProperty("Content-Type", "application/json");
-        Batchifier batchifier = translator.getBatchifier();
-        if (batchifier != null) {
-            list = batchifier.unbatchify(list)[0];
-        }
-        output.add(BytesSupplier.wrapAsJson(translator.processOutput(ctx, list)));
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,7 +23,6 @@ import ai.djl.nn.Block;
 import ai.djl.nn.Parameter;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.IOException;
 
@@ -46,15 +45,23 @@ import java.io.IOException;
 public abstract class Deconvolution extends AbstractBlock {
 
     protected Shape kernelShape;
+
     protected Shape stride;
+
     protected Shape padding;
+
     protected Shape outPadding;
+
     protected Shape dilation;
+
     protected int filters;
+
     protected int groups;
+
     protected boolean includeBias;
 
     protected Parameter weight;
+
     protected Parameter bias;
 
     /**
@@ -72,20 +79,9 @@ public abstract class Deconvolution extends AbstractBlock {
         filters = builder.filters;
         groups = builder.groups;
         includeBias = builder.includeBias;
-
-        weight =
-                addParameter(
-                        Parameter.builder()
-                                .setName("weight")
-                                .setType(Parameter.Type.WEIGHT)
-                                .build());
+        weight = addParameter(Parameter.builder().setName("weight").setType(Parameter.Type.WEIGHT).build());
         if (includeBias) {
-            bias =
-                    addParameter(
-                            Parameter.builder()
-                                    .setName("bias")
-                                    .setType(Parameter.Type.BIAS)
-                                    .build());
+            bias = addParameter(Parameter.builder().setName("bias").setType(Parameter.Type.BIAS).build());
         }
     }
 
@@ -110,92 +106,33 @@ public abstract class Deconvolution extends AbstractBlock {
      */
     protected abstract int numDimensions();
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        Device device = input.getDevice();
-        NDArray weightArr = parameterStore.getValue(weight, device, training);
-        NDArray biasArr = parameterStore.getValue(bias, device, training);
-        return deconvolution(
-                input, weightArr, biasArr, stride, padding, outPadding, dilation, groups);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void beforeInitialize(Shape... inputShapes) {
-        super.beforeInitialize(inputShapes);
-        Block.validateLayout(getExpectedLayout(), inputShapes[0].getLayout());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void prepare(Shape[] inputs) {
-        long inputChannel = inputs[0].get(1);
-        weight.setShape(new Shape(filters, inputChannel / groups).addAll(kernelShape));
-        if (bias != null) {
-            bias.setShape(new Shape(filters));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputs) {
-        long[] shape = new long[numDimensions()];
-        shape[0] = inputs[0].get(0);
-        shape[1] = filters;
-        for (int i = 0; i < numDimensions() - 2; i++) {
-            shape[2 + i] =
-                    (inputs[0].get(2 + i) - 1) * stride.get(i)
-                            - 2 * padding.get(i)
-                            + dilation.get(i) * (kernelShape.get(i) - 1)
-                            + outPadding.get(i)
-                            + 1;
-        }
-        return new Shape[] {new Shape(shape)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        if (loadVersion == version) {
-            readInputShapes(is);
-        } else {
-            throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies N-D deconvolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, ...)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, ...)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the deconvolving kernel: Shape(w) or Shape(h, w)
-     * @param padding implicit paddings on both sides of the input: Shape(w) or Shape(h, w)
-     * @param outPadding Controls the amount of implicit zero-paddings on both sides of the output
-     *     for output_padding number of points for each dimension. Shape(w) or Shape(h, w)
-     * @param dilation the spacing between kernel elements: Shape(w) or Shape(h, w)
-     * @param groups split input into groups: input channel(input.size(1)) should be divisible by
-     *     the number of groups
-     * @return the output of the deconvolution operation
-     */
-    static NDList deconvolution(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape outPadding,
-            Shape dilation,
-            int groups) {
-        return input.getNDArrayInternal()
-                .deconvolution(input, weight, bias, stride, padding, outPadding, dilation, groups);
+    static NDList deconvolution(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape outPadding, Shape dilation, int groups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,112 +144,55 @@ public abstract class Deconvolution extends AbstractBlock {
     public abstract static class DeconvolutionBuilder<T extends DeconvolutionBuilder> {
 
         protected Shape kernelShape;
+
         protected Shape stride;
+
         protected Shape padding;
+
         protected Shape outPadding;
+
         protected Shape dilation;
+
         protected int filters;
+
         protected int groups = 1;
+
         protected boolean includeBias = true;
 
-        /**
-         * Sets the shape of the kernel.
-         *
-         * @param kernelShape the shape of the kernel
-         * @return this Builder
-         */
         public T setKernelShape(Shape kernelShape) {
-            this.kernelShape = kernelShape;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the stride of the deconvolution. Defaults to 1 in each dimension.
-         *
-         * @param stride the shape of the stride
-         * @return this Builder
-         */
         public T optStride(Shape stride) {
-            this.stride = stride;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the padding along each dimension. Defaults to 0 along each dimension.
-         *
-         * @param padding the shape of padding along each dimension
-         * @return this Builder
-         */
         public T optPadding(Shape padding) {
-            this.padding = padding;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the out_padding along each dimension. Defaults to 0 along each dimension.
-         *
-         * @param outPadding the shape of out_padding along each dimension
-         * @return this Builder
-         */
         public T optOutPadding(Shape outPadding) {
-            this.outPadding = outPadding;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the dilation along each dimension. Defaults to 1 along each dimension.
-         *
-         * @param dilate the shape of dilation along each dimension
-         * @return this Builder
-         */
         public T optDilation(Shape dilate) {
-            this.dilation = dilate;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the <b>Required</b> number of filters.
-         *
-         * @param filters the number of deconvolution filters(channels)
-         * @return this Builder
-         */
         public T setFilters(int filters) {
-            this.filters = filters;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the number of group partitions.
-         *
-         * @param groups the number of group partitions
-         * @return this Builder
-         */
         public T optGroups(int groups) {
-            this.groups = groups;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional parameter of whether to include a bias vector. Includes bias by
-         * default.
-         *
-         * @param includeBias whether to use a bias vector parameter
-         * @return this Builder
-         */
         public T optBias(boolean includeBias) {
-            this.includeBias = includeBias;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Validates that the required arguments are set.
-         *
-         * @throws IllegalArgumentException if the required arguments are not set
-         */
         protected void validate() {
-            if (kernelShape == null || filters == 0) {
-                throw new IllegalArgumentException("Kernel and numFilters must be set");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         protected abstract T self();

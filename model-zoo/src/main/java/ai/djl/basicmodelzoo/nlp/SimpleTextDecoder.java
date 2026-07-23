@@ -53,46 +53,18 @@ public class SimpleTextDecoder extends Decoder {
      * @param recurrentBlock the recurrent block to be used to decode
      * @param vocabSize the size of the {@link ai.djl.modality.nlp.Vocabulary}
      */
-    public SimpleTextDecoder(
-            TrainableTextEmbedding trainableTextEmbedding,
-            RecurrentBlock recurrentBlock,
-            long vocabSize) {
+    public SimpleTextDecoder(TrainableTextEmbedding trainableTextEmbedding, RecurrentBlock recurrentBlock, long vocabSize) {
         super(VERSION, getBlock(trainableTextEmbedding, recurrentBlock, vocabSize));
     }
 
-    private static Block getBlock(
-            TrainableTextEmbedding trainableTextEmbedding,
-            RecurrentBlock recurrentBlock,
-            long vocabSize) {
+    private static Block getBlock(TrainableTextEmbedding trainableTextEmbedding, RecurrentBlock recurrentBlock, long vocabSize) {
         SequentialBlock sequentialBlock = new SequentialBlock();
-        sequentialBlock
-                .add(trainableTextEmbedding)
-                .add(recurrentBlock)
-                .add(Linear.builder().setUnits(vocabSize).build());
+        sequentialBlock.add(trainableTextEmbedding).add(recurrentBlock).add(Linear.builder().setUnits(vocabSize).build());
         return sequentialBlock;
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        if (training) {
-            return block.forward(parameterStore, inputs, true, params);
-        }
-
-        Shape inputShape = inputs.get(0).getShape();
-        if (inputShape.get(1) != 1) {
-            throw new IllegalArgumentException("Input sequence length must be 1 during prediction");
-        }
-        NDList output = new NDList();
-        for (int i = 0; i < 10; i++) {
-            inputs = block.forward(parameterStore, inputs, false);
-            inputs = new NDList(inputs.head().argMax(2));
-            output.add(inputs.head().transpose(1, 0));
-        }
-        return new NDList(NDArrays.stack(output).transpose(2, 1, 0));
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

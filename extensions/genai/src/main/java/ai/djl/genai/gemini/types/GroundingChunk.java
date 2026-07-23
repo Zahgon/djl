@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GroundingChunk {
 
     private GroundingChunkRetrievedContext retrievedContext;
+
     private GroundingChunkWeb web;
 
     GroundingChunk(Builder builder) {
@@ -25,45 +28,44 @@ public class GroundingChunk {
     }
 
     public GroundingChunkRetrievedContext getRetrievedContext() {
-        return retrievedContext;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GroundingChunkWeb getWeb() {
-        return web;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GroundingChunk}. */
+    /**
+     * Builder class for {@code GroundingChunk}.
+     */
     public static final class Builder {
 
         GroundingChunkRetrievedContext retrievedContext;
+
         GroundingChunkWeb web;
 
         public Builder retrievedContext(GroundingChunkRetrievedContext retrievedContext) {
-            this.retrievedContext = retrievedContext;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrievedContext(GroundingChunkRetrievedContext.Builder retrievedContext) {
-            this.retrievedContext = retrievedContext.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder web(GroundingChunkWeb web) {
-            this.web = web;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder web(GroundingChunkWeb.Builder web) {
-            this.web = web.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GroundingChunk build() {
-            return new GroundingChunk(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

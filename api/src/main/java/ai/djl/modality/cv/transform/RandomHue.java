@@ -33,9 +33,8 @@ public class RandomHue implements Transform {
         this.hue = hue;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.randomHue(array, hue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

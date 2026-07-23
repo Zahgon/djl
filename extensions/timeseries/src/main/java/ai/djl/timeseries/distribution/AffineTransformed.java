@@ -10,16 +10,19 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.distribution;
 
 import ai.djl.ndarray.NDArray;
 
-/** Represents the distribution of an affinely transformed random variable. */
+/**
+ * Represents the distribution of an affinely transformed random variable.
+ */
 public class AffineTransformed extends Distribution {
 
     private Distribution baseDistribution;
+
     private NDArray loc;
+
     private NDArray scale;
 
     /**
@@ -38,26 +41,19 @@ public class AffineTransformed extends Distribution {
         this.scale = scale == null ? baseDistribution.mean().onesLike() : scale;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray logProb(NDArray target) {
-        NDArray x = fInv(target);
-        NDArray ladj = logAbsDetJac(x);
-        NDArray lp = ladj.mul(-1);
-        return baseDistribution.logProb(x).add(lp);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray sample(int numSamples) {
-        NDArray sample = baseDistribution.sample(numSamples);
-        return f(sample);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray mean() {
-        return baseDistribution.mean().mul(scale).add(loc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDArray f(NDArray x) {

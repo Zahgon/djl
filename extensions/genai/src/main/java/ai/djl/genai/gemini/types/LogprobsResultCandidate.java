@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class LogprobsResultCandidate {
 
     private Float logProbability;
+
     private String token;
+
     private Integer tokenId;
 
     LogprobsResultCandidate(Builder builder) {
@@ -27,45 +31,46 @@ public class LogprobsResultCandidate {
     }
 
     public Float getLogProbability() {
-        return logProbability;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getTokenId() {
-        return tokenId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code LogprobsResultCandidate}. */
+    /**
+     * Builder class for {@code LogprobsResultCandidate}.
+     */
     public static final class Builder {
 
         Float logProbability;
+
         String token;
+
         Integer tokenId;
 
         public Builder logProbability(Float logProbability) {
-            this.logProbability = logProbability;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder token(String token) {
-            this.token = token;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder tokenId(Integer tokenId) {
-            this.tokenId = tokenId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public LogprobsResultCandidate build() {
-            return new LogprobsResultCandidate(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

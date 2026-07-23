@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.distribution.output;
 
 import ai.djl.ndarray.NDArray;
@@ -35,21 +34,13 @@ public final class NegativeBinomialOutput extends DistributionOutput {
         argsDim.add("logits", 1);
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList domainMap(NDList arrays) {
-        NDArray totalCount = arrays.get(0);
-        NDArray logits = arrays.get(1);
-        totalCount = totalCount.getNDArrayInternal().softPlus().squeeze(-1);
-        logits = logits.squeeze(-1);
-        totalCount.setName("total_count");
-        logits.setName("logits");
-        return new NDList(totalCount, logits);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Distribution.DistributionBuilder<?> distributionBuilder() {
-        return NegativeBinomial.builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

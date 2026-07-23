@@ -13,7 +13,6 @@
 package ai.djl.integration.util;
 
 import ai.djl.engine.Engine;
-
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
 import java.lang.management.MemoryMXBean;
@@ -22,61 +21,43 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
-/** Emits debug information about the user environment. */
+/**
+ * Emits debug information about the user environment.
+ */
 @SuppressWarnings("PMD.SystemPrintln")
 public final class DebugEnvironment {
 
-    private DebugEnvironment() {}
+    private DebugEnvironment() {
+    }
 
-    /**
-     * Runs the debug environment script.
-     *
-     * @param args program arguments
-     * @throws IOException if failed to get environment data
-     */
     public static void main(String[] args) throws IOException {
-        Engine.debugEnvironment();
-
-        System.out.println();
-        System.out.println("--------------- Hardware --------------");
-        hardware();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Based on https://stackoverflow.com/a/25596
     private static void hardware() throws IOException {
         Runtime rt = Runtime.getRuntime();
-
         /* Total number of processors or cores available to the JVM */
         System.out.println("Available processors (cores): " + rt.availableProcessors());
-
         System.out.println("Byte Order: " + ByteOrder.nativeOrder().toString());
-
         /* Total amount of free memory available to the JVM */
         System.out.println("Free memory (bytes): " + rt.freeMemory());
-
         /* This will return Long.MAX_VALUE if there is no preset limit */
         long maxMemory = rt.maxMemory();
         /* Maximum amount of memory the JVM will attempt to use */
-        System.out.println(
-                "Maximum memory (bytes): "
-                        + (maxMemory == Long.MAX_VALUE ? "no limit" : maxMemory));
-
+        System.out.println("Maximum memory (bytes): " + (maxMemory == Long.MAX_VALUE ? "no limit" : maxMemory));
         /* Total memory currently available to the JVM */
         System.out.println("Total memory available to JVM (bytes): " + rt.totalMemory());
-
         MemoryMXBean memBean = ManagementFactory.getMemoryMXBean();
         MemoryUsage heap = memBean.getHeapMemoryUsage();
         MemoryUsage nonHeap = memBean.getNonHeapMemoryUsage();
-
         System.out.println("Heap committed: " + heap.getCommitted());
         System.out.println("Heap nonCommitted: " + nonHeap.getCommitted());
-
         if (!TestUtils.isWindows()) {
             System.out.println("GCC: ");
-            String[] cmd = {"gcc", "--version"};
+            String[] cmd = { "gcc", "--version" };
             Process process = rt.exec(cmd);
-            try (Scanner gccOut =
-                    new Scanner(process.getInputStream(), StandardCharsets.UTF_8.name())) {
+            try (Scanner gccOut = new Scanner(process.getInputStream(), StandardCharsets.UTF_8.name())) {
                 gccOut.useDelimiter(System.lineSeparator());
                 while (gccOut.hasNext()) {
                     System.out.println(gccOut.next());

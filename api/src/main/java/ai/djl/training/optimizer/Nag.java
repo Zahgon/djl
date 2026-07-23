@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.optimizer;
 
 import ai.djl.Device;
@@ -19,7 +18,6 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.internal.NDArrayEx;
 import ai.djl.training.tracker.ParameterTracker;
 import ai.djl.util.Preconditions;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -34,7 +32,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Nag extends Optimizer {
 
     private ParameterTracker learningRateTracker;
+
     private float momentum;
+
     private Map<String, Map<Device, NDArray>> momentumStates;
 
     /**
@@ -49,79 +49,38 @@ public class Nag extends Optimizer {
         momentumStates = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray weight, NDArray grad) {
-        // TODO: Support Mixed precision Sparse
-        float newLearningRate =
-                learningRateTracker.getNewValue(parameterId, updateCount(parameterId));
-        float weightDecay = getWeightDecay();
-        NDList inputs;
-        if (momentum != 0f) {
-            inputs =
-                    new NDList(
-                            weight,
-                            grad,
-                            withDefaultState(
-                                    momentumStates,
-                                    parameterId,
-                                    weight.getDevice(),
-                                    k -> weight.zerosLike()));
-        } else {
-            inputs = new NDList(weight, grad);
-        }
-        NDList weights = new NDList(weight);
-
-        NDArrayEx ex = weight.getNDArrayInternal();
-        ex.nagUpdate(
-                inputs, weights, newLearningRate, weightDecay, rescaleGrad, clipGrad, momentum);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link Nag} object. */
+    /**
+     * The Builder to construct an {@link Nag} object.
+     */
     public static final class Builder extends OptimizerBuilder<Builder> {
 
         ParameterTracker learningRateTracker;
+
         float momentum;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /**
-         * Sets the {@link ParameterTracker} for this optimizer.
-         *
-         * @param learningRateTracker the {@link ParameterTracker} to be set
-         * @return this {@code Builder}
-         */
         public Builder setLearningRateTracker(ParameterTracker learningRateTracker) {
-            this.learningRateTracker = learningRateTracker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the momentum for {@link Nag}.
-         *
-         * @param momentum the value of momentum
-         * @return this {@code Builder}
-         */
         public Builder setMomentum(float momentum) {
-            this.momentum = momentum;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Nag} block.
-         *
-         * @return the {@link Nag} block
-         */
         public Nag build() {
-            Objects.requireNonNull(learningRateTracker, "No lrTracker set");
-            Preconditions.checkArgument(momentum != 0, "The momentum should be set");
-            return new Nag(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

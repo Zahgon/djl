@@ -20,7 +20,6 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.util.Float16Utils;
-
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.DoubleBuffer;
@@ -49,15 +48,8 @@ import java.util.stream.LongStream;
  */
 public interface NDArray extends NDResource, BytesSupplier {
 
-    /**
-     * Decodes {@code NDArray} from bytes.
-     *
-     * @param manager {@link NDManager} used to create this {@code NDArray}
-     * @param byteArray data used to decode
-     * @return decoded {@code NDArray}
-     */
     static NDArray decode(NDManager manager, byte[] byteArray) {
-        return manager.decode(byteArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,33 +109,16 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     SparseFormat getSparseFormat();
 
-    /**
-     * Returns {@code true} if this {@code NDArray} is a {@link SparseNDArray}.
-     *
-     * @return {@code true} if this {@code NDArray} is a {@link SparseNDArray}
-     */
     default boolean isSparse() {
-        return getSparseFormat() != SparseFormat.DENSE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if this {@code NDArray} is a scalar {@code NDArray} with empty {@link
-     * Shape}.
-     *
-     * @return {@code true} if this {@code NDArray} is a scalar {@code NDArray} with empty {@link
-     *     Shape}
-     */
     default boolean isScalar() {
-        return getShape().isScalar();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Encodes {@code NDArray} to byte array.
-     *
-     * @return byte array
-     */
     default byte[] encode() {
-        return NDSerializer.encode(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -195,40 +170,21 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray stopGradient();
 
-    /**
-     * Returns an NDArray equal to this that magnifies the gradient propagated to this by a
-     * constant.
-     *
-     * @param scale how to much to magnify the gradient propagated to this
-     * @return an NDArray equal to this that magnifies the gradient propagated to this by a constant
-     */
     default NDArray scaleGradient(double scale) {
-        return this.mul(scale).add(this.stopGradient().mul(1 - scale));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the size of this {@code NDArray} along a given axis.
-     *
-     * @param axis the axis to return the size for
-     * @return the size of this {@code NDArray} along a given axis
-     */
     default long size(int axis) {
-        return getShape().size(axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the total number of elements in this {@code NDArray}.
-     *
-     * @return the number of elements in this {@code NDArray}
-     */
     default long size() {
-        return getShape().size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     default ByteBuffer toByteBuffer() {
-        return toByteBuffer(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,191 +200,48 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     ByteBuffer toByteBuffer(boolean tryDirect);
 
-    /**
-     * Converts this {@code NDArray} to a double array.
-     *
-     * @return a double array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default double[] toDoubleArray() {
-        if (getDataType() != DataType.FLOAT64) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required double" + " Actual " + getDataType());
-        }
-        DoubleBuffer db = toByteBuffer(true).asDoubleBuffer();
-        double[] ret = new double[db.remaining()];
-        db.get(ret);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to a float array.
-     *
-     * @return a float array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default float[] toFloatArray() {
-        if (getDataType() == DataType.FLOAT16) {
-            return Float16Utils.fromByteBuffer(toByteBuffer());
-        } else if (getDataType() != DataType.FLOAT32) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required float, Actual " + getDataType());
-        }
-        FloatBuffer fb = toByteBuffer(true).asFloatBuffer();
-        float[] ret = new float[fb.remaining()];
-        fb.get(ret);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to an short array.
-     *
-     * @return an int array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default short[] toShortArray() {
-        if (getDataType() != DataType.INT16) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required int" + " Actual " + getDataType());
-        }
-        ShortBuffer ib = toByteBuffer(true).asShortBuffer();
-        short[] ret = new short[ib.remaining()];
-        ib.get(ret);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to an short array.
-     *
-     * @return an int array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default int[] toUnsignedShortArray() {
-        if (getDataType() != DataType.UINT16) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required int" + " Actual " + getDataType());
-        }
-        ShortBuffer ib = toByteBuffer(true).asShortBuffer();
-        int[] ret = new int[ib.remaining()];
-        for (int i = 0; i < ret.length; ++i) {
-            ret[i] = ib.get() & 0xffff;
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to an int array.
-     *
-     * @return an int array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default int[] toIntArray() {
-        DataType dType = getDataType();
-        if (dType != DataType.INT32 && dType != DataType.UINT32) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required int" + " Actual " + getDataType());
-        }
-        IntBuffer ib = toByteBuffer(true).asIntBuffer();
-        int[] ret = new int[ib.remaining()];
-        ib.get(ret);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to an unsigned int array.
-     *
-     * @return a long array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default long[] toUnsignedIntArray() {
-        if (getDataType() != DataType.UINT32) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required int" + " Actual " + getDataType());
-        }
-        IntBuffer ib = toByteBuffer(true).asIntBuffer();
-        long[] ret = new long[ib.remaining()];
-        for (int i = 0; i < ret.length; ++i) {
-            ret[i] = ib.get() & 0X00000000FFFFFFFFL;
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to a long array.
-     *
-     * @return a long array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default long[] toLongArray() {
-        if (getDataType() != DataType.INT64) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required long" + " Actual " + getDataType());
-        }
-        LongBuffer lb = toByteBuffer(true).asLongBuffer();
-        long[] ret = new long[lb.remaining()];
-        lb.get(ret);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to a byte array.
-     *
-     * @return a byte array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default byte[] toByteArray() {
-        ByteBuffer bb = toByteBuffer(true);
-        if (bb.hasArray() && bb.remaining() == bb.array().length) {
-            return bb.array();
-        }
-        byte[] buf = new byte[bb.remaining()];
-        bb.get(buf);
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to a uint8 array.
-     *
-     * @return a uint8 array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default int[] toUint8Array() {
-        ByteBuffer bb = toByteBuffer(true);
-        int[] buf = new int[bb.remaining()];
-        for (int i = 0; i < buf.length; ++i) {
-            buf[i] = bb.get() & 0xff;
-        }
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to a boolean array.
-     *
-     * @return a boolean array
-     * @throws IllegalStateException when {@link DataType} of this {@code NDArray} mismatches
-     */
     default boolean[] toBooleanArray() {
-        if (getDataType() != DataType.BOOLEAN) {
-            throw new IllegalStateException(
-                    "DataType mismatch, Required boolean" + " Actual " + getDataType());
-        }
-        ByteBuffer bb = toByteBuffer(true);
-        boolean[] ret = new boolean[bb.remaining()];
-        for (int i = 0; i < ret.length; ++i) {
-            ret[i] = bb.get() != 0;
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code NDArray} to a String array.
-     *
-     * <p>This method is only applicable to the String typed NDArray and not for printing purpose
-     *
-     * @return Array of Strings
-     */
     default String[] toStringArray() {
-        return toStringArray(StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,51 +254,9 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     String[] toStringArray(Charset charset);
 
-    /**
-     * Converts this {@code NDArray} to a Number array based on its {@link DataType}.
-     *
-     * @return a Number array
-     */
     @SuppressWarnings("PMD.AvoidArrayLoops")
     default Number[] toArray() {
-        switch (getDataType()) {
-            case FLOAT16:
-            case FLOAT32:
-                float[] floatArray = toFloatArray();
-                return IntStream.range(0, floatArray.length)
-                        .mapToObj(i -> floatArray[i])
-                        .toArray(Number[]::new);
-            case FLOAT64:
-                return Arrays.stream(toDoubleArray()).boxed().toArray(Double[]::new);
-            case INT16:
-                short[] buf = toShortArray();
-                Short[] sbuf = new Short[buf.length];
-                for (int i = 0; i < buf.length; ++i) {
-                    sbuf[i] = buf[i];
-                }
-                return sbuf;
-            case UINT16:
-                return Arrays.stream(toUnsignedShortArray()).boxed().toArray(Integer[]::new);
-            case INT32:
-                return Arrays.stream(toIntArray()).boxed().toArray(Integer[]::new);
-            case UINT32:
-                return Arrays.stream(toUnsignedIntArray()).boxed().toArray(Long[]::new);
-            case INT64:
-            case UINT64:
-                return Arrays.stream(toLongArray()).boxed().toArray(Long[]::new);
-            case BOOLEAN:
-            case INT8:
-                ByteBuffer bb = toByteBuffer();
-                Byte[] ret = new Byte[bb.remaining()];
-                for (int i = 0; i < ret.length; ++i) {
-                    ret[i] = bb.get();
-                }
-                return ret;
-            case UINT8:
-                return Arrays.stream(toUint8Array()).boxed().toArray(Integer[]::new);
-            default:
-                throw new IllegalStateException("Unsupported DataType: " + getDataType());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -495,169 +266,68 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     void set(Buffer buffer);
 
-    /**
-     * Sets this {@code NDArray} value from an array of floats.
-     *
-     * @param data the array of floats to set
-     */
     default void set(float[] data) {
-        set(FloatBuffer.wrap(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets this {@code NDArray} value from an array of ints.
-     *
-     * @param data the array of integers to set
-     */
     default void set(int[] data) {
-        set(IntBuffer.wrap(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets this {@code NDArray} value from an array of doubles.
-     *
-     * @param data the array of doubles to set
-     */
     default void set(double[] data) {
-        set(DoubleBuffer.wrap(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets this {@code NDArray} value from an array of longs.
-     *
-     * @param data the array of longs to set
-     */
     default void set(long[] data) {
-        set(LongBuffer.wrap(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets this {@code NDArray} value from an array of bytes.
-     *
-     * @param data the array of bytes to set
-     */
     default void set(byte[] data) {
-        set(ByteBuffer.wrap(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the specified index in this {@code NDArray} with the given values.
-     *
-     * @param index the locations to update
-     * @param value the value to replace with. Can broadcast if given smaller dimensions than the
-     *     index
-     */
     default void set(NDIndex index, NDArray value) {
-        getNDArrayInternal().getIndexer(getManager()).set(this, index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the specified index in this {@code NDArray} with the given value.
-     *
-     * @param index the locations to update
-     * @param value the value to replace with
-     */
     default void set(NDIndex index, Number value) {
-        getNDArrayInternal().getIndexer(getManager()).set(this, index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the specific index by a function.
-     *
-     * @param index the locations to update
-     * @param function the function to change the value
-     */
     default void set(NDIndex index, Function<NDArray, NDArray> function) {
-        NDArray array = get(index);
-        set(index, function.apply(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@code NDArray} by boolean mask or integer index.
-     *
-     * @param index the boolean or integer {@code NDArray} that indicates what to get
-     * @param value the value to replace with
-     */
     default void set(NDArray index, Number value) {
-        set(new NDIndex("{}", index), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the specified scalar in this {@code NDArray} with the given value.
-     *
-     * @param index the single index to update
-     * @param value the value to replace with
-     * @throws IllegalArgumentException thrown if the index does not correspond to a single element
-     */
     default void setScalar(NDIndex index, Number value) {
-        getNDArrayInternal().getIndexer(getManager()).setScalar(this, index, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a partial {@code NDArray}.
-     *
-     * @param index the section of this {@code NDArray} to return
-     * @return the partial {@code NDArray}
-     */
     default NDArray get(NDIndex index) {
-        return get(getManager(), index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a partial {@code NDArray}.
-     *
-     * @param manager the manager used to create the arrays
-     * @param index the section of this {@code NDArray} to return
-     * @return the partial {@code NDArray}
-     */
     default NDArray get(NDManager manager, NDIndex index) {
-        return getNDArrayInternal().getIndexer(manager).get(this, index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a partial {@code NDArray}.
-     *
-     * @param index the boolean or integer {@code NDArray} that indicates what to get
-     * @return the partial {@code NDArray}
-     */
     default NDArray get(NDArray index) {
-        return get(new NDIndex("{}", index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a partial {@code NDArray}.
-     *
-     * @param indices the indices used to indicate what to get
-     * @param args arguments to replace the varaible "{}" in the indices string. Can be an integer,
-     *     long, boolean {@link NDArray}, or integer {@link NDArray}.
-     * @return the partial {@code NDArray}
-     * @see NDIndex#NDIndex(String, Object...)
-     */
     default NDArray get(String indices, Object... args) {
-        return get(new NDIndex(indices, args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a partial {@code NDArray}.
-     *
-     * @param indices the indices with each index corresponding to the dimensions and negative
-     *     indices starting from the end
-     * @return the partial {@code NDArray}
-     */
     default NDArray get(long... indices) {
-        return get(new NDIndex(indices));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a partial {@code NDArray}.
-     *
-     * @param manager the manager used to create the arrays
-     * @param indices the indices with each index corresponding to the dimensions and negative
-     *     indices starting from the end
-     * @return the partial {@code NDArray}
-     */
     default NDArray get(NDManager manager, long... indices) {
-        return get(manager, new NDIndex(indices));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -696,15 +366,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray gatherNd(NDArray index);
 
-    /**
-     * Returns a partial {@code NDArray} pointed by index according to linear indexing, and the of
-     * output is of the same shape as index.
-     *
-     * @param index picks the elements of an NDArray and output to the same entry as in index
-     * @return the partial {@code NDArray} of the same shape as index
-     */
     default NDArray take(NDArray index) {
-        return take(this.getManager(), index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -752,153 +415,48 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray scatter(NDArray index, NDArray value, int axis);
 
-    /**
-     * Returns a scalar {@code NDArray} corresponding to a single element.
-     *
-     * @param indices the indices of the scalar to return. Must return only a single element
-     * @return a scalar {@code NDArray} corresponding to the element
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default NDArray getScalar(long... indices) {
-        NDArray value = get(new NDIndex(indices));
-        if (value.size() != 1) {
-            throw new IllegalArgumentException("The supplied Index does not produce a scalar");
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a long element from this {@code NDArray}.
-     *
-     * @param indices the indices of the long element to return
-     * @return the element in the specified index as a long
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default long getLong(long... indices) {
-        try (NDArray scalar = getScalar(indices)) {
-            return scalar.toLongArray()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a double element from this {@code NDArray}.
-     *
-     * @param indices the indices of the double element to return
-     * @return the element in the specified index as a double
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default double getDouble(long... indices) {
-        try (NDArray scalar = getScalar(indices)) {
-            return scalar.toDoubleArray()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a float element from this {@code NDArray}.
-     *
-     * @param indices the indices of the long element to return
-     * @return the element in the specified index as a float
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default float getFloat(long... indices) {
-        try (NDArray scalar = getScalar(indices)) {
-            return scalar.toFloatArray()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an int element from this {@code NDArray}.
-     *
-     * @param indices the indices of the int element to return
-     * @return the element in the specified index as an integer
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default int getInt(long... indices) {
-        try (NDArray scalar = getScalar(indices)) {
-            return scalar.toIntArray()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an byte element from this {@code NDArray}.
-     *
-     * @param indices the indices of the byte element to return
-     * @return the element in the specified index as a byte
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default byte getByte(long... indices) {
-        try (NDArray scalar = getScalar(indices)) {
-            return scalar.toByteArray()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an integer element from this {@code NDArray} that represent unsigned integer with 8
-     * bits.
-     *
-     * @param indices the indices of the unsigned 8 bits integer element to return
-     * @return the element in the specified index as a uint8
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default int getUint8(long... indices) {
-        return getByte(indices) & 0xff;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a boolean element from this {@code NDArray}.
-     *
-     * @param indices the indices of the int element to return
-     * @return the element in the specified index as a boolean
-     * @throws IllegalArgumentException thrown if the result is not a single element
-     */
     default boolean getBoolean(long... indices) {
-        try (NDArray scalar = getScalar(indices)) {
-            return scalar.toBooleanArray()[0];
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Deep-copies the current {@code NDArray} to the one passed in.
-     *
-     * @param array this {@code NDArray} prepared to be copied to
-     */
     default void copyTo(NDArray array) {
-        array.set(toByteBuffer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a copy of this {@code NDArray}.
-     *
-     * @return a copy of this {@code NDArray}
-     */
     default NDArray duplicate() {
-        NDArray array = getManager().create(getShape(), getDataType(), getDevice());
-        array.setName(getName());
-        copyTo(array);
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns portion of this {@code NDArray} given the index boolean {@code NDArray} along first
-     * axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f, 5f, 6f}, new Shape(3, 2));
-     * jshell&gt; NDArray mask = manager.create(new boolean[] {true, false, true});
-     * jshell&gt; array.booleanMask(mask);
-     * ND: (2, 2) cpu() float32
-     * [[1., 2.],
-     *  [5., 6.],
-     * ]
-     * </pre>
-     *
-     * @param index boolean {@code NDArray} mask
-     * @return the result {@code NDArray}
-     */
     default NDArray booleanMask(NDArray index) {
-        return booleanMask(index, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -938,92 +496,24 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray sequenceMask(NDArray sequenceLength);
 
-    /**
-     * Returns an {@code NDArray} of zeros with the same {@link Shape}, {@link DataType} and {@link
-     * SparseFormat} as the input {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(6f).reshape(2, 3);
-     * jshell&gt; array;
-     * ND: (2, 3) cpu() float32
-     * [[0., 1., 2.],
-     *  [3., 4., 5.],
-     * ]
-     * jshell&gt; array.zerosLike();
-     * ND: (2, 3) cpu() float32
-     * [[0., 0., 0.],
-     *  [0., 0., 0.],
-     * ]
-     * </pre>
-     *
-     * @return a {@code NDArray} filled with zeros
-     */
     default NDArray zerosLike() {
-        return getManager().zeros(getShape(), getDataType(), getDevice());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an {@code NDArray} of ones with the same {@link Shape}, {@link DataType} and {@link
-     * SparseFormat} as the input {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(6f).reshape(2, 3);
-     * jshell&gt; array;
-     * ND: (2, 3) cpu() float32
-     * [[0., 1., 2.],
-     *  [3., 4., 5.],
-     * ]
-     * jshell&gt; array.onesLike();
-     * ND: (2, 3) cpu() float32
-     * [[1., 1., 1.],
-     *  [1., 1., 1.],
-     * ]
-     * </pre>
-     *
-     * @return a {@code NDArray} filled with ones
-     */
     default NDArray onesLike() {
-        return getManager().ones(getShape(), getDataType(), getDevice());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an uninitialized {@code NDArray} with the same {@link Shape}, {@link DataType} and
-     * {@link SparseFormat} as the input {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(6f).reshape(2, 3);
-     * jshell&gt; array;
-     * ND: (2, 3) cpu() float32
-     * [[0., 1., 2.],
-     *  [3., 4., 5.],
-     * ]
-     * jshell&gt; array.like(); // uninitialized NDArray
-     * ND: (2, 3) cpu() float32
-     * [[ 9.80908925e-45,  0.00000000e+00,  0.00000000e+00],
-     *  [ 0.00000000e+00,  7.61595174e-07,  2.80259693e-44],
-     * ]
-     * </pre>
-     *
-     * @return the result {@code NDArray}
-     */
     default NDArray like() {
-        return getManager().create(getShape());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
     // Operations
     */
-
     /*
     // Operations: Element Comparison
     */
-
     /**
      * Returns {@code true} if all elements in this {@code NDArray} are equal to the {@link Number}.
      *
@@ -1058,102 +548,16 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     boolean contentEquals(NDArray other);
 
-    /**
-     * Checks 2 {@code NDArray}s for equal shapes.
-     *
-     * <p>Shapes are considered equal if:
-     *
-     * <ul>
-     *   <li>Both {@code NDArray}s have equal rank, and
-     *   <li>size(0)...size(rank()-1) are equal for both {@code NDArray}s
-     * </ul>
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.ones(new Shape(1, 2, 3));
-     * jshell&gt; NDArray array2 = manager.create(new Shape(1, 2, 3));
-     * jshell&gt; array1.shapeEquals(array2); // return true instead of boolean NDArray
-     * true
-     * </pre>
-     *
-     * @param other the other {@code NDArray}
-     * @return {@code true} if the {@link Shape}s are the same
-     */
     default boolean shapeEquals(NDArray other) {
-        return getShape().equals(other.getShape());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if two {@code NDArray}s are element-wise equal within a tolerance.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.create(new double[] {1e10, 1e-7});
-     * jshell&gt; NDArray array2 = manager.create(new double[] {1.00001e10, 1e-8});
-     * jshell&gt; array1.allClose(array2); // return false instead of boolean NDArray
-     * false
-     * jshell&gt; NDArray array1 = manager.create(new double[] {1e10, 1e-8});
-     * jshell&gt; NDArray array2 = manager.create(new double[] {1.00001e10, 1e-9});
-     * jshell&gt; array1.allClose(array2); // return true instead of boolean NDArray
-     * true
-     * </pre>
-     *
-     * @param other the {@code NDArray} to compare with
-     * @return the boolean result
-     */
     default boolean allClose(NDArray other) {
-        return allClose(other, 1e-5, 1e-08, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if two {@code NDArray} are element-wise equal within a tolerance.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.create(new double[] {1e10, 1e-7});
-     * jshell&gt; NDArray array2 = manager.create(new double[] {1.00001e10, 1e-8});
-     * jshell&gt; array1.allClose(array2, 1e-05, 1e-08, false); // return false instead of boolean NDArray
-     * false
-     * jshell&gt; NDArray array1 = manager.create(new double[] {1e10, 1e-8});
-     * jshell&gt; NDArray array2 = manager.create(new double[] {1.00001e10, 1e-9});
-     * jshell&gt; array1.allClose(array2, 1e-05, 1e-08, false); // return true instead of boolean NDArray
-     * true
-     * jshell&gt; NDArray array1 = manager.create(new float[] {1f, Float.NaN});
-     * jshell&gt; NDArray array2 = manager.create(new float[] {1f, Float.NaN});
-     * jshell&gt; array1.allClose(array2, 1e-05, 1e-08, true); // return true instead of boolean NDArray
-     * true
-     * </pre>
-     *
-     * @param other the {@code NDArray} to compare with
-     * @param rtol the relative tolerance parameter
-     * @param atol the absolute tolerance parameter
-     * @param equalNan whether to compare NaN’s as equal. If {@code true}, NaN’s in the {@link
-     *     NDArray} will be considered equal to NaN’s in the other {@code NDArray}
-     * @return the boolean result
-     */
     default boolean allClose(NDArray other, double rtol, double atol, boolean equalNan) {
-        if (!shapeEquals(other)) {
-            return false;
-        }
-        Number[] actualDoubleArray = toArray();
-        Number[] expectedDoubleArray = other.toArray();
-        for (int i = 0; i < actualDoubleArray.length; i++) {
-            double a = actualDoubleArray[i].doubleValue();
-            double b = expectedDoubleArray[i].doubleValue();
-            // handle NaN
-            if (equalNan && Double.isNaN(a) && Double.isNaN(b)) {
-                continue;
-            }
-            if (Double.isNaN(a)
-                    || Double.isNaN(b)
-                    || (Math.abs(a - b) > (atol + rtol * Math.abs(b)))) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1376,7 +780,6 @@ public interface NDArray extends NDResource, BytesSupplier {
     /*
     // Operations: Element Arithmetic
     */
-
     /**
      * Adds a number to this {@code NDArray} element-wise.
      *
@@ -2007,7 +1410,6 @@ public interface NDArray extends NDResource, BytesSupplier {
     /*
     // Operations: Basic Numeric
     */
-
     /**
      * Returns the numerical negative {@code NDArray} element-wise.
      *
@@ -2517,7 +1919,6 @@ public interface NDArray extends NDResource, BytesSupplier {
     /*
     // Operations: Reduction
     */
-
     /**
      * Returns the maximum of this {@code NDArray}.
      *
@@ -2541,33 +1942,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray max();
 
-    /**
-     * Returns the maximum of this {@code NDArray} along given axes.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(4f).reshape(2,2);
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[0., 1.],
-     *  [2., 3.],
-     * ]
-     * jshell&gt; array.max(new int[]{0}); // Maximum along the first axis
-     * ND: (2) cpu() float32
-     * [2., 3.]
-     * jshell&gt; array.max(new int[]{1}); // Maximum along the second axis
-     * ND: (2) cpu() float32
-     * [1., 3.]
-     * </pre>
-     *
-     * @param axes the axes along which to operate
-     * @return the maximum of this {@code NDArray} with the specified axes removed from the Shape
-     *     containing the max
-     * @see NDArray#max(int[], boolean)
-     */
     default NDArray max(int[] axes) {
-        return max(axes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2623,33 +1999,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray min();
 
-    /**
-     * Returns the minimum of this {@code NDArray} along given axes.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(4f).reshape(2,2);
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[0., 1.],
-     *  [2., 3.],
-     * ]
-     * jshell&gt; array.min(new int[]{0}); // Minimum along the first axis
-     * ND: (2) cpu() float32
-     * [0., 1.]
-     * jshell&gt; array.min(new int[]{1}); // Minimum along the second axis
-     * ND: (2) cpu() float32
-     * [0., 2.]
-     * </pre>
-     *
-     * @param axes the axes along which to operate
-     * @return the minimum of this {@code NDArray} with the specified axes removed from the Shape
-     *     containing the min
-     * @see NDArray#min(int[], boolean)
-     */
     default NDArray min(int[] axes) {
-        return min(axes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2704,33 +2055,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray sum();
 
-    /**
-     * Returns the sum of this {@code NDArray} along given axes.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {0f, 1f, 0f, 5f}, new Shape(2, 2));
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[0., 1.],
-     *  [0., 5.],
-     * ]
-     * jshell&gt; array.sum(new int[] {0});
-     * ND: (2) cpu() float32
-     * [0., 6.]
-     * jshell&gt; array.sum(new int[] {1});
-     * ND: (2) cpu() float32
-     * [1., 5.]
-     * </pre>
-     *
-     * @param axes the axes along which to operate
-     * @return the sum of this {@code NDArray} with the specified axes removed from the Shape
-     *     containing the sum
-     * @see NDArray#sum(int[], boolean)
-     */
     default NDArray sum(int[] axes) {
-        return sum(axes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2806,33 +2132,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray prod();
 
-    /**
-     * Returns the product of this {@code NDArray} elements over the given axes.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[1., 2.],
-     *  [3., 4.],
-     * ]
-     * jshell&gt; array.prod(new int[] {0});
-     * ND: (2) cpu() float32
-     * [3., 8.]
-     * jshell&gt; array.prod(new int[] {1});
-     * ND: (2) cpu() float32
-     * [ 2., 12.]
-     * </pre>
-     *
-     * @param axes the axes along which to operate
-     * @return the product of this {@code NDArray} with the specified axes removed from the Shape
-     *     containing the prod
-     * @see NDArray#prod(int[], boolean)
-     */
     default NDArray prod(int[] axes) {
-        return prod(axes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2887,33 +2188,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray mean();
 
-    /**
-     * Returns the average of this {@code NDArray} along given axes.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[1., 2.],
-     *  [3., 4.],
-     * ]
-     * jshell&gt; array.mean(new int[] {0});
-     * ND: (2) cpu() float32
-     * [2., 3.]
-     * jshell&gt; array.mean(new int[] {1});
-     * ND: (2) cpu() float32
-     * [1.5, 3.5]
-     * </pre>
-     *
-     * @param axes the axes along which to operate
-     * @return the average of this {@code NDArray} with the specified axes removed from the Shape
-     *     containing the mean
-     * @see NDArray#mean(int[], boolean)
-     */
     default NDArray mean(int[] axes) {
-        return mean(axes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -2946,56 +2222,12 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray mean(int[] axes, boolean keepDims);
 
-    /**
-     * Performs Lp normalization of the array over specified dimension.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1, 2, 3, 4, 5, 6}, new Shape(2, 3));
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[1., 2., 3.],
-     *  [4., 5., 6.],
-     * ]
-     * jshell&gt; array.normalize();
-     * ND: (2, 3) cpu() float32
-     * [[0.2673, 0.5345, 0.8018],
-     *  [0.4558, 0.5698, 0.6838],
-     * ]
-     * </pre>
-     *
-     * @return the normalized {@code NDArray}
-     */
     default NDArray normalize() {
-        return normalize(2, 1, 1e-12);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs Lp normalization of the array over specified dimension.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1, 2, 3, 4, 5, 6}, new Shape(2, 3));
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[1., 2., 3.],
-     *  [4., 5., 6.],
-     * ]
-     * jshell&gt; array.normalize(2, 1);
-     * ND: (2, 3) cpu() float32
-     * [[0.2673, 0.5345, 0.8018],
-     *  [0.4558, 0.5698, 0.6838],
-     * ]
-     * </pre>
-     *
-     * @param exponent the exponent value in the norm formulation
-     * @param dim the dimension to reduce
-     * @return the normalized {@code NDArray}
-     */
     default NDArray normalize(double exponent, long dim) {
-        return normalize(exponent, dim, 1e-12);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3035,91 +2267,12 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray rotate90(int times, int[] axes);
 
-    /**
-     * Returns the sum along diagonals of this {@code NDArray}.
-     *
-     * <p>If this {@code NDArray} is 2-D, the sum along its diagonal is returned. If the {@link
-     * NDArray} has more than two dimensions, then the axes specified by axis1 and axis2 are used to
-     * determine the 2-D sub-arrays whose traces are returned. The {@link Shape} of the resulting
-     * {@link NDArray} is the same as that of a with axis1 and axis2 removed.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.eye(3);
-     * jshell&gt; array;
-     * ND: (3, 3) cpu() float32
-     * [[1., 0., 0.],
-     *  [0., 1., 0.],
-     *  [0., 0., 1.],
-     * ]
-     * jshell&gt; array.trace();
-     * ND: () cpu() float32
-     * 3.
-     * jshell&gt; NDArray array = manager.arange(8f).reshape(2, 2, 2);
-     * jshell&gt; array;
-     * ND: (2, 2, 2) cpu() float32
-     * [[[0., 1.],
-     *   [2., 3.],
-     *  ],
-     *  [[4., 5.],
-     *   [6., 7.],
-     *  ],
-     * ]
-     * jshell&gt; array.trace();
-     * ND: (2) cpu() float32
-     * [6., 8.]
-     * </pre>
-     *
-     * @return the sum along diagonals of this {@code NDArray}
-     */
     default NDArray trace() {
-        return trace(0, 0, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the sum along diagonals of this {@code NDArray}.
-     *
-     * <p>If this {@code NDArray} is 2-D, the sum along its diagonal with the given offset is
-     * returned, i.e., the sum of elements a[i,i+offset] for all i. If this {@code NDArray} has more
-     * than two dimensions, then the axes specified by axis1 and axis2 are used to determine the 2-D
-     * sub-arrays whose traces are returned. The {@link Shape} of the resulting array is the same as
-     * this {@code NDArray} with axis1 and axis2 removed.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.eye(3);
-     * jshell&gt; array;
-     * ND: (3, 3) cpu() float32
-     * [[1., 0., 0.],
-     *  [0., 1., 0.],
-     *  [0., 0., 1.],
-     * ]
-     * jshell&gt; array.trace(1);
-     * ND: () cpu() float32
-     * 0.
-     * jshell&gt; NDArray array = manager.arange(8f).reshape(2, 2, 2);
-     * jshell&gt; array;
-     * ND: (2, 2, 2) cpu() float32
-     * [[[0., 1.],
-     *   [2., 3.],
-     *  ],
-     *  [[4., 5.],
-     *   [6., 7.],
-     *  ],
-     * ]
-     * jshell&gt; array.trace(1);
-     * ND: (2) cpu() float32
-     * [2., 3.]
-     * </pre>
-     *
-     * @param offset offset of the diagonal from the main diagonal. Can be both positive and
-     *     negative.
-     * @return the sum along diagonals of this {@code NDArray}
-     */
     default NDArray trace(int offset) {
-        return trace(offset, 0, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3162,114 +2315,16 @@ public interface NDArray extends NDResource, BytesSupplier {
     /*
     // Operations: Shapes and Arrays Manipulation
     */
-
-    /**
-     * Splits this {@code NDArray} into multiple sub{@code NDArray}s given sections along first
-     * axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(9f);
-     * jshell&gt; array.split(3).forEach(System.out::println);
-     * ND: (3) cpu() float32
-     * [0., 1., 2.]
-     *
-     * ND: (3) cpu() float32
-     * [3., 4., 5.]
-     *
-     * ND: (3) cpu() float32
-     * [6., 7., 8.]
-     * </pre>
-     *
-     * @param sections this {@code NDArray} will be divided into N (sections) equal {@code NDArray}
-     * @return an {@link NDList} with size(axis) {@code NDArray}s with {@link Shape} {@code
-     *     this.shape.remove(axis) }
-     * @see NDArray#split(long, int)
-     */
     default NDList split(long sections) {
-        return split(sections, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Splits this {@code NDArray} into multiple sub-{@code NDArray}s given indices along first
-     * axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(8f);
-     * jshell&gt; array.split(new int[] {3, 5, 6}).forEach(System.out::println);
-     * ND: (3) cpu() float32
-     * [0., 1., 2.]
-     *
-     * ND: (2) cpu() float32
-     * [3., 4.]
-     *
-     * ND: (1) cpu() float32
-     * [5.]
-     *
-     * ND: (2) cpu() float32
-     * [6., 7.]
-     * </pre>
-     *
-     * @param indices the entries indicate where along axis this {@code NDArray} is split. If an
-     *     index exceeds the dimension of this {@code NDArray} along axis, an empty sub-{@link
-     *     NDArray} is returned correspondingly.
-     * @return an NDList with size(axis) {@code NDArray}s with {@link Shape} {@code
-     *     this.shape.remove(axis) }
-     * @see NDArray#split(long[], int)
-     */
     default NDList split(long[] indices) {
-        return split(indices, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Splits this {@code NDArray} into multiple sub{@code NDArray}s given sections along the given
-     * axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(18f).reshape(2, 9);
-     * jshell&gt; array;
-     * ND: (2, 9) cpu() float32
-     * [[ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.],
-     *  [ 9., 10., 11., 12., 13., 14., 15., 16., 17.],
-     * ]
-     * jshell&gt; array.split(3, 1).forEach(System.out::println);
-     * ND: (2, 3) cpu() float32
-     * [[ 0.,  1.,  2.],
-     *  [ 9., 10., 11.],
-     * ]
-     *
-     * ND: (2, 3) cpu() float32
-     * [[ 3.,  4.,  5.],
-     *  [12., 13., 14.],
-     * ]
-     *
-     * ND: (2, 3) cpu() float32
-     * [[ 6.,  7.,  8.],
-     *  [15., 16., 17.],
-     * ]
-     * </pre>
-     *
-     * @param sections this {@code NDArray} will be divided into N (sections) equal arrays along
-     *     axis
-     * @param axis the axis to split along
-     * @return an {@link NDList} with numOutputs {@code NDArray}s with {@link Shape} {@code
-     *     (this.shape.axis /= axis) }
-     * @throws IllegalArgumentException thrown if the numOutputs does not equally divide the given
-     *     axis
-     */
     default NDList split(long sections, int axis) {
-        long axisSize = getShape().getShape()[axis];
-        if (axisSize % sections != 0) {
-            throw new IllegalArgumentException("array split does not result in an equal division");
-        }
-        long sectionSize = axisSize / sections;
-        long[] indices = LongStream.range(0, sections).map(i -> i * sectionSize).toArray();
-        return split(indices, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3352,15 +2407,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray flatten(int startDim, int endDim);
 
-    /**
-     * Computes the one-dimensional discrete Fourier Transform.
-     *
-     * @param length Length of the transformed axis of the output.
-     * @return The truncated or zero-padded input, transformed along the axis indicated by axis, or
-     *     the last one if axis is not specified.
-     */
     default NDArray fft(long length) {
-        return fft(length, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3383,26 +2431,12 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray ifft(long length, long axis);
 
-    /**
-     * Computes the one dimensional inverse discrete Fourier transform.
-     *
-     * @param length Length of the transformed axis of the output.
-     * @return The truncated or zero-padded input, transformed along the axis indicated by axis, or
-     *     the last one if axis is not specified.
-     */
     default NDArray ifft(long length) {
-        return ifft(length, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Computes the one dimensional Fourier transform of real-valued input.
-     *
-     * @param length Length of the transformed axis of the output.
-     * @return The truncated or zero-padded input, transformed along the axis indicated by axis, or
-     *     the last one if axis is not specified.
-     */
     default NDArray rfft(long length) {
-        return rfft(length, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3425,32 +2459,12 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray irfft(long length, long axis);
 
-    /**
-     * Computes the one dimensional inverse Fourier transform of real-valued input.
-     *
-     * @param length Length of the transformed axis of the output.
-     * @return The truncated or transformed along the axis indicated by axis, or the last one if
-     *     axis is not specified.
-     */
     default NDArray irfft(long length) {
-        return irfft(length, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Computes the Short Time Fourier Transform (STFT).
-     *
-     * @param nFft size of Fourier transform
-     * @param hopLength the distance between neighboring sliding window frames. Default can be:
-     *     floor(n_fft / 4)
-     * @param center whether to pad input on both sides.
-     * @param window Desired window to use. Recommend for HanningWindow
-     * @param returnComplex whether to return a complex tensor, or a real tensor with an extra last
-     *     dimension for the real and imaginary components.
-     * @return A NDArray containing the STFT result with shape described above
-     */
-    default NDArray stft(
-            long nFft, long hopLength, boolean center, NDArray window, boolean returnComplex) {
-        return stft(nFft, hopLength, center, window, false, returnComplex);
+    default NDArray stft(long nFft, long hopLength, boolean center, NDArray window, boolean returnComplex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3466,13 +2480,7 @@ public interface NDArray extends NDResource, BytesSupplier {
      *     dimension for the real and imaginary components.
      * @return A NDArray containing the STFT result with shape described above
      */
-    NDArray stft(
-            long nFft,
-            long hopLength,
-            boolean center,
-            NDArray window,
-            boolean normalize,
-            boolean returnComplex);
+    NDArray stft(long nFft, long hopLength, boolean center, NDArray window, boolean normalize, boolean returnComplex);
 
     /**
      * Computes the two-dimensional Discrete Fourier Transform.
@@ -3484,15 +2492,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray fft2(long[] sizes, long[] axes);
 
-    /**
-     * Computes the two-dimensional Discrete Fourier Transform along the last 2 axes.
-     *
-     * @param sizes Sizes of the transformed axes of the output. Will be zero-padded or trimmed to
-     *     this size.
-     * @return The truncated or zero-padded input, transformed along the last two axes
-     */
     default NDArray fft2(long[] sizes) {
-        return fft2(sizes, new long[] {-2, -1});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3505,15 +2506,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray ifft2(long[] sizes, long[] axes);
 
-    /**
-     * Computes the two-dimensional inverse Discrete Fourier Transform along the last 2 axes.
-     *
-     * @param sizes Sizes of the transformed axes of the output. Will be zero-padded or trimmed to
-     *     this size.
-     * @return The truncated or zero-padded input, transformed along the axes.
-     */
     default NDArray ifft2(long[] sizes) {
-        return ifft2(sizes, new long[] {-2, -1});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3534,30 +2528,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray pad(Shape padding, double value);
 
-    /**
-     * Reshapes this {@code NDArray} to the given {@link Shape}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.arange(6f);
-     * jshell&gt; array;
-     * ND: (6) cpu() float32
-     * [0., 1., 2., 3., 4., 5.]
-     * jshell&gt; array.reshape(2, 3);
-     * ND: (2, 3) cpu() float32
-     * [[0., 1., 2.],
-     *  [3., 4., 5.],
-     * ]
-     * </pre>
-     *
-     * @param newShape the long array to reshape into. Must have equal size to the current shape
-     * @return a reshaped {@code NDArray}
-     * @throws IllegalArgumentException thrown if the given {@link Shape} does not match the size of
-     *     the current shape
-     */
     default NDArray reshape(long... newShape) {
-        return reshape(new Shape(newShape));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3616,64 +2588,12 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray expandDims(int axis);
 
-    /**
-     * Removes all singleton dimensions from this {@code NDArray} {@link Shape}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {0f, 1f, 2f}, new Shape(1, 3, 1));
-     * jshell&gt; array;
-     * ND: (1, 3, 1) cpu() float32
-     * [[[0.],
-     *   [1.],
-     *   [2.],
-     *  ],
-     * ]
-     * jshell&gt; array.squeeze();
-     * ND: (3) cpu() float32
-     * [0., 1., 2.]
-     * </pre>
-     *
-     * @return a result {@code NDArray} of same size and data without singleton dimensions
-     */
     default NDArray squeeze() {
-        long[] shape = getShape().getShape();
-        return squeeze(IntStream.range(0, shape.length).filter(i -> shape[i] == 1).toArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Removes a singleton dimension at the given axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {0f, 1f, 2f}, new Shape(1, 3, 1));
-     * jshell&gt; array;
-     * ND: (1, 3, 1) cpu() float32
-     * [[[0.],
-     *   [1.],
-     *   [2.],
-     *  ],
-     * ]
-     * jshell&gt; array.squeeze(0);
-     * ND: (3, 1) cpu() float32
-     * [[0.],
-     *  [1.],
-     *  [2.],
-     * ]
-     * jshell&gt; array.squeeze(2);
-     * ND: (1, 3) cpu() float32
-     * [[0., 1., 2.],
-     * ]
-     * </pre>
-     *
-     * @param axis the axis at which to remove the singleton dimension
-     * @return a result {@code NDArray} of same size and data without the axis at part of the shape
-     * @throws IllegalArgumentException thrown if the given axis is not a singleton dimension
-     */
     default NDArray squeeze(int axis) {
-        return squeeze(new int[] {axis});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -3750,143 +2670,33 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDList unique(Integer dim, boolean sorted, boolean returnInverse, boolean returnCounts);
 
-    /**
-     * Returns the unique elements of the input tensor. The output is flattened.
-     *
-     * @param sorted whether to sort the unique elements in ascending order before returning as
-     *     output
-     * @param returnInverse return the indices which, fed into the output unique array as indices,
-     *     will recover the original array
-     * @param returnCounts return the counts for each unique element
-     * @return An {@code NDList} containing: output (Tensor): the output list of unique elements or
-     *     low-rank tensors. inverse_indices (Tensor): (optional) if return_inverse is True, there
-     *     will be an additional returned tensor (same shape as input) representing the indices for
-     *     where elements in the original input map to in the output; otherwise, this function will
-     *     only return a single tensor. counts (Tensor): (optional) if return_counts is True, there
-     *     will be an additional returned tensor (same shape as output or output.size(dim), if dim
-     *     was specified) representing the number of occurrences for each unique value or tensor.
-     */
     default NDList unique(boolean sorted, boolean returnInverse, boolean returnCounts) {
-        return unique(null, sorted, returnInverse, returnCounts);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the unique elements of the input tensor. The output is flattened.
-     *
-     * @return An {@code NDList} containing: output (Tensor): the output list of unique elements or
-     *     low-rank tensors. inverse_indices (Tensor): (optional) if return_inverse is True, there
-     *     will be an additional returned tensor (same shape as input) representing the indices for
-     *     where elements in the original input map to in the output; otherwise, this function will
-     *     only return a single tensor. counts (Tensor): (optional) if return_counts is True, there
-     *     will be an additional returned tensor (same shape as output or output.size(dim), if dim
-     *     was specified) representing the number of occurrences for each unique value or tensor.
-     */
     default NDList unique() {
-        return unique(null, true, false, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins a {@code NDArray} along the first axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.create(new float[] {0f, 1f});
-     * jshell&gt; NDArray array2 = manager.create(new float[] {2f, 3f});
-     * jshell&gt; array1.stack(array2)
-     * ND: (2, 2) cpu() float32
-     * [[0., 1.],
-     *  [2., 3.],
-     * ]
-     * </pre>
-     *
-     * @param array the input {@code NDArray} which must have the same {@link Shape}as this {@code
-     *     NDArray}
-     * @return the result {@code NDArray}. The stacked {@code NDArray} has one more dimension than
-     *     the input {@code NDArray}.
-     */
     default NDArray stack(NDArray array) {
-        return stack(array, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins a {@code NDArray} along a new axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.create(new float[] {0f, 1f});
-     * jshell&gt; NDArray array2 = manager.create(new float[] {2f, 3f});
-     * jshell&gt; array1.stack(array2, 0);
-     * ND: (2, 2) cpu() float32
-     * [[0., 1.],
-     *  [2., 3.],
-     * ]
-     * jshell&gt; array1.stack(array2, 1);
-     * ND: (2, 2) cpu() float32
-     * [[0., 2.],
-     *  [1., 3.],
-     * ]
-     * </pre>
-     *
-     * @param array the input {@code NDArray} which must have the same {@link Shape}as this {@code
-     *     NDArray}
-     * @param axis the axis in the result {@code NDArray} along which the input {@code NDArray} are
-     *     stacked
-     * @return the result {@code NDArray}. The stacked {@code NDArray} has one more dimension than
-     *     the input {@code NDArray}.
-     */
     default NDArray stack(NDArray array, int axis) {
-        return getNDArrayInternal().stack(new NDList(array), axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins a {@code NDArray} along the first axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.create(new float[] {0f, 1f});
-     * jshell&gt; NDArray array2 = manager.create(new float[] {2f, 3f});
-     * jshell&gt; array1.concat(array2)
-     * ND: (4) cpu() float32
-     * [0., 1., 2., 3.]
-     * </pre>
-     *
-     * @param array a {@code NDArray} which have the same {@link Shape}as this {@code NDArray},
-     *     except in the dimension corresponding to axis
-     * @return the concatenated {@code NDArray}
-     */
     default NDArray concat(NDArray array) {
-        return concat(array, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins a {@code NDArray} along an existing axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array1 = manager.create(new float[] {0f, 1f});
-     * jshell&gt; NDArray array2 = manager.create(new float[] {2f, 3f});
-     * jshell&gt; array1.concat(array2, 0);
-     * ND: (4) cpu() float32
-     * [0., 1., 2., 3.]
-     * </pre>
-     *
-     * @param array a {@code NDArray} which have the same {@link Shape}as this {@code NDArray},
-     *     except in the dimension corresponding to axis
-     * @param axis the axis along which this {@code NDArray} will be joined
-     * @return the concatenated {@code NDArray}
-     */
     default NDArray concat(NDArray array, int axis) {
-        return getNDArrayInternal().concat(new NDList(array), axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
     // Operations: Logical Op
     */
-
     /**
      * Returns the truth value of this {@code NDArray} AND the other {@code NDArray} element-wise.
      *
@@ -4011,66 +2821,12 @@ public interface NDArray extends NDResource, BytesSupplier {
     /*
     // Operations: Other
     */
-
-    /**
-     * Returns the indices that would sort this {@code NDArray}.
-     *
-     * <p>Perform an indirect sort along the given axis. It returns a {@code NDArray} of indices of
-     * the same {@link Shape} as this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {3f, 1f, 2f});
-     * jshell&gt; array.argSort();
-     * ND: (3) cpu() int64
-     * [ 1,  2,  0]
-     *
-     * jshell&gt; array = manager.create(new float[] {0f, 3f, 2f, 2f}, new Shape(2, 2));
-     * jshell&gt; array.argSort();
-     * ND: (2, 2) cpu() int64
-     * [[ 0,  1],
-     *  [ 0,  1],
-     * ]
-     * </pre>
-     *
-     * @return a {@code NDArray} of indices corresponding to elements in this {@code NDArray} on the
-     *     axis, the output DataType is always {@link DataType#INT64}
-     * @see NDArray#argSort(int, boolean)
-     */
     default NDArray argSort() {
-        return argSort(-1, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the indices that would sort this {@code NDArray} given the axis.
-     *
-     * <p>Perform an indirect sort along the given axis. It returns a {@code NDArray} of indices of
-     * the same {@link Shape} as this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {0f, 3f, 2f, 2f}, new Shape(2, 2));
-     * jshell&gt; array.argSort(0);
-     * ND: (2, 2) cpu() int64
-     * [[ 0,  1],
-     *  [ 1,  0],
-     * ]
-     * jshell&gt; array.argSort(1);
-     * ND: (2, 2) cpu() int64
-     * [[ 0,  1],
-     *  [ 0,  1],
-     * ]
-     * </pre>
-     *
-     * @param axis the axis to sort along
-     * @return a {@code NDArray} of indices corresponding to elements in this {@code NDArray} on the
-     *     axis, the output DataType is always {@link DataType#INT64}
-     * @see NDArray#argSort(int, boolean)
-     */
     default NDArray argSort(int axis) {
-        return argSort(axis, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4620,35 +3376,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray clip(Number min, Number max);
 
-    /**
-     * Interchanges two axes of this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f ,3f}, new Shape(1, 3));
-     * jshell&gt; array;
-     * ND: (1, 3) cpu() float32
-     * [[1., 2., 3.],
-     * ]
-     * jshell&gt; array.swapAxes(0, 1);
-     * ND: (3, 1) cpu() float32
-     * [[1.],
-     *  [2.],
-     *  [3.],
-     * ]
-     * </pre>
-     *
-     * @param axis1 the first axis
-     * @param axis2 the second axis
-     * @return the swapped axes {@code NDArray}
-     */
     default NDArray swapAxes(int axis1, int axis2) {
-        int[] dims = IntStream.range(0, getShape().dimension()).toArray();
-        int tmp = dims[axis1];
-        dims[axis1] = dims[axis2];
-        dims[axis2] = tmp;
-        return transpose(dims);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4757,34 +3486,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray broadcast(Shape shape);
 
-    /**
-     * Broadcasts this {@code NDArray} to be the given shape.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f ,3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array;
-     * ND: (2, 2) cpu() float32
-     * [[1., 2.],
-     *  [3., 4.],
-     * ]
-     * jshell&gt; array.broadcast(2, 2, 2);
-     * ND: (2, 2, 2) cpu() float32
-     * [[[1., 2.],
-     *   [3., 4.],
-     *  ],
-     *  [[1., 2.],
-     *   [3., 4.],
-     *  ],
-     * ]
-     * </pre>
-     *
-     * @param shape the new {@link Shape} of this {@code NDArray}
-     * @return the broadcasted {@code NDArray}
-     */
     default NDArray broadcast(long... shape) {
-        return broadcast(new Shape(shape));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4833,15 +3536,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray argMax(int axis);
 
-    /**
-     * Returns (values, indices) of the top k values along given axis.
-     *
-     * @param k the number of returned values
-     * @param axis the axis to sort along, whose shape is reduced to k
-     * @return a {@code NDList} containing (values, indices)
-     */
     default NDList topK(int k, int axis) {
-        return topK(k, axis, true, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -4934,7 +3630,6 @@ public interface NDArray extends NDResource, BytesSupplier {
     NDArray median(int[] axes);
 
     // ------------ Sparse methods ------------
-
     /**
      * Returns a dense representation of the sparse {@code NDArray}.
      *
@@ -4988,141 +3683,28 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray nonzero();
 
-    /**
-     * Returns {@code true} if this {@code NDArray} is special case: no-value {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new Shape(2, 0, 1));
-     * jshell&gt; array;
-     * ND: (2, 0, 1) cpu() float32
-     * []
-     * jshell&gt; array.isEmpty();
-     * true
-     * </pre>
-     *
-     * @return {@code true} if this NDArray is empty
-     */
     default boolean isEmpty() {
-        return getShape().size() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if all elements within this {@code NDArray} are non-zero or {@code
-     * true}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new boolean[] {true, false, true, true}, new Shape(2, 2));
-     * jshell&gt; array.all();
-     * ND: () cpu() boolean
-     * false
-     * jshell&gt; NDArray array = manager.create(new float[] {-1f, 4f, 5f});
-     * jshell&gt; array.all(); // all elements are non-zero
-     * ND: () cpu() boolean
-     * true
-     * </pre>
-     *
-     * @return {@code true} if all elements within this {@code NDArray} are non-zero or {@code true}
-     */
     default NDArray all() {
-        // result of sum operation is int64 now
-        return toType(DataType.BOOLEAN, false).sum().eq(size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if any of the elements within this {@code NDArray} are non-zero or
-     * {@code true}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new boolean[] {true, false, true, true}, new Shape(2, 2));
-     * jshell&gt; array.any();
-     * ND: () cpu() boolean
-     *  true
-     * jshell&gt; NDArray array = manager.create(new float[] {-1, 0, 5});
-     * jshell&gt; array.any() // all elements are non-zero
-     * ND: () cpu() boolean
-     *  true
-     * </pre>
-     *
-     * @return {@code true} if any of the elements within this {@code NDArray} are non-zero or
-     *     {@code true}
-     */
     default NDArray any() {
-        return toType(DataType.BOOLEAN, false).sum().gt(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if none of the elements within this {@code NDArray} are non-zero or
-     * {@code true}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new boolean[] {false, false});
-     * jshell&gt; array.none();
-     * ND: () cpu() boolean
-     *  true
-     * jshell&gt; NDArray array = manager.create(new float[] {-1f, 0f, 5f});
-     * jshell&gt; array.none() // all elements are non-zero
-     * ND: () cpu() boolean
-     * false
-     * </pre>
-     *
-     * @return {@code true} if none of the elements within this {@code NDArray} are non-zero or
-     *     {@code true}
-     */
     default NDArray none() {
-        return toType(DataType.BOOLEAN, false).sum().eq(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Counts the number of non-zero values in this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {0f, 0f, 1f, 2f, 7f, 0f}, new Shape(2, 3));
-     * jshell&gt; array.countNonzero()
-     * ND: () cpu() int64
-     * 3
-     * </pre>
-     *
-     * @return the number of non-zero values in this {@code NDArray}
-     */
     default NDArray countNonzero() {
-        return toType(DataType.BOOLEAN, false).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Counts the number of non-zero values in this {@code NDArray} along a given axis.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {0f, 0f, 1f, 2f, 7f, 0f}, new Shape(2, 3));
-     * jshell&gt; array;
-     * ND: (2, 3) cpu() float32
-     * [[0., 0., 1.],
-     *  [2., 7., 0.],
-     * ]
-     * jshell&gt; array.countNonzero(0);
-     * ND: (3) cpu() int64
-     * [ 1,  1,  1]
-     * jshell&gt; array.countNonzero(1);
-     * ND: (2) cpu() int64
-     * [ 1,  2]
-     * </pre>
-     *
-     * @param axis the axis to operate on
-     * @return the number of non-zero values in this {@code NDArray} along a given axis
-     */
     default NDArray countNonzero(int axis) {
-        return toType(DataType.BOOLEAN, false).sum(new int[] {axis});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5157,10 +3739,9 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray erf();
 
-    /** {@inheritDoc} */
     @Override
     default List<NDArray> getResourceNDArrays() {
-        return Collections.singletonList(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5179,101 +3760,30 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     boolean isReleased();
 
-    /**
-     * Runs the debug string representation of this {@code NDArray}.
-     *
-     * @return the debug string representation of this {@code NDArray}
-     */
     default String toDebugString() {
-        if (isReleased()) {
-            return "This array is already closed";
-        }
-        if (getDataType() == DataType.STRING) {
-            return Arrays.toString(toStringArray(StandardCharsets.UTF_8));
-        }
-        return NDFormat.format(this, 100, 10, 10, 20);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Runs the debug string representation of this {@code NDArray}.
-     *
-     * @param withContent true to show the content of NDArray
-     * @return the debug string representation of this {@code NDArray}
-     */
     default String toDebugString(boolean withContent) {
-        return toDebugString(1000, 10, 10, 20, withContent);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default String toDebugString(int maxSize, int maxDepth, int maxRows, int maxColumns, boolean withContent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Runs the debug string representation of this {@code NDArray}.
-     *
-     * @param maxSize the maximum elements to print out
-     * @param maxDepth the maximum depth to print out
-     * @param maxRows the maximum rows to print out
-     * @param maxColumns the maximum columns to print out
-     * @param withContent true to show the content of NDArray
-     * @return the debug string representation of this {@code NDArray}
+     * {@inheritDoc}
      */
-    default String toDebugString(
-            int maxSize, int maxDepth, int maxRows, int maxColumns, boolean withContent) {
-        if (isReleased()) {
-            return "This array is already closed";
-        }
-        if (getDataType() == DataType.STRING) {
-            return Arrays.toString(toStringArray(StandardCharsets.UTF_8));
-        }
-        return NDFormat.format(this, maxSize, maxDepth, maxRows, maxColumns, withContent);
-    }
-
-    /** {@inheritDoc} */
     @Override
     void close();
 
-    /**
-     * Returns the norm of this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {-3f, -4f});
-     * jshell&gt; array.norm();
-     * ND: () cpu() float32
-     * 5.
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array.norm();
-     * ND: () cpu() float32
-     * 5.4472
-     * </pre>
-     *
-     * @return the norm of this {@code NDArray}
-     */
     default NDArray norm() {
-        return norm(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the norm of this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {-3f, -4f});
-     * jshell&gt; array.norm(new int[] {0});
-     * ND: () cpu() float32
-     * 5.
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array.norm(new int[] {0});
-     * ND: (2) cpu() float32
-     * [3.1623, 4.4721]
-     * </pre>
-     *
-     * @param axes If axes contains an integer, it specifies the axis of x along which to compute
-     *     the vector norms. If axis contains 2 integers, it specifies the axes that hold 2-D
-     *     matrices, and the matrix norms of these matrices are computed.
-     * @return the norm of this {@code NDArray}
-     */
     default NDArray norm(int[] axes) {
-        return norm(axes, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5300,33 +3810,8 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray norm(boolean keepDims);
 
-    /**
-     * Returns the norm of this {@code NDArray}.
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array.norm(new int[] {0}, true);
-     * ND: (1, 2) cpu() float32
-     * [[3.1623, 4.4721],
-     * ]
-     * jshell&gt; NDArray array = manager.create(new float[] {1f, 2f, 3f, 4f}, new Shape(2, 2));
-     * jshell&gt; array.norm(new int[] {0}, false);
-     * ND: (2) cpu() float32
-     * [3.1623, 4.4721]
-     * </pre>
-     *
-     * @param axes If axes contains an integer, it specifies the axis of x along which to compute
-     *     the vector norms. If axis contains 2 integers, it specifies the axes that hold 2-D
-     *     matrices, and the matrix norms of these matrices are computed.
-     * @param keepDims keepDims If this is set to True, the axes which are normed over are left in
-     *     the result as dimensions with size one. With this option the result will broadcast
-     *     correctly against the original x.
-     * @return the norm of this {@code NDArray}
-     */
     default NDArray norm(int[] axes, boolean keepDims) {
-        return norm(2, axes, keepDims);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -5357,105 +3842,12 @@ public interface NDArray extends NDResource, BytesSupplier {
      */
     NDArray norm(int ord, int[] axes, boolean keepDims);
 
-    /**
-     * Returns a one-hot {@code NDArray}.
-     *
-     * <ul>
-     *   <li>The locations represented by indices take value 1, while all other locations take value
-     *       0.
-     *   <li>If the input {@code NDArray} is rank N, the output will have rank N+1. The new axis is
-     *       appended at the end.
-     *   <li>If {@code NDArray} is a scalar the output shape will be a vector of length depth.
-     *   <li>If {@code NDArray} is a vector of length features, the output shape will be features x
-     *       depth.
-     *   <li>If {@code NDArray} is a matrix with shape [batch, features], the output shape will be
-     *       batch x features x depth.
-     * </ul>
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new int[] {1, 0, 2, 0});
-     * jshell&gt; array.oneHot(3);
-     * ND: (4, 3) cpu() float32
-     * [[0., 1., 0.],
-     *  [1., 0., 0.],
-     *  [0., 0., 1.],
-     *  [1., 0., 0.],
-     * ]
-     * jshell&gt; NDArray array = manager.create(new int[][] {{1, 0}, {1, 0}, {2, 0}});
-     * jshell&gt; array.oneHot(3);
-     * ND: (3, 2, 3) cpu() float32
-     * [[[0., 1., 0.],
-     *   [1., 0., 0.],
-     *  ],
-     *  [[0., 1., 0.],
-     *   [1., 0., 0.],
-     *  ],
-     *  [[0., 0., 1.],
-     *   [1., 0., 0.],
-     *  ],
-     * ]
-     * </pre>
-     *
-     * @param depth Depth of the one hot dimension.
-     * @return one-hot encoding of this {@code NDArray}
-     * @see <a
-     *     href=https://d2l.djl.ai/chapter_linear-networks/softmax-regression.html#classification-problems>Classification-problems</a>
-     */
     default NDArray oneHot(int depth) {
-        return oneHot(depth, 1f, 0f, DataType.FLOAT32);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a one-hot {@code NDArray}.
-     *
-     * <ul>
-     *   <li>The locations represented by indices take value 1, while all other locations take value
-     *       0.
-     *   <li>If the input {@code NDArray} is rank N, the output will have rank N+1. The new axis is
-     *       appended at the end.
-     *   <li>If {@code NDArray} is a scalar the output shape will be a vector of length depth.
-     *   <li>If {@code NDArray} is a vector of length features, the output shape will be features x
-     *       depth.
-     *   <li>If {@code NDArray} is a matrix with shape [batch, features], the output shape will be
-     *       batch x features x depth.
-     * </ul>
-     *
-     * <p>Examples
-     *
-     * <pre>
-     * jshell&gt; NDArray array = manager.create(new int[] {1, 0, 2, 0});
-     * jshell&gt; array.oneHot(3);
-     * ND: (4, 3) cpu() float32
-     * [[0., 1., 0.],
-     *  [1., 0., 0.],
-     *  [0., 0., 1.],
-     *  [1., 0., 0.],
-     * ]
-     * jshell&gt; NDArray array = manager.create(new int[][] {{1, 0}, {1, 0}, {2, 0}});
-     * jshell&gt; array.oneHot(3);
-     * ND: (3, 2, 3) cpu() float32
-     * [[[0., 1., 0.],
-     *   [1., 0., 0.],
-     *  ],
-     *  [[0., 1., 0.],
-     *   [1., 0., 0.],
-     *  ],
-     *  [[0., 0., 1.],
-     *   [1., 0., 0.],
-     *  ],
-     * ]
-     * </pre>
-     *
-     * @param depth Depth of the one hot dimension.
-     * @param dataType dataType of the output.
-     * @return one-hot encoding of this {@code NDArray}
-     * @see <a
-     *     href=https://d2l.djl.ai/chapter_linear-networks/softmax-regression.html#classification-problems>Classification-problems</a>
-     */
     default NDArray oneHot(int depth, DataType dataType) {
-        return oneHot(depth, 1f, 0f, dataType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

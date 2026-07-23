@@ -16,9 +16,13 @@ import ai.djl.modality.cv.util.NDImageUtils;
 import ai.djl.ndarray.NDArray;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that normalizes an image {@link NDArray} of shape CHW or NCHW. */
+/**
+ * A {@link Transform} that normalizes an image {@link NDArray} of shape CHW or NCHW.
+ */
 public class Normalize implements Transform {
+
     private float[] mean;
+
     private float[] std;
 
     /**
@@ -33,9 +37,8 @@ public class Normalize implements Transform {
         this.std = std;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.normalize(array, mean, std);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

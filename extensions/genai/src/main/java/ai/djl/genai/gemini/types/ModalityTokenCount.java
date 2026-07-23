@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ModalityTokenCount {
 
     private MediaModality modality;
+
     private Integer tokenCount;
 
     ModalityTokenCount(Builder builder) {
@@ -25,35 +28,36 @@ public class ModalityTokenCount {
     }
 
     public MediaModality getModality() {
-        return modality;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getTokenCount() {
-        return tokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code ModalityTokenCount}. */
+    /**
+     * Builder class for {@code ModalityTokenCount}.
+     */
     public static final class Builder {
 
         MediaModality modality;
+
         Integer tokenCount;
 
         public Builder modality(MediaModality modality) {
-            this.modality = modality;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder tokenCount(Integer tokenCount) {
-            this.tokenCount = tokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ModalityTokenCount build() {
-            return new ModalityTokenCount(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

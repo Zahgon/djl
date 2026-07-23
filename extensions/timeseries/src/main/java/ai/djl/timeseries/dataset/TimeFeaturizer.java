@@ -10,12 +10,10 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.dataset;
 
 import ai.djl.basicdataset.tabular.utils.DynamicBuffer;
 import ai.djl.basicdataset.tabular.utils.Featurizer;
-
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
@@ -25,11 +23,9 @@ import java.time.ZoneOffset;
  */
 public interface TimeFeaturizer extends Featurizer {
 
-    /** {@inheritDoc} */
     @Override
     default void featurize(DynamicBuffer buf, String input) {
-        throw new IllegalArgumentException(
-                "Please use the other featurize for DateTimeFeaturizers");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,15 +36,13 @@ public interface TimeFeaturizer extends Featurizer {
      */
     LocalDateTime featurize(String input);
 
-    /** {@inheritDoc} */
     @Override
     default int dataRequired() {
-        return 2;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     default Object deFeaturize(float[] data) {
-        return LocalDateTime.ofEpochSecond((long) data[0], (int) data[1], ZoneOffset.UTC);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

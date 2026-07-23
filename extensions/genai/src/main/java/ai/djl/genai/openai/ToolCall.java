@@ -14,14 +14,18 @@ package ai.djl.genai.openai;
 
 import java.io.Serializable;
 
-/** A data class represents chat completion schema. */
+/**
+ * A data class represents chat completion schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ToolCall implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private String id;
+
     private String type;
+
     private Function function;
 
     public ToolCall(String id, String type, Function function) {
@@ -31,23 +35,26 @@ public class ToolCall implements Serializable {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Function getFunction() {
-        return function;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A data class represents chat completion schema. */
+    /**
+     * A data class represents chat completion schema.
+     */
     public static final class Function implements Serializable {
 
         private static final long serialVersionUID = 1L;
 
         private String arguments;
+
         private String name;
 
         public Function(String arguments, String name) {
@@ -56,11 +63,11 @@ public class ToolCall implements Serializable {
         }
 
         public String getArguments() {
-            return arguments;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

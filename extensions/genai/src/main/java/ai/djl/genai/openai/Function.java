@@ -16,23 +16,25 @@ import ai.djl.genai.FunctionUtils;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import com.google.gson.JsonObject;
-
 import java.io.Serializable;
 import java.lang.reflect.Method;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** A data class represents chat completion schema. */
-@SuppressWarnings({"MissingJavadocMethod", "serial"})
+/**
+ * A data class represents chat completion schema.
+ */
+@SuppressWarnings({ "MissingJavadocMethod", "serial" })
 public class Function implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
     private String name;
+
     private String description;
+
     private Object parameters;
 
     public Function(Builder builder) {
@@ -42,72 +44,54 @@ public class Function implements Serializable {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code Function}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder function(Method method) {
-        Map<String, Object> parameters = new ConcurrentHashMap<>();
-        PairList<String, String> pairs = FunctionUtils.getParameters(method);
-        Map<String, Map<String, String>> properties = new LinkedHashMap<>(); // NOPMD
-        for (Pair<String, String> pair : pairs) {
-            Map<String, String> prop = new ConcurrentHashMap<>();
-            prop.put("type", pair.getValue());
-            properties.put(pair.getKey(), prop);
-        }
-
-        parameters.put("type", "object");
-        parameters.put("properties", properties);
-        parameters.put("required", pairs.keys());
-
-        return builder().name(method.getName()).parameters(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The builder for {@code Function}. */
+    /**
+     * The builder for {@code Function}.
+     */
     public static final class Builder {
 
         String name;
+
         String description;
+
         Object parameters;
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder description(String description) {
-            this.description = description;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder parameters(Object parameters) {
-            this.parameters = parameters;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder parameters(String parameters) {
-            this.parameters = JsonUtils.GSON.fromJson(parameters, JsonObject.class);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Function build() {
-            return new Function(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

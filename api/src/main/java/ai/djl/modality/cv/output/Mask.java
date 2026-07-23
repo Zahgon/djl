@@ -15,7 +15,6 @@ package ai.djl.modality.cv.output;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 
@@ -27,7 +26,9 @@ import com.google.gson.JsonPrimitive;
 public class Mask extends Rectangle {
 
     private static final long serialVersionUID = 1L;
+
     private float[][] probDist;
+
     private boolean fullImageMask;
 
     /**
@@ -53,62 +54,26 @@ public class Mask extends Rectangle {
      * @param dist the probability distribution for each pixel in the rectangle
      * @param fullImageMask if the mask if for full image
      */
-    public Mask(
-            double x,
-            double y,
-            double width,
-            double height,
-            float[][] dist,
-            boolean fullImageMask) {
+    public Mask(double x, double y, double width, double height, float[][] dist, boolean fullImageMask) {
         super(x, y, width, height);
         this.probDist = dist;
         this.fullImageMask = fullImageMask;
     }
 
-    /**
-     * Returns the probability for each pixel.
-     *
-     * @return the probability for each pixel
-     */
     public float[][] getProbDist() {
-        return probDist;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns if the mask is for full image.
-     *
-     * @return if the mask is for full image
-     */
     public boolean isFullImageMask() {
-        return fullImageMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public JsonObject serialize() {
-        JsonObject ret = super.serialize();
-        if (fullImageMask) {
-            ret.add("fullImageMask", new JsonPrimitive(true));
-        }
-        ret.add("mask", JsonUtils.GSON.toJsonTree(probDist));
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts the mask tensor to a mask array.
-     *
-     * @param array the mask NDArray
-     * @return the mask array
-     */
     public static float[][] toMask(NDArray array) {
-        Shape maskShape = array.getShape();
-        int height = (int) maskShape.get(0);
-        int width = (int) maskShape.get(1);
-        float[] flattened = array.toFloatArray();
-        float[][] mask = new float[height][width];
-        for (int i = 0; i < height; i++) {
-            System.arraycopy(flattened, i * width, mask[i], 0, width);
-        }
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

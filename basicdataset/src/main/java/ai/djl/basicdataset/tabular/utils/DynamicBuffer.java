@@ -14,52 +14,31 @@ package ai.djl.basicdataset.tabular.utils;
 
 import java.nio.FloatBuffer;
 
-/** A float buffer that can dynamically change it's capacity. */
+/**
+ * A float buffer that can dynamically change it's capacity.
+ */
 public class DynamicBuffer {
 
     private FloatBuffer buffer;
+
     private int length;
 
-    /** Constructs a new instance of {@code DynamicBuffer}. */
+    /**
+     * Constructs a new instance of {@code DynamicBuffer}.
+     */
     public DynamicBuffer() {
         buffer = FloatBuffer.allocate(128);
     }
 
-    /**
-     * Writes the given float into this buffer at the current position.
-     *
-     * @param f the float to be written
-     * @return this buffer
-     */
     public DynamicBuffer put(float f) {
-        ++length;
-        buffer.put(f);
-        if (buffer.capacity() == length) {
-            FloatBuffer buf = buffer;
-            buf.rewind();
-            buffer = FloatBuffer.allocate(length * 2);
-            buffer.put(buf);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a {@code FloatBuffer} that contains all the data.
-     *
-     * @return a {@code FloatBuffer}
-     */
     public FloatBuffer getBuffer() {
-        buffer.rewind();
-        buffer.limit(length);
-        return buffer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the buffer size.
-     *
-     * @return the buffer size
-     */
     public int getLength() {
-        return length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

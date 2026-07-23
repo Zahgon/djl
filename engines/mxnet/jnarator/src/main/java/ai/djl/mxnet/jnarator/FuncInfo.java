@@ -13,7 +13,6 @@
 package ai.djl.mxnet.jnarator;
 
 import ai.djl.mxnet.jnarator.parser.CParser;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -21,109 +20,55 @@ import java.util.Objects;
 public class FuncInfo {
 
     private String name;
+
     private DataType returnType;
+
     private List<Parameter> parameters = new ArrayList<>();
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataType getReturnType() {
-        return returnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReturnType(DataType returnType) {
-        this.returnType = returnType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Parameter> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParameters(List<Parameter> parameters) {
-        this.parameters = parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addParameter(Parameter parameter) {
-        parameters.add(parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(returnType).append(' ').append(name).append('(');
-        if (parameters != null) {
-            boolean first = true;
-            for (Parameter param : parameters) {
-                if (first) {
-                    first = false;
-                } else {
-                    sb.append(", ");
-                }
-                sb.append(param);
-            }
-        }
-
-        sb.append(");");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        FuncInfo funcInfo = (FuncInfo) o;
-        return name.equals(funcInfo.name) && parameters.equals(funcInfo.parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static FuncInfo parse(CParser.DeclarationContext ctx) {
-        FuncInfo info = new FuncInfo();
-
-        List<CParser.DeclarationSpecifierContext> specs =
-                ctx.declarationSpecifiers().declarationSpecifier();
-        List<DataType> dataTypes = DataType.parseDataTypes(specs);
-        info.setReturnType(dataTypes.get(0));
-        if (dataTypes.size() > 1) {
-            info.setName(dataTypes.get(1).getType());
-        }
-
-        CParser.InitDeclaratorContext init = ctx.initDeclaratorList().initDeclarator();
-        CParser.DirectDeclaratorContext declarator = init.declarator().directDeclarator();
-
-        CParser.DirectDeclaratorContext name = declarator.directDeclarator();
-        if (info.getName() == null) {
-            info.setName(name.getText());
-            CParser.ParameterTypeListContext paramListCtx = declarator.parameterTypeList();
-            if (paramListCtx != null) {
-                Parameter.parseParams(info.getParameters(), paramListCtx);
-            }
-        } else {
-            DataType dataType = new DataType();
-            CParser.TypeSpecifierContext type = declarator.typeSpecifier();
-            dataType.appendTypeName(type.getText());
-            if (declarator.pointer() != null) {
-                dataType.increasePointerCount();
-            }
-            Parameter param = new Parameter(dataType, name.getText());
-            info.addParameter(param);
-        }
-
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

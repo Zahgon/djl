@@ -13,10 +13,11 @@
 package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.List;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ToolConfiguration {
 
@@ -31,40 +32,36 @@ public class ToolConfiguration {
     }
 
     public List<String> getAllowedTools() {
-        return allowedTools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getEnabled() {
-        return enabled;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ToolConfiguration}.
-     *
-     * @return a new builder
+     * The builder for {@code ToolConfiguration}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code ToolConfiguration}. */
     public static final class Builder {
 
         List<String> allowedTools;
+
         Boolean enabled;
 
         public Builder allowedTools(List<String> allowedTools) {
-            this.allowedTools = allowedTools;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder enabled(Boolean enabled) {
-            this.enabled = enabled;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ToolConfiguration build() {
-            return new ToolConfiguration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

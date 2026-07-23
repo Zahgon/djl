@@ -15,9 +15,7 @@ package ai.djl.genai;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import com.google.gson.reflect.TypeToken;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Parameter;
@@ -27,11 +25,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** A utility class for function calling. */
+/**
+ * A utility class for function calling.
+ */
 public final class FunctionUtils {
 
     private static final Map<String, String> TYPE_MAPPING = new ConcurrentHashMap<>();
-    private static final Type GENERIC_MAP = new TypeToken<Map<String, String>>() {}.getType();
+
+    private static final Type GENERIC_MAP = new TypeToken<Map<String, String>>() {
+    }.getType();
 
     static {
         TYPE_MAPPING.put("java.lang.String", "string");
@@ -47,77 +49,23 @@ public final class FunctionUtils {
         TYPE_MAPPING.put("java.lang.Double", "number");
     }
 
-    private FunctionUtils() {}
+    private FunctionUtils() {
+    }
 
-    /**
-     * Returns the LLM model's function call data type.
-     *
-     * @param type the java type
-     * @return the LLM model's function call data type
-     */
     public static String toModelType(Class<?> type) {
-        if (type.isArray()) {
-            return "array";
-        }
-        String modelType = TYPE_MAPPING.get(type.getName());
-        if (modelType != null) {
-            return modelType;
-        }
-        return "object";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the underlying method represented by the {@code Method} object.
-     *
-     * @param method the method object
-     * @param obj the object the underlying method is invoked from
-     * @param arguments the arguments used for the method call
-     * @return the object returned by the method
-     * @throws IllegalAccessException if this {@code Method} object is enforcing Java language
-     *     access control and the underlying method is inaccessible.
-     * @throws IllegalArgumentException if the method is not accessible
-     */
-    public static Object invoke(Method method, Object obj, String arguments)
-            throws InvocationTargetException, IllegalAccessException {
-        Map<String, Object> args = JsonUtils.GSON.fromJson(arguments, GENERIC_MAP);
-        return invoke(method, obj, args);
+    public static Object invoke(Method method, Object obj, String arguments) throws InvocationTargetException, IllegalAccessException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the underlying method represented by the {@code Method} object.
-     *
-     * @param method the method object
-     * @param obj the object the underlying method is invoked from
-     * @param args the arguments used for the method call
-     * @return the object returned by the method
-     * @throws IllegalAccessException if this {@code Method} object is enforcing Java language
-     *     access control and the underlying method is inaccessible.
-     * @throws IllegalArgumentException if the method is not accessible
-     */
-    public static Object invoke(Method method, Object obj, Map<String, Object> args)
-            throws InvocationTargetException, IllegalAccessException {
-        PairList<String, String> types = FunctionUtils.getParameters(method, false);
-        List<Object> values = new ArrayList<>();
-        for (Pair<String, String> pair : types) {
-            String name = pair.getKey();
-            String type = pair.getValue();
-            Object value = args.get(name);
-            if (value == null) {
-                throw new IllegalArgumentException("Missing argument: " + name);
-            }
-            addArgument(values, type, value.toString());
-        }
-        return method.invoke(obj, values.toArray());
+    public static Object invoke(Method method, Object obj, Map<String, Object> args) throws InvocationTargetException, IllegalAccessException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the method's parameter names and types.
-     *
-     * @param method the method
-     * @return the method's parameter names and types
-     */
     public static PairList<String, String> getParameters(Method method) {
-        return getParameters(method, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static PairList<String, String> getParameters(Method method, boolean mapping) {
@@ -125,10 +73,7 @@ public final class FunctionUtils {
         Parameter[] parameters = method.getParameters();
         for (Parameter parameter : parameters) {
             if (!parameter.isNamePresent()) {
-                throw new IllegalArgumentException(
-                        "Failed to retrieve the parameter name from reflection. Please compile your"
-                                + " code with the \"-parameters\" flag or provide parameter names"
-                                + " manually.");
+                throw new IllegalArgumentException("Failed to retrieve the parameter name from reflection. Please compile your" + " code with the \"-parameters\" flag or provide parameter names" + " manually.");
             }
             String parameterName = parameter.getName();
             Class<?> type = parameter.getType();

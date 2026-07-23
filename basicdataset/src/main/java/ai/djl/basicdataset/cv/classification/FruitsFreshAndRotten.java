@@ -20,7 +20,6 @@ import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
 import ai.djl.translate.Pipeline;
 import ai.djl.util.Progress;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -50,9 +49,11 @@ import java.util.Arrays;
 public final class FruitsFreshAndRotten extends AbstractImageFolder {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "fruit";
 
     private MRL mrl;
+
     private boolean prepared;
 
     private FruitsFreshAndRotten(Builder builder) {
@@ -60,39 +61,18 @@ public final class FruitsFreshAndRotten extends AbstractImageFolder {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a new builder to build a {@link FruitsFreshAndRotten}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Path getImagePath(String key) {
-        return Paths.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        // Use the code in ImageFolder
-        if (!prepared) {
-            mrl.prepare(null, progress);
-            loadSynset();
-            Path root = Paths.get(mrl.getRepository().getBaseUri());
-            if (progress != null) {
-                progress.reset("Preparing", 2);
-                progress.start(0);
-                listImages(root, synset);
-                progress.end();
-            } else {
-                listImages(root, synset);
-            }
-            prepared = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadSynset() {
@@ -107,15 +87,22 @@ public final class FruitsFreshAndRotten extends AbstractImageFolder {
         }
     }
 
-    /** A builder for the {@link FruitsFreshAndRotten}. */
+    /**
+     * A builder for the {@link FruitsFreshAndRotten}.
+     */
     public static final class Builder extends ImageFolderBuilder<Builder> {
 
         String groupId;
+
         String artifactId;
+
         Usage usage;
+
         private Repository optRepository;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -123,103 +110,33 @@ public final class FruitsFreshAndRotten extends AbstractImageFolder {
             usage = Usage.TRAIN;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
         public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.optRepository = repository;
-            return self();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link FruitsFreshAndRotten}.
-         *
-         * @return the {@link FruitsFreshAndRotten}
-         * @throws IOException if there is an issue
-         */
         public FruitsFreshAndRotten build() throws IOException {
-            if (pipeline == null) {
-                pipeline = new Pipeline(new ToTensor());
-            }
-
-            if (optRepository != null) {
-                repository = optRepository;
-            } else {
-                MRL mrl = getMrl();
-                Artifact artifact = mrl.getDefaultArtifact();
-                // Downloading the cache happens here
-                mrl.prepare(artifact, null);
-
-                Artifact.Item item;
-                switch (usage) {
-                    case TRAIN:
-                        item = artifact.getFiles().get("train");
-                        break;
-                    case TEST:
-                        item = artifact.getFiles().get("test");
-                        break;
-                    case VALIDATION:
-                    default:
-                        throw new IOException("Only training and testing dataset supported.");
-                }
-                Path root = mrl.getRepository().getFile(item, "").toAbsolutePath();
-
-                // set repository
-                repository = Repository.newInstance("banana", root);
-            }
-            return new FruitsFreshAndRotten(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(Application.CV.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

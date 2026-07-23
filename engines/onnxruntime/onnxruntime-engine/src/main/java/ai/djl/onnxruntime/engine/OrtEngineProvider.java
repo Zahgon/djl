@@ -15,28 +15,28 @@ package ai.djl.onnxruntime.engine;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code OrtEngineProvider} is the ONNX Runtime implementation of {@link EngineProvider}. */
+/**
+ * {@code OrtEngineProvider} is the ONNX Runtime implementation of {@link EngineProvider}.
+ */
 public class OrtEngineProvider implements EngineProvider {
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return OrtEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        return OrtEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        return InstanceHolder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class InstanceHolder {
+
         static final Engine INSTANCE = OrtEngine.newInstance();
     }
 }

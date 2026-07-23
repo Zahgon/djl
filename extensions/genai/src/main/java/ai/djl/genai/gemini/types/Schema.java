@@ -13,12 +13,13 @@
 package ai.djl.genai.gemini.types;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Schema {
 
@@ -33,22 +34,39 @@ public class Schema {
     private List<String> enumName;
 
     private Object example;
+
     private String format;
+
     private Schema items;
+
     private Long maxItems;
+
     private Long maxLength;
+
     private Long maxProperties;
+
     private Double maximum;
+
     private Long minItems;
+
     private Long minLength;
+
     private Long minProperties;
+
     private Double minimum;
+
     private Boolean nullable;
+
     private String pattern;
+
     private Map<String, Schema> properties;
+
     private List<String> propertyOrdering;
+
     private List<String> required;
+
     private String title;
+
     private Type type;
 
     Schema(Builder builder) {
@@ -77,251 +95,248 @@ public class Schema {
     }
 
     public List<Schema> getAnyOf() {
-        return anyOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getDefaultName() {
-        return defaultName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getEnumName() {
-        return enumName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getExample() {
-        return example;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Schema getItems() {
-        return items;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getMaxItems() {
-        return maxItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getMaxLength() {
-        return maxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getMaxProperties() {
-        return maxProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getMaximum() {
-        return maximum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getMinItems() {
-        return minItems;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getMinLength() {
-        return minLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getMinProperties() {
-        return minProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getMinimum() {
-        return minimum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getNullable() {
-        return nullable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Schema> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getPropertyOrdering() {
-        return propertyOrdering;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRequired() {
-        return required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Schema}. */
+    /**
+     * Builder class for {@code Schema}.
+     */
     public static final class Builder {
 
         List<Schema> anyOf = new ArrayList<>();
+
         Object defaultName;
+
         String description;
+
         List<String> enumName;
+
         Object example;
+
         String format;
+
         Schema items;
+
         Long maxItems;
+
         Long maxLength;
+
         Long maxProperties;
+
         Double maximum;
+
         Long minItems;
+
         Long minLength;
+
         Long minProperties;
+
         Double minimum;
+
         Boolean nullable;
+
         String pattern;
+
         Map<String, Schema> properties;
+
         List<String> propertyOrdering;
+
         List<String> required;
+
         String title;
+
         Type type;
 
         public Builder anyOf(List<Schema> anyOf) {
-            this.anyOf.clear();
-            this.anyOf.addAll(anyOf);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addAnyOf(Schema anyOf) {
-            this.anyOf.add(anyOf);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addAnyOf(Schema.Builder anyOf) {
-            this.anyOf.add(anyOf.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder defaultName(Object defaultName) {
-            this.defaultName = defaultName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder description(String description) {
-            this.description = description;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder enumName(List<String> enumName) {
-            this.enumName = enumName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder example(Object example) {
-            this.example = example;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder format(String format) {
-            this.format = format;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder items(Schema items) {
-            this.items = items;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder items(Schema.Builder items) {
-            this.items = items.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maxItems(Long maxItems) {
-            this.maxItems = maxItems;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maxLength(Long maxLength) {
-            this.maxLength = maxLength;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maxProperties(Long maxProperties) {
-            this.maxProperties = maxProperties;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder maximum(Double maximum) {
-            this.maximum = maximum;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder minItems(Long minItems) {
-            this.minItems = minItems;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder minLength(Long minLength) {
-            this.minLength = minLength;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder minProperties(Long minProperties) {
-            this.minProperties = minProperties;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder minimum(Double minimum) {
-            this.minimum = minimum;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder nullable(Boolean nullable) {
-            this.nullable = nullable;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder pattern(String pattern) {
-            this.pattern = pattern;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder properties(Map<String, Schema> properties) {
-            this.properties = properties;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder propertyOrdering(List<String> propertyOrdering) {
-            this.propertyOrdering = propertyOrdering;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder required(List<String> required) {
-            this.required = required;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder title(String title) {
-            this.title = title;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder type(Type type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Schema build() {
-            return new Schema(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

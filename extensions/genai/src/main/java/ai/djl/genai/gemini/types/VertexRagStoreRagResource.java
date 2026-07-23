@@ -14,11 +14,14 @@ package ai.djl.genai.gemini.types;
 
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class VertexRagStoreRagResource {
 
     private String ragCorpus;
+
     private List<String> ragFileIds;
 
     VertexRagStoreRagResource(Builder builder) {
@@ -27,35 +30,36 @@ public class VertexRagStoreRagResource {
     }
 
     public String getRagCorpus() {
-        return ragCorpus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRagFileIds() {
-        return ragFileIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code VertexRagStoreRagResource}. */
+    /**
+     * Builder class for {@code VertexRagStoreRagResource}.
+     */
     public static final class Builder {
 
         String ragCorpus;
+
         List<String> ragFileIds;
 
         public Builder ragCorpus(String ragCorpus) {
-            this.ragCorpus = ragCorpus;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ragFileIds(List<String> ragFileIds) {
-            this.ragFileIds = ragFileIds;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public VertexRagStoreRagResource build() {
-            return new VertexRagStoreRagResource(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -14,7 +14,6 @@ package ai.djl.translate;
 
 import ai.djl.inference.Predictor;
 import ai.djl.ndarray.NDList;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -78,67 +77,26 @@ import java.util.List;
  */
 public interface Translator<I, O> extends PreProcessor<I>, PostProcessor<O> {
 
-    /**
-     * Returns the {@link Batchifier}.
-     *
-     * @return the {@link Batchifier}
-     */
     default Batchifier getBatchifier() {
-        return Batchifier.STACK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Batch processes the inputs and converts it to NDList.
-     *
-     * @param ctx the toolkit for creating the input NDArray
-     * @param inputs a list of the input object
-     * @return the {@link NDList} after pre-processing
-     * @throws Exception if an error occurs during processing input
-     */
     @SuppressWarnings("PMD.SignatureDeclareThrowsException")
     default NDList batchProcessInput(TranslatorContext ctx, List<I> inputs) throws Exception {
-        NDList[] preprocessed = new NDList[inputs.size()];
-        int index = 0;
-        for (I input : inputs) {
-            preprocessed[index++] = processInput(ctx, input);
-        }
-        return getBatchifier().batchify(preprocessed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Batch processes the output NDList to the corresponding output objects.
-     *
-     * @param ctx the toolkit used for post-processing
-     * @param list the output NDList after inference, usually immutable in engines like
-     *     PyTorch. @see <a href="https://github.com/deepjavalibrary/djl/issues/1774">Issue 1774</a>
-     * @return a list of the output object of expected type
-     * @throws Exception if an error occurs during processing output
-     */
     @SuppressWarnings("PMD.SignatureDeclareThrowsException")
     default List<O> batchProcessOutput(TranslatorContext ctx, NDList list) throws Exception {
-        NDList[] unbatched = getBatchifier().unbatchify(list);
-        List<O> outputs = new ArrayList<>(unbatched.length);
-        for (NDList output : unbatched) {
-            outputs.add(processOutput(ctx, output));
-        }
-        return outputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the translator with the manager and model to use.
-     *
-     * @param ctx the context for the {@code Predictor}.
-     * @throws Exception if there is an error for preparing the translator
-     */
     @SuppressWarnings("PMD.SignatureDeclareThrowsException")
-    default void prepare(TranslatorContext ctx) throws Exception {}
+    default void prepare(TranslatorContext ctx) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /**
-     * Returns possible {@link TranslatorOptions} that can be built using this {@link Translator}.
-     *
-     * @return possible options or null if not defined
-     */
     default TranslatorOptions getExpansions() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

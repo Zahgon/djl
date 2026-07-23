@@ -26,7 +26,6 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Pair;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -38,15 +37,23 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-/** The translator for Huggingface token classification model. */
+/**
+ * The translator for Huggingface token classification model.
+ */
 public class TokenClassificationTranslator implements Translator<String, NamedEntity[]> {
 
     private HuggingFaceTokenizer tokenizer;
+
     private boolean includeTokenTypes;
+
     private boolean int32;
+
     private boolean softmax;
+
     private String aggregationStrategy;
+
     private Batchifier batchifier;
+
     private PretrainedConfig config;
 
     TokenClassificationTranslator(Builder builder) {
@@ -58,89 +65,43 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
         this.batchifier = builder.batchifier;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        Path path = ctx.getModel().getModelPath();
-        Path file = path.resolve("config.json");
-        try (Reader reader = Files.newBufferedReader(file)) {
-            config = JsonUtils.GSON.fromJson(reader, PretrainedConfig.class);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, String input) {
-        Encoding encoding = tokenizer.encode(input);
-        ctx.setAttachment("encoding", encoding);
-        ctx.setAttachment("sentence", input);
-        return encoding.toNDList(ctx.getNDManager(), includeTokenTypes, int32);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList batchProcessInput(TranslatorContext ctx, List<String> inputs) {
-        NDManager manager = ctx.getNDManager();
-        Encoding[] encodings = tokenizer.batchEncode(inputs);
-        ctx.setAttachment("encodings", encodings);
-        ctx.setAttachment("sentences", inputs);
-        NDList[] batch = new NDList[encodings.length];
-        for (int i = 0; i < encodings.length; ++i) {
-            batch[i] = encodings[i].toNDList(manager, includeTokenTypes, int32);
-        }
-        return batchifier.batchify(batch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NamedEntity[] processOutput(TranslatorContext ctx, NDList list) {
-        Encoding encoding = (Encoding) ctx.getAttachment("encoding");
-        String sentence = (String) ctx.getAttachment("sentence");
-        return toNamedEntities(encoding, list, sentence);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
     public List<NamedEntity[]> batchProcessOutput(TranslatorContext ctx, NDList list) {
-        NDList[] batch = batchifier.unbatchify(list);
-        Encoding[] encodings = (Encoding[]) ctx.getAttachment("encodings");
-        List<String> sentences = (List<String>) ctx.getAttachment("sentences");
-        List<NamedEntity[]> ret = new ArrayList<>(batch.length);
-        for (int i = 0; i < batch.length; ++i) {
-            ret.add(toNamedEntities(encodings[i], batch[i], sentences.get(i)));
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code TokenClassificationTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @return a new builder
-     */
     public static Builder builder(HuggingFaceTokenizer tokenizer) {
-        return new Builder(tokenizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code TokenClassificationTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @param arguments the models' arguments
-     * @return a new builder
-     */
     public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
-        Builder builder = builder(tokenizer);
-        builder.configure(arguments);
-
-        return builder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NamedEntity[] toNamedEntities(Encoding encoding, NDList list, String sentence) {
@@ -153,44 +114,31 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
         if (softmax) {
             probabilities = probabilities.softmax(1);
         }
-
         List<NamedEntityEx> entities = new ArrayList<>();
         for (int i = 0; i < inputIds.length; ++i) {
             if (specialTokenMasks[i] != 0) {
                 continue;
             }
-
             NDArray prob = probabilities.get(i);
             int start = offsetMapping[i].getStart();
             int end = offsetMapping[i].getEnd();
             boolean isSubWord = false;
-            if (start > 0
-                    && ("first".equals(aggregationStrategy)
-                            || "average".equals(aggregationStrategy)
-                            || "max".equals(aggregationStrategy))) {
+            if (start > 0 && ("first".equals(aggregationStrategy) || "average".equals(aggregationStrategy) || "max".equals(aggregationStrategy))) {
                 int pos = sentence.indexOf(' ', start - 1);
                 if (pos < 0 || pos > start) {
                     isSubWord = true;
                 }
             }
-
-            NamedEntityEx item =
-                    new NamedEntityEx(prob, i, words[i], start, end, tokenIds[i], isSubWord);
+            NamedEntityEx item = new NamedEntityEx(prob, i, words[i], start, end, tokenIds[i], isSubWord);
             entities.add(item);
         }
-        if ("first".equals(aggregationStrategy)
-                || "average".equals(aggregationStrategy)
-                || "max".equals(aggregationStrategy)) {
+        if ("first".equals(aggregationStrategy) || "average".equals(aggregationStrategy) || "max".equals(aggregationStrategy)) {
             entities = aggregateWords(entities);
             entities = groupEntities(entities);
         } else if ("simple".equals(aggregationStrategy)) {
             entities = groupEntities(entities);
         }
-
-        return entities.stream()
-                .filter(o -> !"O".equals(o.getEntity()))
-                .map(NamedEntityEx::toNamedEntity)
-                .toArray(NamedEntity[]::new);
+        return entities.stream().filter(o -> !"O".equals(o.getEntity())).map(NamedEntityEx::toNamedEntity).toArray(NamedEntity[]::new);
     }
 
     private List<NamedEntityEx> aggregateWords(List<NamedEntityEx> entities) {
@@ -219,25 +167,20 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
         }
         NamedEntityEx first = entities.get(0);
         NamedEntityEx last = entities.get(entities.size() - 1);
-
         String entityName;
         float score;
-
         if ("first".equals(aggregationStrategy)) {
             entityName = first.getEntity();
             score = first.getScore();
         } else if ("max".equals(aggregationStrategy)) {
-            NamedEntityEx max =
-                    entities.stream()
-                            .max(Comparator.comparingDouble(NamedEntityEx::getScore))
-                            .get();
+            NamedEntityEx max = entities.stream().max(Comparator.comparingDouble(NamedEntityEx::getScore)).get();
             entityName = max.getEntity();
             score = max.getScore();
         } else {
             // average
             NDArray[] arrays = entities.stream().map(o -> o.prob).toArray(NDArray[]::new);
             NDList list = new NDList(arrays);
-            NDArray array = NDArrays.stack(list).mean(new int[] {0});
+            NDArray array = NDArrays.stack(list).mean(new int[] { 0 });
             int entityIdx = (int) array.argMax().getLong();
             entityName = config.id2label.get(String.valueOf(entityIdx));
             score = array.getFloat(entityIdx);
@@ -248,13 +191,11 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
     private List<NamedEntityEx> groupEntities(List<NamedEntityEx> entities) {
         List<NamedEntityEx> disaggregateGroup = new ArrayList<>();
         List<NamedEntityEx> entityGroups = new ArrayList<>();
-
         for (NamedEntityEx entity : entities) {
             if (disaggregateGroup.isEmpty()) {
                 disaggregateGroup.add(entity);
                 continue;
             }
-
             Pair<String, String> tag = getTag(entity.getEntity());
             NamedEntityEx lastEntity = disaggregateGroup.get(disaggregateGroup.size() - 1);
             Pair<String, String> lastTag = getTag(lastEntity.getEntity());
@@ -264,7 +205,6 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
             }
             disaggregateGroup.add(entity);
         }
-
         if (!disaggregateGroup.isEmpty()) {
             entityGroups.add(groupSubEntities(disaggregateGroup));
         }
@@ -299,116 +239,79 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
         if (pos > 0) {
             entityName = entityName.substring(pos + 1);
         }
-
         return new NamedEntityEx(entityName, aggScore, aggWord, first.start, last.end);
     }
 
-    /** The builder for token classification translator. */
+    /**
+     * The builder for token classification translator.
+     */
     public static final class Builder {
 
         HuggingFaceTokenizer tokenizer;
+
         boolean includeTokenTypes;
+
         boolean int32;
+
         boolean softmax = true;
+
         String aggregationStrategy;
+
         Batchifier batchifier = Batchifier.STACK;
 
         Builder(HuggingFaceTokenizer tokenizer) {
             this.tokenizer = tokenizer;
         }
 
-        /**
-         * Sets if include token types for the {@link Translator}.
-         *
-         * @param includeTokenTypes true to include token types
-         * @return this builder
-         */
         public Builder optIncludeTokenTypes(boolean includeTokenTypes) {
-            this.includeTokenTypes = includeTokenTypes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if use int32 datatype for the {@link Translator}.
-         *
-         * @param int32 true to include token types
-         * @return this builder
-         */
         public Builder optInt32(boolean int32) {
-            this.int32 = int32;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if implement softmax operation for the {@link Translator}.
-         *
-         * @param softmax true to implement softmax to model output result
-         * @return this builder
-         */
         public Builder optSoftmax(boolean softmax) {
-            this.softmax = softmax;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link Batchifier} for the {@link Translator}.
-         *
-         * @param batchifier true to include token types
-         * @return this builder
-         */
         public Builder optBatchifier(Batchifier batchifier) {
-            this.batchifier = batchifier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the aggregation strategy for the {@link Translator}.
-         *
-         * @param aggregationStrategy the aggregation strategy, one of none, simple, first, average,
-         *     max
-         * @return this builder
-         */
         public Builder optAggregationStrategy(String aggregationStrategy) {
-            this.aggregationStrategy = aggregationStrategy;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the builder with the model arguments.
-         *
-         * @param arguments the model arguments
-         */
         public void configure(Map<String, ?> arguments) {
-            optIncludeTokenTypes(ArgumentsUtil.booleanValue(arguments, "includeTokenTypes"));
-            optInt32(ArgumentsUtil.booleanValue(arguments, "int32"));
-            optSoftmax(ArgumentsUtil.booleanValue(arguments, "softmax", true));
-            optAggregationStrategy(
-                    ArgumentsUtil.stringValue(arguments, "aggregation_strategy", "none"));
-            String batchifierStr = ArgumentsUtil.stringValue(arguments, "batchifier", "stack");
-            optBatchifier(Batchifier.fromString(batchifierStr));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         public TokenClassificationTranslator build() {
-            return new TokenClassificationTranslator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private class NamedEntityEx {
 
         String entity;
+
         float score;
+
         int index;
+
         String word;
+
         int start;
+
         int end;
+
         List<Long> tokenIds;
+
         boolean isSubWord;
+
         NDArray prob;
+
         private boolean initialized;
 
         NamedEntityEx(String entity, float score, String word, int start, int end) {
@@ -431,14 +334,7 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
             initialized = true;
         }
 
-        NamedEntityEx(
-                NDArray prob,
-                int index,
-                String word,
-                int start,
-                int end,
-                long tokenId,
-                boolean isSubWord) {
+        NamedEntityEx(NDArray prob, int index, String word, int start, int end, long tokenId, boolean isSubWord) {
             this.prob = prob;
             this.index = index;
             this.word = word;
@@ -458,18 +354,15 @@ public class TokenClassificationTranslator implements Translator<String, NamedEn
         }
 
         String getEntity() {
-            init();
-            return entity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         float getScore() {
-            init();
-            return score;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         NamedEntity toNamedEntity() {
-            init();
-            return new NamedEntity(entity, score, index, word, start, end);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

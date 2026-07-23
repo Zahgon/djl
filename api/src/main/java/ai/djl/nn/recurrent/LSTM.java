@@ -50,88 +50,27 @@ public class LSTM extends RecurrentBlock {
         gates = 4;
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArrayEx ex = inputs.head().getNDArrayInternal();
-        Device device = inputs.head().getDevice();
-        NDList rnnParams = new NDList();
-        for (Parameter parameter : parameters.values()) {
-            rnnParams.add(parameterStore.getValue(parameter, device, training));
-        }
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        NDArray input = inputs.head();
-        if (inputs.size() == 1) {
-            int batchIndex = batchFirst ? 0 : 1;
-            Shape stateShape =
-                    new Shape(
-                            (long) numLayers * getNumDirections(),
-                            input.size(batchIndex),
-                            stateSize);
-            // hidden state
-            inputs.add(input.getManager().zeros(stateShape));
-            // cell
-            inputs.add(input.getManager().zeros(stateShape));
-        }
-        if (inputs.size() == 2) {
-            int batchIndex = batchFirst ? 0 : 1;
-            Shape stateShape =
-                    new Shape(
-                            (long) numLayers * getNumDirections(),
-                            input.size(batchIndex),
-                            stateSize);
-            // cell
-            inputs.add(input.getManager().zeros(stateShape));
-        }
-        NDList outputs =
-                ex.lstm(
-                        input,
-                        new NDList(inputs.get(1), inputs.get(2)),
-                        rnnParams,
-                        hasBiases,
-                        numLayers,
-                        dropRate,
-                        training,
-                        bidirectional,
-                        batchFirst);
-        if (returnState) {
-            return outputs;
-        }
-        outputs.stream().skip(1).forEach(NDArray::close);
-        return new NDList(outputs.get(0));
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link LSTM}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link LSTM} type of {@link Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link LSTM} type of {@link Block}. */
     public static final class Builder extends BaseBuilder<Builder> {
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link LSTM} block.
-         *
-         * @return the {@link LSTM} block
-         */
         public LSTM build() {
-            Preconditions.checkArgument(
-                    stateSize > 0 && numLayers > 0, "Must set stateSize and numStackedLayers");
-            return new LSTM(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

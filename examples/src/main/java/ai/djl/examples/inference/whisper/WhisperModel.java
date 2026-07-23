@@ -21,50 +21,33 @@ import ai.djl.modality.audio.AudioFactory;
 import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.translate.TranslateException;
-
 import org.bytedeco.ffmpeg.global.avutil;
-
 import java.io.IOException;
 import java.nio.file.Path;
 
-/** An example implementation of OpenAI Whisper Model. */
+/**
+ * An example implementation of OpenAI Whisper Model.
+ */
 public class WhisperModel implements AutoCloseable {
 
     ZooModel<Audio, String> whisperModel;
 
     public WhisperModel() throws ModelException, IOException {
         // this model is traced on CPU and can only be loaded on CPU
-        Criteria<Audio, String> criteria =
-                Criteria.builder()
-                        .setTypes(Audio.class, String.class)
-                        .optModelUrls(
-                                "https://resources.djl.ai/demo/pytorch/whisper/whisper_en.zip")
-                        .optEngine("PyTorch")
-                        .optDevice(Device.cpu())
-                        .optTranslatorFactory(new WhisperTranslatorFactory())
-                        .build();
+        Criteria<Audio, String> criteria = Criteria.builder().setTypes(Audio.class, String.class).optModelUrls("https://resources.djl.ai/demo/pytorch/whisper/whisper_en.zip").optEngine("PyTorch").optDevice(Device.cpu()).optTranslatorFactory(new WhisperTranslatorFactory()).build();
         whisperModel = criteria.loadModel();
     }
 
     public String speechToText(Audio speech) throws TranslateException {
-        try (Predictor<Audio, String> predictor = whisperModel.newPredictor()) {
-            return predictor.predict(speech);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String speechToText(Path file) throws IOException, TranslateException {
-        Audio audio =
-                AudioFactory.newInstance()
-                        .setChannels(1)
-                        .setSampleRate(16000)
-                        .setSampleFormat(avutil.AV_SAMPLE_FMT_S16)
-                        .fromFile(file);
-        return speechToText(audio);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        whisperModel.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

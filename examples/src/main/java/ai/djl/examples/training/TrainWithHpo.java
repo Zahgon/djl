@@ -32,10 +32,8 @@ import ai.djl.training.listener.TrainingListener;
 import ai.djl.training.loss.Loss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -44,19 +42,15 @@ public final class TrainWithHpo {
 
     private static final Logger logger = LoggerFactory.getLogger(TrainWithHpo.class);
 
-    private TrainWithHpo() {}
+    private TrainWithHpo() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException {
-        TrainWithHpo.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        return new Train(arguments).fit().getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Train extends EasyHpo {
@@ -69,86 +63,42 @@ public final class TrainWithHpo {
 
         @Override
         protected TrainingConfig setupTrainingConfig(HpSet hpVals) {
-            String outputDir = arguments.getOutputDir();
-            SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-            listener.setSaveModelCallback(
-                    trainer -> {
-                        TrainingResult result = trainer.getTrainingResult();
-                        Model model = trainer.getModel();
-                        float accuracy = result.getValidateEvaluation("Accuracy");
-                        model.setProperty("Accuracy", String.format("%.5f", accuracy));
-                        model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                    });
-
-            return new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                    .addEvaluator(new Accuracy())
-                    .optDevices(arguments.getMaxGpus())
-                    .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                    .addTrainingListeners(listener);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected HpSet setupHyperParams() {
-            return new HpSet(
-                    "hp",
-                    Arrays.asList(
-                            new HpInt("hiddenLayersSize", 10, 100),
-                            new HpInt("hiddenLayersCount", 2, 10)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected RandomAccessDataset getDataset(Usage usage) throws IOException {
-            Mnist mnist =
-                    Mnist.builder()
-                            .optUsage(usage)
-                            .setSampling(arguments.getBatchSize(), true)
-                            .optLimit(arguments.getLimit())
-                            .build();
-            mnist.prepare(new ProgressBar());
-            return mnist;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Model buildModel(HpSet hpVals) {
-            int[] hidden = new int[(Integer) hpVals.getHParam("hiddenLayersCount").random()];
-            Arrays.fill(hidden, (Integer) hpVals.getHParam("hiddenLayersSize").random());
-
-            Block block =
-                    new Mlp(Mnist.IMAGE_HEIGHT * Mnist.IMAGE_WIDTH, Mnist.NUM_CLASSES, hidden);
-            Model model = Model.newInstance("mlp", arguments.getEngine());
-            model.setBlock(block);
-            return model;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected Shape inputShape(HpSet hpVals) {
-            /*
-             * MNIST is 28x28 grayscale image and pre processed into 28 * 28 NDArray.
-             * 1st axis is batch axis, we can use 1 for initialization.
-             */
-            return new Shape(1, Mnist.IMAGE_HEIGHT * Mnist.IMAGE_WIDTH);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected int numEpochs(HpSet hpVals) {
-            return arguments.getEpoch();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected int numHyperParameterTests() {
-            return 50;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         protected void saveModel(Model model, TrainingResult result) throws IOException {
-            float loss = result.getValidateLoss();
-            logger.info("--------- FINAL_HP - Loss {}", loss);
-
-            model.setProperty("Epoch", String.valueOf(result.getEpoch()));
-            model.setProperty(
-                    "Accuracy", String.format("%.5f", result.getValidateEvaluation("Accuracy")));
-            model.setProperty("Loss", String.format("%.5f", loss));
-            model.save(Paths.get(arguments.getOutputDir()), "mlp");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

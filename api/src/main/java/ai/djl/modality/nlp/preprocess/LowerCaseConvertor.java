@@ -44,9 +44,8 @@ public class LowerCaseConvertor implements TextProcessor {
         this(DEFAULT_LOCALE);
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(List<String> tokens) {
-        return tokens.stream().map(s -> s.toLowerCase(locale)).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

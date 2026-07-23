@@ -12,7 +12,9 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GoogleSearch {
 
@@ -23,30 +25,30 @@ public class GoogleSearch {
     }
 
     public Interval getTimeRangeFilter() {
-        return timeRangeFilter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GoogleSearch}. */
+    /**
+     * Builder class for {@code GoogleSearch}.
+     */
     public static final class Builder {
 
         Interval timeRangeFilter;
 
         public Builder timeRangeFilter(Interval timeRangeFilter) {
-            this.timeRangeFilter = timeRangeFilter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder timeRangeFilter(Interval.Builder timeRangeFilter) {
-            this.timeRangeFilter = timeRangeFilter.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GoogleSearch build() {
-            return new GoogleSearch(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

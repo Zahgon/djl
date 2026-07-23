@@ -22,10 +22,8 @@ import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.DefaultModelZoo;
 import ai.djl.util.Progress;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.core.exception.SdkException;
 import software.amazon.awssdk.services.s3.S3Client;
@@ -34,7 +32,6 @@ import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 import software.amazon.awssdk.services.s3.model.ListObjectsRequest;
 import software.amazon.awssdk.services.s3.model.ListObjectsResponse;
 import software.amazon.awssdk.services.s3.model.S3Object;
-
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Path;
@@ -54,18 +51,22 @@ public class S3Repository extends AbstractRepository {
     private static final Logger logger = LoggerFactory.getLogger(S3Repository.class);
 
     private S3Client client;
+
     private String bucket;
+
     private String prefix;
+
     private String artifactId;
+
     private String modelName;
 
     private Metadata metadata;
+
     private boolean resolved;
 
     S3Repository(String name, URI uri, S3Client client) {
         super(name, uri);
         this.client = client;
-
         bucket = uri.getHost();
         prefix = uri.getPath();
         if (!prefix.isEmpty()) {
@@ -73,9 +74,9 @@ public class S3Repository extends AbstractRepository {
         }
         boolean isArchive = FilenameUtils.isArchiveFile(prefix);
         if (!isArchive && !prefix.isEmpty() && !prefix.endsWith("/")) {
-            prefix += '/'; // NOPMD
+            // NOPMD
+            prefix += '/';
         }
-
         modelName = arguments.get("model_name");
         artifactId = arguments.get("artifact_id");
         if (artifactId == null) {
@@ -93,70 +94,40 @@ public class S3Repository extends AbstractRepository {
                 }
             }
         }
-
         if (modelName == null) {
             modelName = artifactId;
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isRemote() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Metadata locate(MRL mrl) throws IOException {
-        return getMetadata();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Artifact resolve(MRL mrl, Map<String, String> filter) throws IOException {
-        Metadata m = locate(mrl);
-        if (m == null) {
-            return null;
-        }
-        List<Artifact> artifacts = m.getArtifacts();
-        if (artifacts.isEmpty()) {
-            return null;
-        }
-        return artifacts.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress)
-            throws IOException {
-        String key = item.getUri();
-        logger.debug("Downloading artifact from: s3://{}/{} ...", bucket, key);
-        GetObjectRequest req = GetObjectRequest.builder().bucket(bucket).key(key).build();
-        try (ResponseInputStream<GetObjectResponse> is = client.getObject(req)) {
-            save(is, tmp, item, progress);
-        }
+    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<MRL> getResources() {
-        try {
-            Metadata m = getMetadata();
-            if (m != null && !m.getArtifacts().isEmpty()) {
-                MRL mrl = model(Application.UNDEFINED, m.getGroupId(), m.getArtifactId());
-                return Collections.singletonList(mrl);
-            }
-        } catch (IOException e) {
-            logger.warn("Failed to scan S3: {}", bucket, e);
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized Metadata getMetadata() throws IOException {
         if (resolved) {
             return metadata;
         }
-
         try {
             resolved = true;
             Artifact artifact = listFiles();
@@ -164,7 +135,6 @@ public class S3Repository extends AbstractRepository {
                 logger.debug("No object found in s3 bucket.");
                 return null;
             }
-
             metadata = new Metadata.MatchAllMetadata();
             String hash = Utils.hash("s3://" + bucket + '/' + prefix);
             MRL mrl = model(Application.UNDEFINED, DefaultModelZoo.GROUP_ID, hash);
@@ -178,20 +148,12 @@ public class S3Repository extends AbstractRepository {
     }
 
     private Artifact listFiles() {
-        ListObjectsRequest req =
-                ListObjectsRequest.builder()
-                        .bucket(bucket)
-                        .maxKeys(100)
-                        .prefix(prefix)
-                        .delimiter("/")
-                        .build();
-
+        ListObjectsRequest req = ListObjectsRequest.builder().bucket(bucket).maxKeys(100).prefix(prefix).delimiter("/").build();
         ListObjectsResponse resp = client.listObjects(req);
         List<S3Object> list = resp.contents();
         if (list.isEmpty()) {
             return null;
         }
-
         Artifact artifact = new Artifact();
         artifact.setName(modelName);
         artifact.getArguments().putAll(arguments);
@@ -204,7 +166,8 @@ public class S3Repository extends AbstractRepository {
                 item.setSize(obj.size());
                 item.setArtifact(artifact);
                 if ("dir".equals(item.getType())) {
-                    item.setName(""); // avoid creating extra folder
+                    // avoid creating extra folder
+                    item.setName("");
                 }
                 files.put(key, item);
             }

@@ -22,6 +22,7 @@ import ai.djl.util.Pair;
 public class ImageTextTranslator implements NoBatchifyTranslator<Pair<Image, String>, float[]> {
 
     private ImageTranslator imgTranslator;
+
     private TextTranslator txtTranslator;
 
     public ImageTextTranslator() {
@@ -29,18 +30,13 @@ public class ImageTextTranslator implements NoBatchifyTranslator<Pair<Image, Str
         this.txtTranslator = new TextTranslator();
     }
 
-    /** {@inheritDoc} */
     @Override
     public float[] processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        NDArray logitsPerImage = list.get(0);
-        return logitsPerImage.toFloatArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Pair<Image, String> input) throws Exception {
-        NDList imageInput = imgTranslator.processInput(ctx, input.getKey());
-        NDList textInput = txtTranslator.processInput(ctx, input.getValue());
-        return new NDList(textInput.get(0), imageInput.get(0), textInput.get(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

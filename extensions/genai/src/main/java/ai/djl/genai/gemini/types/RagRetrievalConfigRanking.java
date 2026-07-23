@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RagRetrievalConfigRanking {
 
     private RagRetrievalConfigRankingLlmRanker llmRanker;
+
     private RagRetrievalConfigRankingRankService rankService;
 
     RagRetrievalConfigRanking(Builder builder) {
@@ -25,45 +28,44 @@ public class RagRetrievalConfigRanking {
     }
 
     public RagRetrievalConfigRankingLlmRanker getLlmRanker() {
-        return llmRanker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RagRetrievalConfigRankingRankService getRankService() {
-        return rankService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RagRetrievalConfigRanking}. */
+    /**
+     * Builder class for {@code RagRetrievalConfigRanking}.
+     */
     public static final class Builder {
 
         RagRetrievalConfigRankingLlmRanker llmRanker;
+
         RagRetrievalConfigRankingRankService rankService;
 
         public Builder llmRanker(RagRetrievalConfigRankingLlmRanker llmRanker) {
-            this.llmRanker = llmRanker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder llmRanker(RagRetrievalConfigRankingLlmRanker.Builder llmRanker) {
-            this.llmRanker = llmRanker.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder rankService(RagRetrievalConfigRankingRankService rankService) {
-            this.rankService = rankService;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder rankService(RagRetrievalConfigRankingRankService.Builder rankService) {
-            this.rankService = rankService.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RagRetrievalConfigRanking build() {
-            return new RagRetrievalConfigRanking(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

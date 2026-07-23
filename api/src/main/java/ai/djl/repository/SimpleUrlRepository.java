@@ -16,10 +16,8 @@ import ai.djl.Application;
 import ai.djl.repository.zoo.DefaultModelZoo;
 import ai.djl.util.Progress;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -41,10 +39,13 @@ public class SimpleUrlRepository extends AbstractRepository {
     private static final Logger logger = LoggerFactory.getLogger(SimpleUrlRepository.class);
 
     private String fileName;
+
     private String artifactId;
+
     private String modelName;
 
     private Metadata metadata;
+
     private boolean resolved;
 
     SimpleUrlRepository(String name, URI uri, String fileName) {
@@ -60,71 +61,48 @@ public class SimpleUrlRepository extends AbstractRepository {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isRemote() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Metadata locate(MRL mrl) throws IOException {
-        return getMetadata();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Artifact resolve(MRL mrl, Map<String, String> filter) throws IOException {
-        List<Artifact> artifacts = locate(mrl).getArtifacts();
-        if (artifacts.isEmpty()) {
-            return null;
-        }
-        return artifacts.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<MRL> getResources() {
-        try {
-            Metadata m = getMetadata();
-            if (m != null && !m.getArtifacts().isEmpty()) {
-                MRL mrl = MRL.undefined(this, m.getGroupId(), m.getArtifactId());
-                return Collections.singletonList(mrl);
-            }
-        } catch (IOException e) {
-            logger.warn("Failed to connect URL: {}", uri, e);
-        }
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress)
-            throws IOException {
-        logger.debug("Downloading artifact: {} ...", uri);
-        try (InputStream is = new BufferedInputStream(uri.toURL().openStream())) {
-            save(is, tmp, item, progress);
-        }
+    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private synchronized Metadata getMetadata() throws IOException {
         if (resolved) {
             return metadata;
         }
-
         Artifact artifact = new Artifact();
         artifact.setName(modelName);
         artifact.getArguments().putAll(arguments);
         Map<String, Artifact.Item> files = new ConcurrentHashMap<>();
         Artifact.Item item = new Artifact.Item();
         item.setUri(uri.getPath());
-        item.setName(""); // avoid creating extra folder
+        // avoid creating extra folder
+        item.setName("");
         item.setExtension(FilenameUtils.getFileType(fileName));
         item.setArtifact(artifact);
         item.setSize(getContentLength());
         files.put(artifactId, item);
         artifact.setFiles(files);
-
         metadata = new Metadata.MatchAllMetadata();
         metadata.setArtifactId(artifactId);
         metadata.setArtifacts(Collections.singletonList(artifact));

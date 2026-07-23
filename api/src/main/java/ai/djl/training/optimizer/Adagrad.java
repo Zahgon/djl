@@ -19,7 +19,6 @@ import ai.djl.ndarray.internal.NDArrayEx;
 import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.training.tracker.ParameterTracker;
 import ai.djl.training.tracker.Tracker;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -42,6 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Adagrad extends Optimizer {
 
     private ParameterTracker learningRateTracker;
+
     private float epsilon;
 
     private Map<String, Map<Device, NDArray>> history;
@@ -58,87 +58,42 @@ public class Adagrad extends Optimizer {
         history = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray weight, NDArray grad) {
-        int t = updateCount(parameterId);
-        float newLearningRate = learningRateTracker.getNewValue(parameterId, t);
-        float weightDecay = getWeightDecay();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        if (Float.isNaN(newLearningRate)
-                || Float.isNaN(weightDecay)
-                || Float.isInfinite(newLearningRate)
-                || Float.isInfinite(weightDecay)) {
-            throw new IllegalStateException("learning rate or weight decay is nan or infinite");
-        }
-        NDList inputs =
-                new NDList(
-                        weight,
-                        grad.toSparse(SparseFormat.ROW_SPARSE), // FIXME: add regular adagrad MxNet
-                        withDefaultState(
-                                history, parameterId, weight.getDevice(), k -> weight.zerosLike()));
-
-        NDList weights = new NDList(weight);
-
-        NDArrayEx ex = weight.getNDArrayInternal();
-
-        // TODO: change to our own implementation
-        ex.adagradUpdate(
-                inputs, weights, newLearningRate, weightDecay, rescaleGrad, clipGrad, epsilon);
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Adam}.
-     *
-     * @return a new builder
+     * The Builder to construct an {@link Adagrad} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct an {@link Adagrad} object. */
     public static final class Builder extends OptimizerBuilder<Builder> {
 
         private ParameterTracker learningRateTracker = Tracker.fixed(0.001f);
+
         private float epsilon = 1e-8f;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link ParameterTracker} for this optimizer.
-         *
-         * @param learningRateTracker the {@link ParameterTracker} to be set
-         * @return this {@code Builder}
-         */
         public Builder optLearningRateTracker(ParameterTracker learningRateTracker) {
-            this.learningRateTracker = learningRateTracker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets \(epsilon\) - a small quantity for numerical stability.
-         *
-         * @param epsilon a small quantity for numerical stability
-         * @return this {@code Builder}
-         */
         public Builder optEpsilon(float epsilon) {
-            this.epsilon = epsilon;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Adagrad} block.
-         *
-         * @return the {@link Adagrad} block
-         */
         public Adagrad build() {
-            return new Adagrad(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

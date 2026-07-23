@@ -44,7 +44,6 @@ import ai.djl.training.loss.MaskedSoftmaxCrossEntropyLoss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.PaddingStackBatchifier;
 import ai.djl.translate.TranslateException;
-
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -53,168 +52,28 @@ import java.util.concurrent.Executors;
 
 public final class TrainSeq2Seq {
 
-    private TrainSeq2Seq() {}
+    private TrainSeq2Seq() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException {
-        TrainSeq2Seq.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        ExecutorService executorService = Executors.newFixedThreadPool(8);
-        try (Model model = Model.newInstance("seq2seqMTEn-Fr", arguments.getEngine())) {
-            // get training and validation dataset
-            TextDataset trainingSet = getDataset(Dataset.Usage.TRAIN, arguments, null, null);
-            // Fetch TextEmbedding from dataset
-            TrainableTextEmbedding sourceEmbedding =
-                    (TrainableTextEmbedding) trainingSet.getTextEmbedding(true);
-            TrainableTextEmbedding targetEmbedding =
-                    (TrainableTextEmbedding) trainingSet.getTextEmbedding(false);
-
-            // Build the model with the TextEmbedding so that embeddings can be trained
-            Block block =
-                    getSeq2SeqModel(
-                            sourceEmbedding,
-                            targetEmbedding,
-                            trainingSet.getVocabulary(false).size());
-            model.setBlock(block);
-
-            // setup training configuration
-            DefaultTrainingConfig config = setupTrainingConfig(arguments, executorService);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-                /*
-                In Sequence-Sequence model for MT, the decoder input must be staggered by one wrt
-                the label during training.
-                 */
-                Shape encoderInputShape = new Shape(arguments.getBatchSize(), 10);
-                Shape decoderInputShape = new Shape(arguments.getBatchSize(), 9);
-
-                // initialize trainer with proper input shape
-                trainer.initialize(encoderInputShape, decoderInputShape);
-
-                // EncoderDecoder don't implement inference, set validateDataset to null
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainingSet, null);
-
-                return trainer.getTrainingResult();
-            } finally {
-                executorService.shutdownNow();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static Block getSeq2SeqModel(
-            TrainableTextEmbedding sourceEmbedding,
-            TrainableTextEmbedding targetEmbedding,
-            long vocabSize) {
-        SimpleTextEncoder simpleTextEncoder =
-                new SimpleTextEncoder(
-                        sourceEmbedding,
-                        new LSTM.Builder()
-                                .setStateSize(32)
-                                .setNumLayers(2)
-                                .optDropRate(0)
-                                .optBatchFirst(true)
-                                .optReturnState(true)
-                                .build());
-        SimpleTextDecoder simpleTextDecoder =
-                new SimpleTextDecoder(
-                        targetEmbedding,
-                        new LSTM.Builder()
-                                .setStateSize(32)
-                                .setNumLayers(2)
-                                .optDropRate(0)
-                                .optBatchFirst(true)
-                                .optReturnState(false)
-                                .build(),
-                        vocabSize);
+    private static Block getSeq2SeqModel(TrainableTextEmbedding sourceEmbedding, TrainableTextEmbedding targetEmbedding, long vocabSize) {
+        SimpleTextEncoder simpleTextEncoder = new SimpleTextEncoder(sourceEmbedding, new LSTM.Builder().setStateSize(32).setNumLayers(2).optDropRate(0).optBatchFirst(true).optReturnState(true).build());
+        SimpleTextDecoder simpleTextDecoder = new SimpleTextDecoder(targetEmbedding, new LSTM.Builder().setStateSize(32).setNumLayers(2).optDropRate(0).optBatchFirst(true).optReturnState(false).build(), vocabSize);
         return new EncoderDecoder(simpleTextEncoder, simpleTextDecoder);
     }
 
-    public static DefaultTrainingConfig setupTrainingConfig(
-            Arguments arguments, ExecutorService executorService) {
-        String outputDir = arguments.getOutputDir();
-        SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    float accuracy = result.getValidateEvaluation("Accuracy");
-                    model.setProperty("Accuracy", String.format("%.5f", accuracy));
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
-        return new DefaultTrainingConfig(new MaskedSoftmaxCrossEntropyLoss())
-                .addEvaluator(new Accuracy("Accuracy", 2))
-                .optDevices(arguments.getMaxGpus())
-                .optExecutorService(executorService)
-                .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                .addTrainingListeners(listener);
+    public static DefaultTrainingConfig setupTrainingConfig(Arguments arguments, ExecutorService executorService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static TextDataset getDataset(
-            Dataset.Usage usage,
-            Arguments arguments,
-            TextEmbedding sourceEmbedding,
-            TextEmbedding targetEmbedding)
-            throws IOException, TranslateException {
-        long limit =
-                usage == Dataset.Usage.TRAIN ? arguments.getLimit() : arguments.getLimit() / 10;
-        TatoebaEnglishFrenchDataset.Builder datasetBuilder =
-                TatoebaEnglishFrenchDataset.builder()
-                        .setSampling(arguments.getBatchSize(), true, false)
-                        .optDataBatchifier(
-                                PaddingStackBatchifier.builder()
-                                        .optIncludeValidLengths(true)
-                                        .addPad(0, 0, (m) -> m.zeros(new Shape(1)), 10)
-                                        .build())
-                        .optLabelBatchifier(
-                                PaddingStackBatchifier.builder()
-                                        .optIncludeValidLengths(true)
-                                        .addPad(0, 0, (m) -> m.ones(new Shape(1)), 10)
-                                        .build())
-                        .optUsage(usage)
-                        .optManager(NDManager.newBaseManager(arguments.getEngine()))
-                        .optPrefetchNumber(8)
-                        .optLimit(limit);
-        Configuration sourceConfig =
-                new Configuration()
-                        .setTextProcessors(
-                                Arrays.asList(
-                                        new SimpleTokenizer(),
-                                        new LowerCaseConvertor(Locale.ENGLISH),
-                                        new PunctuationSeparator(),
-                                        new TextTruncator(10)));
-        Configuration targetConfig =
-                new Configuration()
-                        .setTextProcessors(
-                                Arrays.asList(
-                                        new SimpleTokenizer(),
-                                        new LowerCaseConvertor(Locale.FRENCH),
-                                        new PunctuationSeparator(),
-                                        new TextTruncator(8),
-                                        new TextTerminator()));
-        if (sourceEmbedding != null) {
-            sourceConfig.setTextEmbedding(sourceEmbedding);
-        } else {
-            sourceConfig.setEmbeddingSize(32);
-        }
-        if (targetEmbedding != null) {
-            targetConfig.setTextEmbedding(targetEmbedding);
-        } else {
-            targetConfig.setEmbeddingSize(32);
-        }
-        TatoebaEnglishFrenchDataset dataset =
-                datasetBuilder
-                        .setSourceConfiguration(sourceConfig)
-                        .setTargetConfiguration(targetConfig)
-                        .build();
-        dataset.prepare(new ProgressBar());
-        return dataset;
+    public static TextDataset getDataset(Dataset.Usage usage, Arguments arguments, TextEmbedding sourceEmbedding, TextEmbedding targetEmbedding) throws IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

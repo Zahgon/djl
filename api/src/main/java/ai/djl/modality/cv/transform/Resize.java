@@ -17,11 +17,15 @@ import ai.djl.modality.cv.util.NDImageUtils;
 import ai.djl.ndarray.NDArray;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that resizes the image. */
+/**
+ * A {@link Transform} that resizes the image.
+ */
 public class Resize implements Transform {
 
     private int width;
+
     private int height;
+
     private Image.Interpolation interpolation;
 
     /**
@@ -57,27 +61,16 @@ public class Resize implements Transform {
         this.interpolation = interpolation;
     }
 
-    /**
-     * Returns the width.
-     *
-     * @return the width
-     */
     public int getWidth() {
-        return width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the height.
-     *
-     * @return the height
-     */
     public int getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.resize(array, width, height, interpolation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

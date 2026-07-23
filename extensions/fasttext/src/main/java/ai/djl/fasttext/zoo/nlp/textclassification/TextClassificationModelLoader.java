@@ -25,16 +25,20 @@ import ai.djl.repository.zoo.ModelNotFoundException;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.util.Progress;
 import ai.djl.util.passthrough.PassthroughTranslator;
-
 import java.io.IOException;
 import java.nio.file.Path;
 
-/** Model loader for fastText cooking stackexchange models. */
+/**
+ * Model loader for fastText cooking stackexchange models.
+ */
 public class TextClassificationModelLoader extends BaseModelLoader {
 
     private static final Application APPLICATION = Application.NLP.TEXT_CLASSIFICATION;
+
     private static final String GROUP_ID = FtModelZoo.GROUP_ID;
+
     private static final String ARTIFACT_ID = "cooking_stackexchange";
+
     private static final String VERSION = "0.0.1";
 
     /**
@@ -46,28 +50,8 @@ public class TextClassificationModelLoader extends BaseModelLoader {
         super(repository.model(APPLICATION, GROUP_ID, ARTIFACT_ID, VERSION));
     }
 
-    /** {@inheritDoc} */
     @Override
-    public <I, O> ZooModel<I, O> loadModel(Criteria<I, O> criteria)
-            throws ModelNotFoundException, IOException, MalformedModelException {
-        Artifact artifact = mrl.match(criteria.getFilters());
-        if (artifact == null) {
-            throw new ModelNotFoundException("No matching filter found");
-        }
-
-        Progress progress = criteria.getProgress();
-        mrl.prepare(artifact, progress);
-        if (progress != null) {
-            progress.reset("Loading", 2);
-            progress.update(1);
-        }
-        String modelName = criteria.getModelName();
-        if (modelName == null) {
-            modelName = artifact.getName();
-        }
-        Model model = new FtModel(modelName);
-        Path modelPath = mrl.getRepository().getResourceDirectory(artifact);
-        model.load(modelPath, modelName, criteria.getOptions());
-        return new ZooModel<>(model, new PassthroughTranslator<>());
+    public <I, O> ZooModel<I, O> loadModel(Criteria<I, O> criteria) throws ModelNotFoundException, IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

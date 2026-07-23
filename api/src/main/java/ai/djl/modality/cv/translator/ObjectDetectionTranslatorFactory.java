@@ -18,12 +18,10 @@ import ai.djl.translate.TranslatorFactory;
 /**
  * An abstract {@link TranslatorFactory} that creates a {@link ObjectDetectionTranslator} instance.
  */
-public abstract class ObjectDetectionTranslatorFactory
-        extends BaseImageTranslatorFactory<DetectedObjects> {
+public abstract class ObjectDetectionTranslatorFactory extends BaseImageTranslatorFactory<DetectedObjects> {
 
-    /** {@inheritDoc} */
     @Override
     public Class<DetectedObjects> getBaseOutputType() {
-        return DetectedObjects.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

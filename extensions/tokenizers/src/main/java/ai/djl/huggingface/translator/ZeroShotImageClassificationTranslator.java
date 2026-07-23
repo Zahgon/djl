@@ -28,64 +28,37 @@ import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-/** The translator for Huggingface zero-shot-image-classification model. */
-public class ZeroShotImageClassificationTranslator
-        implements NoBatchifyTranslator<VisionLanguageInput, Classifications> {
+/**
+ * The translator for Huggingface zero-shot-image-classification model.
+ */
+public class ZeroShotImageClassificationTranslator implements NoBatchifyTranslator<VisionLanguageInput, Classifications> {
 
     private HuggingFaceTokenizer tokenizer;
+
     private BaseImageTranslator<?> imageProcessor;
+
     private boolean int32;
 
-    ZeroShotImageClassificationTranslator(
-            HuggingFaceTokenizer tokenizer, BaseImageTranslator<?> imageProcessor, boolean int32) {
+    ZeroShotImageClassificationTranslator(HuggingFaceTokenizer tokenizer, BaseImageTranslator<?> imageProcessor, boolean int32) {
         this.tokenizer = tokenizer;
         this.imageProcessor = imageProcessor;
         this.int32 = int32;
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList processInput(TranslatorContext ctx, VisionLanguageInput input)
-            throws TranslateException {
-        NDManager manager = ctx.getNDManager();
-
-        String template = input.getHypothesisTemplate();
-        String[] candidates = input.getCandidates();
-        if (candidates == null || candidates.length == 0) {
-            throw new TranslateException("Missing candidates in input");
-        }
-        List<String> sequences = new ArrayList<>(candidates.length);
-        for (String candidate : candidates) {
-            sequences.add(applyTemplate(template, candidate));
-        }
-
-        Encoding[] encodings = tokenizer.batchEncode(sequences);
-        NDList list = Encoding.toNDList(encodings, manager, false, int32);
-        Image img = input.getImage();
-        NDList imageFeatures = imageProcessor.processInput(ctx, img);
-        NDArray array = imageFeatures.get(0).expandDims(0);
-        list.add(array);
-
-        ctx.setAttachment("candidates", candidates);
-        return list;
+    public NDList processInput(TranslatorContext ctx, VisionLanguageInput input) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public Classifications processOutput(TranslatorContext ctx, NDList list)
-            throws TranslateException {
-        NDArray logits = list.get("logits_per_image");
-        logits = logits.squeeze().softmax(0);
-        String[] candidates = (String[]) ctx.getAttachment("candidates");
-        List<String> classes = Arrays.asList(candidates);
-        return new Classifications(classes, logits, candidates.length);
+    public Classifications processOutput(TranslatorContext ctx, NDList list) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String applyTemplate(String template, String arg) {
@@ -97,76 +70,42 @@ public class ZeroShotImageClassificationTranslator
         return template.substring(0, pos) + arg + template.substring(pos + 2, len);
     }
 
-    /**
-     * Creates a builder to build a {@code ZeroShotImageClassificationTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @return a new builder
-     */
     public static Builder builder(HuggingFaceTokenizer tokenizer) {
-        return new Builder(tokenizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ZeroShotImageClassificationTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @param arguments the models' arguments
-     * @return a new builder
+     * The builder for zero-shot classification translator.
      */
-    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
-        Builder builder = builder(tokenizer);
-        builder.configure(arguments);
-
-        return builder;
-    }
-
-    /** The builder for zero-shot classification translator. */
     public static final class Builder extends BaseBuilder<Builder> {
 
         private HuggingFaceTokenizer tokenizer;
+
         private boolean int32;
 
         Builder(HuggingFaceTokenizer tokenizer) {
             this.tokenizer = tokenizer;
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if use int32 datatype for the {@link Translator}.
-         *
-         * @param int32 true to include token types
-         * @return this builder
-         */
         public Builder optInt32(boolean int32) {
-            this.int32 = int32;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the builder with the model arguments.
-         *
-         * @param arguments the model arguments
-         */
         public void configure(Map<String, ?> arguments) {
-            configPreProcess(arguments);
-            optInt32(ArgumentsUtil.booleanValue(arguments, "int32"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         * @throws IOException if I/O error occurs
-         */
         public ZeroShotImageClassificationTranslator build() throws IOException {
-            BaseImagePreProcessor processor = new BaseImagePreProcessor(this);
-            return new ZeroShotImageClassificationTranslator(tokenizer, processor, int32);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

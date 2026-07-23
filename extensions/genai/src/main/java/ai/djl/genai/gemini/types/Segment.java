@@ -12,13 +12,18 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Segment {
 
     private Integer endIndex;
+
     private Integer partIndex;
+
     private Integer startIndex;
+
     private String text;
 
     Segment(Builder builder) {
@@ -29,55 +34,56 @@ public class Segment {
     }
 
     public Integer getEndIndex() {
-        return endIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getPartIndex() {
-        return partIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getStartIndex() {
-        return startIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Segment}. */
+    /**
+     * Builder class for {@code Segment}.
+     */
     public static final class Builder {
 
         Integer endIndex;
+
         Integer partIndex;
+
         Integer startIndex;
+
         String text;
 
         public Builder endIndex(Integer endIndex) {
-            this.endIndex = endIndex;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder partIndex(Integer partIndex) {
-            this.partIndex = partIndex;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder startIndex(Integer startIndex) {
-            this.startIndex = startIndex;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Segment build() {
-            return new Segment(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

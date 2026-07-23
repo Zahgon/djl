@@ -14,26 +14,18 @@ package ai.djl.fasttext;
 
 import ai.djl.fasttext.zoo.nlp.textclassification.FtTextClassification;
 import ai.djl.training.dataset.RawDataset;
-
 import java.io.IOException;
 import java.nio.file.Path;
 
-/** A utility to aggregate options for training with fasttext. */
+/**
+ * A utility to aggregate options for training with fasttext.
+ */
 public final class TrainFastText {
 
-    private TrainFastText() {}
+    private TrainFastText() {
+    }
 
-    /**
-     * Trains a fastText {@link ai.djl.Application.NLP#TEXT_CLASSIFICATION} model.
-     *
-     * @param config the training configuration to use
-     * @param dataset the training dataset
-     * @return the result of the training
-     * @throws IOException when IO operation fails in loading a resource
-     * @see FtTextClassification#fit(FtTrainingConfig, RawDataset)
-     */
-    public static FtTextClassification textClassification(
-            FtTrainingConfig config, RawDataset<Path> dataset) throws IOException {
-        return FtTextClassification.fit(config, dataset);
+    public static FtTextClassification textClassification(FtTrainingConfig config, RawDataset<Path> dataset) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

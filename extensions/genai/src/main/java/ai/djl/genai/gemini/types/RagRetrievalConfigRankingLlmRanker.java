@@ -12,7 +12,9 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RagRetrievalConfigRankingLlmRanker {
 
@@ -23,25 +25,26 @@ public class RagRetrievalConfigRankingLlmRanker {
     }
 
     public String getModelName() {
-        return modelName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RagRetrievalConfigRankingLlmRanker}. */
+    /**
+     * Builder class for {@code RagRetrievalConfigRankingLlmRanker}.
+     */
     public static final class Builder {
 
         String modelName;
 
         public Builder modelName(String modelName) {
-            this.modelName = modelName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RagRetrievalConfigRankingLlmRanker build() {
-            return new RagRetrievalConfigRankingLlmRanker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

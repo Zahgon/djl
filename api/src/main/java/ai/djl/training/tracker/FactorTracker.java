@@ -24,7 +24,9 @@ import ai.djl.util.Preconditions;
 public class FactorTracker implements Tracker {
 
     private float baseValue;
+
     private float factor;
+
     private int maxUpdates;
 
     /**
@@ -38,105 +40,49 @@ public class FactorTracker implements Tracker {
         this.maxUpdates = builder.maxUpdates;
     }
 
-    /**
-     * Creates a new builder.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        if (numUpdate > maxUpdates) {
-            numUpdate = maxUpdates;
-        }
-        return (float) (baseValue * Math.pow(factor, numUpdate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link FactorTracker} object. */
+    /**
+     * The Builder to construct an {@link FactorTracker} object.
+     */
     public static final class Builder {
 
         private float baseValue;
+
         private float factor;
+
         Float min;
+
         Integer maxUpdates;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the initial value after no steps.
-         *
-         * @param baseValue the initial value
-         * @return this {@code Builder}
-         */
         public Builder setBaseValue(float baseValue) {
-            this.baseValue = baseValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the value of the multiplicative factor.
-         *
-         * @param factor the value of the multiplicative factor
-         * @return this {@code Builder}
-         */
         public Builder setFactor(float factor) {
-            if (factor > 1f) {
-                throw new IllegalArgumentException("factor should be no more than 1");
-            }
-            this.factor = factor;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the minimum value.
-         *
-         * <p>This is equivalent to the max updates. Only one can be set.
-         *
-         * @param min the minimum value
-         * @return this {@code Builder}
-         */
         public Builder optMinValue(float min) {
-            this.min = min;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the maximum number of updates after which the value should remain constant.
-         *
-         * @param maxUpdates the maximum number of updates after which the value should remain
-         *     constant
-         * @return this {@code Builder}
-         */
         public Builder optMaxUpdates(int maxUpdates) {
-            this.maxUpdates = maxUpdates;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link FactorTracker} block.
-         *
-         * @return the {@link FactorTracker} block
-         */
         public FactorTracker build() {
-            Preconditions.checkArgument(factor != 0, "You must set a factor");
-
-            if (min != null) {
-                Preconditions.checkArgument(
-                        maxUpdates == null, "You can not set both maxUpdates and a min value");
-                Preconditions.checkArgument(
-                        min < baseValue, "The min must be smaller than the base value");
-                maxUpdates =
-                        Math.toIntExact(Math.round(Math.log(min / baseValue) / Math.log(factor)));
-            } else if (maxUpdates == null) {
-                // Default to no max if none set
-                maxUpdates = Integer.MAX_VALUE;
-            }
-
-            return new FactorTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

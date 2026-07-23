@@ -24,11 +24,9 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.PairList;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
-
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -40,7 +38,8 @@ import java.util.Map;
  */
 public class QaServingTranslator implements NoBatchifyTranslator<Input, Output> {
 
-    private static final Type LIST_TYPE = new TypeToken<List<QAInput>>() {}.getType();
+    private static final Type LIST_TYPE = new TypeToken<List<QAInput>>() {
+    }.getType();
 
     private Translator<QAInput, String> translator;
 
@@ -53,87 +52,18 @@ public class QaServingTranslator implements NoBatchifyTranslator<Input, Output> 
         this.translator = translator;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws Exception {
-        translator.prepare(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Input input) throws Exception {
-        PairList<String, BytesSupplier> content = input.getContent();
-        if (content.isEmpty()) {
-            throw new TranslateException("Input data is empty.");
-        }
-
-        String contentType = input.getProperty("Content-Type", null);
-        if (contentType != null) {
-            int pos = contentType.indexOf(';');
-            if (pos > 0) {
-                contentType = contentType.substring(0, pos);
-            }
-        }
-        QAInput qa;
-        if ("application/json".equals(contentType)) {
-            String json = input.getData().getAsString();
-            try {
-                JsonElement element = JsonUtils.GSON.fromJson(json, JsonElement.class);
-                if (element.isJsonArray()) {
-                    ctx.setAttachment("batch", Boolean.TRUE);
-                    List<QAInput> inputs = JsonUtils.GSON.fromJson(json, LIST_TYPE);
-                    return translator.batchProcessInput(ctx, inputs);
-                }
-
-                qa = JsonUtils.GSON.fromJson(json, QAInput.class);
-                if (qa.getQuestion() == null || qa.getParagraph() == null) {
-                    throw new TranslateException("Missing question or context in json.");
-                }
-            } catch (JsonParseException e) {
-                throw new TranslateException("Input is not a valid json.", e);
-            }
-        } else {
-            String question = input.getAsString("question");
-            String context = input.getAsString("context");
-            if (context == null) {
-                context = input.getAsString("paragraph");
-            }
-            if (question == null || context == null) {
-                throw new TranslateException("Missing question or context in input.");
-            }
-            qa = new QAInput(question, context);
-        }
-
-        NDList ret = translator.processInput(ctx, qa);
-        Batchifier batchifier = translator.getBatchifier();
-        if (batchifier != null) {
-            NDList[] batch = {ret};
-            return batchifier.batchify(batch);
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Output processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        Output output = new Output();
-        output.addProperty("Content-Type", "application/json");
-        if (ctx.getAttachment("batch") != null) {
-            List<String> answers = translator.batchProcessOutput(ctx, list);
-            List<Map<String, String>> ret = new ArrayList<>();
-            for (String answer : answers) {
-                ret.add(Collections.singletonMap("answer", answer));
-            }
-            output.add(BytesSupplier.wrapAsJson(ret));
-        } else {
-            Batchifier batchifier = translator.getBatchifier();
-            if (batchifier != null) {
-                list = batchifier.unbatchify(list)[0];
-            }
-            String answer = translator.processOutput(ctx, list);
-            Map<String, String> ret = Collections.singletonMap("answer", answer);
-            output.add(BytesSupplier.wrapAsJson(ret));
-        }
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,143 +14,51 @@ package ai.djl.translate;
 
 import java.util.Map;
 
-/** A utility class to extract data from model's arguments. */
+/**
+ * A utility class to extract data from model's arguments.
+ */
 public final class ArgumentsUtil {
 
-    private ArgumentsUtil() {}
+    private ArgumentsUtil() {
+    }
 
-    /**
-     * Returns the string value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @return the string value form the arguments
-     */
     public static String stringValue(Map<String, ?> arguments, String key) {
-        return stringValue(arguments, key, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the string value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @param def the default value if key is absent
-     * @return the string value form the arguments
-     */
     public static String stringValue(Map<String, ?> arguments, String key, String def) {
-        Object value = arguments.get(key);
-        if (value == null) {
-            return def;
-        }
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the integer value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @return the integer value form the arguments
-     */
     public static int intValue(Map<String, ?> arguments, String key) {
-        return intValue(arguments, key, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the integer value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @param def the default value if key is absent
-     * @return the integer value form the arguments
-     */
     public static int intValue(Map<String, ?> arguments, String key, int def) {
-        Object value = arguments.get(key);
-        if (value == null) {
-            return def;
-        }
-        return (int) Double.parseDouble(value.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the long value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @return the long value form the arguments
-     */
     public static long longValue(Map<String, ?> arguments, String key) {
-        return longValue(arguments, key, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the long value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @param def the default value if key is absent
-     * @return the long value form the arguments
-     */
     public static Long longValue(Map<String, ?> arguments, String key, long def) {
-        Object value = arguments.get(key);
-        if (value == null) {
-            return def;
-        }
-        return (long) Double.parseDouble(value.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the float value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @return the float value form the arguments
-     */
     public static float floatValue(Map<String, ?> arguments, String key) {
-        return floatValue(arguments, key, 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the float value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @param def the default value if key is absent
-     * @return the float value form the arguments
-     */
     public static float floatValue(Map<String, ?> arguments, String key, float def) {
-        Object value = arguments.get(key);
-        if (value == null) {
-            return def;
-        }
-        return (float) Double.parseDouble(value.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the boolean value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @return the boolean value form the arguments
-     */
     public static boolean booleanValue(Map<String, ?> arguments, String key) {
-        return booleanValue(arguments, key, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the boolean value from the arguments.
-     *
-     * @param arguments the arguments to retrieve data
-     * @param key the key to retrieve
-     * @param def the default value if key is absent
-     * @return the boolean value form the arguments
-     */
     public static boolean booleanValue(Map<String, ?> arguments, String key, boolean def) {
-        Object value = arguments.get(key);
-        if (value == null) {
-            return def;
-        }
-        return Boolean.parseBoolean(value.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

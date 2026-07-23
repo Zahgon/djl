@@ -30,40 +30,31 @@ class FixedTracker implements Tracker {
         this.value = builder.value;
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link FixedTracker}.
-     *
-     * @return a new builder
+     * The Builder to construct an {@link FixedTracker} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct an {@link FixedTracker} object. */
     public static final class Builder {
 
         private float value;
 
-        private Builder() {}
-
-        public Builder setValue(float value) {
-            this.value = value;
-            return this;
+        private Builder() {
         }
 
-        /**
-         * Builds a {@link FixedTracker} block.
-         *
-         * @return the {@link FixedTracker} block
-         */
+        public Builder setValue(float value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public FixedTracker build() {
-            return new FixedTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

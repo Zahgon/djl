@@ -13,71 +13,34 @@
 package ai.djl.mxnet.jnarator;
 
 import ai.djl.mxnet.jnarator.parser.CParser;
-
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public final class AntlrUtils {
 
-    private AntlrUtils() {}
+    private AntlrUtils() {
+    }
 
     public static boolean isTypeDef(CParser.DeclarationSpecifiersContext specs) {
-        if (specs.isEmpty()) {
-            return false;
-        }
-
-        CParser.DeclarationSpecifierContext spec =
-                (CParser.DeclarationSpecifierContext) specs.getChild(0);
-        CParser.StorageClassSpecifierContext storage = spec.storageClassSpecifier();
-        if (storage != null) {
-            return storage.Typedef() != null;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getTypeDefValue(CParser.DeclarationSpecifiersContext specs) {
-        List<String> list = new ArrayList<>();
-        for (int i = 1; i < specs.getChildCount(); ++i) {
-            list.add(specs.getChild(i).getText());
-        }
-        return String.join(" ", list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isEnum(CParser.DeclarationSpecifiersContext specs) {
-        if (specs.isEmpty()) {
-            return false;
-        }
-
-        CParser.DeclarationSpecifierContext spec =
-                (CParser.DeclarationSpecifierContext) specs.getChild(0);
-        CParser.TypeSpecifierContext type = spec.typeSpecifier();
-        if (type == null) {
-            return false;
-        }
-        return type.enumSpecifier() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isStructOrUnion(CParser.DeclarationSpecifiersContext specs) {
-        if (specs.isEmpty()) {
-            return false;
-        }
-
-        CParser.DeclarationSpecifierContext spec =
-                (CParser.DeclarationSpecifierContext) specs.getChild(0);
-        CParser.TypeSpecifierContext type = spec.typeSpecifier();
-        if (type == null) {
-            return false;
-        }
-        return type.structOrUnionSpecifier() != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getText(ParseTree tree) {
-        StringBuilder sb = new StringBuilder();
-        getText(sb, tree);
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void getText(StringBuilder sb, ParseTree tree) {
@@ -97,11 +60,6 @@ public final class AntlrUtils {
     }
 
     public static String toCamelCase(String name) {
-        String[] tokens = name.split("_");
-        for (int i = 0; i < tokens.length; ++i) {
-            char upper = Character.toUpperCase(tokens[i].charAt(0));
-            tokens[i] = upper + tokens[i].substring(1); // NOPMD
-        }
-        return String.join("", tokens);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

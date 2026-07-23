@@ -17,10 +17,8 @@ import ai.djl.util.Progress;
 import ai.djl.util.TarUtils;
 import ai.djl.util.Utils;
 import ai.djl.util.ZipUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -50,7 +48,9 @@ public abstract class AbstractRepository implements Repository {
     private static final Logger logger = LoggerFactory.getLogger(AbstractRepository.class);
 
     protected String name;
+
     protected URI uri;
+
     protected Map<String, String> arguments;
 
     protected AbstractRepository(String name, URI uri) {
@@ -59,175 +59,56 @@ public abstract class AbstractRepository implements Repository {
         arguments = parseQueryString(uri);
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public URI getBaseUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public InputStream openStream(Artifact.Item item, String path) throws IOException {
-        return new BufferedInputStream(Files.newInputStream(Paths.get(resolvePath(item, path))));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] listDirectory(Artifact.Item item, String path) throws IOException {
-        return Paths.get(resolvePath(item, path)).toFile().list();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getFile(Artifact.Item item, String path) throws IOException {
-        return Paths.get(resolvePath(item, path)).toAbsolutePath();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected URI resolvePath(Artifact.Item item, String path) throws IOException {
-        Artifact artifact = item.getArtifact();
-        URI artifactUri = artifact.getResourceUri();
-
-        String itemUri = item.getUri();
-        // Resolve cached item
-        if (itemUri != null && URI.create(itemUri).isAbsolute() || isRemote()) {
-            Path cacheDir = getCacheDirectory();
-            Path resourceDir = cacheDir.resolve(artifactUri.getPath());
-            String type = item.getType();
-            String fileName = item.getName();
-            Path cachedFile;
-            if ("dir".equals(type)) {
-                if (!fileName.isEmpty()) {
-                    cachedFile = resourceDir.resolve(fileName);
-                } else {
-                    cachedFile = resourceDir;
-                }
-                return cachedFile.resolve(path).toUri();
-            } else {
-                return resourceDir.resolve(fileName).toUri();
-            }
-        }
-
-        // Resolve metadata item
-        String uriSuffix = itemUri != null ? itemUri : item.getName();
-        return getBaseUri().resolve(artifactUri.resolve(uriSuffix));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Artifact artifact, Progress progress) throws IOException {
-        Path resourceDir = getResourceDirectory(artifact);
-        if (Files.exists(resourceDir)) {
-            logger.debug("Files have been downloaded already: {}", resourceDir);
-            return;
-        }
-
-        Metadata metadata = artifact.getMetadata();
-        URI baseUri = metadata.getRepositoryUri();
-        Map<String, Artifact.Item> files = artifact.getFiles();
-
-        Path parentDir = resourceDir.toAbsolutePath().getParent();
-        if (parentDir == null) {
-            throw new AssertionError("Parent path should never be null: " + resourceDir);
-        }
-
-        Files.createDirectories(parentDir);
-        Path tmp = Files.createTempDirectory(parentDir, resourceDir.toFile().getName());
-        if (progress != null) {
-            long totalSize = 0;
-            for (Artifact.Item item : files.values()) {
-                totalSize += item.getSize();
-            }
-            progress.reset("Downloading", totalSize);
-        }
-
-        try {
-            logger.debug("Items to download: {}", files.size());
-            for (Artifact.Item item : files.values()) {
-                download(tmp, baseUri, item, progress);
-            }
-            Utils.moveQuietly(tmp, resourceDir);
-        } finally {
-            Utils.deleteQuietly(tmp);
-            if (progress != null) {
-                progress.end();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getCacheDirectory() throws IOException {
-        Path dir = Utils.getCacheDir().resolve("cache/repo");
-        if (Files.notExists(dir)) {
-            Files.createDirectories(dir);
-        } else if (!Files.isDirectory(dir)) {
-            throw new IOException("Failed initialize cache directory: " + dir);
-        }
-        return dir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addResource(MRL mrl) {
-        throw new IllegalArgumentException(
-                getClass().getSimpleName() + " doesn't support addResource.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress)
-            throws IOException {
-        URI fileUri = URI.create(item.getUri());
-        if (!fileUri.isAbsolute()) {
-            fileUri = getBaseUri().resolve(baseUri).resolve(fileUri);
-        }
-
-        logger.debug("Downloading artifact: {} ...", fileUri);
-        try (InputStream is = new BufferedInputStream(fileUri.toURL().openStream())) {
-            save(is, tmp, item, progress);
-        }
+    protected void download(Path tmp, URI baseUri, Artifact.Item item, Progress progress) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void save(InputStream is, Path tmp, Artifact.Item item, Progress progress)
-            throws IOException {
-        ProgressInputStream pis = new ProgressInputStream(is, progress);
-        String fileName = item.getName();
-        String extension = item.getExtension();
-        if ("dir".equals(item.getType())) {
-            Path dir;
-            if (!fileName.isEmpty()) {
-                // honer the name set in metadata.json
-                dir = tmp.resolve(fileName);
-                Files.createDirectories(dir);
-            } else {
-                dir = tmp;
-            }
-            if ("zip".equals(extension)) {
-                ZipUtils.unzip(pis, dir);
-            } else if ("tgz".equals(extension)) {
-                TarUtils.untar(pis, dir, true);
-            } else if ("tar".equals(extension)) {
-                TarUtils.untar(pis, dir, false);
-            } else {
-                throw new IOException("File type is not supported: " + extension);
-            }
-        } else {
-            Path file = tmp.resolve(fileName);
-            if ("zip".equals(extension)) {
-                ZipInputStream zis = new ZipInputStream(pis);
-                zis.getNextEntry();
-                Files.copy(zis, file, StandardCopyOption.REPLACE_EXISTING);
-            } else if ("gzip".equals(extension)) {
-                Files.copy(new GZIPInputStream(pis), file, StandardCopyOption.REPLACE_EXISTING);
-            } else {
-                Files.copy(pis, file, StandardCopyOption.REPLACE_EXISTING);
-            }
-        }
-        pis.validateChecksum(item);
+    protected void save(InputStream is, Path tmp, Artifact.Item item, Progress progress) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Map<String, String> parseQueryString(URI uri) {
@@ -258,6 +139,7 @@ public abstract class AbstractRepository implements Repository {
     private static final class ProgressInputStream extends InputStream {
 
         private DigestInputStream dis;
+
         private Progress progress;
 
         /**
@@ -277,28 +159,14 @@ public abstract class AbstractRepository implements Repository {
             this.progress = progress;
         }
 
-        /** {@inheritDoc} */
         @Override
         public int read() throws IOException {
-            int ret = dis.read();
-            if (progress != null) {
-                if (ret >= 0) {
-                    progress.increment(1);
-                } else {
-                    progress.end();
-                }
-            }
-            return ret;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public int read(byte[] b, int off, int len) throws IOException {
-            int size = dis.read(b, off, len);
-            if (progress != null) {
-                progress.increment(size);
-            }
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void validateChecksum(Artifact.Item item) throws IOException {
@@ -306,25 +174,17 @@ public abstract class AbstractRepository implements Repository {
             if (expectedHash == null) {
                 return;
             }
-
             // drain InputSteam to get correct sha1 hash
             Utils.toByteArray(dis);
             String sha1 = Hex.toHexString(dis.getMessageDigest().digest());
             if (!sha1.equalsIgnoreCase(item.getSha1Hash())) {
-                throw new IOException(
-                        "Checksum error: "
-                                + item.getName()
-                                + ", expected sha1: "
-                                + item.getSha1Hash()
-                                + ", actual sha1: "
-                                + sha1);
+                throw new IOException("Checksum error: " + item.getName() + ", expected sha1: " + item.getSha1Hash() + ", actual sha1: " + sha1);
             }
         }
 
-        /** {@inheritDoc} */
         @Override
         public void close() throws IOException {
-            dis.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -24,7 +24,9 @@ import ai.djl.util.Preconditions;
 public class CosineTracker implements Tracker {
 
     private float baseValue;
+
     private float finalValue;
+
     private int maxUpdates;
 
     /**
@@ -38,86 +40,43 @@ public class CosineTracker implements Tracker {
         this.maxUpdates = builder.maxUpdates;
     }
 
-    /**
-     * Creates a new builder.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getNewValue(int numUpdate) {
-        if (numUpdate > maxUpdates) {
-            return finalValue;
-        }
-        // Scale the curve to fit the number of steps
-        float step =
-                (baseValue - finalValue)
-                        / 2
-                        * (1 + (float) Math.cos(Math.PI * numUpdate / maxUpdates));
-        return finalValue + step;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct an {@link CosineTracker} object. */
+    /**
+     * The Builder to construct an {@link CosineTracker} object.
+     */
     public static final class Builder {
 
         private float baseValue;
+
         private float finalValue = 0.01f;
+
         int maxUpdates;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the initial value after no steps.
-         *
-         * @param baseValue the initial value
-         * @return this {@code Builder}
-         */
         public Builder setBaseValue(float baseValue) {
-            this.baseValue = baseValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the final value that the learning rate will remain constant as after the specified
-         * max number of updates.
-         *
-         * @param finalValue the final value
-         * @return this {@code Builder}
-         */
         public Builder optFinalValue(float finalValue) {
-            this.finalValue = finalValue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the maximum number of updates after which the value should remain constant.
-         *
-         * @param maxUpdates the maximum number of updates after which the value should remain
-         *     constant
-         * @return this {@code Builder}
-         */
         public Builder setMaxUpdates(int maxUpdates) {
-            this.maxUpdates = maxUpdates;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link CosineTracker} block.
-         *
-         * @return the {@link CosineTracker} block
-         */
         public CosineTracker build() {
-            Preconditions.checkArgument(baseValue > 0, "You must set a starting learning rate!");
-            Preconditions.checkArgument(
-                    maxUpdates > 0, "You must set a maximum number of updates!");
-            Preconditions.checkArgument(
-                    baseValue > finalValue,
-                    "Starting learning rate must be greater than final learning rate!");
-            return new CosineTracker(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

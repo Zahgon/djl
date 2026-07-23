@@ -17,7 +17,6 @@ import ai.djl.ndarray.NDArrayAdapter;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
-
 import java.nio.ByteBuffer;
 
 /**
@@ -63,31 +62,22 @@ public class PassthroughNDArray extends NDArrayAdapter {
         this.object = object;
     }
 
-    /**
-     * Returns the object stored.
-     *
-     * @return the object stored
-     */
     public Object getObject() {
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer(boolean tryDirect) {
-        if (object instanceof ByteBuffer) {
-            return (ByteBuffer) object;
-        }
-        throw new UnsupportedOperationException("Operation not supported for PassthroughNDArray");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void intern(NDArray replaced) {
-        throw new UnsupportedOperationException("Operation not supported for PassthroughNDArray");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void detach() {}
+    public void detach() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

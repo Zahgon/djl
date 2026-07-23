@@ -10,15 +10,15 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.transform;
 
 import ai.djl.ndarray.NDArray;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/** Sampler used for prediction. */
+/**
+ * Sampler used for prediction.
+ */
 public class PredictionSplitSampler extends InstanceSampler {
 
     private boolean allowEmptyInterval;
@@ -31,40 +31,21 @@ public class PredictionSplitSampler extends InstanceSampler {
      * @param minFuture minimal future time length
      * @param allowEmptyInterval whether allow to output an empty {@link NDArray}
      */
-    public PredictionSplitSampler(
-            int axis, int minPast, int minFuture, boolean allowEmptyInterval) {
+    public PredictionSplitSampler(int axis, int minPast, int minFuture, boolean allowEmptyInterval) {
         super(axis, minPast, minFuture);
         this.allowEmptyInterval = allowEmptyInterval;
     }
 
-    /** {@inheritDoc} * */
     @Override
     public List<Integer> call(NDArray ts) {
-        int[] bound = getBounds(ts);
-        List<Integer> ret = new ArrayList<>();
-        if (bound[0] < bound[1]) {
-            ret.add(bound[1]);
-        } else if (!allowEmptyInterval) {
-            throw new IllegalArgumentException("The start >= end while allowEmptyInterval = False");
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new instance {@code PredictionSplitSampler} for test.
-     *
-     * @return a {@code PredictionSplitSampler}
-     */
     public static PredictionSplitSampler newTestSplitSampler() {
-        return new PredictionSplitSampler(-1, 0, 0, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a new instance {@code PredictionSplitSampler} for validation.
-     *
-     * @return a {@link PredictionSplitSampler}
-     */
     public static PredictionSplitSampler newValidationSplitSampler() {
-        return new PredictionSplitSampler(-1, 0, 0, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

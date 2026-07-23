@@ -13,69 +13,48 @@
 package ai.djl.mxnet.jnarator;
 
 import ai.djl.mxnet.jnarator.parser.CParser;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class TypeDefine {
 
     private DataType dataType;
+
     private boolean callBack;
+
     private String value;
+
     private List<Parameter> parameters = new ArrayList<>();
 
     public DataType getDataType() {
-        return dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataType(DataType dataType) {
-        this.dataType = dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCallBack() {
-        return callBack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCallBack(boolean callBack) {
-        this.callBack = callBack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(String value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Parameter> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static TypeDefine parse(
-            CParser.InitDeclaratorListContext init, CParser.DeclarationSpecifiersContext specs) {
-        TypeDefine typeDefine = new TypeDefine();
-        DataType dataType = new DataType();
-        typeDefine.setDataType(dataType);
-
-        CParser.DirectDeclaratorContext ctx = init.initDeclarator().declarator().directDeclarator();
-        CParser.DirectDeclaratorContext callback = ctx.directDeclarator();
-        if (callback == null) {
-            dataType.setType(ctx.getText());
-        } else {
-            typeDefine.setCallBack(true);
-            dataType.setType(callback.declarator().directDeclarator().getText());
-            CParser.ParameterTypeListContext paramListCtx = ctx.parameterTypeList();
-            List<Parameter> parameters = typeDefine.getParameters();
-            Parameter.parseParams(parameters, paramListCtx);
-        }
-
-        List<String> list = new ArrayList<>();
-        for (int i = 1; i < specs.getChildCount(); ++i) {
-            list.add(specs.getChild(i).getText());
-        }
-
-        typeDefine.setValue(String.join(" ", list));
-        return typeDefine;
+    static TypeDefine parse(CParser.InitDeclaratorListContext init, CParser.DeclarationSpecifiersContext specs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

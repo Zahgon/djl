@@ -13,14 +13,16 @@
 package ai.djl.genai.openai;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.Base64;
 
-/** A data class represents chat completion schema. */
+/**
+ * A data class represents chat completion schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Content {
 
     private String type;
+
     private String text;
 
     @SerializedName("image_url")
@@ -44,40 +46,40 @@ public class Content {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ImageContent getImageUrl() {
-        return imageUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FileContent getFile() {
-        return file;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Content text(String text) {
-        return new Content(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Content image(String imageUrl) {
-        return new Content(new ImageContent(imageUrl));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Content image(byte[] image, String mimeType) {
-        String data = "data:" + mimeType + ";base64," + Base64.getEncoder().encodeToString(image);
-        return new Content(new ImageContent(data));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Content file(String id, byte[] data, String fileName) {
-        String encoded = Base64.getEncoder().encodeToString(data);
-        return new Content(new FileContent(id, encoded, fileName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A data class represents chat completion schema. */
+    /**
+     * A data class represents chat completion schema.
+     */
     public static final class ImageContent {
 
         private String url;
@@ -87,11 +89,13 @@ public class Content {
         }
 
         public String getUrl() {
-            return url;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** A data class represents chat completion schema. */
+    /**
+     * A data class represents chat completion schema.
+     */
     public static final class FileContent {
 
         @SerializedName("file_data")
@@ -109,15 +113,15 @@ public class Content {
         }
 
         public String getFileData() {
-            return fileData;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getFileId() {
-            return fileId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getFilename() {
-            return filename;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

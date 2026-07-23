@@ -18,28 +18,18 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.ArgumentsUtil;
 import ai.djl.util.PairList;
 import ai.djl.util.Utils;
-
 import java.nio.file.Path;
 import java.util.Map;
 
-/** A {@link BlockFactory} class that creates LambdaBlock. */
+/**
+ * A {@link BlockFactory} class that creates LambdaBlock.
+ */
 public class OnesBlockFactory implements BlockFactory {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) {
-        String shapes = ArgumentsUtil.stringValue(arguments, "block_shapes");
-        String blockNames = ArgumentsUtil.stringValue(arguments, "block_names");
-        PairList<DataType, Shape> pairs = Shape.parseShapes(shapes);
-        String[] names;
-        if (blockNames != null) {
-            names = blockNames.split(",");
-        } else {
-            names = Utils.EMPTY_ARRAY;
-        }
-
-        return Blocks.onesBlock(pairs, names);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

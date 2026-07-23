@@ -13,7 +13,6 @@
 package ai.djl.metric;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.regex.Matcher;
@@ -26,11 +25,9 @@ import java.util.regex.Pattern;
  */
 public class Metric {
 
-    private static final Pattern PATTERN =
-            Pattern.compile(
-                    "\\s*([\\w\\s]+)\\.([\\w\\s]+):([0-9\\-,.e]+)(?>\\|#([^|]*))?(?>\\|(\\d+))?(?>\\|([cgh]))?");
+    private static final Pattern PATTERN = Pattern.compile("\\s*([\\w\\s]+)\\.([\\w\\s]+):([0-9\\-,.e]+)(?>\\|#([^|]*))?(?>\\|(\\d+))?(?>\\|([cgh]))?");
 
-    private static final Dimension[] HOST = {new Dimension("Host", getLocalHostName())};
+    private static final Dimension[] HOST = { new Dimension("Host", getLocalHostName()) };
 
     @SerializedName("MetricName")
     private String metricName;
@@ -83,12 +80,7 @@ public class Metric {
      * @param unit the metric unit
      * @param dimensions the metric dimensions
      */
-    public Metric(
-            String metricName,
-            MetricType metricType,
-            Number value,
-            Unit unit,
-            Dimension... dimensions) {
+    public Metric(String metricName, MetricType metricType, Number value, Unit unit, Dimension... dimensions) {
         this(metricName, metricType, value.toString(), unit.getValue(), null, dimensions);
     }
 
@@ -102,13 +94,7 @@ public class Metric {
      * @param timestamp the metric timestamp
      * @param dimensions the metric dimensions
      */
-    private Metric(
-            String metricName,
-            MetricType metricType,
-            String value,
-            String unit,
-            String timestamp,
-            Dimension... dimensions) {
+    private Metric(String metricName, MetricType metricType, String value, String unit, String timestamp, Dimension... dimensions) {
         this.metricName = metricName;
         this.metricType = metricType;
         this.unit = unit;
@@ -117,136 +103,41 @@ public class Metric {
         this.dimensions = dimensions.length == 0 ? HOST : dimensions;
     }
 
-    /**
-     * Returns a copy of the metric with a new name.
-     *
-     * @param name the new metric name
-     * @return a copy of the metric
-     */
     public Metric copyOf(String name) {
-        return new Metric(name, metricType, value, unit, timestamp, dimensions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the name of the {@code Metric}.
-     *
-     * @return the metric name
-     */
     public String getMetricName() {
-        return metricName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the type of the {@code Metric}.
-     *
-     * @return the metric type
-     */
     public MetricType getMetricType() {
-        return metricType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the int value of the {@code Metric}.
-     *
-     * @return the metric value in int
-     */
     public Double getValue() {
-        return Double.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the unit of the {@code Metric}.
-     *
-     * @return the metric unit
-     */
     public Unit getUnit() {
-        return Unit.fromValue(unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the timestamp of the {@code Metric}.
-     *
-     * @return the metric timestamp
-     */
     public String getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the metric dimensions.
-     *
-     * @return the metric dimensions
-     */
     public Dimension[] getDimensions() {
-        return dimensions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a {@code Metric} instance parsed from the log string.
-     *
-     * @param line the input string
-     * @return a {@code Metric} object
-     */
     public static Metric parse(String line) {
-        // DiskAvailable.Gigabytes:311|#Host:localhost|1650953744320|c
-        Matcher matcher = PATTERN.matcher(line);
-        if (!matcher.matches()) {
-            return null;
-        }
-
-        String metricName = matcher.group(1);
-        String unit = matcher.group(2);
-        String value = matcher.group(3);
-        String dimension = matcher.group(4);
-        String timestamp = matcher.group(5);
-        String type = matcher.group(6);
-        MetricType metricType = type == null ? null : MetricType.of(type);
-
-        Dimension[] dimensions;
-        if (dimension != null) {
-            String[] dims = dimension.split(",");
-            dimensions = new Dimension[dims.length];
-            int index = 0;
-            for (String dim : dims) {
-                String[] pair = dim.split(":");
-                if (pair.length == 2) {
-                    dimensions[index++] = new Dimension(pair[0], pair[1]);
-                }
-            }
-        } else {
-            dimensions = HOST;
-        }
-
-        return new Metric(metricName, metricType, value, unit, timestamp, dimensions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append(metricName).append('.').append(unit).append(':').append(value);
-        if (dimensions != null) {
-            boolean first = true;
-            for (Dimension dimension : dimensions) {
-                if (dimension == null) {
-                    continue;
-                }
-                if (first) {
-                    sb.append("|#");
-                    first = false;
-                } else {
-                    sb.append(',');
-                }
-                sb.append(dimension.getName()).append(':').append(dimension.getValue());
-            }
-        }
-        if (timestamp != null) {
-            sb.append('|').append(timestamp);
-        }
-        if (metricType != null) {
-            sb.append('|').append(metricType.getValue());
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getLocalHostName() {

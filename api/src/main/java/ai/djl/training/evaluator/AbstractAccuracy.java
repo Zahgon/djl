@@ -10,13 +10,11 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.evaluator;
 
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.util.Pair;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -29,6 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public abstract class AbstractAccuracy extends Evaluator {
 
     protected Map<String, Long> correctInstances;
+
     protected int axis;
 
     /**
@@ -61,55 +60,33 @@ public abstract class AbstractAccuracy extends Evaluator {
      */
     protected abstract Pair<Long, NDArray> accuracyHelper(NDList labels, NDList predictions);
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        return accuracyHelper(labels, predictions).getValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addAccumulator(String key) {
-        totalInstances.put(key, 0L);
-        correctInstances.put(key, 0L);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulator(String key, NDList labels, NDList predictions) {
-        updateAccumulators(new String[] {key}, labels, predictions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        Pair<Long, NDArray> update = accuracyHelper(labels, predictions);
-        NDArray value = update.getValue();
-        NDArray sum = value.sum();
-        long correct = sum.getLong();
-        for (String key : keys) {
-            totalInstances.compute(key, (k, v) -> v + update.getKey());
-            correctInstances.compute(key, (k, v) -> v + correct);
-        }
-        value.close();
-        sum.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void resetAccumulator(String key) {
-        totalInstances.compute(key, (k, v) -> 0L);
-        correctInstances.compute(key, (k, v) -> 0L);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getAccumulator(String key) {
-        Long total = totalInstances.get(key);
-        if (total == null || total == 0) {
-            return Float.NaN;
-        }
-
-        return (float) correctInstances.get(key) / totalInstances.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

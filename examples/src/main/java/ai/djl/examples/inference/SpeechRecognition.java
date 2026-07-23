@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.examples.inference;
 
 import ai.djl.Device;
@@ -22,12 +21,9 @@ import ai.djl.modality.audio.translator.SpeechRecognitionTranslatorFactory;
 import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
-
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
@@ -41,34 +37,14 @@ public final class SpeechRecognition {
 
     public static final Logger logger = LoggerFactory.getLogger((SpeechRecognition.class));
 
-    private SpeechRecognition() {}
+    private SpeechRecognition() {
+    }
 
-    public static void main(String[] args)
-            throws UnsupportedAudioFileException, IOException, TranslateException, ModelException {
-        logger.info("Result: {}", predict());
+    public static void main(String[] args) throws UnsupportedAudioFileException, IOException, TranslateException, ModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String predict() throws IOException, ModelException, TranslateException {
-        // Load model.
-        // Wav2Vec2 model is a speech model that accepts a float array corresponding to the raw
-        // waveform of the speech signal.
-        String url = "https://resources.djl.ai/test-models/pytorch/wav2vec2.zip";
-        Criteria<Audio, String> criteria =
-                Criteria.builder()
-                        .setTypes(Audio.class, String.class)
-                        .optModelUrls(url)
-                        .optDevice(Device.cpu()) // torchscript model only support CPU
-                        .optTranslatorFactory(new SpeechRecognitionTranslatorFactory())
-                        .optModelName("wav2vec2.ptl")
-                        .optEngine("PyTorch")
-                        .build();
-
-        // Read in audio file
-        String wave = "https://resources.djl.ai/audios/speech.wav";
-        Audio audio = AudioFactory.newInstance().fromUrl(wave);
-        try (ZooModel<Audio, String> model = criteria.loadModel();
-                Predictor<Audio, String> predictor = model.newPredictor()) {
-            return predictor.predict(audio);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

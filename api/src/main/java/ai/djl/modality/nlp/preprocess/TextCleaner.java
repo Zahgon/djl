@@ -16,9 +16,13 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** Applies remove or replace of certain characters based on condition. */
+/**
+ * Applies remove or replace of certain characters based on condition.
+ */
 public class TextCleaner implements TextProcessor {
+
     private Function<Character, Boolean> condition;
+
     private char replace;
 
     /**
@@ -57,9 +61,8 @@ public class TextCleaner implements TextProcessor {
         return sb.toString();
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(List<String> tokens) {
-        return tokens.stream().map(this::cleanText).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

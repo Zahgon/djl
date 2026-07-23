@@ -19,10 +19,8 @@ import ai.djl.modality.Output;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.Pair;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Type;
 import java.nio.file.Files;
@@ -32,56 +30,22 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** A {@link TranslatorFactory} that creates a generic {@link Translator}. */
+/**
+ * A {@link TranslatorFactory} that creates a generic {@link Translator}.
+ */
 public class ServingTranslatorFactory implements TranslatorFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(ServingTranslatorFactory.class);
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return Collections.singleton(new Pair<>(Input.class, Output.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments)
-            throws TranslateException {
-        if (!isSupported(input, output)) {
-            throw new IllegalArgumentException("Unsupported input/output types.");
-        }
-
-        Path modelDir = model.getModelPath();
-        String factoryClass = ArgumentsUtil.stringValue(arguments, "translatorFactory");
-        if (factoryClass != null) {
-            Translator<Input, Output> translator =
-                    getServingTranslator(factoryClass, model, arguments);
-            if (translator != null) {
-                return (Translator<I, O>) translator;
-            }
-            throw new TranslateException("Failed to load translatorFactory: " + factoryClass);
-        }
-
-        String className = (String) arguments.get("translator");
-        Path libPath = modelDir.resolve("libs");
-        if (!Files.isDirectory(libPath)) {
-            libPath = modelDir.resolve("lib");
-            if (!Files.isDirectory(libPath) && className == null) {
-                return (Translator<I, O>) loadDefaultTranslator(model, arguments);
-            }
-        }
-        ServingTranslator servingTranslator = findTranslator(libPath, className);
-        if (servingTranslator != null) {
-            servingTranslator.setArguments(arguments);
-            logger.info("Using translator: {}", servingTranslator.getClass().getName());
-            return (Translator<I, O>) servingTranslator;
-        } else if (className != null) {
-            throw new TranslateException("Failed to load translator: " + className);
-        }
-
-        return (Translator<I, O>) loadDefaultTranslator(model, arguments);
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ServingTranslator findTranslator(Path path, String className) {
@@ -102,14 +66,12 @@ public class ServingTranslatorFactory implements TranslatorFactory {
         return null;
     }
 
-    private Translator<Input, Output> loadDefaultTranslator(Model model, Map<String, ?> arguments)
-            throws TranslateException {
+    private Translator<Input, Output> loadDefaultTranslator(Model model, Map<String, ?> arguments) throws TranslateException {
         String factoryClass = detectTranslatorFactory(arguments);
         Translator<Input, Output> translator = getServingTranslator(factoryClass, model, arguments);
         if (translator != null) {
             return translator;
         }
-
         NoopServingTranslatorFactory factory = new NoopServingTranslatorFactory();
         return factory.newInstance(Input.class, Output.class, null, arguments);
     }
@@ -145,8 +107,7 @@ public class ServingTranslatorFactory implements TranslatorFactory {
         return null;
     }
 
-    private Translator<Input, Output> getServingTranslator(
-            String factoryClass, Model model, Map<String, ?> arguments) throws TranslateException {
+    private Translator<Input, Output> getServingTranslator(String factoryClass, Model model, Map<String, ?> arguments) throws TranslateException {
         TranslatorFactory factory = loadTranslatorFactory(factoryClass);
         if (factory != null && factory.isSupported(Input.class, Output.class)) {
             logger.info("Using TranslatorFactory: {}", factoryClass);

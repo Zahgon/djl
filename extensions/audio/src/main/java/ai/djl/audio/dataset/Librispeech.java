@@ -22,7 +22,6 @@ import ai.djl.training.dataset.Dataset;
 import ai.djl.training.dataset.Record;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.Progress;
-
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
@@ -38,6 +37,7 @@ import java.util.List;
 public class Librispeech extends SpeechRecognitionDataset {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "librispeech";
 
     /**
@@ -52,108 +52,33 @@ public class Librispeech extends SpeechRecognitionDataset {
         this.mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a builder to build a {@link Librispeech}.
-     *
-     * @return a new {@link Librispeech.Builder} object
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the dataset for use with tracked progress.
-     *
-     * @param progress the progress tracker
-     * @throws IOException for various exceptions depending on the dataset
-     */
     @Override
     public void prepare(Progress progress) throws IOException, TranslateException {
-        if (prepared) {
-            return;
-        }
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Artifact.Item item;
-        String subPath;
-        switch (usage) {
-            case TRAIN:
-                item = artifact.getFiles().get("train");
-                subPath = "LibriSpeech/test-clean-100";
-                break;
-            case TEST:
-                item = artifact.getFiles().get("test");
-                subPath = "LibriSpeech/test-clean";
-                break;
-            default:
-                throw new UnsupportedOperationException("Unsupported usage type.");
-        }
-        File mainDir = mrl.getRepository().getFile(item, subPath).toFile();
-        File[] subDirs = mainDir.listFiles();
-        if (subDirs == null) {
-            return;
-        }
-        List<String> lineArray = new ArrayList<>();
-        List<String> audioPaths = new ArrayList<>();
-        for (File subDir : subDirs) {
-            File[] subSubDirs = subDir.listFiles();
-            String subDirName = subDir.getName();
-            if (subSubDirs == null) {
-                return;
-            }
-            for (File subSubDir : subSubDirs) {
-                String subSubDirName = subSubDir.getName();
-                File transFile =
-                        new File(
-                                String.format(
-                                        "%s/%s-%s.trans.txt",
-                                        subSubDir.getAbsolutePath(), subDirName, subSubDirName));
-                try (BufferedReader reader = Files.newBufferedReader(transFile.toPath())) {
-                    String row;
-                    while ((row = reader.readLine()) != null) {
-                        if (row.contains(" ")) {
-                            String trans = row.substring(row.indexOf(' ') + 1);
-                            String label = row.substring(0, row.indexOf(' '));
-                            String audioIndex = label.split("-")[2];
-                            String audioPath =
-                                    String.format(
-                                            "%s/%s-%s-%s.flac",
-                                            subSubDir.getAbsolutePath(),
-                                            subDirName,
-                                            subSubDirName,
-                                            audioIndex);
-                            audioPaths.add(audioPath);
-                            lineArray.add(trans);
-                        }
-                    }
-                }
-            }
-        }
-        targetPreprocess(lineArray);
-        sourcePreprocess(audioPaths);
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) {
-        NDList data = new NDList();
-        NDList labels = new NDList();
-        data.add(sourceAudioData.getPreprocessedData(manager, (int) index));
-        labels.add(targetTextData.getEmbedding(manager, index));
-        return new Record(data, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return sourceAudioData.getTotalSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A builder to construct a {@link Librispeech} . */
+    /**
+     * A builder to construct a {@link Librispeech} .
+     */
     public static class Builder extends AudioBuilder<Librispeech.Builder> {
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         public Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -161,28 +86,17 @@ public class Librispeech extends SpeechRecognitionDataset {
             usage = Dataset.Usage.TRAIN;
         }
 
-        /**
-         * Builds a new {@link Librispeech} object.
-         *
-         * @return the new {@link Librispeech} object
-         */
         public Librispeech build() {
-            return new Librispeech(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a new {@link Librispeech} object.
-         *
-         * @return the new {@link Librispeech} object
-         */
         MRL getMrl() {
-            return repository.dataset(Application.Audio.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Librispeech.Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

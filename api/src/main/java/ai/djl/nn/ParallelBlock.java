@@ -21,7 +21,6 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
 import ai.djl.util.Preconditions;
-
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -69,155 +68,57 @@ public class ParallelBlock extends AbstractBlock {
         addAll(blocks);
     }
 
-    /**
-     * Adds an array of blocks, each of which is a parallel branch.
-     *
-     * @param blocks the array of blocks to add
-     * @return this block
-     */
     @SuppressWarnings("this-escape")
     public final ParallelBlock addAll(Block... blocks) {
-        return addAll(Arrays.asList(blocks));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link Collection} of blocks, each of which is a parallel branch.
-     *
-     * @param blocks the {@link Collection} of blocks to add
-     * @return this block
-     */
     public final ParallelBlock addAll(Collection<Block> blocks) {
-        blocks.forEach(this::add);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given {@link Block} to the block, which is one parallel branch.
-     *
-     * @param block the block to be added as a parallel branch
-     * @return this block
-     */
     public final ParallelBlock add(Block block) {
-        if (block != null) {
-            addChildBlock(block.getClass().getSimpleName(), block);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link LambdaBlock}, that applies the given function, to the list of parallel
-     * branches.
-     *
-     * @param f the function that forms the {@link LambdaBlock}
-     * @return this block
-     */
     public final ParallelBlock add(Function<NDList, NDList> f) {
-        return add(new LambdaBlock(f));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link LambdaBlock}, that applies the given function, to the list of parallel
-     * branches.
-     *
-     * @param f the function forms the {@link LambdaBlock}
-     * @param name the function name
-     * @return this block
-     */
     public ParallelBlock add(Function<NDList, NDList> f, String name) {
-        return add(new LambdaBlock(f, name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link LambdaBlock#singleton(Function)}, that applies the given function, to the list
-     * of parallel branches.
-     *
-     * @param f the function forms the {@link LambdaBlock}
-     * @return this block
-     * @see LambdaBlock#singleton(Function)
-     */
     public ParallelBlock addSingleton(Function<NDArray, NDArray> f) {
-        return add(LambdaBlock.singleton(f));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link LambdaBlock#singleton(Function)}, that applies the given function, to the list
-     * of parallel branches.
-     *
-     * @param f the function forms the {@link LambdaBlock}
-     * @param name the function name
-     * @return this block
-     * @see LambdaBlock#singleton(Function)
-     */
     public ParallelBlock addSingleton(Function<NDArray, NDArray> f, String name) {
-        return add(LambdaBlock.singleton(f, name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        return function.apply(
-                children.values().stream()
-                        .map(block -> block.forward(parameterStore, inputs, training, params))
-                        .collect(Collectors.toList()));
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList data,
-            NDList labels,
-            PairList<String, Object> params) {
-        return function.apply(
-                children.values().stream()
-                        .map(block -> block.forward(parameterStore, data, labels, params))
-                        .collect(Collectors.toList()));
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList data, NDList labels, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void initializeChildBlocks(NDManager manager, DataType dataType, Shape... inputShapes) {
-        for (Block child : getChildren().values()) {
-            child.initialize(manager, dataType, inputShapes);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        Preconditions.checkArgument(!children.isEmpty(), "The parallel block is empty");
-
-        try (NDManager manager = NDManager.newBaseManager()) {
-            List<NDList> inputs = new ArrayList<>();
-            for (Block block : children.values()) {
-                Shape[] shapes = block.getOutputShapes(inputShapes);
-                NDList output = new NDList(shapes.length);
-                for (Shape shape : shapes) {
-                    output.add(manager.create(shape));
-                }
-                inputs.add(output);
-            }
-            NDList output = function.apply(inputs);
-            Shape[] outputShapes = new Shape[output.size()];
-            for (int i = 0; i < output.size(); ++i) {
-                outputShapes[i] = output.get(i).getShape();
-            }
-            return outputShapes;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        if (loadVersion == version) {
-            readInputShapes(is);
-        } else if (loadVersion != 1) {
-            throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

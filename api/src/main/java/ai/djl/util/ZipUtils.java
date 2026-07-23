@@ -34,65 +34,20 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-/** Utilities for working with zip files. */
+/**
+ * Utilities for working with zip files.
+ */
 public final class ZipUtils {
 
-    private ZipUtils() {}
-
-    /**
-     * Unzips an input stream to a given path.
-     *
-     * @param is the input stream to unzip
-     * @param dest the path to store the unzipped files
-     * @throws IOException for failures to unzip the input stream and create files in the dest path
-     */
-    public static void unzip(InputStream is, Path dest) throws IOException {
-        ValidationInputStream vis = new ValidationInputStream(is);
-        ZipInputStream zis = new ZipInputStream(vis);
-        ZipEntry entry;
-        Set<String> set = new HashSet<>();
-        while ((entry = zis.getNextEntry()) != null) {
-            String entryName = entry.getName();
-            validateArchiveEntry(entry.getName(), dest);
-            set.add(entryName);
-            Path file = dest.resolve(entryName).toAbsolutePath();
-            if (entry.isDirectory()) {
-                Files.createDirectories(file);
-            } else {
-                Path parentFile = file.getParent();
-                if (parentFile == null) {
-                    throw new AssertionError("Parent path should never be null: " + file);
-                }
-                Files.createDirectories(parentFile);
-                Files.copy(zis, file, StandardCopyOption.REPLACE_EXISTING);
-            }
-        }
-        try {
-            // Validate local files against central directory for CVE-2007-4546 and CVE-2014-2720
-            vis.validate(set);
-        } catch (IOException e) {
-            Utils.deleteQuietly(dest);
-            throw e;
-        }
+    private ZipUtils() {
     }
 
-    /**
-     * Zips an input directory to a given file.
-     *
-     * @param src the input directory to zip
-     * @param dest the path to store the zipped files
-     * @param includeFolderName if include the source directory name in the zip entry
-     * @throws IOException for failures to zip the input directory
-     */
+    public static void unzip(InputStream is, Path dest) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public static void zip(Path src, Path dest, boolean includeFolderName) throws IOException {
-        try (ZipOutputStream zos =
-                new ZipOutputStream(new BufferedOutputStream(Files.newOutputStream(dest)))) {
-            Path root = includeFolderName ? src.getParent() : src;
-            if (root == null) {
-                throw new AssertionError("Parent folder should not be null.");
-            }
-            addToZip(root, src, zos);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void addToZip(Path root, Path file, ZipOutputStream zos) throws IOException {
@@ -120,34 +75,41 @@ public final class ZipUtils {
     }
 
     static void validateArchiveEntry(String name, Path destination) throws IOException {
-        if (name.contains("..")) {
-            throw new IOException("Invalid archive entry, contains traversal elements: " + name);
-        }
-        Path expectedOutputPath = destination.resolve(name).toAbsolutePath().normalize();
-        if (!expectedOutputPath.startsWith(destination.normalize())) {
-            throw new IOException(
-                    "Bad archive entry "
-                            + name
-                            + ". Attempted write outside destination "
-                            + destination);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class ValidationInputStream extends FilterInputStream {
 
-        private static final int ZIP64_LOCSIG = 0x07064b50; // "PK\006\007"
-        private static final int ZIP64_ENDSIG = 0x06064b50; // "PK\006\006"
-        private static final int ENDSIG = 0x06054b50; // "PK\005\006"
-        private static final int LOCSIG = 0x04034b50; // "PK\003\004"
-        private static final int CENSIG = 0x02014b50; // "PK\001\002"
+        // "PK\006\007"
+        private static final int ZIP64_LOCSIG = 0x07064b50;
 
-        private static final int ZIP64_LOCHDR = 20; // ZIP64 end loc header size
-        private static final int ENDHDR = 22; // END header size
-        private static final int CENHDR = 46; // CEN header size
+        // "PK\006\006"
+        private static final int ZIP64_ENDSIG = 0x06064b50;
+
+        // "PK\005\006"
+        private static final int ENDSIG = 0x06054b50;
+
+        // "PK\003\004"
+        private static final int LOCSIG = 0x04034b50;
+
+        // "PK\001\002"
+        private static final int CENSIG = 0x02014b50;
+
+        // ZIP64 end loc header size
+        private static final int ZIP64_LOCHDR = 20;
+
+        // END header size
+        private static final int ENDHDR = 22;
+
+        // CEN header size
+        private static final int CENHDR = 46;
+
         private static final int USE_UTF8 = 0x800;
 
         private byte[] buf;
+
         private boolean seenCen;
+
         private long filePosition;
 
         ValidationInputStream(InputStream in) {
@@ -155,62 +117,18 @@ public final class ZipUtils {
             buf = new byte[512];
         }
 
-        /** {@inheritDoc} */
         @Override
         public int read() throws IOException {
-            int read = super.read();
-            if (read >= 0 && !seenCen) {
-                System.arraycopy(buf, 1, buf, 0, buf.length - 1);
-                buf[buf.length - 1] = (byte) read;
-            }
-            return read;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public int read(byte[] b, int off, int len) throws IOException {
-            int read = super.read(b, off, len);
-            if (read > 0 && !seenCen) {
-                if (read < buf.length) {
-                    System.arraycopy(buf, read, buf, 0, buf.length - read);
-                    System.arraycopy(b, off, buf, buf.length - read, read);
-                } else {
-                    System.arraycopy(b, off + read - buf.length, buf, 0, buf.length);
-                }
-                filePosition += read;
-            }
-
-            return read;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void validate(Set<String> set) throws IOException {
-            seenCen = true;
-            if (filePosition > 0) {
-                ByteArrayOutputStream bos = new ByteArrayOutputStream();
-                if (filePosition < buf.length) {
-                    bos.write(buf, (int) (buf.length - filePosition), (int) filePosition);
-                    filePosition = 0;
-                } else {
-                    bos.write(buf);
-                    filePosition -= buf.length;
-                }
-                byte[] tmp = new byte[512];
-                int read;
-                while ((read = read(tmp)) != -1) {
-                    bos.write(tmp, 0, read);
-                }
-                bos.close();
-                byte[] header = bos.toByteArray();
-                List<String> entries = initCEN(header);
-                for (String name : entries) {
-                    if (!set.remove(name)) {
-                        throw new IOException("Malicious zip file, missing file: " + name);
-                    }
-                }
-            }
-            if (!set.isEmpty()) {
-                throw new IOException("Malicious zip file, found hidden " + set.size() + " files.");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private End findEND(ByteBuffer bb) throws IOException {
@@ -219,7 +137,6 @@ public final class ZipUtils {
                 throw new IOException("Zip file is empty");
             }
             End end = new End();
-
             // Now scan the block backwards for END header signature
             for (int i = remaining - ENDHDR; i >= 0; --i) {
                 if (bb.getInt(i) == ENDSIG) {
@@ -236,10 +153,7 @@ public final class ZipUtils {
                         // performance in this situation.
                         int cenpos = end.endpos - end.cenlen;
                         int locpos = Math.toIntExact(cenpos - end.cenoff);
-                        if (cenpos < 0
-                                || locpos < 0
-                                || bb.getInt(cenpos) != CENSIG
-                                || bb.getInt(locpos) != LOCSIG) {
+                        if (cenpos < 0 || locpos < 0 || bb.getInt(cenpos) != CENSIG || bb.getInt(locpos) != LOCSIG) {
                             continue;
                         }
                     }
@@ -252,20 +166,17 @@ public final class ZipUtils {
                     if (relativePos < 0 || bb.getInt(relativePos) != ZIP64_ENDSIG) {
                         return end;
                     }
-
                     // end64 candidate found,
                     int cenlen64 = Math.toIntExact(bb.getLong(relativePos + 40));
                     long cenoff64 = bb.getLong(relativePos + 48);
                     // double-check
-                    if (cenlen64 != end.cenlen && end.cenlen > 0
-                            || cenoff64 != end.cenoff && end.cenoff > 0) {
+                    if (cenlen64 != end.cenlen && end.cenlen > 0 || cenoff64 != end.cenoff && end.cenoff > 0) {
                         return end;
                     }
                     // to use the end64 values
                     end.cenlen = cenlen64;
                     end.cenoff = cenoff64;
                     end.endpos = relativePos;
-
                     return end;
                 }
             }
@@ -275,15 +186,13 @@ public final class ZipUtils {
         private List<String> initCEN(byte[] header) throws IOException {
             ByteBuffer bb = ByteBuffer.wrap(header);
             bb.order(ByteOrder.LITTLE_ENDIAN);
-
             End end = findEND(bb);
             if (end.endpos == 0) {
                 return Collections.emptyList();
             }
-
             List<String> entries = new ArrayList<>();
-
-            int cenpos = end.endpos - end.cenlen; // position of CEN table
+            // position of CEN table
+            int cenpos = end.endpos - end.cenlen;
             int pos = 0;
             while (pos + CENHDR <= end.cenlen) {
                 if (bb.getInt(cenpos + pos) != CENSIG) {
@@ -303,7 +212,6 @@ public final class ZipUtils {
                     charset = StandardCharsets.US_ASCII;
                 }
                 entries.add(new String(header, cenpos + pos + CENHDR, nlen, charset));
-
                 // skip ext and comment
                 pos += (CENHDR + nlen + elen + clen);
             }
@@ -314,9 +222,15 @@ public final class ZipUtils {
         }
 
         private static final class End {
-            int cenlen; // 4 bytes
-            long cenoff; // 4 bytes
-            int endpos; // 4 bytes
+
+            // 4 bytes
+            int cenlen;
+
+            // 4 bytes
+            long cenoff;
+
+            // 4 bytes
+            int endpos;
         }
     }
 }

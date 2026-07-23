@@ -20,7 +20,6 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import java.io.DataOutputStream;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -80,8 +79,11 @@ public abstract class AbstractBlock extends AbstractBaseBlock {
      */
     protected LinkedHashMap<String, Parameter> parameters = new LinkedHashMap<>();
 
-    /** Constructs a new {@code AbstractBlock} instance. */
-    public AbstractBlock() {}
+    /**
+     * Constructs a new {@code AbstractBlock} instance.
+     */
+    public AbstractBlock() {
+    }
 
     /**
      * Builds an empty block with the given version for parameter serialization.
@@ -92,71 +94,29 @@ public abstract class AbstractBlock extends AbstractBaseBlock {
         super(version);
     }
 
-    /**
-     * Use this to add a child block to this block.
-     *
-     * @param name Name of the block, must not be null.
-     * @param block The block, must not be null.
-     * @param <B> The type of block
-     * @return the block given as a parameter - that way the block can be created and reassigned to
-     *     a member variable more easily.
-     */
     protected final <B extends Block> B addChildBlock(String name, B block) {
-        int childNumber = children.size() + 1;
-        children.add(String.format(Locale.ROOT, "%02d%s", childNumber, name), block);
-        return block;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link LambdaBlock} as a child block to this block.
-     *
-     * @param name Name of the block, must not be null.
-     * @param f the function forms the {@link LambdaBlock}
-     * @return the child block
-     */
     protected LambdaBlock addChildBlock(String name, Function<NDList, NDList> f) {
-        return addChildBlock(name, new LambdaBlock(f, name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link LambdaBlock#singleton(Function)} as a child block to this block.
-     *
-     * @param name Name of the block, must not be null.
-     * @param f the function forms the {@link LambdaBlock}
-     * @return the child block
-     * @see LambdaBlock#singleton(Function)
-     */
     protected final LambdaBlock addChildBlockSingleton(String name, Function<NDArray, NDArray> f) {
-        return addChildBlock(name, LambdaBlock.singleton(f, name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a parameter to this block. If parameters are added with this method, initialization of
-     * the parameter works out of the box
-     *
-     * @param <P> the specific parameter subclass
-     * @param parameter the parameter to add, not null
-     * @return the parameter passed as arguments to make it easier to create and assign parameters
-     *     in one line
-     */
     protected final <P extends Parameter> P addParameter(P parameter) {
-        parameters.put(parameter.getName(), parameter);
-        return parameter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public BlockList getChildren() {
-        BlockList defensiveCopy = new BlockList(children.size());
-        for (Pair<String, Block> entry : children) {
-            defensiveCopy.add(entry);
-        }
-        return defensiveCopy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        return new ParameterList(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

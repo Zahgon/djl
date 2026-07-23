@@ -15,15 +15,22 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GroundingMetadata {
 
     private List<GroundingChunk> groundingChunks;
+
     private List<GroundingSupport> groundingSupports;
+
     private RetrievalMetadata retrievalMetadata;
+
     private List<String> retrievalQueries;
+
     private SearchEntryPoint searchEntryPoint;
+
     private List<String> webSearchQueries;
 
     GroundingMetadata(Builder builder) {
@@ -36,107 +43,100 @@ public class GroundingMetadata {
     }
 
     public List<GroundingChunk> getGroundingChunks() {
-        return groundingChunks;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<GroundingSupport> getGroundingSupports() {
-        return groundingSupports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RetrievalMetadata getRetrievalMetadata() {
-        return retrievalMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getRetrievalQueries() {
-        return retrievalQueries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SearchEntryPoint getSearchEntryPoint() {
-        return searchEntryPoint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getWebSearchQueries() {
-        return webSearchQueries;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GroundingMetadata}. */
+    /**
+     * Builder class for {@code GroundingMetadata}.
+     */
     public static final class Builder {
 
         List<GroundingChunk> groundingChunks = new ArrayList<>();
+
         List<GroundingSupport> groundingSupports = new ArrayList<>();
+
         RetrievalMetadata retrievalMetadata;
+
         List<String> retrievalQueries;
+
         SearchEntryPoint searchEntryPoint;
+
         List<String> webSearchQueries;
 
         public Builder groundingChunks(List<GroundingChunk> groundingChunks) {
-            this.groundingChunks.clear();
-            this.groundingChunks.addAll(groundingChunks);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addGroundingChunk(GroundingChunk groundingChunk) {
-            this.groundingChunks.add(groundingChunk);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addGroundingChunk(GroundingChunk.Builder groundingChunk) {
-            this.groundingChunks.add(groundingChunk.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder groundingSupports(List<GroundingSupport> groundingSupports) {
-            this.groundingSupports.clear();
-            this.groundingSupports.addAll(groundingSupports);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addGroundingSupport(GroundingSupport groundingSupport) {
-            this.groundingSupports.add(groundingSupport);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addGroundingSupport(GroundingSupport.Builder groundingSupport) {
-            this.groundingSupports.add(groundingSupport.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrievalMetadata(RetrievalMetadata retrievalMetadata) {
-            this.retrievalMetadata = retrievalMetadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrievalMetadata(RetrievalMetadata.Builder retrievalMetadata) {
-            this.retrievalMetadata = retrievalMetadata.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder retrievalQueries(List<String> retrievalQueries) {
-            this.retrievalQueries = retrievalQueries;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder searchEntryPoint(SearchEntryPoint searchEntryPoint) {
-            this.searchEntryPoint = searchEntryPoint;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder searchEntryPoint(SearchEntryPoint.Builder searchEntryPoint) {
-            this.searchEntryPoint = searchEntryPoint.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder webSearchQueries(List<String> webSearchQueries) {
-            this.webSearchQueries = webSearchQueries;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GroundingMetadata build() {
-            return new GroundingMetadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -14,7 +14,6 @@ package ai.djl.sentencepiece;
 
 import ai.djl.modality.nlp.embedding.TextEmbedding;
 import ai.djl.ndarray.NDArray;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -31,38 +30,22 @@ public final class SpTextEmbedding implements TextEmbedding {
         this.processor = processor;
     }
 
-    /**
-     * Get SentencePiece TextEmbeeding from {@link SpTokenizer}.
-     *
-     * @param tokenizer the {@link SpTokenizer}
-     * @return {@link SpTextEmbedding}
-     */
     public static SpTextEmbedding from(SpTokenizer tokenizer) {
-        return new SpTextEmbedding(tokenizer.getProcessor());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long[] preprocessTextToEmbed(List<String> text) {
-        if (text.size() != 1) {
-            throw new IllegalArgumentException(
-                    "SentencePiece require one single sentence to be passed as text");
-        }
-        int[] indices = processor.encode(text.get(0));
-        return Arrays.stream(indices).asLongStream().toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embedText(NDArray textIndices) {
-        return textIndices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> unembedText(NDArray textEmbedding) {
-        long[] indices = textEmbedding.toLongArray();
-        String result = processor.decode(Arrays.stream(indices).mapToInt(i -> (int) i).toArray());
-        return Collections.singletonList(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.distribution;
 
 import ai.djl.ndarray.NDArray;
@@ -28,6 +27,7 @@ import ai.djl.util.Preconditions;
 public final class NegativeBinomial extends Distribution {
 
     private NDArray totalCount;
+
     private NDArray logits;
 
     NegativeBinomial(Builder builder) {
@@ -35,80 +35,42 @@ public final class NegativeBinomial extends Distribution {
         logits = builder.distrArgs.get("logits");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray logProb(NDArray target) {
-        NDArray logUnnormalizedProb =
-                totalCount.mul(logSigmoid(logits.mul(-1))).add(target.mul(logSigmoid(logits)));
-
-        NDArray logNormalization =
-                totalCount
-                        .add(target)
-                        .gammaln()
-                        .mul(-1)
-                        .add(target.add(1).gammaln())
-                        .add(totalCount.gammaln());
-        return logUnnormalizedProb.sub(logNormalization);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray sample(int numSamples) {
-        NDManager manager = totalCount.getManager();
-        NDArray expandedTotalCount =
-                numSamples > 0 ? totalCount.expandDims(0).repeat(0, numSamples) : totalCount;
-        NDArray expandedLogits =
-                numSamples > 0 ? logits.expandDims(0).repeat(0, numSamples) : logits;
-
-        return manager.samplePoisson(manager.sampleGamma(expandedTotalCount, expandedLogits.exp()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray mean() {
-        return totalCount.mul(logits.exp());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDArray logSigmoid(NDArray x) {
         return x.mul(-1).exp().add(1).getNDArrayInternal().rdiv(1).log();
     }
 
-    /**
-     * Creates a builder to build a {@code NegativeBinomial}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The builder to construct a {@code NegativeBinomial}. */
+    /**
+     * The builder to construct a {@code NegativeBinomial}.
+     */
     public static final class Builder extends DistributionBuilder<Builder> {
 
-        /** {@inheritDoc} */
         @Override
         public Distribution build() {
-            Preconditions.checkArgument(
-                    distrArgs.contains("total_count"),
-                    "NegativeBinomial's args must contain total_count.");
-            Preconditions.checkArgument(
-                    distrArgs.contains("logits"), "NegativeBinomial's args must contain logits.");
-            // We cannot scale using the affine transformation since negative binomial should return
-            // integers. Instead we scale the parameters.
-            if (scale != null) {
-                NDArray logits = distrArgs.get("logits");
-                logits.add(scale.log());
-                logits.setName("logits");
-                distrArgs.remove("logits");
-                distrArgs.add(logits);
-            }
-            return new NegativeBinomial(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

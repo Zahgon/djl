@@ -15,10 +15,8 @@ package ai.djl.translate;
 import ai.djl.Model;
 import ai.djl.repository.zoo.Criteria;
 import ai.djl.util.Pair;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Type;
 import java.util.Collections;
@@ -37,36 +35,19 @@ public class DeferredTranslatorFactory implements TranslatorFactory {
 
     private static final Logger logger = LoggerFactory.getLogger(DeferredTranslatorFactory.class);
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return Collections.emptySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isSupported(Class<?> input, Class<?> output) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments)
-            throws TranslateException {
-        String factoryClass = ArgumentsUtil.stringValue(arguments, "translatorFactory");
-        if (factoryClass == null || factoryClass.isEmpty()) {
-            throw new TranslateException("No translatorFactory defined.");
-        }
-
-        TranslatorFactory factory = loadTranslatorFactory(factoryClass);
-        if (factory == null) {
-            throw new TranslateException("Failed to load translatorFactory: " + factoryClass);
-        } else if (!factory.isSupported(input, output)) {
-            throw new TranslateException(factoryClass + " doesn't support Input/Output.");
-        }
-        logger.info("Using TranslatorFactory: {}", factoryClass);
-        return factory.newInstance(input, output, model, arguments);
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private TranslatorFactory loadTranslatorFactory(String className) {

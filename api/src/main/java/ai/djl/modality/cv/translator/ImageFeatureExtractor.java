@@ -15,7 +15,6 @@ package ai.djl.modality.cv.translator;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.translate.TranslatorContext;
-
 import java.util.Map;
 
 /**
@@ -32,52 +31,34 @@ public class ImageFeatureExtractor extends BaseImageTranslator<float[]> {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     public float[] processOutput(TranslatorContext ctx, NDList list) {
-        return list.get(0).toType(DataType.FLOAT32, false).toFloatArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code ImageFeatureExtractor}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ImageFeatureExtractor} with specified arguments.
-     *
-     * @param arguments arguments to specify builder options
-     * @return a new builder
+     * A Builder to construct a {@code ImageFeatureExtractor}.
      */
-    public static Builder builder(Map<String, ?> arguments) {
-        Builder builder = new Builder();
-        builder.configPreProcess(arguments);
-        return builder;
-    }
-
-    /** A Builder to construct a {@code ImageFeatureExtractor}. */
     public static class Builder extends BaseBuilder<Builder> {
 
-        Builder() {}
-
-        /** {@inheritDoc} */
-        @Override
-        protected Builder self() {
-            return this;
+        Builder() {
         }
 
-        /**
-         * Builds the {@link ImageFeatureExtractor} with the provided data.
-         *
-         * @return an {@link ImageFeatureExtractor}
-         */
+        @Override
+        protected Builder self() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public ImageFeatureExtractor build() {
-            validate();
-            return new ImageFeatureExtractor(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -13,12 +13,9 @@
 package ai.djl.huggingface.tokenizers;
 
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.annotations.SerializedName;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -30,9 +27,12 @@ import java.util.Objects;
  * tokenizer_config.json.
  */
 public class TokenizerConfig {
+
     private static final Logger logger = LoggerFactory.getLogger(TokenizerConfig.class);
 
-    /** The constant DEFAULT_MAX_LENGTH. */
+    /**
+     * The constant DEFAULT_MAX_LENGTH.
+     */
     public static final int DEFAULT_MAX_LENGTH = 512;
 
     @SerializedName("tokenizer_class")
@@ -69,142 +69,59 @@ public class TokenizerConfig {
     @SerializedName("cls_token")
     private String clsToken;
 
-    /**
-     * Load tokenizer config.
-     *
-     * @param configPath the config path
-     * @return the tokenizer config
-     */
     public static TokenizerConfig load(Path configPath) {
-        if (Files.exists(configPath)) {
-            try (Reader reader = Files.newBufferedReader(configPath)) {
-                return JsonUtils.GSON.fromJson(reader, TokenizerConfig.class);
-            } catch (IOException e) {
-                logger.warn(
-                        "Failed to load tokenizer_config.json, falling back to legacy config", e);
-                return null;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets model max length.
-     *
-     * @return the model max length
-     */
     public int getModelMaxLength() {
-        if (Objects.isNull(modelMaxLength)) {
-            return DEFAULT_MAX_LENGTH;
-        }
-        return modelMaxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is strip accents boolean.
-     *
-     * @return the boolean
-     */
     public boolean isStripAccents() {
-        return Boolean.TRUE.equals(stripAccents);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is clean up tokenization spaces boolean.
-     *
-     * @return the boolean
-     */
     public boolean isCleanUpTokenizationSpaces() {
-        return Boolean.TRUE.equals(cleanUpTokenizationSpaces);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Is add prefix space boolean.
-     *
-     * @return the boolean
-     */
     public boolean isAddPrefixSpace() {
-        return Boolean.TRUE.equals(addPrefixSpace);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets bos token.
-     *
-     * @return the bos token
-     */
     public String getBosToken() {
-        return bosToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets eos token.
-     *
-     * @return the eos token
-     */
     public String getEosToken() {
-        return eosToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets unk token.
-     *
-     * @return the unk token
-     */
     public String getUnkToken() {
-        return unkToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets sep token.
-     *
-     * @return the sep token
-     */
     public String getSepToken() {
-        return sepToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets pad token.
-     *
-     * @return the pad token
-     */
     public String getPadToken() {
-        return padToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets cls token.
-     *
-     * @return the cls token
-     */
     public String getClsToken() {
-        return clsToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets tokenizer class.
-     *
-     * @return the tokenizer class
-     */
     public String getTokenizerClass() {
-        return tokenizerClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Has explicit strip accents boolean.
-     *
-     * @return the boolean
-     */
     public boolean hasExplicitStripAccents() {
-        return stripAccents != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Has explicit add prefix space boolean.
-     *
-     * @return the boolean
-     */
     public boolean hasExplicitAddPrefixSpace() {
-        return addPrefixSpace != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,10 +17,11 @@ import ai.djl.modality.cv.ImageFactory;
 import ai.djl.ndarray.NDList;
 import ai.djl.translate.PreProcessor;
 import ai.djl.translate.TranslatorContext;
-
 import java.nio.file.Path;
 
-/** Built-in {@code PreProcessor} that provides image pre-processing from file path. */
+/**
+ * Built-in {@code PreProcessor} that provides image pre-processing from file path.
+ */
 public class FileImagePreProcessor implements PreProcessor<Path> {
 
     private PreProcessor<Image> preProcessor;
@@ -34,10 +35,8 @@ public class FileImagePreProcessor implements PreProcessor<Path> {
         this.preProcessor = preProcessor;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Path input) throws Exception {
-        Image image = ImageFactory.getInstance().fromFile(input);
-        return preProcessor.processInput(ctx, image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

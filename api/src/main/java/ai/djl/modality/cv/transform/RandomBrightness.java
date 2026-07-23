@@ -33,9 +33,8 @@ public class RandomBrightness implements Transform {
         this.brightness = brightness;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.randomBrightness(array, brightness);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

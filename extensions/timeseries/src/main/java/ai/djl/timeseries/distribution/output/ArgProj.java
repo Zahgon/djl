@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.distribution.output;
 
 import ai.djl.ndarray.NDList;
@@ -24,7 +23,6 @@ import ai.djl.training.ParameterStore;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
 import ai.djl.util.Preconditions;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -36,111 +34,61 @@ import java.util.function.Function;
 public final class ArgProj extends AbstractBlock {
 
     private Block domainMap;
+
     private List<Block> proj;
 
     ArgProj(Builder builder) {
         proj = new ArrayList<>();
         for (Pair<String, Integer> entry : builder.argsDim) {
-            proj.add(
-                    addChildBlock(
-                            String.format("%s_distr_%s", builder.prefix, entry.getKey()),
-                            Linear.builder().setUnits(entry.getValue()).build()));
+            proj.add(addChildBlock(String.format("%s_distr_%s", builder.prefix, entry.getKey()), Linear.builder().setUnits(entry.getValue()).build()));
         }
-        domainMap =
-                addChildBlock(String.format("%s_domain_map", builder.prefix), builder.domainMap);
+        domainMap = addChildBlock(String.format("%s_domain_map", builder.prefix), builder.domainMap);
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected void initializeChildBlocks(
-            NDManager manager, DataType dataType, Shape... inputShapes) {
-        for (Block block : proj) {
-            block.initialize(manager, dataType, inputShapes);
-        }
+    protected void initializeChildBlocks(NDManager manager, DataType dataType, Shape... inputShapes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDList paramsUnbounded = new NDList();
-        for (Block block : proj) {
-            paramsUnbounded.add(
-                    block.forward(parameterStore, inputs, training, params).singletonOrThrow());
-        }
-        return domainMap.forward(parameterStore, paramsUnbounded, training, params);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        Shape[] projOutShapes = new Shape[proj.size()];
-        for (int i = 0; i < proj.size(); i++) {
-            projOutShapes[i] = proj.get(i).getOutputShapes(inputShapes)[0];
-        }
-        return domainMap.getOutputShapes(projOutShapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ArgProj}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@code ArgProj} type of {@link Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@code ArgProj} type of {@link Block}. */
     public static final class Builder {
+
         private PairList<String, Integer> argsDim;
+
         private Function<NDList, NDList> domainMap;
+
         private String prefix = "";
 
-        /**
-         * Set the arguments dimensions of distribution.
-         *
-         * @param argsDim the arguments dimension
-         * @return this builder
-         */
         public Builder setArgsDim(PairList<String, Integer> argsDim) {
-            this.argsDim = argsDim;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the domain map function.
-         *
-         * @param domainMap the domain map function
-         * @return this builder
-         */
         public Builder setDomainMap(Function<NDList, NDList> domainMap) {
-            this.domainMap = domainMap;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the block name prefix.
-         *
-         * @param prefix the prefix
-         * @return this builder
-         */
         public Builder optPrefix(String prefix) {
-            this.prefix = prefix;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build a {@link ArgProj} block.
-         *
-         * @return the {@link ArgProj} block.
-         */
         public ArgProj build() {
-            Preconditions.checkArgument(argsDim != null, "must specify dim args");
-            Preconditions.checkArgument(domainMap != null, "must specify domain PairList function");
-            return new ArgProj(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

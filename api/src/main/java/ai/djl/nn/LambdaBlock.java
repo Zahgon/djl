@@ -20,7 +20,6 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.util.function.Function;
@@ -40,6 +39,7 @@ public class LambdaBlock extends AbstractBlock {
     private static final byte VERSION = 2;
 
     private Function<NDList, NDList> lambda;
+
     private String name;
 
     /**
@@ -63,79 +63,30 @@ public class LambdaBlock extends AbstractBlock {
         this.name = name;
     }
 
-    /**
-     * Returns the lambda function name.
-     *
-     * @return the lambda function name
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link LambdaBlock} for a singleton function.
-     *
-     * @param lambda a function accepting a singleton {@link NDList} and returning another singleton
-     *     {@link NDList}
-     * @return a new {@link LambdaBlock} for the function
-     */
     public static LambdaBlock singleton(Function<NDArray, NDArray> lambda) {
-        return new LambdaBlock(
-                arrays -> new NDList(lambda.apply(arrays.singletonOrThrow())),
-                lambda.getClass().getSimpleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link LambdaBlock} for a singleton function.
-     *
-     * @param lambda a function accepting a singleton {@link NDList} and returning another singleton
-     *     {@link NDList}
-     * @param name the function name
-     * @return a new {@link LambdaBlock} for the function
-     */
     public static LambdaBlock singleton(Function<NDArray, NDArray> lambda, String name) {
-        return new LambdaBlock(arrays -> new NDList(lambda.apply(arrays.singletonOrThrow())), name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        return lambda.apply(inputs);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        try (NDManager manager = NDManager.newBaseManager()) {
-            NDList input = new NDList(inputShapes.length);
-            for (Shape shape : inputShapes) {
-                input.add(manager.zeros(shape));
-            }
-            NDList output = lambda.apply(input);
-            Shape[] outputShapes = new Shape[output.size()];
-            DataType[] dataTypes = new DataType[output.size()];
-            for (int i = 0; i < output.size(); ++i) {
-                outputShapes[i] = output.get(i).getShape();
-                dataTypes[i] = output.get(i).getDataType();
-            }
-            outputDataTypes = dataTypes;
-            return outputShapes;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadParameters(NDManager manager, DataInputStream is)
-            throws IOException, MalformedModelException {
-        byte version = is.readByte();
-        if (version == VERSION) {
-            readInputShapes(is);
-        } else if (version != 1) {
-            throw new MalformedModelException("Unsupported encoding version: " + version);
-        }
+    public void loadParameters(NDManager manager, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

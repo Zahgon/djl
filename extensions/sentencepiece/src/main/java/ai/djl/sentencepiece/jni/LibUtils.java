@@ -15,10 +15,8 @@ package ai.djl.sentencepiece.jni;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.Platform;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -43,12 +41,11 @@ public final class LibUtils {
 
     private static final String LIB_NAME = "sentencepiece_native";
 
-    private LibUtils() {}
+    private LibUtils() {
+    }
 
     public static void loadLibrary() {
-        String libName = copyJniLibraryFromClasspath();
-        logger.debug("Loading sentencepiece library from: {}", libName);
-        System.load(libName); // NOPMD
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String copyJniLibraryFromClasspath() {

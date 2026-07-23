@@ -14,11 +14,9 @@ package ai.djl.audio;
 
 import ai.djl.modality.audio.Audio;
 import ai.djl.modality.audio.AudioFactory;
-
 import org.bytedeco.javacv.FFmpegFrameGrabber;
 import org.bytedeco.javacv.Frame;
 import org.bytedeco.javacv.FrameGrabber;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.Buffer;
@@ -34,30 +32,14 @@ import java.util.List;
  */
 public class FFmpegAudioFactory extends AudioFactory {
 
-    /** {@inheritDoc} */
     @Override
     public Audio fromFile(Path path) throws IOException {
-        try (FFmpegFrameGrabber grabber = new FFmpegFrameGrabber(path.toFile())) {
-            applyConfig(grabber);
-            grabber.start();
-            float[] floats = grab(grabber);
-            return new Audio(floats, grabber.getSampleRate(), grabber.getAudioChannels());
-        } catch (FrameGrabber.Exception e) {
-            throw new IOException("Unsupported Audio file", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Audio fromInputStream(InputStream is) throws IOException {
-        try (FFmpegFrameGrabber grabber = new FFmpegFrameGrabber(is)) {
-            applyConfig(grabber);
-            grabber.start();
-            float[] floats = grab(grabber);
-            return new Audio(floats, grabber.getSampleRate(), grabber.getAudioChannels());
-        } catch (FrameGrabber.Exception e) {
-            throw new IOException("Unsupported Audio file", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void applyConfig(FFmpegFrameGrabber grabber) {
@@ -97,8 +79,7 @@ public class FFmpegAudioFactory extends AudioFactory {
                     list.add(buffer.get() / 2147483648.0f);
                 }
             } else {
-                throw new UnsupportedOperationException(
-                        "Unsupported sample format: " + sampleFormat);
+                throw new UnsupportedOperationException("Unsupported sample format: " + sampleFormat);
             }
         }
         float[] ret = new float[list.size()];

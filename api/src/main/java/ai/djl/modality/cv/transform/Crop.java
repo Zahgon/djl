@@ -16,12 +16,17 @@ import ai.djl.modality.cv.util.NDImageUtils;
 import ai.djl.ndarray.NDArray;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that crops the image to a given location and size. */
+/**
+ * A {@link Transform} that crops the image to a given location and size.
+ */
 public class Crop implements Transform {
 
     private int x;
+
     private int y;
+
     private int width;
+
     private int height;
 
     /**
@@ -39,9 +44,8 @@ public class Crop implements Transform {
         this.height = height;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.crop(array, x, y, width, height);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

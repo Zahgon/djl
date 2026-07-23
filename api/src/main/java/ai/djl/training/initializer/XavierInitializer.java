@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.initializer;
 
 import ai.djl.ndarray.NDArray;
@@ -48,21 +47,26 @@ import ai.djl.ndarray.types.Shape;
  */
 public class XavierInitializer implements Initializer {
 
-    /** Enum for different types of random distributions. */
+    /**
+     * Enum for different types of random distributions.
+     */
     public enum RandomType {
-        UNIFORM,
-        GAUSSIAN
+
+        UNIFORM, GAUSSIAN
     }
 
-    /** Enum for different types of factor type. */
+    /**
+     * Enum for different types of factor type.
+     */
     public enum FactorType {
-        AVG,
-        IN,
-        OUT
+
+        AVG, IN, OUT
     }
 
     private RandomType randomType;
+
     private FactorType factorType;
+
     private float magnitude;
 
     /**
@@ -78,58 +82,15 @@ public class XavierInitializer implements Initializer {
         this.magnitude = magnitude;
     }
 
-    /** Creates a new instance of {@code XavierInitializer}. */
+    /**
+     * Creates a new instance of {@code XavierInitializer}.
+     */
     public XavierInitializer() {
         this(RandomType.UNIFORM, FactorType.AVG, 6f);
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray initialize(NDManager manager, Shape shape, DataType dataType) {
-
-        float hwScale;
-        long dimension = shape.dimension();
-        if (dimension < 2) {
-            throw new IllegalArgumentException(
-                    "XavierInitializer cannot be applied to Shape with dimension: "
-                            + dimension
-                            + ", it requires shape to be at least 2D.");
-        } else if (dimension == 2) {
-            hwScale = 1.0f;
-        } else {
-            Shape shapeSliced = shape.slice(2);
-            hwScale = shapeSliced.size();
-        }
-        float fanIn = shape.get(1) * hwScale;
-        float fanOut = shape.head() * hwScale;
-        float factor;
-        switch (factorType) {
-            case AVG:
-                factor = (fanIn + fanOut) / 2.0f;
-                break;
-            case IN:
-                factor = fanIn;
-                break;
-            case OUT:
-                factor = fanOut;
-                break;
-            default:
-                throw new IllegalArgumentException(
-                        "Invalid factor type, valid types are: avg, in, out");
-        }
-        if (factor == 0f) {
-            throw new IllegalStateException(
-                    "Xavier initializer factor is 0, please check your input shape.");
-        }
-        float scale = (float) StrictMath.sqrt(magnitude / factor);
-
-        switch (randomType) {
-            case UNIFORM:
-                return manager.randomUniform(-scale, scale, shape, dataType, manager.getDevice());
-            case GAUSSIAN:
-                return manager.randomNormal(0f, scale, shape, dataType, manager.getDevice());
-            default:
-                throw new IllegalArgumentException("Invalid randomType");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

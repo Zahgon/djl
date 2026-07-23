@@ -18,7 +18,6 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.training.dataset.Record;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import java.io.IOException;
 import java.util.List;
 
@@ -27,6 +26,7 @@ import java.util.List;
  * ai.djl.Application.CV#OBJECT_DETECTION}.
  */
 public abstract class ObjectDetectionDataset extends ImageDataset {
+
     /**
      * Creates a new instance of {@link ObjectDetectionDataset} with the given necessary
      * configurations.
@@ -37,25 +37,9 @@ public abstract class ObjectDetectionDataset extends ImageDataset {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) throws IOException {
-        NDList data = new NDList(getRecordImage(manager, index));
-
-        PairList<Long, Rectangle> objects = getObjects(index);
-        float[][] labelsSplit = new float[objects.size()][5];
-        for (int i = 0; i < objects.size(); i++) {
-            Pair<Long, Rectangle> obj = objects.get(i);
-            labelsSplit[i][0] = obj.getKey();
-
-            Rectangle location = obj.getValue();
-            labelsSplit[i][1] = (float) location.getX();
-            labelsSplit[i][2] = (float) location.getY();
-            labelsSplit[i][3] = (float) location.getWidth();
-            labelsSplit[i][4] = (float) location.getHeight();
-        }
-        NDList labels = new NDList(manager.create(labelsSplit));
-        return new Record(data, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -14,7 +14,9 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ServerToolUse {
 
@@ -26,30 +28,26 @@ public class ServerToolUse {
     }
 
     public int getWebSearchRequests() {
-        return webSearchRequests;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code ServerToolUse}.
-     *
-     * @return a new builder
+     * The builder for {@code ServerToolUse}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code ServerToolUse}. */
     public static final class Builder {
 
         int webSearchRequests;
 
         public Builder webSearchRequests(int webSearchRequests) {
-            this.webSearchRequests = webSearchRequests;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ServerToolUse build() {
-            return new ServerToolUse(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -21,19 +21,23 @@ import ai.djl.nn.ParameterList;
 import ai.djl.nn.SymbolBlock;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import ml.dmlc.xgboost4j.java.JniUtils;
-
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** {@code XgbSymbolBlock} is the XGBoost implementation of {@link SymbolBlock}. */
+/**
+ * {@code XgbSymbolBlock} is the XGBoost implementation of {@link SymbolBlock}.
+ */
 public class XgbSymbolBlock extends AbstractSymbolBlock implements AutoCloseable {
 
     private AtomicReference<Long> handle;
+
     private String uid;
+
     private XgbNDManager manager;
+
     private Mode mode;
+
     private int treeLimit;
 
     /**
@@ -55,72 +59,39 @@ public class XgbSymbolBlock extends AbstractSymbolBlock implements AutoCloseable
         treeLimit = 0;
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray array = inputs.singletonOrThrow();
-        try (XgbNDManager sub = (XgbNDManager) manager.newSubManager()) {
-            XgbNDArray xgbNDArray = sub.from(array);
-            // TODO: return DirectBuffer from JNI to avoid copy
-            float[] result = JniUtils.inference(this, xgbNDArray, treeLimit, mode);
-            ByteBuffer buf = manager.allocateDirect(result.length * 4);
-            buf.asFloatBuffer().put(result);
-            buf.rewind();
-
-            NDArray ret = manager.create(buf, new Shape(result.length), DataType.FLOAT32);
-            ret.attach(array.getManager());
-            return new NDList(ret);
-        }
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        Long pointer = handle.getAndSet(null);
-        if (pointer != null) {
-            JniUtils.deleteModel(pointer);
-            manager.detachInternal(uid);
-            manager = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the native XGBoost Booster pointer.
-     *
-     * @return the pointer
-     */
     public Long getHandle() {
-        Long reference = handle.get();
-        if (reference == null) {
-            throw new IllegalStateException("XGBoost model handle has been released!");
-        }
-        return reference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setMode(Mode mode) {
-        this.mode = mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void setTreeLimit(int treeLimit) {
-        this.treeLimit = treeLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        throw new UnsupportedOperationException("Not yet supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The mode of inference for OptionMask. */
+    /**
+     * The mode of inference for OptionMask.
+     */
     public enum Mode {
-        DEFAULT(0),
-        OUTPUT_MARGIN(1),
-        LEAF(2),
-        CONTRIB(4);
+
+        DEFAULT(0), OUTPUT_MARGIN(1), LEAF(2), CONTRIB(4);
 
         private int value;
 
@@ -128,13 +99,8 @@ public class XgbSymbolBlock extends AbstractSymbolBlock implements AutoCloseable
             this.value = value;
         }
 
-        /**
-         * Gets the value of the mode.
-         *
-         * @return the value in number
-         */
         public int getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

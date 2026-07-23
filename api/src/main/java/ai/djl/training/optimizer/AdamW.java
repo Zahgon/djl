@@ -19,7 +19,6 @@ import ai.djl.ndarray.internal.NDArrayEx;
 import ai.djl.training.tracker.ParameterTracker;
 import ai.djl.training.tracker.Tracker;
 import ai.djl.util.Preconditions;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -43,11 +42,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AdamW extends Optimizer {
 
     private ParameterTracker learningRateTracker;
+
     private float beta1;
+
     private float beta2;
+
     private float epsilon;
 
     private Map<String, Map<Device, NDArray>> means;
+
     private Map<String, Map<Device, NDArray>> variances;
 
     /**
@@ -65,130 +68,55 @@ public class AdamW extends Optimizer {
         variances = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray weight, NDArray grad) {
-        int t = updateCount(parameterId);
-        double coef1 = 1.0 - Math.pow(beta1, t);
-        double coef2 = 1.0 - Math.pow(beta2, t);
-        float newLearningRate = learningRateTracker.getNewValue(parameterId, t);
-        float learningRateBiasCorrection = (float) (newLearningRate * Math.sqrt(coef2) / coef1);
-        float weightDecay = getWeightDecay();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        Preconditions.checkArgument(
-                !Float.isNaN(newLearningRate)
-                        && !Float.isNaN(weightDecay)
-                        && !Float.isInfinite(newLearningRate)
-                        && !Float.isInfinite(weightDecay),
-                "learning rate or weight decay is nan or infinite");
-        NDList inputs =
-                new NDList(
-                        weight,
-                        grad,
-                        withDefaultState(
-                                means, parameterId, weight.getDevice(), k -> weight.zerosLike()),
-                        withDefaultState(
-                                variances,
-                                parameterId,
-                                weight.getDevice(),
-                                k -> weight.zerosLike()));
-        NDList weights = new NDList(weight);
-
-        NDArrayEx ex = weight.getNDArrayInternal();
-
-        ex.adamUpdate(
-                inputs,
-                weights,
-                newLearningRate,
-                learningRateBiasCorrection,
-                weightDecay,
-                rescaleGrad,
-                clipGrad,
-                beta1,
-                beta2,
-                epsilon,
-                true,
-                true);
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Adam}.
-     *
-     * @return a new builder
+     * The Builder to construct an {@link AdamW} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct an {@link AdamW} object. */
     public static final class Builder extends OptimizerBuilder<Builder> {
 
         private ParameterTracker learningRateTracker = Tracker.fixed(0.001f);
+
         private float beta1 = 0.9f;
+
         private float beta2 = 0.999f;
+
         private float epsilon = 1e-8f;
 
         Builder() {
             optWeightDecays(0.01f);
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link ParameterTracker} for this optimizer.
-         *
-         * @param learningRateTracker the {@link ParameterTracker} to be set
-         * @return this {@code Builder}
-         */
         public Builder optLearningRateTracker(ParameterTracker learningRateTracker) {
-            this.learningRateTracker = learningRateTracker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the decay rate for the first moment estimates.
-         *
-         * @param beta1 the deacay rate for the the first moment estimates
-         * @return this {@code Builder}
-         */
         public Builder optBeta1(float beta1) {
-            this.beta1 = beta1;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the decay rate for the second moment estimates.
-         *
-         * @param beta2 the decay rate for the the second moment estimates
-         * @return this {@code Builder}
-         */
         public Builder optBeta2(float beta2) {
-            this.beta2 = beta2;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets \(epsilon\) - a small quantity for numerical stability.
-         *
-         * @param epsilon a small quantity for numerical stability
-         * @return this {@code Builder}
-         */
         public Builder optEpsilon(float epsilon) {
-            this.epsilon = epsilon;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link AdamW} block.
-         *
-         * @return the {@link AdamW} block
-         */
         public AdamW build() {
-            return new AdamW(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

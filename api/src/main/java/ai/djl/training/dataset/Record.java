@@ -36,6 +36,7 @@ import ai.djl.ndarray.NDList;
 public class Record {
 
     private NDList data;
+
     private NDList labels;
 
     /**
@@ -50,22 +51,11 @@ public class Record {
         this.labels = labels;
     }
 
-    /**
-     * Gets the data of this {@code Record}.
-     *
-     * @return an {@link NDList} that contains the data of this {@code Record}
-     */
     public NDList getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the labels that correspond to the data of this {@code Record}.
-     *
-     * @return an {@link NDList} that contains label that correspond to the data of this {@code
-     *     Record}
-     */
     public NDList getLabels() {
-        return labels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

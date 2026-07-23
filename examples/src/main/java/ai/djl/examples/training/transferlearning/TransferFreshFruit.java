@@ -50,98 +50,35 @@ import ai.djl.training.tracker.FixedPerVarTracker;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.Pair;
-
 import java.io.IOException;
 import java.net.URISyntaxException;
 
 public final class TransferFreshFruit {
 
-    private TransferFreshFruit() {}
-
-    public static void main(String[] args)
-            throws IOException, TranslateException, ModelException, URISyntaxException {
-        TransferFreshFruit.runExample(args);
+    private TransferFreshFruit() {
     }
 
-    public static TrainingResult runExample(String[] args)
-            throws IOException, TranslateException, ModelException, URISyntaxException {
-        boolean trainParam = args.length == 1 && "-p".equals(args[0]);
-        // The modelUrl can be replaced by local model path:
-        // String modelUrl = "/YOUR_PATH/resnet18_embedding.pt";
-        String modelUrl = "djl://ai.djl.pytorch/resnet18_embedding";
-        Criteria<NDList, NDList> criteria =
-                Criteria.builder()
-                        .setTypes(NDList.class, NDList.class)
-                        .optModelUrls(modelUrl)
-                        .optEngine("PyTorch")
-                        .optProgress(new ProgressBar())
-                        .optOption("trainParam", String.valueOf(trainParam))
-                        .build();
-
-        ZooModel<NDList, NDList> embedding = criteria.loadModel();
-
-        Block baseBlock = embedding.getBlock();
-        Block blocks =
-                new SequentialBlock()
-                        .add(baseBlock)
-                        .addSingleton(nd -> nd.squeeze(new int[] {2, 3}))
-                        .add(Linear.builder().setUnits(2).build())
-                        .addSingleton(nd -> nd.softmax(1));
-
-        Model model = Model.newInstance("TransferFreshFruit", "PyTorch");
-        model.setBlock(blocks);
-
-        // Configure trainer
-        DefaultTrainingConfig config = setupTrainingConfig(baseBlock);
-        Trainer trainer = model.newTrainer(config);
-        trainer.setMetrics(new Metrics());
-
-        // Initialize the parameter shape and value
-        int batchSize = 32;
-        Shape inputShape = new Shape(batchSize, 3, 224, 224);
-        trainer.initialize(inputShape);
-
-        // Data
-        RandomAccessDataset datasetTrain = getData(Dataset.Usage.TRAIN, batchSize);
-        RandomAccessDataset datasetTest = getData(Dataset.Usage.TEST, batchSize);
-
-        // Train
-        EasyTrain.fit(trainer, 10, datasetTrain, datasetTest);
-
-        // Save model
-        // model.save(Paths.get("SAVE_PATH"), "transferFreshFruit");
-
-        model.close();
-        embedding.close();
-        return trainer.getTrainingResult();
+    public static void main(String[] args) throws IOException, TranslateException, ModelException, URISyntaxException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static RandomAccessDataset getData(Dataset.Usage usage, int batchSize)
-            throws TranslateException, IOException {
+    public static TrainingResult runExample(String[] args) throws IOException, TranslateException, ModelException, URISyntaxException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static RandomAccessDataset getData(Dataset.Usage usage, int batchSize) throws TranslateException, IOException {
         // The dataset is accessible from:
         // https://www.kaggle.com/datasets/sriramr/fruits-fresh-and-rotten-for-classification
-        float[] mean = {0.485f, 0.456f, 0.406f};
-        float[] std = {0.229f, 0.224f, 0.225f};
-
+        float[] mean = { 0.485f, 0.456f, 0.406f };
+        float[] std = { 0.229f, 0.224f, 0.225f };
         // To use local dataset, users can load it as follows
         // `Repository repository = Repository.newInstance("banana",
         // Paths.get("LOCAL_PATH/banana/train_or_test"));`
         // Then add the setting `.optRepository(repository)` to the builder below
-        FruitsFreshAndRotten dataset =
-                FruitsFreshAndRotten.builder()
-                        .optUsage(usage)
-                        .optArtifactId("fruit-unittest")
-                        .addTransform(new RandomResizedCrop(256, 256)) // only in training
-                        .addTransform(new RandomFlipTopBottom()) // only in training
-                        .addTransform(new RandomFlipLeftRight()) // only in training
-                        .addTransform(new Resize(256, 256))
-                        .addTransform(new CenterCrop(224, 224))
-                        .addTransform(new ToTensor())
-                        .addTransform(new Normalize(mean, std))
-                        .addTargetTransform(new OneHot(2))
-                        .setSampling(batchSize, true)
-                        .build();
-
+        FruitsFreshAndRotten dataset = FruitsFreshAndRotten.builder().optUsage(usage).optArtifactId("fruit-unittest").addTransform(// only in training
+        new RandomResizedCrop(256, 256)).addTransform(// only in training
+        new RandomFlipTopBottom()).addTransform(// only in training
+        new RandomFlipLeftRight()).addTransform(new Resize(256, 256)).addTransform(new CenterCrop(224, 224)).addTransform(new ToTensor()).addTransform(new Normalize(mean, std)).addTargetTransform(new OneHot(2)).setSampling(batchSize, true).build();
         dataset.prepare();
         return dataset;
     }
@@ -149,33 +86,23 @@ public final class TransferFreshFruit {
     private static DefaultTrainingConfig setupTrainingConfig(Block baseBlock) {
         String outputDir = "build/fruits";
         SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    float accuracy = result.getValidateEvaluation("Accuracy");
-                    model.setProperty("Accuracy", String.format("%.5f", accuracy));
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
-        DefaultTrainingConfig config =
-                new DefaultTrainingConfig(new SoftmaxCrossEntropy("SoftmaxCrossEntropy"))
-                        .addEvaluator(new Accuracy())
-                        .optDevices(Engine.getEngine("PyTorch").getDevices(1))
-                        .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                        .addTrainingListeners(listener);
-
+        listener.setSaveModelCallback(trainer -> {
+            TrainingResult result = trainer.getTrainingResult();
+            Model model = trainer.getModel();
+            float accuracy = result.getValidateEvaluation("Accuracy");
+            model.setProperty("Accuracy", String.format("%.5f", accuracy));
+            model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
+        });
+        DefaultTrainingConfig config = new DefaultTrainingConfig(new SoftmaxCrossEntropy("SoftmaxCrossEntropy")).addEvaluator(new Accuracy()).optDevices(Engine.getEngine("PyTorch").getDevices(1)).addTrainingListeners(TrainingListener.Defaults.logging(outputDir)).addTrainingListeners(listener);
         // Customized learning rate
         float lr = 0.001f;
-        FixedPerVarTracker.Builder learningRateTrackerBuilder =
-                FixedPerVarTracker.builder().setDefaultValue(lr);
+        FixedPerVarTracker.Builder learningRateTrackerBuilder = FixedPerVarTracker.builder().setDefaultValue(lr);
         for (Pair<String, Parameter> paramPair : baseBlock.getParameters()) {
             learningRateTrackerBuilder.put(paramPair.getValue().getId(), 0.1f * lr);
         }
         FixedPerVarTracker learningRateTracker = learningRateTrackerBuilder.build();
         Optimizer optimizer = Adam.builder().optLearningRateTracker(learningRateTracker).build();
         config.optOptimizer(optimizer);
-
         return config;
     }
 
@@ -190,15 +117,9 @@ public final class TransferFreshFruit {
             super(name);
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDArray evaluate(NDList labels, NDList predictions) {
-            // Here the labels are supposed to be one-hot
-            int classAxis = -1;
-            NDArray pred = predictions.singletonOrThrow().log();
-            NDArray lab = labels.singletonOrThrow().reshape(pred.getShape());
-            NDArray loss = pred.mul(lab).neg().sum(new int[] {classAxis}, true);
-            return loss.mean();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

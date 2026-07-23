@@ -20,13 +20,9 @@ import java.util.stream.Collectors;
  */
 public interface Tokenizer extends TextProcessor {
 
-    /** {@inheritDoc} */
     @Override
     default List<String> preprocess(List<String> tokens) {
-        return tokens.stream()
-                .map(this::tokenize)
-                .flatMap(List::stream)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

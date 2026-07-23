@@ -21,9 +21,8 @@ import ai.djl.repository.zoo.ZooProvider;
  */
 public class BasicZooProvider implements ZooProvider {
 
-    /** {@inheritDoc} */
     @Override
     public ModelZoo getModelZoo() {
-        return new BasicModelZoo();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

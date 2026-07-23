@@ -12,12 +12,13 @@
  */
 package ai.djl.ndarray.index.dim;
 
-/** An {@code NDIndexElement} to return all values in a particular dimension. */
+/**
+ * An {@code NDIndexElement} to return all values in a particular dimension.
+ */
 public class NDIndexNull implements NDIndexElement {
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

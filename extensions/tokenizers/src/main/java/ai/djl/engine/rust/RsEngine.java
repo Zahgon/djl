@@ -20,92 +20,65 @@ import ai.djl.engine.StandardCapabilities;
 import ai.djl.huggingface.tokenizers.jni.LibUtils;
 import ai.djl.ndarray.NDManager;
 
-/** The {@code RsEngine} is an implementation of the {@link Engine} rust engine. */
+/**
+ * The {@code RsEngine} is an implementation of the {@link Engine} rust engine.
+ */
 public final class RsEngine extends Engine {
 
     public static final String ENGINE_NAME = "Rust";
+
     static final int RANK = 4;
 
-    private RsEngine() {}
+    private RsEngine() {
+    }
 
     @SuppressWarnings("PMD.AvoidRethrowingException")
     static Engine newInstance() {
-        try {
-            LibUtils.checkStatus();
-            return new RsEngine();
-        } catch (EngineException e) {
-            throw e;
-        } catch (Throwable t) {
-            throw new EngineException("Failed to load Rust native library", t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        return Engine.getDjlVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasCapability(String capability) {
-        if (StandardCapabilities.MKL.equals(capability)) {
-            return true;
-        } else if (StandardCapabilities.CUDA.equals(capability)) {
-            return RustLibrary.isCudaAvailable();
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new RsModel(name, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return RsNDManager.getSystemManager().newSubManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return RsNDManager.getSystemManager().newSubManager(device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(getEngineName()).append(':').append(getVersion()).append(", ");
-        sb.append(getEngineName())
-                .append(':')
-                .append(getVersion())
-                .append(", capabilities: [\n\t" + StandardCapabilities.MKL);
-        if (hasCapability(StandardCapabilities.CUDA)) {
-            sb.append(",\n\t").append(StandardCapabilities.CUDA); // NOPMD
-        }
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

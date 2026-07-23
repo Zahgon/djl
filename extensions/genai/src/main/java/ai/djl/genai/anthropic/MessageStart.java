@@ -14,11 +14,14 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class MessageStart {
 
     private String id;
+
     private String model;
 
     @SerializedName("stop_reason")
@@ -29,8 +32,7 @@ public class MessageStart {
 
     private Usage usage;
 
-    public MessageStart(
-            String id, String model, String stopReason, String stopSequence, Usage usage) {
+    public MessageStart(String id, String model, String stopReason, String stopSequence, Usage usage) {
         this.id = id;
         this.model = model;
         this.stopReason = stopReason;
@@ -39,22 +41,22 @@ public class MessageStart {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStopReason() {
-        return stopReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStopSequence() {
-        return stopSequence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Usage getUsage() {
-        return usage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

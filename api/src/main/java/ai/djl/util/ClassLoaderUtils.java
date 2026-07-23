@@ -14,7 +14,6 @@ package ai.djl.util;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -33,77 +32,21 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import javax.tools.JavaCompiler;
 import javax.tools.ToolProvider;
 
-/** A utility class that load classes from specific URLs. */
+/**
+ * A utility class that load classes from specific URLs.
+ */
 public final class ClassLoaderUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(ClassLoaderUtils.class);
 
-    private ClassLoaderUtils() {}
+    private ClassLoaderUtils() {
+    }
 
-    /**
-     * scan classes files from a path to see if there is a matching implementation for a class.
-     *
-     * <p>For .class file, this function expects them in classes/your/package/ClassName.class
-     *
-     * @param path the path to scan from
-     * @param type the type of the class
-     * @param className the name of the classes, pass null if name is unknown
-     * @param <T> the Template T for the output Class
-     * @return the Class implementation
-     */
     public static <T> T findImplementation(Path path, Class<T> type, String className) {
-        try {
-            Path classesDir = path.resolve("classes");
-            // we only consider .class files and skip .java files
-            List<Path> jarFiles;
-            if (Files.isDirectory(path)) {
-                try (Stream<Path> stream = Files.list(path)) {
-                    jarFiles =
-                            stream.filter(p -> p.toString().endsWith(".jar"))
-                                    .collect(Collectors.toList());
-                }
-            } else {
-                jarFiles = Collections.emptyList();
-            }
-            final URL[] urls = new URL[jarFiles.size() + 1];
-            urls[0] = classesDir.toUri().toURL();
-            int index = 1;
-            for (Path p : jarFiles) {
-                urls[index++] = p.toUri().toURL();
-            }
-
-            final ClassLoader contextCl = getContextClassLoader();
-            ClassLoader cl =
-                    AccessController.doPrivileged(
-                            (PrivilegedAction<ClassLoader>)
-                                    () -> new URLClassLoader(urls, contextCl));
-            if (className != null && !className.isEmpty()) {
-                T impl = initClass(cl, type, className);
-                if (impl == null) {
-                    logger.warn("Failed to load class: {}", className);
-                }
-                return impl;
-            }
-
-            T implemented = scanDirectory(cl, type, classesDir);
-            if (implemented != null) {
-                return implemented;
-            }
-
-            for (Path p : jarFiles) {
-                implemented = scanJarFile(cl, type, p);
-                if (implemented != null) {
-                    return implemented;
-                }
-            }
-        } catch (IOException e) {
-            logger.debug("Failed to find Translator", e);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static <T> T scanDirectory(ClassLoader cl, Class<T> type, Path dir) throws IOException {
@@ -112,9 +55,7 @@ public final class ClassLoaderUtils {
             return null;
         }
         try (Stream<Path> stream = Files.walk(dir)) {
-            List<Path> files =
-                    stream.filter(p -> Files.isRegularFile(p) && p.toString().endsWith(".class"))
-                            .collect(Collectors.toList());
+            List<Path> files = stream.filter(p -> Files.isRegularFile(p) && p.toString().endsWith(".class")).collect(Collectors.toList());
             for (Path file : files) {
                 Path p = dir.relativize(file);
                 String className = p.toString();
@@ -148,121 +89,31 @@ public final class ClassLoaderUtils {
         return null;
     }
 
-    /**
-     * Loads the specified class and constructs an instance.
-     *
-     * @param cl the {@code ClassLoader} to use
-     * @param type the type of the class
-     * @param className the class to be loaded
-     * @param <T> the type of the class
-     * @return an instance of the class, null if the class not found
-     */
     public static <T> T initClass(ClassLoader cl, Class<T> type, String className) {
-        try {
-            Class<?> clazz = Class.forName(className, true, cl);
-            Class<? extends T> sub = clazz.asSubclass(type);
-            Constructor<? extends T> constructor = sub.getConstructor();
-            return constructor.newInstance();
-        } catch (Throwable e) {
-            logger.trace("Not able to load Object", e);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the context class loader if available.
-     *
-     * @return the context class loader if available
-     */
     public static ClassLoader getContextClassLoader() {
-        ClassLoader cl = Thread.currentThread().getContextClassLoader();
-        if (cl == null) {
-            return ClassLoaderUtils.class.getClassLoader(); // NOPMD
-        }
-        return cl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds all the resources with the given name.
-     *
-     * @param name the resource name
-     * @return An enumeration of {@link java.net.URL URL} objects for the resource
-     * @throws IOException if I/O errors occur
-     */
     public static Enumeration<URL> getResources(String name) throws IOException {
-        return getContextClassLoader().getResources(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds the first resource in class path with the given name.
-     *
-     * @param name the resource name
-     * @return an enumeration of {@link java.net.URL URL} objects for the resource
-     * @throws IOException if I/O errors occur
-     */
     public static URL getResource(String name) throws IOException {
-        Enumeration<URL> en = getResources(name);
-        if (en.hasMoreElements()) {
-            return en.nextElement();
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an {@code InputStream} for reading from the resource.
-     *
-     * @param name the resource name
-     * @return an {@code InputStream} for reading
-     * @throws IOException if I/O errors occur
-     */
     public static InputStream getResourceAsStream(String name) throws IOException {
-        URL url = getResource(name);
-        if (url == null) {
-            throw new IOException("Resource not found in classpath: " + name);
-        }
-        return url.openStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Uses provided nativeHelper to load native library.
-     *
-     * @param nativeHelper a native helper class that loads native library
-     * @param path the native library file path
-     */
     public static void nativeLoad(String nativeHelper, String path) {
-        try {
-            Class<?> clazz = Class.forName(nativeHelper, true, getContextClassLoader());
-            Method method = clazz.getDeclaredMethod("load", String.class);
-            method.invoke(null, path);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalArgumentException("Invalid native_helper: " + nativeHelper, e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Tries to compile java classes in the directory.
-     *
-     * @param dir the directory to scan java file.
-     */
     public static void compileJavaClass(Path dir) {
-        try {
-            if (!Files.isDirectory(dir)) {
-                logger.debug("Directory not exists: {}", dir);
-                return;
-            }
-            String[] files;
-            try (Stream<Path> stream = Files.walk(dir)) {
-                files =
-                        stream.filter(p -> Files.isRegularFile(p) && p.toString().endsWith(".java"))
-                                .map(p -> p.toAbsolutePath().toString())
-                                .toArray(String[]::new);
-            }
-            JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
-            if (files.length > 0) {
-                compiler.run(null, null, null, files);
-            }
-        } catch (Throwable e) {
-            logger.warn("Failed to compile bundled java file", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

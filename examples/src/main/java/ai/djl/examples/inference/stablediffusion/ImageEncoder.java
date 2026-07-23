@@ -22,6 +22,7 @@ import ai.djl.translate.TranslatorContext;
 public class ImageEncoder implements NoBatchifyTranslator<Image, NDArray> {
 
     private int height;
+
     private int width;
 
     public ImageEncoder(int height, int width) {
@@ -29,27 +30,14 @@ public class ImageEncoder implements NoBatchifyTranslator<Image, NDArray> {
         this.width = width;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        NDArray result = list.singletonOrThrow();
-        result = result.mul(0.18215f);
-        result.detach();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Image input) throws Exception {
-        NDArray array = input.toNDArray(ctx.getNDManager(), Image.Flag.COLOR);
-        // model take 32-based size
-        int[] size = resize32(height, width);
-
-        array = NDImageUtils.resize(array, size[1], size[0]);
-        array = array.transpose(2, 0, 1).div(255f); // HWC -> CHW RGB
-        array = array.mul(2).sub(1);
-        array = array.expandDims(0);
-        return new NDList(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int[] resize32(double h, double w) {
@@ -60,6 +48,6 @@ public class ImageEncoder implements NoBatchifyTranslator<Image, NDArray> {
         }
         int h32 = (int) h / 32;
         int w32 = (int) w / 32;
-        return new int[] {h32 * 32, w32 * 32};
+        return new int[] { h32 * 32, w32 * 32 };
     }
 }

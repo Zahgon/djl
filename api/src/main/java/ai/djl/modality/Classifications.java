@@ -17,9 +17,7 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.translate.Ensembleable;
 import ai.djl.util.JsonSerializable;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonElement;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -85,164 +83,62 @@ public class Classifications implements JsonSerializable, Ensembleable<Classific
             }
         } else {
             NDArray array = probabilities.toType(DataType.FLOAT64, false);
-            this.probabilities =
-                    Arrays.stream(array.toDoubleArray()).boxed().collect(Collectors.toList());
+            this.probabilities = Arrays.stream(array.toDoubleArray()).boxed().collect(Collectors.toList());
             array.close();
         }
         this.topK = topK;
     }
 
-    /**
-     * Returns the classes that were classified into.
-     *
-     * @return the classes that were classified into
-     */
     public List<String> getClassNames() {
-        return classNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the list of probabilities for each class (matching the order of the class names).
-     *
-     * @return the list of probabilities for each class (matching the order of the class names)
-     */
     public List<Double> getProbabilities() {
-        return probabilities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the topK number of classes to be displayed.
-     *
-     * @param topK the number of top classes to return
-     */
     public final void setTopK(int topK) {
-        this.topK = topK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a classification item for each potential class for the input.
-     *
-     * @param <T> the type of classification item for the task
-     * @return the list of classification items
-     */
     public <T extends Classification> List<T> items() {
-        List<T> list = new ArrayList<>(classNames.size());
-        for (int i = 0; i < classNames.size(); i++) {
-            list.add(item(i));
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the item at a given index based on the order used to construct the {@link
-     * Classifications}.
-     *
-     * @param index the index of the item to return
-     * @param <T> the type of classification item for the task
-     * @return the item at the given index, equivalent to {@code classifications.items().get(index)}
-     */
     @SuppressWarnings("unchecked")
     public <T extends Classification> T item(int index) {
-        return (T) new Classification(classNames.get(index), probabilities.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a list of the top classes.
-     *
-     * @param <T> the type of the classification item for the task
-     * @return the list of classification items for the best classes in order of best to worst
-     */
     public <T extends Classification> List<T> topK() {
-        return topK(topK);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a list of the top {@code k} best classes.
-     *
-     * @param k the number of classes to return
-     * @param <T> the type of the classification item for the task
-     * @return the list of classification items for the best classes in order of best to worst
-     */
     public <T extends Classification> List<T> topK(int k) {
-        List<T> items = items();
-        items.sort(Comparator.comparingDouble(Classification::getProbability).reversed());
-        int count = Math.min(items.size(), k);
-        return items.subList(0, count);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the most likely class for the classification.
-     *
-     * @param <T> the type of the classification item for the task
-     * @return the classification item
-     */
     public <T extends Classification> T best() {
-        return item(probabilities.indexOf(Collections.max(probabilities)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the result for a particular class name.
-     *
-     * @param className the class name to get results for
-     * @param <T> the type of the classification item for the task
-     * @return the (first if multiple) classification item
-     */
     public <T extends Classification> T get(String className) {
-        int size = classNames.size();
-        for (int i = 0; i < size; i++) {
-            if (classNames.get(i).equals(className)) {
-                return item(i);
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public JsonElement serialize() {
-        return JsonUtils.GSON.toJsonTree(topK());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[\n");
-        List<Classification> list = topK();
-        int index = 0;
-        for (Classification item : list) {
-            sb.append('\t').append(item);
-            if (++index < list.size()) {
-                sb.append(',');
-            }
-            sb.append('\n');
-        }
-        sb.append("]\n");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Classifications ensembleWith(Iterator<Classifications> it) {
-        int size = probabilities.size();
-        List<Double> newProbabilities = new ArrayList<>(size);
-        newProbabilities.addAll(probabilities);
-        int count = 1;
-        while (it.hasNext()) {
-            ++count;
-            Classifications c = it.next();
-            for (int i = 0; i < size; ++i) {
-                newProbabilities.set(i, newProbabilities.get(i) + c.probabilities.get(i));
-            }
-            if (!c.classNames.equals(classNames)) {
-                throw new IllegalArgumentException(
-                        "Found a classNames mismatch during ensembling. All input Classifications"
-                                + " should have the same classNames, but some were different");
-            }
-        }
-        final int total = count;
-        newProbabilities.replaceAll(p -> p / total);
-        return new Classifications(classNames, newProbabilities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -252,6 +148,7 @@ public class Classifications implements JsonSerializable, Ensembleable<Classific
     public static class Classification {
 
         private String className;
+
         private double probability;
 
         /**
@@ -265,39 +162,17 @@ public class Classifications implements JsonSerializable, Ensembleable<Classific
             this.probability = probability;
         }
 
-        /**
-         * Returns the class name.
-         *
-         * @return the class name
-         */
         public String getClassName() {
-            return className;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the probability.
-         *
-         * <p>Probability explains how accurately the classifier identified the target class.
-         *
-         * @return the probability
-         */
         public double getProbability() {
-            return probability;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public String toString() {
-            StringBuilder sb = new StringBuilder(100);
-            sb.append("{\"className\": \"").append(className).append("\", \"probability\": ");
-            if (probability < 0.00001) {
-                sb.append(String.format("%.1e", probability));
-            } else {
-                probability = (int) (probability * 100000) / 100000f;
-                sb.append(String.format("%.5f", probability));
-            }
-            sb.append('}');
-            return sb.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

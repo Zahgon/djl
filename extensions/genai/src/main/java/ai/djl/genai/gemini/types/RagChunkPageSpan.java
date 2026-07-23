@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RagChunkPageSpan {
 
     private Integer firstPage;
+
     private Integer lastPage;
 
     RagChunkPageSpan(Builder builder) {
@@ -25,35 +28,36 @@ public class RagChunkPageSpan {
     }
 
     public Integer getFirstPage() {
-        return firstPage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getLastPage() {
-        return lastPage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RagChunkPageSpan}. */
+    /**
+     * Builder class for {@code RagChunkPageSpan}.
+     */
     public static final class Builder {
 
         Integer firstPage;
+
         Integer lastPage;
 
         public Builder firstPage(Integer firstPage) {
-            this.firstPage = firstPage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder lastPage(Integer lastPage) {
-            this.lastPage = lastPage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RagChunkPageSpan build() {
-            return new RagChunkPageSpan(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

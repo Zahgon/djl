@@ -16,7 +16,6 @@ import ai.djl.Model;
 import ai.djl.modality.nlp.embedding.TrainableWordEmbedding;
 import ai.djl.ndarray.NDArray;
 import ai.djl.util.Utils;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -29,27 +28,19 @@ import java.util.List;
  */
 public final class BuildModelZooWordEmbedding {
 
-    private BuildModelZooWordEmbedding() {}
+    private BuildModelZooWordEmbedding() {
+    }
 
-    /**
-     * Runs main build embeddings after editing.
-     *
-     * @param args the arguments
-     * @throws IOException thrown if unable to read files in directory
-     */
     public static void main(String[] args) throws IOException {
-        // EDIT THESE STRINGS TO THE EMBEDDING DIR AND NAME
-        buildEmbedding("", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void buildEmbedding(String dir, String name) throws IOException {
         Path path = Paths.get(dir);
         Model model = Model.newInstance(name);
-        NDArray idxToVec =
-                model.getNDManager().load(path.resolve("idx_to_vec.mx")).singletonOrThrow();
+        NDArray idxToVec = model.getNDManager().load(path.resolve("idx_to_vec.mx")).singletonOrThrow();
         List<String> idxToToken = Utils.readLines(path.resolve("idx_to_token.txt"));
-        TrainableWordEmbedding embedding =
-                TrainableWordEmbedding.fromPretrained(idxToVec, idxToToken);
+        TrainableWordEmbedding embedding = TrainableWordEmbedding.fromPretrained(idxToVec, idxToToken);
         model.setBlock(embedding);
         model.save(path, name);
     }

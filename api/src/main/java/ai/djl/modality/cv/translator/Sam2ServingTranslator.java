@@ -24,16 +24,16 @@ import ai.djl.translate.Batchifier;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import org.apache.commons.codec.binary.Base64OutputStream;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** A {@link Translator} that can serve SAM2 model. */
+/**
+ * A {@link Translator} that can serve SAM2 model.
+ */
 public class Sam2ServingTranslator implements Translator<Input, Output> {
 
     private Sam2Translator translator;
@@ -47,59 +47,23 @@ public class Sam2ServingTranslator implements Translator<Input, Output> {
         this.translator = translator;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return translator.getBatchifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Output processOutput(TranslatorContext ctx, NDList list) throws IOException {
-        Output output = new Output();
-        Sam2Input sam2 = (Sam2Input) ctx.getAttachment("input");
-        output.addProperty("Content-Type", "application/json");
-        DetectedObjects detection = translator.processOutput(ctx, list);
-        Map<String, Object> ret = new LinkedHashMap<>(); // NOPMD
-        ret.put("result", detection);
-        if (sam2.isVisualize()) {
-            Image img = sam2.getImage();
-            img.drawBoundingBoxes(detection, 0.8f);
-            img.drawMarks(sam2.getPoints());
-            for (Rectangle rect : sam2.getBoxes()) {
-                img.drawRectangle(rect, 0xff0000, 6);
-            }
-            ByteArrayOutputStream os = new ByteArrayOutputStream();
-            os.write("data:image/png;base64,".getBytes(StandardCharsets.UTF_8));
-            Base64OutputStream bos = new Base64OutputStream(os, true, 0, null);
-            img.save(bos, "png");
-            bos.close();
-            os.close();
-            ret.put("image", os.toString(StandardCharsets.UTF_8.name()));
-        }
-        output.add(BytesSupplier.wrapAsJson(ret));
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Input input) throws Exception {
-        BytesSupplier data = input.getData();
-        try {
-            if (data == null) {
-                throw new TranslateException("Input data is empty.");
-            }
-            Sam2Input sam2 = Sam2Input.fromJson(data.getAsString());
-            ctx.setAttachment("input", sam2);
-            return translator.processInput(ctx, sam2);
-        } catch (IOException e) {
-            throw new TranslateException("Input is not an Image data type", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws Exception {
-        translator.prepare(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

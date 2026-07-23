@@ -17,7 +17,6 @@ import ai.djl.modality.cv.ImageFactory;
 import ai.djl.ndarray.NDList;
 import ai.djl.translate.PreProcessor;
 import ai.djl.translate.TranslatorContext;
-
 import java.net.URL;
 
 /**
@@ -38,10 +37,8 @@ public class UrlImagePreProcessor<T> implements PreProcessor<URL> {
         this.preProcessor = preProcessor;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, URL input) throws Exception {
-        Image image = ImageFactory.getInstance().fromUrl(input);
-        return preProcessor.processInput(ctx, image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

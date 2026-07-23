@@ -25,7 +25,9 @@ import java.util.List;
 public class BatchSampler implements Sampler {
 
     private Sampler.SubSampler subSampler;
+
     private int batchSize;
+
     private boolean dropLast;
 
     /**
@@ -57,22 +59,22 @@ public class BatchSampler implements Sampler {
         this.dropLast = dropLast;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<List<Long>> sample(RandomAccessDataset dataset) {
-        return new Iterate(dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getBatchSize() {
-        return batchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     class Iterate implements Iterator<List<Long>> {
 
         private long size;
+
         private long current;
+
         private Iterator<Long> subSample;
 
         Iterate(RandomAccessDataset dataset) {
@@ -85,24 +87,14 @@ public class BatchSampler implements Sampler {
             subSample = subSampler.sample(dataset);
         }
 
-        /** {@inheritDoc} */
         @Override
         public boolean hasNext() {
-            return current < size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public List<Long> next() {
-            List<Long> batchIndices = new ArrayList<>();
-            while (subSample.hasNext()) {
-                batchIndices.add(subSample.next());
-                if (batchIndices.size() == batchSize) {
-                    break;
-                }
-            }
-            current++;
-            return batchIndices;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

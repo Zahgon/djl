@@ -10,17 +10,14 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.tensorflow.engine.javacpp;
 
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.Platform;
 import ai.djl.util.Utils;
-
 import org.bytedeco.javacpp.Loader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -39,33 +36,18 @@ public final class LibUtils {
     private static final Logger logger = LoggerFactory.getLogger(LibUtils.class);
 
     private static final String LIB_NAME = "jnitensorflow";
-    private static final Pattern VERSION_PATTERN =
-            Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)(-SNAPSHOT)?(-\\d+)?");
 
-    private LibUtils() {}
+    private static final Pattern VERSION_PATTERN = Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)(-SNAPSHOT)?(-\\d+)?");
+
+    private LibUtils() {
+    }
 
     public static void loadLibrary() {
-        String libName = getLibName();
-        if (libName != null) {
-            logger.debug("Loading TensorFlow library from: {}", libName);
-            String path = new File(libName).getParentFile().toString();
-            System.setProperty("org.bytedeco.javacpp.platform.preloadpath", path);
-            // workaround javacpp physical memory check bug
-            System.setProperty("org.bytedeco.javacpp.maxBytes", "0");
-            System.setProperty("org.bytedeco.javacpp.maxPhysicalBytes", "0");
-
-            // https://github.com/deepjavalibrary/djl/issues/2318
-            Loader.loadProperties(true);
-        }
-        // defer to tensorflow-core-api to handle loading native library.
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getLibName() {
-        String libName = LibUtils.findOverrideLibrary();
-        if (libName == null) {
-            libName = LibUtils.findLibraryInClasspath();
-        }
-        return libName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String findOverrideLibrary() {
@@ -76,7 +58,6 @@ public final class LibUtils {
                 return libName;
             }
         }
-
         libPath = System.getProperty("java.library.path");
         if (libPath != null) {
             return findLibraryInPath(libPath);
@@ -103,7 +84,6 @@ public final class LibUtils {
             String classifier = platform.getClassifier();
             Path dir = cacheFolder.resolve(version + '-' + flavor + '-' + classifier);
             logger.debug("Using cache dir: {}", dir);
-
             Path path = dir.resolve(libName);
             if (Files.exists(path)) {
                 return path.toAbsolutePath().toString();
@@ -117,7 +97,6 @@ public final class LibUtils {
                     Files.copy(is, tmp.resolve(file), StandardCopyOption.REPLACE_EXISTING);
                 }
             }
-
             Utils.moveQuietly(tmp, dir);
             return path.toAbsolutePath().toString();
         } catch (IOException e) {
@@ -132,7 +111,6 @@ public final class LibUtils {
     private static String findLibraryInPath(String libPath) {
         String[] paths = libPath.split(File.pathSeparator);
         String mapLibraryName = System.mapLibraryName(LIB_NAME);
-
         for (String path : paths) {
             File p = new File(path);
             if (!p.exists()) {
@@ -141,7 +119,6 @@ public final class LibUtils {
             if (p.isFile() && p.getName().endsWith(mapLibraryName)) {
                 return p.getAbsolutePath();
             }
-
             File file = new File(path, mapLibraryName);
             if (file.exists() && file.isFile()) {
                 return file.getAbsolutePath();
@@ -155,7 +132,6 @@ public final class LibUtils {
         String classifier = platform.getClassifier();
         String cudaArch = platform.getCudaArch();
         String flavor = platform.getFlavor();
-
         String libName = System.mapLibraryName(LIB_NAME);
         Path cacheDir = Utils.getEngineCacheDir("tensorflow");
         logger.debug("Using cache dir: {}", cacheDir);
@@ -164,18 +140,15 @@ public final class LibUtils {
         if (Files.exists(path)) {
             return path.toAbsolutePath().toString();
         }
-
         Matcher matcher = VERSION_PATTERN.matcher(version);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("Unexpected version: " + version);
         }
-
         Path tmp = null;
         String link = "https://publish.djl.ai/tensorflow/" + matcher.group(1);
         try (InputStream is = Utils.openUrl(link + "/files.txt")) {
             Files.createDirectories(cacheDir);
             tmp = Files.createTempDirectory(cacheDir, "tmp");
-
             List<String> lines = Utils.readLines(is);
             boolean found = downloadFiles(lines, link, classifier, flavor, tmp);
             if (!found && cudaArch != null) {
@@ -184,22 +157,15 @@ public final class LibUtils {
                 dir = cacheDir.resolve(version + '-' + cpuFlavor + '-' + classifier);
                 path = dir.resolve(libName);
                 if (Files.exists(path)) {
-                    logger.warn(
-                            "No matching CUDA flavor for {} found: {}/sm_{}, fallback to CPU.",
-                            classifier,
-                            flavor,
-                            cudaArch);
+                    logger.warn("No matching CUDA flavor for {} found: {}/sm_{}, fallback to CPU.", classifier, flavor, cudaArch);
                     return path.toAbsolutePath().toString();
                 }
                 flavor = cpuFlavor;
                 found = downloadFiles(lines, link, classifier, flavor, tmp);
             }
-
             if (!found) {
-                throw new IllegalStateException(
-                        "No TensorFlow native library matches your operating system: " + platform);
+                throw new IllegalStateException("No TensorFlow native library matches your operating system: " + platform);
             }
-
             Utils.moveQuietly(tmp, dir);
             return path.toAbsolutePath().toString();
         } catch (IOException e) {
@@ -211,9 +177,7 @@ public final class LibUtils {
         }
     }
 
-    private static boolean downloadFiles(
-            List<String> lines, String link, String classifier, String flavor, Path tmp)
-            throws IOException {
+    private static boolean downloadFiles(List<String> lines, String link, String classifier, String flavor, Path tmp) throws IOException {
         boolean found = false;
         String prefix;
         if (flavor.startsWith("cu12") && "linux-x86_64".equals(classifier)) {

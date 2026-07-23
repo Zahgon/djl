@@ -22,7 +22,6 @@ import ai.djl.training.dataset.RandomAccessDataset;
 import ai.djl.training.dataset.Record;
 import ai.djl.translate.Pipeline;
 import ai.djl.translate.TranslatorOptions;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -52,32 +51,14 @@ public abstract class ImageClassificationDataset extends ImageDataset {
      */
     protected abstract long getClassNumber(long index) throws IOException;
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) throws IOException {
-        NDList data = new NDList(getRecordImage(manager, index));
-        NDList label = new NDList(manager.create(getClassNumber(index)));
-        return new Record(data, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public TranslatorOptions matchingTranslatorOptions() {
-        Pipeline pipeline = new Pipeline();
-
-        // Resize the image if the image size is fixed
-        Optional<Integer> width = getImageWidth();
-        Optional<Integer> height = getImageHeight();
-        if (width.isPresent() && height.isPresent()) {
-            pipeline.add(new Resize(width.get(), height.get()));
-        }
-        pipeline.add(new ToTensor());
-
-        return ImageClassificationTranslator.builder()
-                .optSynset(getClasses())
-                .setPipeline(pipeline)
-                .build()
-                .getExpansions();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

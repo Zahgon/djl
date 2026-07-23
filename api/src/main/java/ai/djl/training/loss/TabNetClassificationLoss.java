@@ -23,7 +23,10 @@ import ai.djl.ndarray.NDList;
  * attentionTransformer of tabNet)
  */
 public final class TabNetClassificationLoss extends Loss {
-    /** Calculates the loss of a TabNet instance for regression tasks. */
+
+    /**
+     * Calculates the loss of a TabNet instance for regression tasks.
+     */
     public TabNetClassificationLoss() {
         this("TabNetClassificationLoss");
     }
@@ -37,11 +40,8 @@ public final class TabNetClassificationLoss extends Loss {
         super(name);
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        return Loss.softmaxCrossEntropyLoss()
-                .evaluate(labels, new NDList(predictions.get(0)))
-                .add(predictions.get(1).mean());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

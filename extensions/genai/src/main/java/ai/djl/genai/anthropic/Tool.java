@@ -14,12 +14,16 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Tool {
 
     private String type;
+
     private String name;
+
     private String description;
 
     @SerializedName("input_schema")
@@ -37,70 +41,66 @@ public class Tool {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getInputSchema() {
-        return inputSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CacheControl getCacheControl() {
-        return cacheControl;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Tool}.
-     *
-     * @return a new builder
+     * The builder for {@code Tool}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code Tool}. */
     public static final class Builder {
 
         String type;
+
         String name;
+
         String description;
+
         Object inputSchema;
+
         CacheControl cacheControl;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder description(String description) {
-            this.description = description;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder inputSchema(Object inputSchema) {
-            this.inputSchema = inputSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder cacheControl(CacheControl cacheControl) {
-            this.cacheControl = cacheControl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Tool build() {
-            return new Tool(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

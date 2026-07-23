@@ -31,160 +31,45 @@ import ai.djl.training.loss.Loss;
 import ai.djl.training.optimizer.Optimizer;
 import ai.djl.training.tracker.Tracker;
 import ai.djl.translate.TranslateException;
-
 import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 import java.time.Duration;
 
 public class EarlyStoppingListenerTest {
 
-    private final Optimizer sgd =
-            Optimizer.sgd().setLearningRateTracker(Tracker.fixed(0.1f)).build();
+    private final Optimizer sgd = Optimizer.sgd().setLearningRateTracker(Tracker.fixed(0.1f)).build();
 
     private NDManager manager;
+
     private Mnist testMnistDataset;
+
     private Mnist trainMnistDataset;
 
     @BeforeTest
     public void setUp() throws IOException, TranslateException {
-        manager = NDManager.newBaseManager(TestUtils.getEngine());
-        testMnistDataset =
-                Mnist.builder()
-                        .optUsage(Dataset.Usage.TEST)
-                        .optManager(manager)
-                        .optLimit(8)
-                        .setSampling(8, false)
-                        .build();
-        testMnistDataset.prepare();
-
-        trainMnistDataset =
-                Mnist.builder()
-                        .optUsage(Dataset.Usage.TRAIN)
-                        .optManager(manager)
-                        .optLimit(16)
-                        .setSampling(8, false)
-                        .build();
-        trainMnistDataset.prepare();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AfterTest
     public void closeResources() {
-        manager.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testEarlyStoppingStopsOnEpoch2() throws Exception {
-        Mlp mlpModel = new Mlp(784, 1, new int[] {256}, Activation::relu);
-
-        try (Model model = Model.newInstance("lin-reg", TestUtils.getEngine())) {
-            model.setBlock(mlpModel);
-
-            DefaultTrainingConfig config =
-                    new DefaultTrainingConfig(Loss.l2Loss())
-                            .optOptimizer(sgd)
-                            .addTrainingListeners(TrainingListener.Defaults.logging())
-                            .addTrainingListeners(
-                                    EarlyStoppingListener.builder()
-                                            .optEpochPatience(1)
-                                            .optEarlyStopPctImprovement(99)
-                                            .optMaxDuration(Duration.ofMinutes(1))
-                                            .optMinEpochs(1)
-                                            .build());
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(1, 784));
-                Metrics metrics = new Metrics();
-                trainer.setMetrics(metrics);
-
-                try {
-                    // Set epoch to 5 as we expect the early stopping to stop after the second epoch
-                    EasyTrain.fit(trainer, 5, trainMnistDataset, testMnistDataset);
-                } catch (EarlyStoppingListener.EarlyStoppedException e) {
-                    Assert.assertEquals(
-                            e.getMessage(), "failed to achieve 99.0% improvement 1 times in a row");
-                    Assert.assertEquals(e.getStopEpoch(), 2);
-                }
-
-                TrainingResult trainingResult = trainer.getTrainingResult();
-                Assert.assertEquals(trainingResult.getEpoch(), 2);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testEarlyStoppingStopsOnEpoch3AsMinEpochsIs3() throws Exception {
-        Mlp mlpModel = new Mlp(784, 1, new int[] {256}, Activation::relu);
-
-        try (Model model = Model.newInstance("lin-reg", TestUtils.getEngine())) {
-            model.setBlock(mlpModel);
-
-            DefaultTrainingConfig config =
-                    new DefaultTrainingConfig(Loss.l2Loss())
-                            .optOptimizer(sgd)
-                            .addTrainingListeners(TrainingListener.Defaults.logging())
-                            .addTrainingListeners(
-                                    EarlyStoppingListener.builder()
-                                            .optEpochPatience(1)
-                                            .optEarlyStopPctImprovement(50)
-                                            .optMaxMillis(60_000)
-                                            .optMinEpochs(3)
-                                            .build());
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(1, 784));
-                Metrics metrics = new Metrics();
-                trainer.setMetrics(metrics);
-
-                try {
-                    // Set epoch to 5 as we expect the early stopping to stop after the second epoch
-                    EasyTrain.fit(trainer, 5, trainMnistDataset, testMnistDataset);
-                } catch (EarlyStoppingListener.EarlyStoppedException e) {
-                    Assert.assertEquals(
-                            e.getMessage(), "failed to achieve 50.0% improvement 1 times in a row");
-                    Assert.assertEquals(e.getStopEpoch(), 3);
-                }
-
-                TrainingResult trainingResult = trainer.getTrainingResult();
-                Assert.assertTrue(trainingResult.getEpoch() < 5);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testEarlyStoppingStopsOnEpoch1AsMaxDurationIs1ms() throws Exception {
-        Mlp mlpModel = new Mlp(784, 1, new int[] {256}, Activation::relu);
-
-        try (Model model = Model.newInstance("lin-reg", TestUtils.getEngine())) {
-            model.setBlock(mlpModel);
-
-            DefaultTrainingConfig config =
-                    new DefaultTrainingConfig(Loss.l2Loss())
-                            .optOptimizer(sgd)
-                            .addTrainingListeners(TrainingListener.Defaults.logging())
-                            .addTrainingListeners(
-                                    EarlyStoppingListener.builder().optMaxMillis(1).build());
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(1, 784));
-                Metrics metrics = new Metrics();
-                trainer.setMetrics(metrics);
-
-                try {
-                    // Set epoch to 10 as we expect the early stopping to stop after the second
-                    // epoch
-                    EasyTrain.fit(trainer, 10, trainMnistDataset, testMnistDataset);
-                } catch (EarlyStoppingListener.EarlyStoppedException e) {
-                    Assert.assertTrue(e.getMessage().contains("ms elapsed >="));
-                    Assert.assertTrue(e.getStopEpoch() < 10); // Stop epoch is before 10
-                }
-
-                TrainingResult trainingResult = trainer.getTrainingResult();
-                Assert.assertTrue(trainingResult.getEpoch() < 10); // Stop epoch is before 10
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

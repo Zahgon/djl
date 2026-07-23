@@ -24,14 +24,11 @@ import ai.djl.genai.gemini.types.Schema;
 import ai.djl.genai.gemini.types.ThinkingConfig;
 import ai.djl.util.JsonSerializable;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.annotations.SerializedName;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -41,7 +38,9 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** The chat completion style input. */
+/**
+ * The chat completion style input.
+ */
 @SuppressWarnings("serial")
 public class ChatInput implements JsonSerializable {
 
@@ -50,10 +49,13 @@ public class ChatInput implements JsonSerializable {
     private static final Logger logger = LoggerFactory.getLogger(ChatInput.class);
 
     private static final Pattern URL_PATTERN = Pattern.compile("data:([\\w/]+);base64,(.+)");
+
     static final Gson GSON = new Gson();
 
     private transient Type inputType;
+
     private String model;
+
     private List<Message> messages;
 
     @SerializedName("frequency_penalty")
@@ -79,8 +81,11 @@ public class ChatInput implements JsonSerializable {
     private String reasoningEffort;
 
     private Integer seed;
+
     private List<String> stop;
+
     private Boolean stream;
+
     private Float temperature;
 
     @SerializedName("top_p")
@@ -123,15 +128,9 @@ public class ChatInput implements JsonSerializable {
         extraBody = builder.extraBody;
     }
 
-    /** {@inheritDoc} */
     @Override
     public JsonElement serialize() {
-        if (inputType == Type.GEMINI) {
-            return JsonUtils.GSON.toJsonTree(toGemini());
-        } else if (inputType == Type.ANTHROPIC || inputType == Type.ANTHROPIC_VERTEX) {
-            return JsonUtils.GSON.toJsonTree(toAnthropic());
-        }
-        return GSON.toJsonTree(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
@@ -141,8 +140,7 @@ public class ChatInput implements JsonSerializable {
         for (Message message : messages) {
             String role = message.getRole();
             Object obj = message.getContent();
-            ai.djl.genai.gemini.types.Content.Builder cb =
-                    ai.djl.genai.gemini.types.Content.builder();
+            ai.djl.genai.gemini.types.Content.Builder cb = ai.djl.genai.gemini.types.Content.builder();
             if (obj instanceof String) {
                 cb.addPart(Part.text((String) obj));
             } else {
@@ -153,8 +151,7 @@ public class ChatInput implements JsonSerializable {
                         String url = ic.getUrl();
                         Matcher m = URL_PATTERN.matcher(url);
                         if (m.matches()) {
-                            Blob blob =
-                                    Blob.builder().data(m.group(2)).mimeType(m.group(1)).build();
+                            Blob blob = Blob.builder().data(m.group(2)).mimeType(m.group(1)).build();
                             cb.addPart(Part.builder().inlineData(blob));
                         } else {
                             Blob blob = Blob.builder().data(url).build();
@@ -170,7 +167,6 @@ public class ChatInput implements JsonSerializable {
                     }
                 }
             }
-
             if ("system".equals(role)) {
                 config.systemInstruction(cb.build().getParts().get(0).getText());
             } else {
@@ -186,36 +182,19 @@ public class ChatInput implements JsonSerializable {
                 Function function = tool.getFunction();
                 Object param = function.getParameters();
                 Map<String, Object> parameters = (Map<String, Object>) param;
-                Map<String, Map<String, String>> properties =
-                        (Map<String, Map<String, String>>) parameters.get("properties");
+                Map<String, Map<String, String>> properties = (Map<String, Map<String, String>>) parameters.get("properties");
                 List<String> required = (List<String>) parameters.get("required");
                 String returnType = ((String) parameters.get("type")).toUpperCase(Locale.ROOT);
-
-                Map<String, Schema> prop = new LinkedHashMap<>(); // NOPMD
+                // NOPMD
+                Map<String, Schema> prop = new LinkedHashMap<>();
                 for (Map.Entry<String, Map<String, String>> entry : properties.entrySet()) {
                     String t = entry.getValue().get("type").toUpperCase(Locale.ROOT);
-                    Schema schema =
-                            Schema.builder()
-                                    .type(ai.djl.genai.gemini.types.Type.valueOf(t))
-                                    .build();
+                    Schema schema = Schema.builder().type(ai.djl.genai.gemini.types.Type.valueOf(t)).build();
                     prop.put(entry.getKey(), schema);
                 }
-                Schema sc =
-                        Schema.builder()
-                                .type(ai.djl.genai.gemini.types.Type.valueOf(returnType))
-                                .required(required)
-                                .properties(prop)
-                                .build();
-
-                FunctionDeclaration fd =
-                        FunctionDeclaration.builder()
-                                .name(function.getName())
-                                .description(function.getDescription())
-                                .parameters(sc)
-                                .build();
-
-                ai.djl.genai.gemini.types.Tool t =
-                        ai.djl.genai.gemini.types.Tool.builder().addFunctionDeclaration(fd).build();
+                Schema sc = Schema.builder().type(ai.djl.genai.gemini.types.Type.valueOf(returnType)).required(required).properties(prop).build();
+                FunctionDeclaration fd = FunctionDeclaration.builder().name(function.getName()).description(function.getDescription()).parameters(sc).build();
+                ai.djl.genai.gemini.types.Tool t = ai.djl.genai.gemini.types.Tool.builder().addFunctionDeclaration(fd).build();
                 config.addTool(t);
             }
         }
@@ -232,8 +211,7 @@ public class ChatInput implements JsonSerializable {
         if ("high".equalsIgnoreCase(reasoningEffort)) {
             config.thinkingConfig(ThinkingConfig.builder().includeThoughts(true));
         } else if ("medium".equalsIgnoreCase(reasoningEffort)) {
-            config.thinkingConfig(
-                    ThinkingConfig.builder().includeThoughts(true).thinkingBudget(512));
+            config.thinkingConfig(ThinkingConfig.builder().includeThoughts(true).thinkingBudget(512));
         }
         builder.generationConfig(config.build());
         return builder.build();
@@ -252,7 +230,6 @@ public class ChatInput implements JsonSerializable {
                 builder.systemInstructions((String) message.getContent());
                 continue;
             }
-
             ai.djl.genai.anthropic.Message.Builder mb = ai.djl.genai.anthropic.Message.builder();
             mb.role(role);
             Object obj = message.getContent();
@@ -268,14 +245,8 @@ public class ChatInput implements JsonSerializable {
                         if (m.matches()) {
                             String mimeType = m.group(1);
                             String data = m.group(2);
-                            ai.djl.genai.anthropic.Content.Builder cb =
-                                    ai.djl.genai.anthropic.Content.builder();
-                            cb.type("image")
-                                    .source(
-                                            Source.builder()
-                                                    .type("base64")
-                                                    .mediaType(mimeType)
-                                                    .data(data));
+                            ai.djl.genai.anthropic.Content.Builder cb = ai.djl.genai.anthropic.Content.builder();
+                            cb.type("image").source(Source.builder().type("base64").mediaType(mimeType).data(data));
                             mb.addContent(cb);
                         } else {
                             mb.addContent(ai.djl.genai.anthropic.Content.image(url));
@@ -297,12 +268,7 @@ public class ChatInput implements JsonSerializable {
                 }
                 Function function = tool.getFunction();
                 Object param = function.getParameters();
-                ai.djl.genai.anthropic.Tool t =
-                        ai.djl.genai.anthropic.Tool.builder()
-                                .name(function.getName())
-                                .description(function.getDescription())
-                                .inputSchema(param)
-                                .build();
+                ai.djl.genai.anthropic.Tool t = ai.djl.genai.anthropic.Tool.builder().name(function.getName()).description(function.getDescription()).inputSchema(param).build();
                 builder.addTool(t);
             }
         }
@@ -317,607 +283,283 @@ public class ChatInput implements JsonSerializable {
         return builder.build();
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public String getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the messages.
-     *
-     * @return the messages
-     */
     public List<Message> getMessages() {
-        return messages;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the frequency penalty.
-     *
-     * @return the frequency penalty
-     */
     public Float getFrequencyPenalty() {
-        return frequencyPenalty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the logit bias.
-     *
-     * @return the logit bias
-     */
     public Map<String, Double> getLogitBias() {
-        return logitBias;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the logprobs.
-     *
-     * @return the logprobs
-     */
     public Boolean getLogprobs() {
-        return logprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the top logprobs.
-     *
-     * @return the top logprobs
-     */
     public Integer getTopLogprobs() {
-        return topLogprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the max tokens.
-     *
-     * @return the max tokens
-     */
     public Integer getMaxCompletionTokens() {
-        return maxCompletionTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the N.
-     *
-     * @return the n
-     */
     public Integer getN() {
-        return n;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the presence penalty.
-     *
-     * @return the presence penalty
-     */
     public Float getPresencePenalty() {
-        return presencePenalty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the reasoning effort.
-     *
-     * @return the reasoning effort
-     */
     public String getReasoningEffort() {
-        return reasoningEffort;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the seed.
-     *
-     * @return the seed
-     */
     public Integer getSeed() {
-        return seed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the stop char sequences.
-     *
-     * @return the stop char sequences
-     */
     public List<String> getStop() {
-        return stop;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if {@code stream} is enabled.
-     *
-     * @return true if {@code stream} is enabled
-     */
     public Boolean getStream() {
-        return stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the temperature.
-     *
-     * @return the temperature
-     */
     public Float getTemperature() {
-        return temperature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the top p value.
-     *
-     * @return the top p value
-     */
     public Float getTopP() {
-        return topP;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the user.
-     *
-     * @return the user
-     */
     public String getUser() {
-        return user;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns if ignore eos.
-     *
-     * @return if ignore eos
-     */
     public Boolean getIgnoreEos() {
-        return ignoreEos;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link Tool}s.
-     *
-     * @return the {@code Tool}s
-     */
     public List<Tool> getTools() {
-        return tools;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the tool choice.
-     *
-     * @return the tool choice
-     */
     public Object getToolChoice() {
-        return toolChoice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the extra body.
-     *
-     * @return the extra body
-     */
     public Object getExtraBody() {
-        return extraBody;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code ChatInput}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with the specified model.
-     *
-     * @param model the model
-     * @return a new builder
-     */
     public static Builder model(String model) {
-        return builder().model(model);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with the specified text content.
-     *
-     * @param text the text
-     * @return a new builder
-     */
     public static Builder text(String text) {
-        return builder().addMessage(Message.text(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with the specified image url.
-     *
-     * @param imageUrl the image url
-     * @return a new builder
-     */
     public static Builder image(String imageUrl) {
-        return builder().addImage(imageUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder with the specified image data.
-     *
-     * @param image the image binary data
-     * @param mimeType the mime type of the image
-     * @return a new builder
-     */
     public static Builder image(byte[] image, String mimeType) {
-        return builder().addImage(image, mimeType);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder file(String id, byte[] data, String fileName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder with the specified file data.
-     *
-     * @param id the file id
-     * @param data the file data
-     * @param fileName the file name
-     * @return a new builder
+     * The builder for {@code ChatInput}.
      */
-    public static Builder file(String id, byte[] data, String fileName) {
-        return builder().addFile(id, data, fileName);
-    }
-
-    /** The builder for {@code ChatInput}. */
     public static final class Builder {
+
         Type inputType = Type.CHAT_COMPLETION;
+
         String model;
+
         List<Message> messages = new ArrayList<>();
+
         Float frequencyPenalty;
+
         Map<String, Double> logitBias;
+
         Boolean logprobs;
+
         Integer topLogprobs;
+
         Integer maxCompletionTokens;
+
         Integer n;
+
         Float presencePenalty;
+
         String reasoningEffort;
+
         Integer seed;
+
         List<String> stop;
+
         Boolean stream;
+
         Float temperature;
+
         Float topP;
+
         String user;
+
         Boolean ignoreEos;
+
         List<Tool> tools;
+
         Object toolChoice;
+
         Object extraBody;
 
-        /**
-         * Sets the input type.
-         *
-         * @param inputType the model
-         * @return the builder
-         */
         public Builder inputType(Type inputType) {
-            this.inputType = inputType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the model.
-         *
-         * @param model the model
-         * @return the builder
-         */
         public Builder model(String model) {
-            this.model = model;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the messages.
-         *
-         * @param messages the messages
-         * @return the builder
-         */
         public Builder messages(List<Message> messages) {
-            this.messages.clear();
-            this.messages.addAll(messages);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the message.
-         *
-         * @param message the message
-         * @return the builder
-         */
         public Builder addMessage(Message message) {
-            this.messages.add(message);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the message.
-         *
-         * @param message the message
-         * @return the builder
-         */
         public Builder addMessage(Message.Builder message) {
-            return addMessage(message.build());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the text content.
-         *
-         * @param text the text
-         * @return the builder
-         */
         public Builder addText(String text) {
-            this.messages.add(Message.text(text).build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the image content.
-         *
-         * @param imageUrl the image url
-         * @return the builder
-         */
         public Builder addImage(String imageUrl) {
-            this.messages.add(Message.image(imageUrl).build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the image content.
-         *
-         * @param image the image data
-         * @param mimeType the mime type of the image
-         * @return the builder
-         */
         public Builder addImage(byte[] image, String mimeType) {
-            this.messages.add(Message.image(image, mimeType).build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the file content.
-         *
-         * @param data the file data
-         * @param fileName the mime type
-         * @return the builder
-         */
         public Builder addFile(String id, byte[] data, String fileName) {
-            this.messages.add(Message.file(id, data, fileName).build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the frequency penalty.
-         *
-         * @param frequencyPenalty the frequency penalty
-         * @return the builder
-         */
         public Builder frequencyPenalty(Float frequencyPenalty) {
-            this.frequencyPenalty = frequencyPenalty;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the logit bias.
-         *
-         * @param logitBias the logit bias
-         * @return the builder
-         */
         public Builder logitBias(Map<String, Double> logitBias) {
-            this.logitBias = logitBias;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the logprobs.
-         *
-         * @param logprobs the logprobs
-         * @return the builder
-         */
         public Builder logprobs(Boolean logprobs) {
-            this.logprobs = logprobs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the top logprobs.
-         *
-         * @param topLogprobs the top logprobs
-         * @return the builder
-         */
         public Builder topLogprobs(Integer topLogprobs) {
-            this.topLogprobs = topLogprobs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the max tokens.
-         *
-         * @param maxCompletionTokens the max tokens
-         * @return the builder
-         */
         public Builder maxCompletionTokens(Integer maxCompletionTokens) {
-            this.maxCompletionTokens = maxCompletionTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the N.
-         *
-         * @param n the N
-         * @return the builder
-         */
         public Builder n(Integer n) {
-            this.n = n;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the presence penalty.
-         *
-         * @param presencePenalty the presence penalty
-         * @return the builder
-         */
         public Builder presencePenalty(Float presencePenalty) {
-            this.presencePenalty = presencePenalty;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the reasoning effort.
-         *
-         * @param reasoningEffort the reasoning effort
-         * @return the builder
-         */
         public Builder reasoningEffort(String reasoningEffort) {
-            this.reasoningEffort = reasoningEffort;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the seed.
-         *
-         * @param seed the seed
-         * @return the builder
-         */
         public Builder seed(Integer seed) {
-            this.seed = seed;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the stop sequences.
-         *
-         * @param stop the stop sequences
-         * @return the builder
-         */
         public Builder stop(List<String> stop) {
-            this.stop = stop;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets stream mode.
-         *
-         * @param stream the stream mode
-         * @return the builder
-         */
         public Builder stream(Boolean stream) {
-            this.stream = stream;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the temperature.
-         *
-         * @param temperature the temperature
-         * @return the builder
-         */
         public Builder temperature(Float temperature) {
-            this.temperature = temperature;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the topP.
-         *
-         * @param topP the top p
-         * @return the builder
-         */
         public Builder topP(Float topP) {
-            this.topP = topP;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the user.
-         *
-         * @param user the user
-         * @return the builder
-         */
         public Builder user(String user) {
-            this.user = user;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if ignore eos.
-         *
-         * @param ignoreEos if ignore eos
-         * @return the builder
-         */
         public Builder ignoreEos(Boolean ignoreEos) {
-            this.ignoreEos = ignoreEos;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the tools.
-         *
-         * @param tools the tools
-         * @return the tools
-         */
         public Builder tools(List<Tool> tools) {
-            this.tools = tools;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the tools.
-         *
-         * @param tools the tools
-         * @return the tools
-         */
         public Builder tools(Tool... tools) {
-            return tools(Arrays.asList(tools));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the tool choice mode.
-         *
-         * @param toolChoice the tool choice mode
-         * @return the builder
-         */
         public Builder toolChoice(String toolChoice) {
-            this.toolChoice = toolChoice;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the tool choice.
-         *
-         * @param toolChoice the tool choice
-         * @return the builder
-         */
         public Builder toolChoice(Tool toolChoice) {
-            this.toolChoice = toolChoice;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the extra body.
-         *
-         * @param extraBody the extra body
-         * @return the builder
-         */
         public Builder extraBody(Object extraBody) {
-            this.extraBody = extraBody;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@code ChatInput} instance.
-         *
-         * @return the {@code ChatInput} instance
-         */
         public ChatInput build() {
-            return new ChatInput(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** The target model server input schema type. */
+    /**
+     * The target model server input schema type.
+     */
     public enum Type {
-        CHAT_COMPLETION,
-        GEMINI,
-        ANTHROPIC,
-        ANTHROPIC_VERTEX,
+
+        CHAT_COMPLETION, GEMINI, ANTHROPIC, ANTHROPIC_VERTEX
     }
 }

@@ -28,10 +28,8 @@ import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,67 +43,33 @@ import java.util.stream.Collectors;
  * Encoder</a> on TensorFlow Hub for more information.
  */
 public final class UniversalSentenceEncoder {
+
     private static final Logger logger = LoggerFactory.getLogger(UniversalSentenceEncoder.class);
 
-    private UniversalSentenceEncoder() {}
-
-    public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        List<String> inputs = new ArrayList<>();
-        inputs.add("The quick brown fox jumps over the lazy dog.");
-        inputs.add("I am a sentence for which I would like to get its embedding");
-
-        float[][] embeddings = UniversalSentenceEncoder.predict(inputs);
-        for (int i = 0; i < inputs.size(); i++) {
-            logger.info("Embedding for: {}\n{}", inputs.get(i), Arrays.toString(embeddings[i]));
-        }
+    private UniversalSentenceEncoder() {
     }
 
-    public static float[][] predict(List<String> inputs)
-            throws MalformedModelException,
-                    ModelNotFoundException,
-                    IOException,
-                    TranslateException {
-        String modelUrl = "https://tfhub.dev/google/universal-sentence-encoder/4/";
+    public static void main(String[] args) throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        Criteria<String[], float[][]> criteria =
-                Criteria.builder()
-                        .optApplication(Application.NLP.TEXT_EMBEDDING)
-                        .setTypes(String[].class, float[][].class)
-                        .optModelUrls(modelUrl)
-                        .optTranslator(new MyTranslator())
-                        .optEngine("TensorFlow")
-                        .optProgress(new ProgressBar())
-                        .build();
-        try (ZooModel<String[], float[][]> model = criteria.loadModel();
-                Predictor<String[], float[][]> predictor = model.newPredictor()) {
-            return predictor.predict(inputs.toArray(Utils.EMPTY_ARRAY));
-        }
+    public static float[][] predict(List<String> inputs) throws MalformedModelException, ModelNotFoundException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class MyTranslator implements NoBatchifyTranslator<String[], float[][]> {
 
-        MyTranslator() {}
+        MyTranslator() {
+        }
 
         @Override
         public NDList processInput(TranslatorContext ctx, String[] inputs) {
-            // manually stack for faster batch inference
-            NDManager manager = ctx.getNDManager();
-            NDList inputsList =
-                    new NDList(
-                            Arrays.stream(inputs)
-                                    .map(manager::create)
-                                    .collect(Collectors.toList()));
-            return new NDList(NDArrays.stack(inputsList));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public float[][] processOutput(TranslatorContext ctx, NDList list) {
-            NDList result = new NDList();
-            long numOutputs = list.singletonOrThrow().getShape().get(0);
-            for (int i = 0; i < numOutputs; i++) {
-                result.add(list.singletonOrThrow().get(i));
-            }
-            return result.stream().map(NDArray::toFloatArray).toArray(float[][]::new);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

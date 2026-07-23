@@ -17,12 +17,9 @@ import ai.djl.repository.zoo.ModelZoo;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Utils;
-
 import com.google.gson.JsonParseException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -48,63 +45,27 @@ class RepositoryFactoryImpl implements RepositoryFactory {
     private static final Logger logger = LoggerFactory.getLogger(RepositoryFactoryImpl.class);
 
     private static final RepositoryFactory FACTORY = new RepositoryFactoryImpl();
+
     private static final Map<String, RepositoryFactory> REGISTRY = init();
+
     private static final Pattern PATTERN = Pattern.compile("(.+)/([\\d.]+)(/(.*))?");
 
     static RepositoryFactory getFactory() {
-        return FACTORY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Repository newInstance(String name, URI uri) {
-        String scheme = uri.getScheme();
-        if (scheme == null) {
-            scheme = "file";
-        }
-        RepositoryFactory factory = REGISTRY.get(scheme);
-        if (factory != null) {
-            return factory.newInstance(name, uri);
-        }
-
-        try {
-            uri.toURL();
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException("Malformed URL: " + uri, e);
-        }
-
-        if ("tfhub.dev".equals(uri.getHost().toLowerCase(Locale.ROOT))) {
-            // Handle tfhub case
-            String path = uri.getPath();
-            String query = "tf-hub-format=compressed";
-            try {
-                uri = new URI(uri.getScheme(), null, "tfhub.dev", uri.getPort(), path, query, null);
-            } catch (URISyntaxException e) {
-                throw new IllegalArgumentException("Failed to append query string: " + uri, e);
-            }
-            String[] tokens = path.split("/");
-            String modelName = tokens[tokens.length - 2];
-            return new SimpleUrlRepository(name, uri, modelName + ".tar.gz");
-        }
-
-        String[] paths = parseFilePath(uri).split("/");
-        String fileName = paths[paths.length - 1];
-        if (FilenameUtils.isArchiveFile(fileName)) {
-            return new SimpleUrlRepository(name, uri, fileName);
-        }
-        return new RpcRepository(name, uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedScheme() {
-        return REGISTRY.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void registerRepositoryFactory(RepositoryFactory factory) {
-        for (String scheme : factory.getSupportedScheme()) {
-            REGISTRY.put(scheme, factory);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Map<String, RepositoryFactory> init() {
@@ -118,7 +79,6 @@ class RepositoryFactoryImpl implements RepositoryFactory {
         if (GcsRepositoryFactory.findGcsFuse() != null) {
             registry.put("gs", new GcsRepositoryFactory());
         }
-
         ServiceLoader<RepositoryFactory> factories = ServiceLoader.load(RepositoryFactory.class);
         for (RepositoryFactory factory : factories) {
             for (String scheme : factory.getSupportedScheme()) {
@@ -129,18 +89,7 @@ class RepositoryFactoryImpl implements RepositoryFactory {
     }
 
     static String parseFilePath(URI uri) {
-        String uriPath = uri.getPath();
-        if (uriPath == null) {
-            uriPath = uri.getSchemeSpecificPart();
-        }
-        if (uriPath.startsWith("file:")) {
-            // handle jar:file:/ url
-            uriPath = uriPath.substring(5);
-        }
-        if (uriPath.startsWith("/") && System.getProperty("os.name").startsWith("Win")) {
-            uriPath = uriPath.substring(1);
-        }
-        return uriPath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String exec(String... cmd) throws IOException, InterruptedException {
@@ -173,59 +122,22 @@ class RepositoryFactoryImpl implements RepositoryFactory {
 
     private static final class JarRepositoryFactory implements RepositoryFactory {
 
-        /** {@inheritDoc} */
         @Override
         public Repository newInstance(String name, URI uri) {
-            String p = uri.getPath();
-            if (p.startsWith("/")) {
-                p = p.substring(1);
-            }
-            URL u = ClassLoaderUtils.getContextClassLoader().getResource(p);
-            if (u == null) {
-                throw new IllegalArgumentException("Resource not found: " + uri);
-            }
-
-            URI realUri;
-            try {
-                // resolve real uri: jar:file:/path/my_lib.jar!/model.zip
-                realUri = u.toURI();
-            } catch (URISyntaxException e) {
-                throw new IllegalArgumentException("Resource not found: " + uri, e);
-            }
-
-            Path path = Paths.get(parseFilePath(realUri));
-            String fileName = path.toFile().getName();
-            if (FilenameUtils.isArchiveFile(fileName)) {
-                fileName = FilenameUtils.getNamePart(fileName);
-            }
-
-            return new JarRepository(name, uri, fileName, realUri);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Set<String> getSupportedScheme() {
-            return Collections.singleton("jar");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static final class LocalRepositoryFactory implements RepositoryFactory {
 
-        /** {@inheritDoc} */
         @Override
         public Repository newInstance(String name, URI uri) {
-            Path path = Paths.get(parseFilePath(uri));
-            if (Files.exists(path) && Files.isDirectory(path)) {
-                try {
-                    if (Files.walk(path).anyMatch(f -> isLocalRepository(path, f))) {
-                        logger.debug("Found local repository: {}", path);
-                        return new LocalRepository(name, path.toUri(), path);
-                    }
-                } catch (IOException e) {
-                    logger.warn("Failed locate metadata.json file, defaulting to simple", e);
-                }
-            }
-            return new SimpleRepository(name, uri, path);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private boolean isLocalRepository(Path root, Path file) {
@@ -244,107 +156,39 @@ class RepositoryFactoryImpl implements RepositoryFactory {
             return false;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Set<String> getSupportedScheme() {
-            return Collections.singleton("file");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static final class DjlRepositoryFactory implements RepositoryFactory {
 
-        /** {@inheritDoc} */
         @Override
         public Repository newInstance(String name, URI uri) {
-            String queryString = uri.getQuery();
-            URI djlUri;
-            if (queryString != null) {
-                djlUri = URI.create("https://mlrepo.djl.ai/?" + queryString);
-            } else {
-                djlUri = URI.create("https://mlrepo.djl.ai/");
-            }
-
-            RemoteRepository repo = new RemoteRepository(name, djlUri);
-            String groupId = uri.getHost();
-            if (groupId == null) {
-                throw new IllegalArgumentException("Invalid djl URL: " + uri);
-            }
-            String artifactId = parseFilePath(uri);
-            if (artifactId.startsWith("/")) {
-                artifactId = artifactId.substring(1);
-            }
-            if (artifactId.isEmpty()) {
-                throw new IllegalArgumentException("Invalid djl URL: " + uri);
-            }
-            String version = null;
-            String artifactName = null;
-            Matcher m = PATTERN.matcher(artifactId);
-            if (m.matches()) {
-                artifactId = m.group(1);
-                version = m.group(2);
-                artifactName = m.group(4);
-            }
-
-            ModelZoo zoo = ModelZoo.getModelZoo(groupId);
-            if (zoo == null) {
-                throw new IllegalArgumentException("ModelZoo not found in classpath: " + groupId);
-            }
-
-            ModelLoader loader = zoo.getModelLoader(artifactId);
-            if (loader == null) {
-                throw new IllegalArgumentException("Invalid djl URL: " + uri);
-            }
-
-            MRL mrl =
-                    repo.model(loader.getApplication(), groupId, artifactId, version, artifactName);
-            repo.addResource(mrl);
-            return repo;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Set<String> getSupportedScheme() {
-            return Collections.singleton("djl");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class S3RepositoryFactory implements RepositoryFactory {
 
-        /** {@inheritDoc} */
         @Override
         public Repository newInstance(String name, URI uri) {
-            try {
-                Path path = mount(uri);
-                return new SimpleRepository(name, uri, path);
-            } catch (IOException | InterruptedException e) {
-                throw new IllegalArgumentException("Failed to mount s3 bucket", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Set<String> getSupportedScheme() {
-            return Collections.singleton("s3");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static String findS3Fuse() {
-            if (System.getProperty("os.name").startsWith("Win")) {
-                logger.debug("mount-s3 is not supported on Windows");
-                return null;
-            }
-            String gcsFuse = Utils.getEnvOrSystemProperty("MOUNT_S3", "/usr/bin/mount-s3");
-            if (Files.isRegularFile(Paths.get(gcsFuse))) {
-                return gcsFuse;
-            }
-            String path = System.getenv("PATH");
-            String[] directories = path.split(File.pathSeparator);
-            for (String dir : directories) {
-                Path file = Paths.get(dir, "mount-s3");
-                if (Files.isRegularFile(file)) {
-                    return file.toAbsolutePath().toString();
-                }
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static Path mount(URI uri) throws IOException, InterruptedException {
@@ -363,7 +207,6 @@ class RepositoryFactoryImpl implements RepositoryFactory {
             } else {
                 Files.createDirectories(dir);
             }
-
             exec(findS3Fuse(), bucket, path);
             return dir.resolve(prefix);
         }
@@ -371,41 +214,18 @@ class RepositoryFactoryImpl implements RepositoryFactory {
 
     static final class GcsRepositoryFactory implements RepositoryFactory {
 
-        /** {@inheritDoc} */
         @Override
         public Repository newInstance(String name, URI uri) {
-            try {
-                Path path = mount(uri);
-                return new SimpleRepository(name, uri, path);
-            } catch (IOException | InterruptedException e) {
-                throw new IllegalArgumentException("Failed to mount gs bucket", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Set<String> getSupportedScheme() {
-            return Collections.singleton("gs");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static String findGcsFuse() {
-            if (System.getProperty("os.name").startsWith("Win")) {
-                logger.debug("gcsfuse is not supported on Windows");
-                return null;
-            }
-            String gcsFuse = Utils.getEnvOrSystemProperty("GCSFUSE", "/usr/bin/gcsfuse");
-            if (Files.isRegularFile(Paths.get(gcsFuse))) {
-                return gcsFuse;
-            }
-            String path = System.getenv("PATH");
-            String[] directories = path.split(File.pathSeparator);
-            for (String dir : directories) {
-                Path file = Paths.get(dir, "gcsfuse");
-                if (Files.isRegularFile(file)) {
-                    return file.toAbsolutePath().toString();
-                }
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static Path mount(URI uri) throws IOException, InterruptedException {
@@ -424,7 +244,6 @@ class RepositoryFactoryImpl implements RepositoryFactory {
             } else {
                 Files.createDirectories(dir);
             }
-
             exec(findGcsFuse(), "--implicit-dirs", bucket, path);
             return dir.resolve(prefix);
         }

@@ -15,195 +15,86 @@ package ai.djl.examples.training.util;
 import ai.djl.Device;
 import ai.djl.engine.Engine;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.reflect.TypeToken;
-
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
-
 import java.lang.reflect.Type;
 import java.util.Map;
 
 public class Arguments {
 
     protected int epoch;
+
     protected int batchSize;
+
     protected int maxGpus;
+
     protected boolean preTrained;
+
     protected String outputDir;
+
     protected long limit;
+
     protected String modelDir;
+
     protected Map<String, String> criteria;
+
     protected String engine;
 
     protected void initialize() {
-        epoch = 2;
-        outputDir = "build/model";
-        limit = Long.MAX_VALUE;
-        modelDir = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setCmd(CommandLine cmd) {
-        if (cmd.hasOption("epoch")) {
-            epoch = Integer.parseInt(cmd.getOptionValue("epoch"));
-        }
-        if (cmd.hasOption("max-gpus")) {
-            maxGpus = Integer.parseInt(cmd.getOptionValue("max-gpus"));
-        }
-        if (cmd.hasOption("batch-size")) {
-            batchSize = Integer.parseInt(cmd.getOptionValue("batch-size"));
-        } else {
-            batchSize = maxGpus > 0 ? 32 * maxGpus : 32;
-        }
-        preTrained = cmd.hasOption("pre-trained");
-
-        if (cmd.hasOption("output-dir")) {
-            outputDir = cmd.getOptionValue("output-dir");
-        }
-        if (cmd.hasOption("max-batches")) {
-            limit = Long.parseLong(cmd.getOptionValue("max-batches")) * batchSize;
-        }
-        if (cmd.hasOption("model-dir")) {
-            modelDir = cmd.getOptionValue("model-dir");
-        }
-        if (cmd.hasOption("criteria")) {
-            Type type = new TypeToken<Map<String, Object>>() {}.getType();
-            criteria = JsonUtils.GSON.fromJson(cmd.getOptionValue("criteria"), type);
-        }
-        if (cmd.hasOption("engine")) {
-            engine = cmd.getOptionValue("engine");
-        } else {
-            engine = "PyTorch";
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Arguments parseArgs(String[] args) {
-        initialize();
-        Options options = getOptions();
-        try {
-            DefaultParser parser = new DefaultParser();
-            CommandLine cmd = parser.parse(options, args, null, false);
-            if (cmd.hasOption("help")) {
-                printHelp("./gradlew run --args='[OPTIONS]'", options);
-                return null;
-            }
-            setCmd(cmd);
-            return this;
-        } catch (ParseException e) {
-            printHelp("./gradlew run --args='[OPTIONS]'", options);
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Options getOptions() {
-        Options options = new Options();
-        options.addOption(
-                Option.builder("h").longOpt("help").hasArg(false).desc("Print this help.").build());
-        options.addOption(
-                Option.builder("e")
-                        .longOpt("epoch")
-                        .hasArg()
-                        .argName("EPOCH")
-                        .desc("Numbers of epochs user would like to run")
-                        .build());
-        options.addOption(
-                Option.builder("b")
-                        .longOpt("batch-size")
-                        .hasArg()
-                        .argName("BATCH-SIZE")
-                        .desc("The batch size of the training data.")
-                        .build());
-        options.addOption(
-                Option.builder("g")
-                        .longOpt("max-gpus")
-                        .hasArg()
-                        .argName("MAXGPUS")
-                        .desc("Max number of GPUs to use for training")
-                        .build());
-        options.addOption(
-                Option.builder("p")
-                        .longOpt("pre-trained")
-                        .argName("PRE-TRAINED")
-                        .desc("Use pre-trained weights")
-                        .build());
-        options.addOption(
-                Option.builder("o")
-                        .longOpt("output-dir")
-                        .hasArg()
-                        .argName("OUTPUT-DIR")
-                        .desc("Use output to determine directory to save your model parameters")
-                        .build());
-        options.addOption(
-                Option.builder("m")
-                        .longOpt("max-batches")
-                        .hasArg()
-                        .argName("max-batches")
-                        .desc(
-                                "Limit each epoch to a fixed number of iterations to test the"
-                                        + " training script")
-                        .build());
-        options.addOption(
-                Option.builder("d")
-                        .longOpt("model-dir")
-                        .hasArg()
-                        .argName("MODEL-DIR")
-                        .desc("pre-trained model file directory")
-                        .build());
-        options.addOption(
-                Option.builder("r")
-                        .longOpt("criteria")
-                        .hasArg()
-                        .argName("CRITERIA")
-                        .desc("The criteria used for the model.")
-                        .build());
-        options.addOption(
-                Option.builder()
-                        .longOpt("engine")
-                        .hasArg()
-                        .argName("ENGINE")
-                        .desc("The engine for the model.")
-                        .build());
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBatchSize() {
-        return batchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getEpoch() {
-        return epoch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Device[] getMaxGpus() {
-        return Engine.getEngine(engine).getDevices(maxGpus);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isPreTrained() {
-        return preTrained;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getModelDir() {
-        return modelDir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOutputDir() {
-        return outputDir;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLimit() {
-        return limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getCriteria() {
-        return criteria;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEngine() {
-        return engine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void printHelp(String msg, Options options) {

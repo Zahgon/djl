@@ -19,9 +19,13 @@ import org.apache.commons.cli.Options;
 public class Arguments {
 
     private String methodName;
+
     private String className;
+
     private String packageName;
+
     private int duration;
+
     private int iteration = 1;
 
     public Arguments(CommandLine cmd) {
@@ -32,7 +36,6 @@ public class Arguments {
         } else {
             packageName = "ai.djl.integration.tests.";
         }
-
         if (cmd.hasOption("duration")) {
             duration = Integer.parseInt(cmd.getOptionValue("duration"));
         }
@@ -42,62 +45,26 @@ public class Arguments {
     }
 
     public static Options getOptions() {
-        Options options = new Options();
-        options.addOption(
-                Option.builder("d")
-                        .longOpt("duration")
-                        .hasArg()
-                        .argName("DURATION")
-                        .desc("Duration of the test.")
-                        .build());
-        options.addOption(
-                Option.builder("n")
-                        .longOpt("iteration")
-                        .hasArg()
-                        .argName("ITERATION")
-                        .desc("Number of iterations in each test.")
-                        .build());
-        options.addOption(
-                Option.builder("p")
-                        .longOpt("package-name")
-                        .hasArg()
-                        .argName("PACKAGE-NAME")
-                        .desc("Name of the package to run")
-                        .build());
-        options.addOption(
-                Option.builder("c")
-                        .longOpt("class-name")
-                        .hasArg()
-                        .argName("CLASS-NAME")
-                        .desc("Name of the class to run")
-                        .build());
-        options.addOption(
-                Option.builder("m")
-                        .longOpt("method-name")
-                        .hasArg()
-                        .argName("METHOD-NAME")
-                        .desc("Name of the method to run")
-                        .build());
-        return options;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIteration() {
-        return iteration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPackageName() {
-        return packageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getClassName() {
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMethodName() {
-        return methodName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

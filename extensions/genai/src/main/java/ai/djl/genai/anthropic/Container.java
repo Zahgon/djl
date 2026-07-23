@@ -14,7 +14,9 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Container {
 
@@ -29,40 +31,36 @@ public class Container {
     }
 
     public String getExpiresAt() {
-        return expiresAt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Container}.
-     *
-     * @return a new builder
+     * The builder for {@code Container}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code Container}. */
     public static final class Builder {
 
         String expiresAt;
+
         String id;
 
         public Builder expiresAt(String expiresAt) {
-            this.expiresAt = expiresAt;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Container build() {
-            return new Container(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

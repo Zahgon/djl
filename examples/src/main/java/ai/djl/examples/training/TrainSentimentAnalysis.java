@@ -54,7 +54,6 @@ import ai.djl.translate.PaddingStackBatchifier;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
@@ -64,152 +63,48 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class TrainSentimentAnalysis {
-    private static final List<TextProcessor> TEXT_PROCESSORS =
-            Arrays.asList(
-                    new SimpleTokenizer(),
-                    new LowerCaseConvertor(Locale.ENGLISH),
-                    new PunctuationSeparator());
+
+    private static final List<TextProcessor> TEXT_PROCESSORS = Arrays.asList(new SimpleTokenizer(), new LowerCaseConvertor(Locale.ENGLISH), new PunctuationSeparator());
+
     private static long paddingTokenValue;
 
-    private TrainSentimentAnalysis() {}
-
-    public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        TrainSentimentAnalysis.runExample(args);
+    private TrainSentimentAnalysis() {
     }
 
-    public static TrainingResult runExample(String[] args)
-            throws IOException, ModelException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
+    public static void main(String[] args) throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        ExecutorService executorService = Executors.newFixedThreadPool(8);
-        Criteria<String, NDList> criteria =
-                Criteria.builder()
-                        .optApplication(Application.NLP.WORD_EMBEDDING)
-                        .setTypes(String.class, NDList.class)
-                        .optArtifactId("glove")
-                        .optEngine(arguments.getEngine())
-                        .optFilter("dimensions", "50")
-                        .build();
-
-        try (Model model = Model.newInstance("sentimentAnalysis", arguments.getEngine());
-                ZooModel<String, NDList> embedding = criteria.loadModel()) {
-            ModelZooTextEmbedding modelZooTextEmbedding = new ModelZooTextEmbedding(embedding);
-            // get training and validation dataset
-            paddingTokenValue =
-                    modelZooTextEmbedding
-                            .preprocessTextToEmbed(Collections.singletonList("<unk>"))[0];
-            StanfordMovieReview trainingSet = getDataset(Dataset.Usage.TRAIN, arguments);
-            StanfordMovieReview validateSet = getDataset(Dataset.Usage.TEST, arguments);
-            model.setBlock(getModel(modelZooTextEmbedding));
-
-            // setup training configuration
-            DefaultTrainingConfig config = setupTrainingConfig(arguments, executorService);
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-                Shape encoderInputShape = new Shape(arguments.getBatchSize(), 10);
-
-                // initialize trainer with proper input shape
-                trainer.initialize(encoderInputShape);
-
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainingSet, validateSet);
-
-                TrainingResult result = trainer.getTrainingResult();
-
-                try (Predictor<String, Boolean> predictor =
-                        model.newPredictor(new MyTranslator(embedding))) {
-                    List<String> sentences =
-                            Arrays.asList(
-                                    "This movie was very good",
-                                    "This movie was terrible",
-                                    "The movie was not that great");
-                    System.out.println(predictor.batchPredict(sentences)); // NOPMD
-                }
-
-                return result;
-            }
-        } finally {
-            executorService.shutdownNow();
-        }
+    public static TrainingResult runExample(String[] args) throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Block getModel(ModelZooTextEmbedding embedding) {
-        return new SequentialBlock()
-                .addSingleton(
-                        a -> {
-                            try {
-                                return embedding.embedText(a);
-                            } catch (EmbeddingException e) {
-                                throw new IllegalStateException(e);
-                            }
-                        })
-                .add(
-                        LSTM.builder()
-                                .setNumLayers(2)
-                                .setStateSize(100)
-                                .optBidirectional(true)
-                                .build())
-                .add(
-                        x -> {
-                            long sequenceLength = x.head().getShape().get(1);
-                            NDArray ntc = x.head().transpose(1, 0, 2);
-                            return new NDList(
-                                    NDArrays.concat(
-                                            new NDList(ntc.get(0), ntc.get(sequenceLength - 1)),
-                                            1));
-                        })
-                .add(Linear.builder().setUnits(2).build());
+        return new SequentialBlock().addSingleton(a -> {
+            try {
+                return embedding.embedText(a);
+            } catch (EmbeddingException e) {
+                throw new IllegalStateException(e);
+            }
+        }).add(LSTM.builder().setNumLayers(2).setStateSize(100).optBidirectional(true).build()).add(x -> {
+            long sequenceLength = x.head().getShape().get(1);
+            NDArray ntc = x.head().transpose(1, 0, 2);
+            return new NDList(NDArrays.concat(new NDList(ntc.get(0), ntc.get(sequenceLength - 1)), 1));
+        }).add(Linear.builder().setUnits(2).build());
     }
 
-    public static DefaultTrainingConfig setupTrainingConfig(
-            Arguments arguments, ExecutorService executorService) {
-        String outputDir = arguments.getOutputDir();
-        SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    float accuracy = result.getValidateEvaluation("Accuracy");
-                    model.setProperty("Accuracy", String.format("%.5f", accuracy));
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
-        return new DefaultTrainingConfig(new SoftmaxCrossEntropyLoss())
-                .addEvaluator(new Accuracy())
-                .optDevices(arguments.getMaxGpus())
-                .optExecutorService(executorService)
-                .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                .addTrainingListeners(listener);
+    public static DefaultTrainingConfig setupTrainingConfig(Arguments arguments, ExecutorService executorService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static StanfordMovieReview getDataset(Dataset.Usage usage, Arguments arguments)
-            throws IOException, TranslateException {
-        StanfordMovieReview stanfordMovieReview =
-                StanfordMovieReview.builder()
-                        .setSampling(new FixedBucketSampler(arguments.getBatchSize()))
-                        .optDataBatchifier(
-                                PaddingStackBatchifier.builder()
-                                        .optIncludeValidLengths(false)
-                                        .addPad(
-                                                0,
-                                                0,
-                                                (m) -> m.ones(new Shape(1)).mul(paddingTokenValue))
-                                        .build())
-                        .setSourceConfiguration(
-                                new TextData.Configuration().setTextProcessors(TEXT_PROCESSORS))
-                        .optUsage(usage)
-                        .optPrefetchNumber(8)
-                        .optLimit(arguments.getLimit())
-                        .build();
-        stanfordMovieReview.prepare(new ProgressBar());
-        return stanfordMovieReview;
+    public static StanfordMovieReview getDataset(Dataset.Usage usage, Arguments arguments) throws IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class MyTranslator implements Translator<String, Boolean> {
 
         private TextEmbedding textEmbedding;
+
         private NDManager manager;
 
         public MyTranslator(ZooModel<String, NDList> embeddingModel) {
@@ -219,27 +114,17 @@ public final class TrainSentimentAnalysis {
 
         @Override
         public Boolean processOutput(TranslatorContext ctx, NDList list) {
-            long argmax = list.head().argMax().getLong();
-            return argmax == 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public NDList processInput(TranslatorContext ctx, String input) {
-            List<String> tokens = Collections.singletonList(input);
-            for (TextProcessor processor : TEXT_PROCESSORS) {
-                tokens = processor.preprocess(tokens);
-            }
-            NDArray array = manager.create(textEmbedding.preprocessTextToEmbed(tokens));
-            return new NDList(array);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Batchifier getBatchifier() {
-            return PaddingStackBatchifier.builder()
-                    .optIncludeValidLengths(false)
-                    .addPad(0, 0, m -> m.ones(new Shape(1)).mul(paddingTokenValue))
-                    .build();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

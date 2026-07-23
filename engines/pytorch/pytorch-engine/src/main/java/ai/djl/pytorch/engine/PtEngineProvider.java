@@ -15,33 +15,26 @@ package ai.djl.pytorch.engine;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code PtEngineProvider} is the PyTorch implementation of {@link EngineProvider}. */
+/**
+ * {@code PtEngineProvider} is the PyTorch implementation of {@link EngineProvider}.
+ */
 public class PtEngineProvider implements EngineProvider {
 
-    private static volatile Engine engine; // NOPMD
+    // NOPMD
+    private static volatile Engine engine;
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return PtEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        return PtEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        if (engine == null) {
-            synchronized (PtEngineProvider.class) {
-                if (engine == null) {
-                    engine = PtEngine.newInstance();
-                }
-            }
-        }
-        return engine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

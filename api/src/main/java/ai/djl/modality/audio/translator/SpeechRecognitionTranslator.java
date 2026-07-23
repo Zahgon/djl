@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.modality.audio.translator;
 
 import ai.djl.modality.audio.Audio;
@@ -27,17 +26,13 @@ import ai.djl.translate.TranslatorContext;
  */
 public class SpeechRecognitionTranslator implements NoBatchifyTranslator<Audio, String> {
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Audio input) throws Exception {
-        float[] data = input.getData();
-        NDArray array = ctx.getNDManager().create(data, new Shape(1, data.length));
-        return new NDList(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        return list.get(0).toStringArray()[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

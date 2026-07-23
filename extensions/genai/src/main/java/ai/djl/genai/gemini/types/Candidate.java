@@ -15,20 +15,32 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Candidate {
 
     private Double avgLogprobs;
+
     private CitationMetadata citationMetadata;
+
     private Content content;
+
     private String finishMessage;
+
     private FinishReason finishReason;
+
     private GroundingMetadata groundingMetadata;
+
     private Integer index;
+
     private LogprobsResult logprobsResult;
+
     private List<SafetyRating> safetyRatings;
+
     private Integer tokenCount;
+
     private UrlContextMetadata urlContextMetadata;
 
     Candidate(Builder builder) {
@@ -46,161 +58,154 @@ public class Candidate {
     }
 
     public Double getAvgLogprobs() {
-        return avgLogprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CitationMetadata getCitationMetadata() {
-        return citationMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Content getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFinishMessage() {
-        return finishMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FinishReason getFinishReason() {
-        return finishReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GroundingMetadata getGroundingMetadata() {
-        return groundingMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LogprobsResult getLogprobsResult() {
-        return logprobsResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<SafetyRating> getSafetyRatings() {
-        return safetyRatings;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getTokenCount() {
-        return tokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UrlContextMetadata getUrlContextMetadata() {
-        return urlContextMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Candidate}. */
+    /**
+     * Builder class for {@code Candidate}.
+     */
     public static final class Builder {
 
         Double avgLogprobs;
+
         CitationMetadata citationMetadata;
+
         Content content;
+
         String finishMessage;
+
         FinishReason finishReason;
+
         GroundingMetadata groundingMetadata;
+
         Integer index;
+
         LogprobsResult logprobsResult;
+
         List<SafetyRating> safetyRatings = new ArrayList<>();
+
         Integer tokenCount;
+
         UrlContextMetadata urlContextMetadata;
 
         public Builder avgLogprobs(Double avgLogprobs) {
-            this.avgLogprobs = avgLogprobs;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder citationMetadata(CitationMetadata citationMetadata) {
-            this.citationMetadata = citationMetadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder citationMetadata(CitationMetadata.Builder citationMetadata) {
-            this.citationMetadata = citationMetadata.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(Content content) {
-            this.content = content;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder content(Content.Builder content) {
-            this.content = content.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder finishMessage(String finishMessage) {
-            this.finishMessage = finishMessage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder finishReason(FinishReason finishReason) {
-            this.finishReason = finishReason;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder groundingMetadata(GroundingMetadata groundingMetadata) {
-            this.groundingMetadata = groundingMetadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder groundingMetadata(GroundingMetadata.Builder groundingMetadata) {
-            this.groundingMetadata = groundingMetadata.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder index(Integer index) {
-            this.index = index;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder logprobsResult(LogprobsResult logprobsResult) {
-            this.logprobsResult = logprobsResult;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder logprobsResult(LogprobsResult.Builder logprobsResult) {
-            this.logprobsResult = logprobsResult.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder safetyRatings(List<SafetyRating> safetyRatings) {
-            this.safetyRatings.clear();
-            this.safetyRatings.addAll(safetyRatings);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addSafetyRating(SafetyRating safetyRating) {
-            this.safetyRatings.add(safetyRating);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addSafetyRating(SafetyRating.Builder safetyRating) {
-            this.safetyRatings.add(safetyRating.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder tokenCount(Integer tokenCount) {
-            this.tokenCount = tokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder urlContextMetadata(UrlContextMetadata urlContextMetadata) {
-            this.urlContextMetadata = urlContextMetadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder urlContextMetadata(UrlContextMetadata.Builder urlContextMetadata) {
-            this.urlContextMetadata = urlContextMetadata.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Candidate build() {
-            return new Candidate(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

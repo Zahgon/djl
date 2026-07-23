@@ -12,11 +12,15 @@
  */
 package ai.djl.ndarray.index.dim;
 
-/** An NDIndexElement that returns a range of values in the specified dimension. */
+/**
+ * An NDIndexElement that returns a range of values in the specified dimension.
+ */
 public class NDIndexSlice implements NDIndexElement {
 
     private Long min;
+
     private Long max;
+
     private Long step;
 
     /**
@@ -36,36 +40,20 @@ public class NDIndexSlice implements NDIndexElement {
         }
     }
 
-    /**
-     * Returns the start of the range.
-     *
-     * @return the start of the range
-     */
     public Long getMin() {
-        return min;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the end of the range.
-     *
-     * @return the end of the range
-     */
     public Long getMax() {
-        return max;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the step between each slice.
-     *
-     * @return the step between each slice
-     */
     public Long getStep() {
-        return step;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

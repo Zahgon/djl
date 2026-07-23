@@ -43,22 +43,12 @@ public class UnicodeNormalizer implements TextProcessor {
         this(DEFAULT_FORM);
     }
 
-    /**
-     * Normalizes a String using a sensible default normal form. Use this if you do not want to
-     * think about unicode preprocessing.
-     *
-     * @param s Any non-null string
-     * @return The given string with default unicode normalization applied.
-     */
     public static String normalizeDefault(final String s) {
-        return Normalizer.normalize(s, DEFAULT_FORM);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(final List<String> tokens) {
-        return tokens.stream()
-                .map((s) -> Normalizer.normalize(s, normalForm))
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

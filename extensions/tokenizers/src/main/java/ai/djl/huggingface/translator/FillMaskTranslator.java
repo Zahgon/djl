@@ -23,30 +23,31 @@ import ai.djl.translate.Batchifier;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-/** The translator for Huggingface fill mask model. */
+/**
+ * The translator for Huggingface fill mask model.
+ */
 public class FillMaskTranslator implements Translator<String, Classifications> {
 
     private HuggingFaceTokenizer tokenizer;
+
     private String maskToken;
+
     private long maskTokenId;
+
     private int topK;
+
     private boolean includeTokenTypes;
+
     private boolean int32;
+
     private Batchifier batchifier;
 
-    FillMaskTranslator(
-            HuggingFaceTokenizer tokenizer,
-            String maskToken,
-            int topK,
-            boolean includeTokenTypes,
-            boolean int32,
-            Batchifier batchifier) {
+    FillMaskTranslator(HuggingFaceTokenizer tokenizer, String maskToken, int topK, boolean includeTokenTypes, boolean int32, Batchifier batchifier) {
         this.tokenizer = tokenizer;
         this.maskToken = maskToken;
         this.topK = topK;
@@ -57,56 +58,29 @@ public class FillMaskTranslator implements Translator<String, Classifications> {
         maskTokenId = encoding.getIds()[0];
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, String input) throws TranslateException {
-        Encoding encoding = tokenizer.encode(input);
-        long[] indices = encoding.getIds();
-        int maskIndex = getMaskIndex(indices);
-        ctx.setAttachment("maskIndex", maskIndex);
-        return encoding.toNDList(ctx.getNDManager(), includeTokenTypes, int32);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList batchProcessInput(TranslatorContext ctx, List<String> inputs)
-            throws TranslateException {
-        NDManager manager = ctx.getNDManager();
-        Encoding[] encodings = tokenizer.batchEncode(inputs);
-        NDList[] batch = new NDList[encodings.length];
-        int[] maskIndices = new int[encodings.length];
-        ctx.setAttachment("maskIndices", maskIndices);
-        for (int i = 0; i < batch.length; ++i) {
-            long[] indices = encodings[i].getIds();
-            maskIndices[i] = getMaskIndex(indices);
-            batch[i] = encodings[i].toNDList(manager, includeTokenTypes, int32);
-        }
-        return batchifier.batchify(batch);
+    public NDList batchProcessInput(TranslatorContext ctx, List<String> inputs) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Classifications processOutput(TranslatorContext ctx, NDList list) {
-        int maskIndex = (int) ctx.getAttachment("maskIndex");
-        return toClassifications(list, maskIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<Classifications> batchProcessOutput(TranslatorContext ctx, NDList list) {
-        NDList[] batch = batchifier.unbatchify(list);
-        int[] maskIndices = (int[]) ctx.getAttachment("maskIndices");
-        List<Classifications> ret = new ArrayList<>(maskIndices.length);
-        for (int i = 0; i < batch.length; ++i) {
-            ret.add(toClassifications(batch[i], maskIndices[i]));
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getMaskIndex(long[] indices) throws TranslateException {
@@ -138,121 +112,61 @@ public class FillMaskTranslator implements Translator<String, Classifications> {
         return new Classifications(Arrays.asList(classes), probabilities);
     }
 
-    /**
-     * Creates a builder to build a {@code FillMaskTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @return a new builder
-     */
     public static Builder builder(HuggingFaceTokenizer tokenizer) {
-        return new Builder(tokenizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code FillMaskTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @param arguments the models' arguments
-     * @return a new builder
+     * The builder for fill mask translator.
      */
-    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
-        Builder builder = builder(tokenizer);
-        builder.configure(arguments);
-
-        return builder;
-    }
-
-    /** The builder for fill mask translator. */
     public static final class Builder {
 
         private HuggingFaceTokenizer tokenizer;
+
         private String maskedToken = "[MASK]";
+
         private int topK = 5;
+
         private boolean includeTokenTypes;
+
         private boolean int32;
+
         private Batchifier batchifier = Batchifier.STACK;
 
         Builder(HuggingFaceTokenizer tokenizer) {
             this.tokenizer = tokenizer;
         }
 
-        /**
-         * Sets the id of the mask {@link Translator}.
-         *
-         * @param maskedToken the id of the mask
-         * @return this builder
-         */
         public Builder optMaskToken(String maskedToken) {
-            this.maskedToken = maskedToken;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Set the topK number of classes to be displayed.
-         *
-         * @param topK the number of top classes to return
-         * @return this builder
-         */
         public Builder optTopK(int topK) {
-            this.topK = topK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if include token types for the {@link Translator}.
-         *
-         * @param includeTokenTypes true to include token types
-         * @return this builder
-         */
         public Builder optIncludeTokenTypes(boolean includeTokenTypes) {
-            this.includeTokenTypes = includeTokenTypes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if use int32 datatype for the {@link Translator}.
-         *
-         * @param int32 true to include token types
-         * @return this builder
-         */
         public Builder optInt32(boolean int32) {
-            this.int32 = int32;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link Batchifier} for the {@link Translator}.
-         *
-         * @param batchifier true to include token types
-         * @return this builder
-         */
         public Builder optBatchifier(Batchifier batchifier) {
-            this.batchifier = batchifier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the builder with the model arguments.
-         *
-         * @param arguments the model arguments
-         */
         public void configure(Map<String, ?> arguments) {
-            optMaskToken(ArgumentsUtil.stringValue(arguments, "maskToken", "[MASK]"));
-            optInt32(ArgumentsUtil.booleanValue(arguments, "int32"));
-            optTopK(ArgumentsUtil.intValue(arguments, "topK", 5));
-            optIncludeTokenTypes(ArgumentsUtil.booleanValue(arguments, "includeTokenTypes"));
-            String batchifierStr = ArgumentsUtil.stringValue(arguments, "batchifier", "stack");
-            optBatchifier(Batchifier.fromString(batchifierStr));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         public FillMaskTranslator build() {
-            return new FillMaskTranslator(
-                    tokenizer, maskedToken, topK, includeTokenTypes, int32, batchifier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

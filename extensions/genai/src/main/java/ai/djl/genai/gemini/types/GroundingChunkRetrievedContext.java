@@ -12,13 +12,18 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GroundingChunkRetrievedContext {
 
     private RagChunk ragChunk;
+
     private String text;
+
     private String title;
+
     private String uri;
 
     GroundingChunkRetrievedContext(Builder builder) {
@@ -29,60 +34,60 @@ public class GroundingChunkRetrievedContext {
     }
 
     public RagChunk getRagChunk() {
-        return ragChunk;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GroundingChunkRetrievedContext}. */
+    /**
+     * Builder class for {@code GroundingChunkRetrievedContext}.
+     */
     public static final class Builder {
 
         RagChunk ragChunk;
+
         String text;
+
         String title;
+
         String uri;
 
         public Builder ragChunk(RagChunk ragChunk) {
-            this.ragChunk = ragChunk;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ragChunk(RagChunk.Builder ragChunk) {
-            this.ragChunk = ragChunk.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder title(String title) {
-            this.title = title;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder uri(String uri) {
-            this.uri = uri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GroundingChunkRetrievedContext build() {
-            return new GroundingChunkRetrievedContext(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -13,13 +13,15 @@
 package ai.djl.basicdataset.tabular.utils;
 
 import ai.djl.basicdataset.tabular.utils.Featurizer.DataFeaturizer;
-
 import java.util.Map;
 
-/** A class contains feature name and its {@code Featurizer}. */
+/**
+ * A class contains feature name and its {@code Featurizer}.
+ */
 public final class Feature {
 
     String name;
+
     Featurizer featurizer;
 
     /**
@@ -71,21 +73,11 @@ public final class Feature {
         this.featurizer = Featurizers.getStringFeaturizer(map, onehotEncode);
     }
 
-    /**
-     * Returns the feature name.
-     *
-     * @return the feature name
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@code Featurizer}.
-     *
-     * @return the {@code Featurizer}
-     */
     public Featurizer getFeaturizer() {
-        return featurizer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

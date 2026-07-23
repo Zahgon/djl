@@ -15,28 +15,28 @@ package ai.djl.ml.lightgbm;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code LgbmEngineProvider} is the LightGBM implementation of {@link EngineProvider}. */
+/**
+ * {@code LgbmEngineProvider} is the LightGBM implementation of {@link EngineProvider}.
+ */
 public class LgbmEngineProvider implements EngineProvider {
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return LgbmEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        return LgbmEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        return InstanceHolder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class InstanceHolder {
+
         static final Engine INSTANCE = LgbmEngine.newInstance();
     }
 }

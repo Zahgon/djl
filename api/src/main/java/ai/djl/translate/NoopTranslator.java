@@ -14,7 +14,9 @@ package ai.djl.translate;
 
 import ai.djl.ndarray.NDList;
 
-/** A no operational {@link Translator} implementation. */
+/**
+ * A no operational {@link Translator} implementation.
+ */
 public class NoopTranslator implements Translator<NDList, NDList> {
 
     private Batchifier batchifier;
@@ -28,33 +30,28 @@ public class NoopTranslator implements Translator<NDList, NDList> {
         this.batchifier = batchifier;
     }
 
-    /** Constructs a {@link NoopTranslator}. */
-    public NoopTranslator() {}
+    /**
+     * Constructs a {@link NoopTranslator}.
+     */
+    public NoopTranslator() {
+    }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, NDList input) {
-        return input;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processOutput(TranslatorContext ctx, NDList list) {
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@link Batchifier} for the Translator.
-     *
-     * @param batchifier the {@link Batchifier} for the Translator
-     */
     public void setBatchifier(Batchifier batchifier) {
-        this.batchifier = batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

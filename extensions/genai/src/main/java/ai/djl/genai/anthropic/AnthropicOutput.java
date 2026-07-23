@@ -13,16 +13,21 @@
 package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.List;
 
-/** The Anthropic style output. */
+/**
+ * The Anthropic style output.
+ */
 public class AnthropicOutput {
 
     private String id;
+
     private String type;
+
     private String role;
+
     private List<Content> content;
+
     private String model;
 
     @SerializedName("stop_reason")
@@ -32,6 +37,7 @@ public class AnthropicOutput {
     private String stopSequence;
 
     private Usage usage;
+
     private Container container;
 
     AnthropicOutput(Builder builder) {
@@ -46,215 +52,107 @@ public class AnthropicOutput {
         this.container = builder.container;
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public String getRole() {
-        return role;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public List<Content> getContent() {
-        return content;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the model.
-     *
-     * @return the model
-     */
     public String getModel() {
-        return model;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the stopReason.
-     *
-     * @return the stopReason
-     */
     public String getStopReason() {
-        return stopReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the stopSequence.
-     *
-     * @return the stopSequence
-     */
     public String getStopSequence() {
-        return stopSequence;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the usage.
-     *
-     * @return the usage
-     */
     public Usage getUsage() {
-        return usage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the container.
-     *
-     * @return the container
-     */
     public Container getContainer() {
-        return container;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code AnthropicOutput}.
-     *
-     * @return a new builder
+     * The builder for {@code AnthropicOutput}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code AnthropicOutput}. */
     public static final class Builder {
 
         String id;
+
         String type;
+
         String role;
+
         List<Content> content;
+
         String model;
+
         String stopReason;
+
         String stopSequence;
+
         Usage usage;
+
         Container container;
 
-        /**
-         * Sets the id.
-         *
-         * @param id the id
-         * @return the builder
-         */
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the type.
-         *
-         * @param type the type
-         * @return the builder
-         */
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the role.
-         *
-         * @param role the role
-         * @return the builder
-         */
         public Builder role(String role) {
-            this.role = role;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the content.
-         *
-         * @param content the content
-         * @return the builder
-         */
         public Builder content(List<Content> content) {
-            this.content = content;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the model.
-         *
-         * @param model the model
-         * @return the builder
-         */
         public Builder model(String model) {
-            this.model = model;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the stopReason.
-         *
-         * @param stopReason the stopReason
-         * @return the builder
-         */
         public Builder stopReason(String stopReason) {
-            this.stopReason = stopReason;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the stopSequence.
-         *
-         * @param stopSequence the stopSequence
-         * @return the builder
-         */
         public Builder stopSequence(String stopSequence) {
-            this.stopSequence = stopSequence;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the usage.
-         *
-         * @param usage the usage
-         * @return the builder
-         */
         public Builder usage(Usage usage) {
-            this.usage = usage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the container.
-         *
-         * @param container the container
-         * @return the builder
-         */
         public Builder container(Container container) {
-            this.container = container;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the {@code AnthropicOutput} instance.
-         *
-         * @return the {@code AnthropicOutput} instance
-         */
         public AnthropicOutput build() {
-            return new AnthropicOutput(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

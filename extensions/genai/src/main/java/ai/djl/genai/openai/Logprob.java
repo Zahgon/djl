@@ -13,15 +13,18 @@
 package ai.djl.genai.openai;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.List;
 
-/** A data class represents chat completion schema. */
+/**
+ * A data class represents chat completion schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Logprob {
 
     private String token;
+
     private float logprob;
+
     private List<Byte> bytes;
 
     @SerializedName("top_logprobs")
@@ -35,18 +38,18 @@ public class Logprob {
     }
 
     public String getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float getLogprob() {
-        return logprob;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Byte> getBytes() {
-        return bytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TopLogprob> getTopLogprobs() {
-        return topLogprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

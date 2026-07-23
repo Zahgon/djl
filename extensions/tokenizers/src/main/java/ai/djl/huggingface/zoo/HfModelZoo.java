@@ -22,46 +22,44 @@ import ai.djl.repository.Version;
 import ai.djl.repository.VersionRange;
 import ai.djl.repository.zoo.ModelLoader;
 import ai.djl.repository.zoo.ModelZoo;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
-/** HfModelZoo is a repository that contains HuggingFace models. */
+/**
+ * HfModelZoo is a repository that contains HuggingFace models.
+ */
 public class HfModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("Huggingface", DJL_REPO_URL);
+
     private static final String GROUP_ID = "ai.djl.huggingface.pytorch";
 
-    private volatile boolean initialized; // NOPMD
+    // NOPMD
+    private volatile boolean initialized;
 
-    HfModelZoo() {}
+    HfModelZoo() {
+    }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Collections.singleton("PyTorch");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Collection<ModelLoader> getModelLoaders() {
-        init();
-        return super.getModelLoaders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ModelLoader getModelLoader(String name) {
-        init();
-        return super.getModelLoader(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void init() {

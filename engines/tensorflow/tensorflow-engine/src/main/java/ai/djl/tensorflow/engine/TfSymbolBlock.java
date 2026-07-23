@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.tensorflow.engine;
 
 import ai.djl.ndarray.NDArray;
@@ -25,7 +24,6 @@ import ai.djl.tensorflow.engine.javacpp.JavacppUtils;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import org.bytedeco.javacpp.Pointer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,7 +35,6 @@ import org.tensorflow.proto.MetaGraphDef;
 import org.tensorflow.proto.SignatureDef;
 import org.tensorflow.proto.TensorInfo;
 import org.tensorflow.proto.TensorShapeProto;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -45,22 +42,34 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** {@code TfSymbolBlock} is the TensorFlow implementation of {@link SymbolBlock}. */
+/**
+ * {@code TfSymbolBlock} is the TensorFlow implementation of {@link SymbolBlock}.
+ */
 public class TfSymbolBlock extends AbstractSymbolBlock implements AutoCloseable {
 
     private static final Logger logger = LoggerFactory.getLogger(TfSymbolBlock.class);
 
     private SavedModelBundle bundle;
+
     private TF_Graph graphHandle;
+
     private TF_Session sessionHandle;
+
     private SignatureDef servingDefault;
+
     private PairList<String, Shape> inputDescriptions;
+
     private PairList<String, Shape> outputDescriptions;
+
     // cached input & output information
     private TF_Operation[] inputOpHandles;
+
     private int[] inputOpIndices;
+
     private TF_Operation[] outputOpHandles;
+
     private int[] outputOpIndices;
+
     private TF_Operation[] targetOpHandles;
 
     public TfSymbolBlock(SavedModelBundle bundle, String signatureDefKey) {
@@ -74,184 +83,59 @@ public class TfSymbolBlock extends AbstractSymbolBlock implements AutoCloseable 
             servingDefault = signatureDefMap.get(signatureDefKey);
         } else {
             Set<String> keys = signatureDefMap.keySet();
-            logger.warn(
-                    "SignatureDefKey: {} not found in Saved Model Bundle.Available keys: {} Please"
-                        + " use .optOption(\"SignatureDefKey\", \"value\") with Criteria.builder to"
-                        + " load the model.Normally the value is \"default\" for TF1.x models and"
-                        + " \"serving_default\" for TF2.x models. Refer to:"
-                        + " https://www.tensorflow.org/guide/saved_modelLoading the model using"
-                        + " next available key.",
-                    signatureDefKey,
-                    String.join(" ", keys));
+            logger.warn("SignatureDefKey: {} not found in Saved Model Bundle.Available keys: {} Please" + " use .optOption(\"SignatureDefKey\", \"value\") with Criteria.builder to" + " load the model.Normally the value is \"default\" for TF1.x models and" + " \"serving_default\" for TF2.x models. Refer to:" + " https://www.tensorflow.org/guide/saved_modelLoading the model using" + " next available key.", signatureDefKey, String.join(" ", keys));
             servingDefault = signatureDefMap.get(keys.iterator().next());
         }
         describeInput();
         describeOutput();
     }
 
-    /**
-     * Returns the {@code SavedModelBundle} for the model.
-     *
-     * @return the {@code SavedModelBundle} for the model
-     */
     public SavedModelBundle getSavedModelBundle() {
-        return bundle;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void removeLastBlock() {
-        throw new UnsupportedOperationException("Not supported for TensorFlow Engine");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        TF_Tensor[] inputTensorHandles = new TF_Tensor[inputDescriptions.size()];
-
-        for (int i = 0; i < inputDescriptions.size(); i++) {
-            String inputName = inputDescriptions.get(i).getKey();
-
-            TfNDArray currentNDArray = (TfNDArray) inputs.get(i);
-            // if no name specified in input array or
-            // the input order matches inputDescriptions
-            // use default order from translator
-            String name = currentNDArray.getName();
-            if (name == null || name.isEmpty() || name.equals(inputName)) {
-                inputTensorHandles[i] = JavacppUtils.resolveTFETensor(currentNDArray.getHandle());
-                continue;
-            }
-            // for loop to search the right NDArray
-            for (NDArray array : inputs) {
-                if (array.getName().equals(inputName)) {
-                    inputTensorHandles[i] =
-                            JavacppUtils.resolveTFETensor(((TfNDArray) array).getHandle());
-                }
-            }
-        }
-
-        TF_Tensor[] outputs =
-                JavacppUtils.runSession(
-                        sessionHandle,
-                        null,
-                        inputTensorHandles,
-                        inputOpHandles,
-                        inputOpIndices,
-                        outputOpHandles,
-                        outputOpIndices,
-                        targetOpHandles);
-
-        TfNDManager tfNDManager = (TfNDManager) inputs.head().getManager();
-        NDList resultNDList = new NDList();
-        for (int i = 0; i < outputs.length; i++) {
-            TfNDArray array = new TfNDArray(tfNDManager, JavacppUtils.createTFETensor(outputs[i]));
-            array.setName(outputDescriptions.get(i).getKey());
-            resultNDList.add(array);
-        }
-
-        // free all unused native resources
-        Arrays.stream(inputTensorHandles).forEach(Pointer::close);
-        Arrays.stream(outputs).forEach(Pointer::close);
-        return resultNDList;
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void initialize(NDManager manager, DataType dataType, Shape... inputShapes) {
-        throw new IllegalStateException("TfSymbolBlock can't be initialized");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isInitialized() {
-        return bundle != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public final PairList<String, Shape> describeInput() {
-        if (inputDescriptions == null) {
-            inputDescriptions = new PairList<>();
-            Map<String, TensorInfo> inputsMap = servingDefault.getInputsMap();
-            List<String> keys = new ArrayList<>(inputsMap.keySet());
-            Collections.sort(keys);
-
-            inputOpHandles = new TF_Operation[keys.size()];
-            inputOpIndices = new int[keys.size()];
-            for (int i = 0; i < keys.size(); ++i) {
-                TensorInfo tensorInfo = inputsMap.get(keys.get(i));
-                TensorShapeProto shapeProto = tensorInfo.getTensorShape();
-                inputDescriptions.add(
-                        keys.get(i),
-                        new Shape(
-                                shapeProto.getDimList().stream()
-                                        .mapToLong(TensorShapeProto.Dim::getSize)
-                                        .toArray()));
-                Pair<TF_Operation, Integer> pair =
-                        JavacppUtils.getGraphOperationByName(graphHandle, tensorInfo.getName());
-                inputOpHandles[i] = pair.getKey();
-                inputOpIndices[i] = pair.getValue();
-            }
-        }
-        return inputDescriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        throw new UnsupportedOperationException("Not yet supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public final PairList<String, Shape> describeOutput() {
-        if (outputDescriptions == null) {
-            outputDescriptions = new PairList<>();
-            Map<String, TensorInfo> outputsMap = servingDefault.getOutputsMap();
-            List<String> keys = new ArrayList<>(outputsMap.keySet());
-            Collections.sort(keys);
-
-            List<TF_Operation> outputOpHandlesList = new ArrayList<>();
-            List<Integer> outputOpIndicesList = new ArrayList<>();
-            for (String key : keys) {
-                TensorInfo tensorInfo = outputsMap.get(key);
-                TensorShapeProto shapeProto = tensorInfo.getTensorShape();
-                outputDescriptions.add(
-                        key,
-                        new Shape(
-                                shapeProto.getDimList().stream()
-                                        .mapToLong(TensorShapeProto.Dim::getSize)
-                                        .toArray()));
-                Pair<TF_Operation, Integer> pair =
-                        JavacppUtils.getGraphOperationByName(graphHandle, tensorInfo.getName());
-                outputOpHandlesList.add(pair.getKey());
-                outputOpIndicesList.add(pair.getValue());
-            }
-            outputOpHandles = outputOpHandlesList.toArray(new TF_Operation[0]);
-            outputOpIndices = outputOpIndicesList.stream().mapToInt(i -> i).toArray();
-        }
-        return outputDescriptions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        if (bundle != null) {
-            bundle.close();
-        }
-        // free cached input & output native resources
-        Arrays.stream(inputOpHandles).forEach(Pointer::close);
-        Arrays.stream(outputOpHandles).forEach(Pointer::close);
-        Arrays.stream(targetOpHandles).forEach(Pointer::close);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,10 +22,8 @@ import ai.djl.pytorch.jni.JniUtils;
 import ai.djl.pytorch.jni.LibUtils;
 import ai.djl.training.GradientCollector;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,130 +41,74 @@ public final class PtEngine extends Engine {
     private static final Logger logger = LoggerFactory.getLogger(PtEngine.class);
 
     public static final String ENGINE_NAME = "PyTorch";
+
     static final int RANK = 2;
 
-    private PtEngine() {}
+    private PtEngine() {
+    }
 
     @SuppressWarnings("PMD.AvoidRethrowingException")
     static Engine newInstance() {
-        try {
-            LibUtils.loadLibrary();
-            JniUtils.setGradMode(false);
-            if (Integer.getInteger("ai.djl.pytorch.num_interop_threads") != null) {
-                JniUtils.setNumInteropThreads(
-                        Integer.getInteger("ai.djl.pytorch.num_interop_threads"));
-            }
-            if (Integer.getInteger("ai.djl.pytorch.num_threads") != null) {
-                JniUtils.setNumThreads(Integer.getInteger("ai.djl.pytorch.num_threads"));
-            }
-            // for ConvNN related model speed up
-            if (Boolean.getBoolean("ai.djl.pytorch.cudnn_benchmark")) {
-                JniUtils.setBenchmarkCuDNN(true);
-            }
-            if ("true".equals(System.getProperty("ai.djl.pytorch.graph_optimizer", "true"))) {
-                logger.info(
-                        "PyTorch graph executor optimizer is enabled, this may impact your"
-                            + " inference latency and throughput. See:"
-                            + " https://docs.djl.ai/master/docs/development/inference_performance_optimization.html#graph-executor-optimization");
-            }
-            logger.info("Number of inter-op threads is {}", JniUtils.getNumInteropThreads());
-            logger.info("Number of intra-op threads is {}", JniUtils.getNumThreads());
-
-            String paths = Utils.getEnvOrSystemProperty("PYTORCH_EXTRA_LIBRARY_PATH");
-            if (paths != null) {
-                String[] files = paths.split(",");
-                for (String file : files) {
-                    Path path = Paths.get(file);
-                    if (Files.notExists(path)) {
-                        throw new FileNotFoundException("PyTorch extra Library not found: " + file);
-                    }
-                    System.load(path.toAbsolutePath().toString()); // NOPMD
-                }
-            }
-            return new PtEngine();
-        } catch (EngineException e) {
-            throw e;
-        } catch (Throwable t) {
-            throw new EngineException("Failed to load PyTorch native library", t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        return LibUtils.getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasCapability(String capability) {
-        return JniUtils.getFeatures().contains(capability);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public SymbolBlock newSymbolBlock(NDManager manager) {
-        return new PtSymbolBlock((PtNDManager) manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new PtModel(name, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return PtNDManager.getSystemManager().newSubManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return PtNDManager.getSystemManager().newSubManager(device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public GradientCollector newGradientCollector() {
-        return new PtGradientCollector();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setRandomSeed(int seed) {
-        super.setRandomSeed(seed);
-        JniUtils.setSeed(seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(getEngineName()).append(':').append(getVersion()).append(", capabilities: [\n");
-        for (String feature : JniUtils.getFeatures()) {
-            sb.append("\t").append(feature).append(",\n"); // NOPMD
-        }
-        sb.append("]\nPyTorch Library: ").append(LibUtils.getLibtorchPath());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,7 +20,6 @@ import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,68 +32,23 @@ public final class Main {
 
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
 
-    private Main() {}
+    private Main() {
+    }
 
     public static void main(String[] args) {
-        Options options = Config.getOptions();
-        try {
-            DefaultParser cmdParser = new DefaultParser();
-            CommandLine cmd = cmdParser.parse(options, args, null, false);
-            Config config = new Config(cmd);
-
-            String output = config.getOutput();
-            String packageName = config.getPackageName();
-            String library = config.getLibrary();
-            String[] headerFiles = config.getHeaderFiles();
-            String mappingFile = config.getMappingFile();
-
-            Path dir = Paths.get(output);
-            Files.createDirectories(dir);
-
-            Properties mapping = new Properties();
-            if (mappingFile != null) {
-                Path file = Paths.get(mappingFile);
-                if (Files.notExists(file)) {
-                    logger.error("mapping file does not exists: {}", mappingFile);
-                    System.exit(-1); // NOPMD
-                }
-                try (InputStream in = Files.newInputStream(file)) {
-                    mapping.load(in);
-                }
-            }
-
-            JnaParser jnaParser = new JnaParser();
-            Map<String, TypeDefine> typedefMap = jnaParser.getTypedefMap();
-            Map<String, List<TypeDefine>> structMap = jnaParser.getStructMap();
-            JnaGenerator generator =
-                    new JnaGenerator(library, packageName, typedefMap, structMap.keySet(), mapping);
-            generator.init(output);
-
-            for (String headerFile : headerFiles) {
-                jnaParser.parse(headerFile);
-            }
-
-            generator.writeNativeSize();
-            generator.writeStructure(structMap);
-            generator.writeLibrary(jnaParser.getFunctions(), jnaParser.getEnumMap());
-        } catch (ParseException e) {
-            HelpFormatter formatter = new HelpFormatter();
-            formatter.setLeftPadding(1);
-            formatter.setWidth(120);
-            formatter.printHelp(e.getMessage(), options);
-            System.exit(-1); // NOPMD
-        } catch (Throwable t) {
-            logger.error("", t);
-            System.exit(-1); // NOPMD
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static final class Config {
 
         private String library;
+
         private String packageName;
+
         private String output;
+
         private String[] headerFiles;
+
         private String mappingFile;
 
         public Config(CommandLine cmd) {
@@ -106,67 +60,27 @@ public final class Main {
         }
 
         public static Options getOptions() {
-            Options options = new Options();
-            options.addOption(
-                    Option.builder("l")
-                            .longOpt("library")
-                            .hasArg()
-                            .required()
-                            .argName("LIBRARY")
-                            .desc("library name")
-                            .build());
-            options.addOption(
-                    Option.builder("p")
-                            .longOpt("package")
-                            .required()
-                            .hasArg()
-                            .argName("PACKAGE")
-                            .desc("Java package name")
-                            .build());
-            options.addOption(
-                    Option.builder("o")
-                            .longOpt("output")
-                            .required()
-                            .hasArg()
-                            .argName("OUTPUT")
-                            .desc("output directory")
-                            .build());
-            options.addOption(
-                    Option.builder("f")
-                            .longOpt("header")
-                            .required()
-                            .hasArgs()
-                            .argName("HEADER")
-                            .desc("Header files")
-                            .build());
-            options.addOption(
-                    Option.builder("m")
-                            .longOpt("mappingFile")
-                            .hasArg()
-                            .argName("MAPPING_FILE")
-                            .desc("Type mappingFile config file")
-                            .build());
-            return options;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getLibrary() {
-            return library;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getPackageName() {
-            return packageName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getOutput() {
-            return output;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String[] getHeaderFiles() {
-            return headerFiles;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getMappingFile() {
-            return mappingFile;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

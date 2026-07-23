@@ -14,7 +14,9 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Source {
 
@@ -24,6 +26,7 @@ public class Source {
     private String mediaType;
 
     private String data;
+
     private String url;
 
     Source(Builder builder) {
@@ -34,60 +37,56 @@ public class Source {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMediaType() {
-        return mediaType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Source}.
-     *
-     * @return a new builder
+     * The builder for {@code Source}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code Source}. */
     public static final class Builder {
 
         String type;
+
         String mediaType;
+
         String data;
+
         String url;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder mediaType(String mediaType) {
-            this.mediaType = mediaType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder data(String data) {
-            this.data = data;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder url(String url) {
-            this.url = url;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Source build() {
-            return new Source(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

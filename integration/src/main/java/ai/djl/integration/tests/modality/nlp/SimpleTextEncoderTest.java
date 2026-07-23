@@ -23,44 +23,14 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.nn.recurrent.LSTM;
 import ai.djl.training.ParameterStore;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.util.Arrays;
 
 public class SimpleTextEncoderTest {
 
     @Test
     public void testEncoder() {
-        TrainableTextEmbedding trainableTextEmbedding =
-                new TrainableTextEmbedding(
-                        TrainableWordEmbedding.builder()
-                                .setEmbeddingSize(8)
-                                .setVocabulary(
-                                        new DefaultVocabulary(
-                                                Arrays.asList("1 2 3 4 5 6 7 8 9 10".split(" "))))
-                                .build());
-        SimpleTextEncoder encoder =
-                new SimpleTextEncoder(
-                        trainableTextEmbedding,
-                        LSTM.builder()
-                                .setNumLayers(2)
-                                .setStateSize(16)
-                                .optBatchFirst(true)
-                                .optReturnState(true)
-                                .build());
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getDevices(1)[0])) {
-            encoder.initialize(manager, DataType.FLOAT32, new Shape(4, 7));
-            NDList output =
-                    encoder.forward(
-                            new ParameterStore(manager, false),
-                            new NDList(manager.zeros(new Shape(4, 7), DataType.INT64)),
-                            false);
-            Assert.assertEquals(output.head().getShape(), new Shape(4, 7, 16));
-            Assert.assertEquals(output.size(), 3);
-            Assert.assertEquals(output.get(1).getShape(), new Shape(2, 4, 16));
-            Assert.assertEquals(output.get(2).getShape(), new Shape(2, 4, 16));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

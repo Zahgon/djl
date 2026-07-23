@@ -15,33 +15,26 @@ package ai.djl.tensorflow.engine;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code TfEngineProvider} is the TensorFlow implementation of {@link EngineProvider}. */
+/**
+ * {@code TfEngineProvider} is the TensorFlow implementation of {@link EngineProvider}.
+ */
 public class TfEngineProvider implements EngineProvider {
 
-    private static volatile Engine engine; // NOPMD
+    // NOPMD
+    private static volatile Engine engine;
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return TfEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        return TfEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        if (engine == null) {
-            synchronized (TfEngineProvider.class) {
-                if (engine == null) {
-                    engine = TfEngine.newInstance();
-                }
-            }
-        }
-        return engine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

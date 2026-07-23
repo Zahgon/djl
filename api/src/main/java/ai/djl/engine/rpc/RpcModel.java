@@ -17,12 +17,13 @@ import ai.djl.MalformedModelException;
 import ai.djl.Model;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.util.passthrough.PassthroughNDManager;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
 
-/** {@code RpcModel} is an implementation for the {@link Model} deployed on remote model server. */
+/**
+ * {@code RpcModel} is an implementation for the {@link Model} deployed on remote model server.
+ */
 public class RpcModel extends BaseModel {
 
     /**
@@ -36,11 +37,8 @@ public class RpcModel extends BaseModel {
         dataType = DataType.FLOAT32;
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(Path modelPath, String prefix, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        setModelDir(modelPath);
-        wasLoaded = true;
+    public void load(Path modelPath, String prefix, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

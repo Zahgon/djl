@@ -18,126 +18,66 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.ndarray.types.SparseFormat;
-
 import ml.dmlc.xgboost4j.java.JniUtils;
-
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicLong;
 
-/** {@code XgbNDArray} is the XGBoost implementation of {@link NDArray}. */
+/**
+ * {@code XgbNDArray} is the XGBoost implementation of {@link NDArray}.
+ */
 public class XgbNDArray extends NDArrayAdapter {
 
     private AtomicLong handle;
+
     private ByteBuffer data;
+
     private SparseFormat format;
 
-    XgbNDArray(
-            NDManager manager,
-            NDManager alternativeManager,
-            long handle,
-            Shape shape,
-            SparseFormat format) {
+    XgbNDArray(NDManager manager, NDManager alternativeManager, long handle, Shape shape, SparseFormat format) {
         super(manager, alternativeManager, shape, DataType.FLOAT32, String.valueOf(handle));
         this.handle = new AtomicLong(handle);
         this.format = format;
         manager.attachInternal(uid, this);
     }
 
-    XgbNDArray(
-            NDManager manager,
-            NDManager alternativeManager,
-            ByteBuffer data,
-            Shape shape,
-            DataType dataType) {
+    XgbNDArray(NDManager manager, NDManager alternativeManager, ByteBuffer data, Shape shape, DataType dataType) {
         super(manager, alternativeManager, shape, dataType, NDManager.nextUid());
         this.data = data;
         this.format = SparseFormat.DENSE;
         manager.attachInternal(uid, this);
     }
 
-    /**
-     * Returns the native XGBoost Booster pointer.
-     *
-     * @return the pointer
-     */
     public long getHandle() {
-        if (handle == null) {
-            throw new UnsupportedOperationException(
-                    "XgbNDArray only support float32 and shape must be in two dimension.");
-        }
-        return handle.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public SparseFormat getSparseFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer(boolean tryDirect) {
-        if (data == null) {
-            throw new UnsupportedOperationException("Cannot obtain value from DMatrix");
-        }
-        data.rewind();
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void intern(NDArray replaced) {
-        if (!(replaced instanceof XgbNDArray)) {
-            throw new IllegalArgumentException(
-                    "The replaced NDArray must be an instance of XgbNDArray.");
-        }
-        XgbNDArray array = (XgbNDArray) replaced;
-        if (isReleased()) {
-            throw new IllegalArgumentException("This array is already closed");
-        }
-        if (replaced.isReleased()) {
-            throw new IllegalArgumentException("This target array is already closed");
-        }
-
-        if (handle != null && handle.get() != 0L) {
-            long pointer = handle.getAndSet(0L);
-            JniUtils.deleteDMatrix(pointer);
-        }
-        if (alternativeArray != null) {
-            alternativeArray.close();
-        }
-
-        data = array.data;
-        handle = array.handle;
-        format = array.format;
-        alternativeArray = array.alternativeArray;
-        array.handle = null;
-        array.alternativeArray = null;
-        array.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void returnResource(NDManager manager) {
-        detach();
-        this.manager = manager;
-        manager.attachUncappedInternal(getUid(), this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void detach() {
-        manager.detachInternal(getUid());
-        manager = XgbNDManager.getSystemManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        super.close();
-        if (handle != null && handle.get() != 0L) {
-            long pointer = handle.getAndSet(0L);
-            JniUtils.deleteDMatrix(pointer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

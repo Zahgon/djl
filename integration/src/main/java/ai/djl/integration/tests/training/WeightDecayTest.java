@@ -20,7 +20,6 @@ import ai.djl.training.loss.ElasticNetWeightDecay;
 import ai.djl.training.loss.L1WeightDecay;
 import ai.djl.training.loss.L2WeightDecay;
 import ai.djl.training.loss.Loss;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -28,50 +27,16 @@ public class WeightDecayTest {
 
     @Test
     public void l1DecayTest() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray parameters1 = manager.create(new float[] {-1, -2, 3, 4, 5}); // 15
-            NDArray parameters2 = manager.create(new float[] {-1, -1, -1, -1, -1}); // 5
-            // Not used
-            NDArray pred = manager.create(new float[0]);
-            NDArray label = manager.create(new float[0]);
-            // r = 2*(15 + 5) = 40
-            L1WeightDecay decay =
-                    Loss.l1WeightedDecay("", 2.0f, new NDList(parameters1, parameters2));
-            Assert.assertEquals(
-                    decay.evaluate(new NDList(label), new NDList(pred)).getFloat(), 40.0f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void l2DecayTest() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray parameters1 = manager.create(new float[] {-1, -2, 3, 4, 5}); // 55
-            NDArray parameters2 = manager.create(new float[] {-1, -1, -1, -1, -1}); // 5
-            // Not used
-            NDArray pred = manager.create(new float[0]);
-            NDArray label = manager.create(new float[0]);
-            // r = 2*(55 + 5) = 120
-            L2WeightDecay decay =
-                    Loss.l2WeightedDecay("", 2.0f, new NDList(parameters1, parameters2));
-            Assert.assertEquals(
-                    decay.evaluate(new NDList(label), new NDList(pred)).getFloat(), 120.0f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void elasticNetDecayTest() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            NDArray parameters1 = manager.create(new float[] {-1, -2, 3, 4, 5});
-            NDArray parameters2 = manager.create(new float[] {-1, -1, -1, -1, -1});
-            // Not used
-            NDArray pred = manager.create(new float[0]);
-            NDArray label = manager.create(new float[0]);
-            // r = L1 + L2 = 2*20 + 1*60 = 100
-            ElasticNetWeightDecay decay =
-                    Loss.elasticNetWeightedDecay(
-                            "", 2.0f, 1.0f, new NDList(parameters1, parameters2));
-            Assert.assertEquals(
-                    decay.evaluate(new NDList(label), new NDList(pred)).getFloat(), 100.0f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -21,7 +21,6 @@ import ai.djl.nn.AbstractBlock;
 import ai.djl.nn.Parameter;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.IOException;
 
@@ -40,60 +39,31 @@ public class Prelu extends AbstractBlock {
 
     private Parameter alpha;
 
-    /** Creates a Parametric ReLU Block. */
+    /**
+     * Creates a Parametric ReLU Block.
+     */
     @SuppressWarnings("this-escape")
     public Prelu() {
         super(VERSION);
-        alpha =
-                addParameter(
-                        Parameter.builder()
-                                .setName("alpha")
-                                .setType(Parameter.Type.WEIGHT)
-                                .optShape(new Shape())
-                                .build());
+        alpha = addParameter(Parameter.builder().setName("alpha").setType(Parameter.Type.WEIGHT).optShape(new Shape()).build());
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        NDArray alphaArr = parameterStore.getValue(alpha, input.getDevice(), training);
-        return prelu(input, alphaArr);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputs) {
-        return new Shape[] {inputs[0]};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        if (loadVersion == version) {
-            readInputShapes(is);
-        } else if (loadVersion != 1) {
-            throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies a Prelu activation on the input {@link NDArray}.
-     *
-     * <p>Prelu is defined as \(y = max(0,x) + alpha * min(0, x) \) where alpha is learnable
-     * parameter
-     *
-     * @param input the input {@link NDArray}
-     * @param alpha learnable parameter
-     * @return the {@link NDArray} after applying Prelu activation
-     */
     public static NDList prelu(NDArray input, NDArray alpha) {
-        NDArrayEx ex = input.getNDArrayInternal();
-        return ex.prelu(input, alpha);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,10 +16,8 @@ import ai.djl.basicdataset.nlp.TextDataset;
 import ai.djl.training.dataset.RandomAccessDataset;
 import ai.djl.training.dataset.Sampler;
 import ai.djl.util.RandomUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -38,7 +36,9 @@ public class FixedBucketSampler implements Sampler {
     private static final Logger logger = LoggerFactory.getLogger(FixedBucketSampler.class);
 
     private int numBuckets;
+
     private int batchSize;
+
     private boolean shuffle;
 
     /**
@@ -79,26 +79,22 @@ public class FixedBucketSampler implements Sampler {
         this(batchSize, 10);
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<List<Long>> sample(RandomAccessDataset dataset) {
-        if (!(dataset instanceof TextDataset)) {
-            throw new IllegalArgumentException(
-                    "FixedBucketSampler can only be used with TextDataset");
-        }
-        return new Iterate((TextDataset) dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getBatchSize() {
-        return batchSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class Iterate implements Iterator<List<Long>> {
 
         private List<List<TextDataset.Sample>> buckets;
+
         private List<int[]> bucketBatch;
+
         private int current;
 
         public Iterate(TextDataset dataset) {
@@ -113,7 +109,6 @@ public class FixedBucketSampler implements Sampler {
                 set.add(Math.max(max - (numBuckets - i - 1) * step, min));
             }
             int[] bucketKeys = set.stream().mapToInt(Integer::intValue).toArray();
-
             int index = 0;
             List<TextDataset.Sample> list = new ArrayList<>();
             for (TextDataset.Sample sample : samples) {
@@ -132,7 +127,7 @@ public class FixedBucketSampler implements Sampler {
             for (int i = 0; i < buckets.size(); ++i) {
                 List<TextDataset.Sample> bucket = buckets.get(i);
                 for (int j = 0; j < bucket.size(); j += batchSize) {
-                    bucketBatch.add(new int[] {i, j});
+                    bucketBatch.add(new int[] { i, j });
                 }
             }
             if (shuffle) {
@@ -141,24 +136,14 @@ public class FixedBucketSampler implements Sampler {
             }
         }
 
-        /** {@inheritDoc} */
         @Override
         public boolean hasNext() {
-            return current < bucketBatch.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public List<Long> next() {
-            int[] batch = bucketBatch.get(current);
-            List<Long> ret = new ArrayList<>();
-            List<TextDataset.Sample> bucket = buckets.get(batch[0]);
-            int end = Math.min(bucket.size(), batch[1] + batchSize);
-            for (int i = batch[1]; i < end; ++i) {
-                ret.add(bucket.get(i).getIndex());
-            }
-            current++;
-            return ret;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

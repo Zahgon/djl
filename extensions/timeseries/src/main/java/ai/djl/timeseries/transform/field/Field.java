@@ -10,59 +10,32 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.transform.field;
 
 import ai.djl.ndarray.NDArray;
 import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** A utility class that used to operate field name in {@link TimeSeriesData}. */
+/**
+ * A utility class that used to operate field name in {@link TimeSeriesData}.
+ */
 public final class Field {
 
-    private Field() {}
+    private Field() {
+    }
 
-    /**
-     * Remove fields names if present.
-     *
-     * @param fieldNames List of names of the fields that will be removed
-     * @param data the {@link TimeSeriesData} to operate on
-     */
     public static void removeFields(List<FieldName> fieldNames, TimeSeriesData data) {
-        for (FieldName k : fieldNames) {
-            data.remove(k);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets a field in the dictionary with the given value.
-     *
-     * @param outputField Name of the field that will be set
-     * @param value Value to be set
-     * @param data the {@link TimeSeriesData} to operate on
-     */
     public static void setField(FieldName outputField, NDArray value, TimeSeriesData data) {
-        data.remove(outputField);
-        data.add(outputField, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Only keep the listed fields.
-     *
-     * @param inputFields List of fields to keep
-     * @param data the {@link TimeSeriesData} to operate on
-     * @return the result {@link TimeSeriesData}
-     */
     public static TimeSeriesData selectField(String[] inputFields, TimeSeriesData data) {
-        List<String> keys = Arrays.asList(inputFields);
-        List<NDArray> values = new ArrayList<>(keys.size());
-        for (String field : inputFields) {
-            values.add(data.get(field));
-        }
-        return new TimeSeriesData(keys, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

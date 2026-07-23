@@ -16,7 +16,6 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.TranslatorOptions;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 
@@ -39,28 +38,12 @@ public interface Dataset {
      */
     Iterable<Batch> getData(NDManager manager) throws IOException, TranslateException;
 
-    /**
-     * Fetches an iterator that can iterate through the {@link Dataset} with multiple threads.
-     *
-     * @param manager the dataset to iterate through
-     * @param executorService the executorService to use for multi-threading
-     * @return an {@link Iterable} of {@link Batch} that contains batches of data from the dataset
-     * @throws IOException for various exceptions depending on the dataset
-     * @throws TranslateException if there is an error while processing input
-     */
-    default Iterable<Batch> getData(NDManager manager, ExecutorService executorService)
-            throws IOException, TranslateException {
-        return getData(manager);
+    default Iterable<Batch> getData(NDManager manager, ExecutorService executorService) throws IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the dataset for use.
-     *
-     * @throws IOException for various exceptions depending on the dataset
-     * @throws TranslateException if there is an error while processing input
-     */
     default void prepare() throws IOException, TranslateException {
-        prepare(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,20 +55,15 @@ public interface Dataset {
      */
     void prepare(Progress progress) throws IOException, TranslateException;
 
-    /**
-     * Returns {@link TranslatorOptions} that match the pre-processing and post-processing of this
-     * dataset.
-     *
-     * @return matching translators or null if none defined
-     */
     default TranslatorOptions matchingTranslatorOptions() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** An enum that indicates the mode - training, test or validation. */
+    /**
+     * An enum that indicates the mode - training, test or validation.
+     */
     enum Usage {
-        TRAIN,
-        TEST,
-        VALIDATION
+
+        TRAIN, TEST, VALIDATION
     }
 }

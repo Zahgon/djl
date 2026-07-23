@@ -14,7 +14,6 @@ package ai.djl.repository;
 
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Utils;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -52,76 +51,28 @@ public class RemoteRepository extends AbstractRepository {
         super(name, uri);
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isRemote() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Metadata locate(MRL mrl) throws IOException {
-        URI mrlUri = mrl.toURI();
-        URI file = uri.resolve(mrlUri.getPath() + "/metadata.json");
-        Path cacheDir = getCacheDirectory().resolve(mrlUri.getPath());
-        if (!Files.exists(cacheDir)) {
-            Files.createDirectories(cacheDir);
-        }
-        Path cacheFile = cacheDir.resolve("metadata.json");
-        if (Files.exists(cacheFile)) {
-            try (Reader reader = Files.newBufferedReader(cacheFile)) {
-                Metadata metadata = JsonUtils.GSON_PRETTY.fromJson(reader, Metadata.class);
-                metadata.init(arguments);
-                Date lastUpdated = metadata.getLastUpdated();
-                if (Utils.isOfflineMode()
-                        || System.currentTimeMillis() - lastUpdated.getTime() < ONE_DAY) {
-                    metadata.setRepositoryUri(mrlUri);
-                    return metadata;
-                }
-            }
-        }
-
-        Path tmp = Files.createTempFile(cacheDir, "metadata", ".tmp");
-        try (InputStream is = new BufferedInputStream(file.toURL().openStream())) {
-            String json = Utils.toString(is);
-            Metadata metadata = JsonUtils.GSON_PRETTY.fromJson(json, Metadata.class);
-            metadata.setLastUpdated(new Date());
-            try (Writer writer = Files.newBufferedWriter(tmp)) {
-                writer.write(JsonUtils.GSON_PRETTY.toJson(metadata));
-            }
-            Utils.moveQuietly(tmp, cacheFile);
-            metadata.init(arguments);
-            metadata.setRepositoryUri(mrlUri);
-            return metadata;
-        } finally {
-            Utils.deleteQuietly(tmp);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Artifact resolve(MRL mrl, Map<String, String> filter) throws IOException {
-        Metadata metadata = locate(mrl);
-        VersionRange range = VersionRange.parse(mrl.getVersion());
-        List<Artifact> artifacts = metadata.search(range, filter);
-        if (artifacts.isEmpty()) {
-            return null;
-        }
-        return artifacts.stream().max(Comparator.comparing(o -> new Version(o.getVersion()))).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<MRL> getResources() {
-        return resources == null ? Collections.emptyList() : resources;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addResource(MRL mrl) {
-        if (resources == null) {
-            resources = new ArrayList<>();
-        }
-        resources.add(mrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

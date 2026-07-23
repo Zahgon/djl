@@ -20,7 +20,6 @@ import ai.djl.repository.Artifact;
 import ai.djl.repository.MRL;
 import ai.djl.training.dataset.Record;
 import ai.djl.util.Progress;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -36,6 +35,7 @@ import java.util.List;
 public class TatoebaEnglishFrenchDataset extends TextDataset {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "tatoeba-en-fr";
 
     /**
@@ -49,98 +49,48 @@ public class TatoebaEnglishFrenchDataset extends TextDataset {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a new builder to build a {@link TatoebaEnglishFrenchDataset}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException, EmbeddingException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Path root = mrl.getRepository().getResourceDirectory(artifact);
-
-        Path usagePath;
-        switch (usage) {
-            case TRAIN:
-                usagePath = Paths.get("fra-eng-train.txt");
-                break;
-            case TEST:
-                usagePath = Paths.get("fra-eng-test.txt");
-                break;
-            case VALIDATION:
-            default:
-                throw new UnsupportedOperationException("Validation data not available.");
-        }
-        usagePath = root.resolve(usagePath);
-
-        List<String> sourceTextData = new ArrayList<>();
-        List<String> targetTextData = new ArrayList<>();
-        try (BufferedReader reader = Files.newBufferedReader(usagePath)) {
-            String row;
-            while ((row = reader.readLine()) != null) {
-                String[] text = row.split("\t");
-                sourceTextData.add(text[0]);
-                targetTextData.add(text[1]);
-            }
-        }
-        preprocess(sourceTextData, true);
-        preprocess(targetTextData, false);
-
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) {
-        NDList data = new NDList();
-        NDList labels = new NDList();
-        data.add(sourceTextData.getEmbedding(manager, index));
-        labels.add(targetTextData.getEmbedding(manager, index));
-
-        return new Record(data, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return sourceTextData.getSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A builder for a {@link TatoebaEnglishFrenchDataset}. */
+    /**
+     * A builder for a {@link TatoebaEnglishFrenchDataset}.
+     */
     public static class Builder extends TextDataset.Builder<Builder> {
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         public Builder() {
             artifactId = ARTIFACT_ID;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link TatoebaEnglishFrenchDataset}.
-         *
-         * @return the {@link TatoebaEnglishFrenchDataset}
-         */
         public TatoebaEnglishFrenchDataset build() {
-            return new TatoebaEnglishFrenchDataset(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

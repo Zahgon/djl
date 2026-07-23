@@ -35,10 +35,8 @@ import ai.djl.training.loss.Loss;
 import ai.djl.training.optimizer.Adam;
 import ai.djl.training.tracker.LinearTracker;
 import ai.djl.training.tracker.Tracker;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Paths;
 
@@ -52,123 +50,22 @@ public final class TrainTicTacToe {
 
     private static final Logger logger = LoggerFactory.getLogger(TrainTicTacToe.class);
 
-    private TrainTicTacToe() {}
+    private TrainTicTacToe() {
+    }
 
     public static void main(String[] args) throws IOException {
-        TrainTicTacToe.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        String engine = arguments.getEngine();
-        int epoch = arguments.getEpoch();
-        int batchSize = arguments.getBatchSize();
-        int replayBufferSize = 1024;
-        int gamesPerEpoch = 128;
-        // Validation is deterministic, thus one game is enough
-        int validationGamesPerEpoch = 1;
-        float rewardDiscount = 0.9f;
-
-        if (arguments.getLimit() != Long.MAX_VALUE) {
-            gamesPerEpoch = Math.toIntExact(arguments.getLimit());
-        }
-
-        TicTacToe game =
-                new TicTacToe(NDManager.newBaseManager(engine), batchSize, replayBufferSize);
-
-        Block block = getBlock();
-
-        try (Model model = Model.newInstance("tic-tac-toe", engine)) {
-            model.setBlock(block);
-
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(
-                        new Shape(batchSize, 9), new Shape(batchSize), new Shape(batchSize));
-
-                trainer.notifyListeners(listener -> listener.onTrainingBegin(trainer));
-
-                // Constructs the agent to train and play with
-                RlAgent agent = new QAgent(trainer, rewardDiscount);
-                Tracker exploreRate =
-                        LinearTracker.builder()
-                                .setBaseValue(0.9f)
-                                .optSlope(-.9f / (epoch * gamesPerEpoch * 7))
-                                .optMinValue(0.01f)
-                                .build();
-                agent = new EpsilonGreedy(agent, exploreRate);
-
-                float validationWinRate = 0;
-                float trainWinRate = 0;
-                for (int i = 0; i < epoch; i++) {
-                    int trainingWins = 0;
-                    for (int j = 0; j < gamesPerEpoch; j++) {
-                        float result = game.runEnvironment(agent, true);
-                        Step[] batchSteps = game.getBatch();
-                        agent.trainBatch(batchSteps);
-                        trainer.step();
-
-                        // Record if the game was won
-                        if (result > 0) {
-                            trainingWins++;
-                        }
-                    }
-
-                    trainWinRate = (float) trainingWins / gamesPerEpoch;
-                    logger.info("Training wins: {}", trainWinRate);
-
-                    trainer.notifyListeners(listener -> listener.onEpoch(trainer));
-
-                    // Counts win rate after playing {validationGamesPerEpoch} games
-                    int validationWins = 0;
-                    for (int j = 0; j < validationGamesPerEpoch; j++) {
-                        float result = game.runEnvironment(agent, false);
-                        if (result > 0) {
-                            validationWins++;
-                        }
-                    }
-
-                    validationWinRate = (float) validationWins / validationGamesPerEpoch;
-                    logger.info("Validation wins: {}", validationWinRate);
-                }
-
-                trainer.notifyListeners(listener -> listener.onTrainingEnd(trainer));
-
-                TrainingResult trainingResult = trainer.getTrainingResult();
-                trainingResult.getEvaluations().put("validate_winRate", validationWinRate);
-                trainingResult.getEvaluations().put("train_winRate", trainWinRate);
-
-                model.save(Paths.get("build/model"), "tictactoe");
-                return trainingResult;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Block getBlock() {
-        return new SequentialBlock()
-                .add(
-                        arrays -> {
-                            NDArray board = arrays.get(0); // Shape(N, 9)
-                            NDArray turn = arrays.get(1).reshape(-1, 1); // Shape(N, 1)
-                            NDArray action = arrays.get(2).reshape(-1, 1); // Shape(N, 1)
-
-                            // Concatenate to a combined vector of Shape(N, 11)
-                            NDArray combined = NDArrays.concat(new NDList(board, turn, action), 1);
-
-                            return new NDList(combined.toType(DataType.FLOAT32, true));
-                        })
-                .add(new Mlp(11, 1, new int[] {20, 10}));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DefaultTrainingConfig setupTrainingConfig(Arguments arguments) {
-        return new DefaultTrainingConfig(Loss.l2Loss())
-                .addTrainingListeners(TrainingListener.Defaults.basic())
-                .optDevices(arguments.getMaxGpus())
-                .optOptimizer(
-                        Adam.builder().optLearningRateTracker(Tracker.fixed(0.0001F)).build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

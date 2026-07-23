@@ -21,15 +21,19 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslatorContext;
-
 import java.util.stream.Collectors;
 
-/** The {@link ai.djl.translate.Translator} for PyTorch GPT2 model. */
+/**
+ * The {@link ai.djl.translate.Translator} for PyTorch GPT2 model.
+ */
 public class PtGptTranslator implements NoBatchifyTranslator<NDList, CausalLMOutput> {
 
     private long kvDim;
+
     private int numAttentionHeads;
+
     private int numLayers;
+
     private String tupleName;
 
     /**
@@ -46,64 +50,14 @@ public class PtGptTranslator implements NoBatchifyTranslator<NDList, CausalLMOut
         tupleName = "past_key_values(" + numLayers + ',' + 2 + ')';
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, NDList input) throws Exception {
-        // input = [inputIds, posIds, attnMask]
-        NDManager manager = ctx.getNDManager();
-        if (input.size() == 3) {
-            // In this case, input has null pastKeyValues. We prefix-append a dummy pastKeyValues,
-            // which is treated as prefix padding, and set the corresponding attnMask to be zero. No
-            // need to shift the position ids, since the starting position id, which is 0, won't
-            // change after appending the dummy kv_cache.
-            ctx.setAttachment("useDummyPastKeyValues", Boolean.TRUE);
-
-            // Pad the null pastKeyValues with dummy values
-            initialDummyPastKeyValues(input.get(0), manager, input);
-
-            // Append zero to the attentionMask from left, corresponding to the padding
-            long batchSize = input.get(0).getShape().get(0);
-            NDArray attentionMask =
-                    manager.zeros(new Shape(batchSize, 1), DataType.INT64).concat(input.get(2), -1);
-            input.set(2, attentionMask);
-        }
-
-        for (int i = 3; i < numLayers * 2 + 3; ++i) {
-            input.get(i).setName(tupleName);
-        }
-
-        return input;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public CausalLMOutput processOutput(TranslatorContext ctx, NDList output) throws Exception {
-        NDArray logitsOutput = output.get(0);
-        NDManager manager = output.getManager();
-        NDList pastKeyValuesOutput = output.subNDList(1, numLayers * 2 + 1);
-        NDArray hiddenStatesOutput;
-        if (output.size() > numLayers * 2 + 1) {
-            hiddenStatesOutput = output.get(numLayers * 2 + 1);
-        } else {
-            // Here is reached only if the language model doesn't output hiddenStates, which is
-            // needed only in contrastive search. We can also throw a warning here.
-            hiddenStatesOutput = manager.zeros(new Shape(1));
-        }
-
-        if (ctx.getAttachment("useDummyPastKeyValues") != null) {
-            NDIndex index2 = new NDIndex(":, :, 1:, ...");
-            pastKeyValuesOutput =
-                    new NDList(
-                            pastKeyValuesOutput.stream()
-                                    .map(object -> object.get(index2))
-                                    .collect(Collectors.toList()));
-        }
-
-        for (NDArray array : pastKeyValuesOutput) {
-            array.setName(tupleName);
-        }
-
-        return new CausalLMOutput(logitsOutput, hiddenStatesOutput, pastKeyValuesOutput);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void initialDummyPastKeyValues(NDArray inputIds, NDManager manager, NDList list) {

@@ -15,13 +15,10 @@ package ai.djl.mxnet.jna;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.Platform;
 import ai.djl.util.Utils;
-
 import com.sun.jna.Library;
 import com.sun.jna.Native;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -58,31 +55,17 @@ public final class LibUtils {
 
     private static final String LIB_NAME = "mxnet";
 
-    private static final Pattern VERSION_PATTERN =
-            Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)(-SNAPSHOT)?(-\\d+)?");
+    private static final Pattern VERSION_PATTERN = Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)(-SNAPSHOT)?(-\\d+)?");
 
-    private LibUtils() {}
+    private LibUtils() {
+    }
 
     public static MxnetLibrary loadLibrary() {
-        String libName = getLibName();
-        logger.debug("Loading mxnet library from: {}", libName);
-
-        if (System.getProperty("os.name").startsWith("Linux")) {
-            Map<String, Integer> options = new ConcurrentHashMap<>();
-            int rtld = 1; // Linux RTLD lazy + local
-            options.put(Library.OPTION_OPEN_FLAGS, rtld);
-            return Native.load(libName, MxnetLibrary.class, options);
-        }
-
-        return Native.load(libName, MxnetLibrary.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getLibName() {
-        String libName = LibUtils.findOverrideLibrary();
-        if (libName == null) {
-            libName = LibUtils.findLibraryInClasspath();
-        }
-        return libName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String findOverrideLibrary() {
@@ -93,7 +76,6 @@ public final class LibUtils {
                 return libName;
             }
         }
-
         libPath = System.getProperty("java.library.path");
         if (libPath != null) {
             return findLibraryInPath(libPath);
@@ -107,7 +89,6 @@ public final class LibUtils {
             Platform platform = Platform.detectPlatform("mxnet", overrideVersion);
             return downloadMxnet(platform);
         }
-
         Platform platform = Platform.detectPlatform("mxnet");
         if (platform.isPlaceholder()) {
             return downloadMxnet(platform);
@@ -125,12 +106,12 @@ public final class LibUtils {
             if ("cpu".equals(flavor)) {
                 flavor = "mkl";
             } else if (!flavor.endsWith("mkl")) {
-                flavor += "mkl"; // NOPMD
+                // NOPMD
+                flavor += "mkl";
             }
             String classifier = platform.getClassifier();
             Path dir = cacheFolder.resolve(version + '-' + flavor + '-' + classifier);
             logger.debug("Using cache dir: {}", dir);
-
             Path path = dir.resolve(libName);
             if (Files.exists(path)) {
                 return path.toAbsolutePath().toString();
@@ -144,7 +125,6 @@ public final class LibUtils {
                     Files.copy(is, tmp.resolve(file), StandardCopyOption.REPLACE_EXISTING);
                 }
             }
-
             Utils.moveQuietly(tmp, dir);
             return path.toAbsolutePath().toString();
         } catch (IOException e) {
@@ -164,7 +144,6 @@ public final class LibUtils {
         } else {
             mappedLibNames = Collections.singletonList(System.mapLibraryName(LIB_NAME));
         }
-
         for (String path : paths) {
             File p = new File(path);
             if (!p.exists()) {
@@ -174,7 +153,6 @@ public final class LibUtils {
                 if (p.isFile() && p.getName().endsWith(name)) {
                     return p.getAbsolutePath();
                 }
-
                 File file = new File(path, name);
                 if (file.exists() && file.isFile()) {
                     return file.getAbsolutePath();
@@ -190,12 +168,12 @@ public final class LibUtils {
         if ("cpu".equals(flavor)) {
             flavor = "mkl";
         } else if (!flavor.endsWith("mkl")) {
-            flavor += "mkl"; // NOPMD
+            // NOPMD
+            flavor += "mkl";
         }
         String classifier = platform.getClassifier();
         String cudaArch = platform.getCudaArch();
         String os = platform.getOsPrefix();
-
         String libName = System.mapLibraryName(LIB_NAME);
         Path cacheFolder = Utils.getEngineCacheDir("mxnet");
         Path dir = cacheFolder.resolve(version + '-' + flavor + '-' + classifier);
@@ -204,47 +182,34 @@ public final class LibUtils {
             logger.debug("Using cache dir: {}", dir);
             return path.toAbsolutePath().toString();
         }
-
         Matcher matcher = VERSION_PATTERN.matcher(version);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("Unexpected version: " + version);
         }
-
         Path tmp = null;
         String link = "https://publish.djl.ai/mxnet-" + matcher.group(1);
         try (InputStream is = Utils.openUrl(link + "/files.txt")) {
             Files.createDirectories(cacheFolder);
             tmp = Files.createTempDirectory(cacheFolder, "tmp");
-
             List<String> lines = Utils.readLines(is);
             if (cudaArch != null) {
                 // has CUDA
                 if ("win".equals(os)) {
                     if (!lines.contains(os + '/' + flavor + "/mxnet_" + cudaArch + ".dll.gz")) {
-                        logger.warn(
-                                "No matching cuda flavor for {} found: {}/sm_{}.",
-                                os,
-                                flavor,
-                                cudaArch);
+                        logger.warn("No matching cuda flavor for {} found: {}/sm_{}.", os, flavor, cudaArch);
                         // fallback to CPU
                         flavor = "mkl";
                     }
                 } else if ("linux".equals(os)) {
                     // MXNet must use exactly matched cuda minor version
-                    if (!lines.contains(os + '/' + flavor + "/libmxnet.so.gz")
-                            || !supported(platform)) {
-                        logger.warn(
-                                "No matching cuda flavor for {} found: {}/sm_{}.",
-                                os,
-                                flavor,
-                                cudaArch);
+                    if (!lines.contains(os + '/' + flavor + "/libmxnet.so.gz") || !supported(platform)) {
+                        logger.warn("No matching cuda flavor for {} found: {}/sm_{}.", os, flavor, cudaArch);
                         // fallback to CPU
                         flavor = "mkl";
                     }
                 } else {
                     throw new AssertionError("Unsupported GPU operating system: " + os);
                 }
-
                 // check again in case fallback to cpu or different cuda minor version
                 dir = cacheFolder.resolve(version + '-' + flavor + '-' + classifier);
                 path = dir.resolve(libName);
@@ -252,9 +217,7 @@ public final class LibUtils {
                     return path.toAbsolutePath().toString();
                 }
             }
-
             logger.debug("Using cache dir: {}", dir);
-
             boolean found = false;
             for (String line : lines) {
                 if (line.startsWith(os + "/common/") || line.startsWith(os + '/' + flavor + '/')) {
@@ -268,7 +231,8 @@ public final class LibUtils {
                             if (!("mxnet_" + cudaArch + ".dll").equals(fileName)) {
                                 continue;
                             }
-                            fileName = "mxnet.dll"; // split CUDA build
+                            // split CUDA build
+                            fileName = "mxnet.dll";
                         }
                     }
                     logger.info("Downloading {} ...", fileName);
@@ -278,10 +242,8 @@ public final class LibUtils {
                 }
             }
             if (!found) {
-                throw new IllegalStateException(
-                        "No MXNet native library matches your operating system: " + platform);
+                throw new IllegalStateException("No MXNet native library matches your operating system: " + platform);
             }
-
             Utils.moveQuietly(tmp, dir);
             return path.toAbsolutePath().toString();
         } catch (IOException e) {

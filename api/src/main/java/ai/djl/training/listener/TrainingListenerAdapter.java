@@ -21,23 +21,28 @@ import ai.djl.training.Trainer;
  */
 public abstract class TrainingListenerAdapter implements TrainingListener {
 
-    /** {@inheritDoc} */
     @Override
-    public void onEpoch(Trainer trainer) {}
+    public void onEpoch(Trainer trainer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** {@inheritDoc} */
     @Override
-    public void onTrainingBatch(Trainer trainer, BatchData batchData) {}
+    public void onTrainingBatch(Trainer trainer, BatchData batchData) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** {@inheritDoc} */
     @Override
-    public void onValidationBatch(Trainer trainer, BatchData batchData) {}
+    public void onValidationBatch(Trainer trainer, BatchData batchData) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** {@inheritDoc} */
     @Override
-    public void onTrainingBegin(Trainer trainer) {}
+    public void onTrainingBegin(Trainer trainer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    /** {@inheritDoc} */
     @Override
-    public void onTrainingEnd(Trainer trainer) {}
+    public void onTrainingEnd(Trainer trainer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

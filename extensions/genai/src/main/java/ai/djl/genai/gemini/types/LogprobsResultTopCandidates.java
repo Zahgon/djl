@@ -15,7 +15,9 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class LogprobsResultTopCandidates {
 
@@ -26,36 +28,34 @@ public class LogprobsResultTopCandidates {
     }
 
     public List<LogprobsResultCandidate> getCandidates() {
-        return candidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code LogprobsResultTopCandidates}. */
+    /**
+     * Builder class for {@code LogprobsResultTopCandidates}.
+     */
     public static final class Builder {
 
         List<LogprobsResultCandidate> candidates = new ArrayList<>();
 
         public Builder candidates(List<LogprobsResultCandidate> candidates) {
-            this.candidates.clear();
-            this.candidates.addAll(candidates);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCandidate(LogprobsResultCandidate candidate) {
-            this.candidates.add(candidate);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCandidate(LogprobsResultCandidate.Builder candidate) {
-            this.candidates.add(candidate.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public LogprobsResultTopCandidates build() {
-            return new LogprobsResultTopCandidates(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

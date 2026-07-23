@@ -20,11 +20,15 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslatorContext;
 
-/** The {@link ai.djl.translate.Translator} for PyTorch GPT2 model. */
+/**
+ * The {@link ai.djl.translate.Translator} for PyTorch GPT2 model.
+ */
 public class OrtGptTranslator implements NoBatchifyTranslator<NDList, CausalLMOutput> {
 
     private long kvDim;
+
     private int numAttentionHeads;
+
     private int numLayers;
 
     /**
@@ -40,45 +44,14 @@ public class OrtGptTranslator implements NoBatchifyTranslator<NDList, CausalLMOu
         this.numLayers = numLayers;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, NDList input) throws Exception {
-        // input = [inputIds, posIds, attnMask]
-        NDManager manager = ctx.getNDManager();
-        NDArray inputIds = input.get(0);
-        inputIds.setName("input_ids");
-
-        NDArray attentionMask = input.get(2);
-        attentionMask.setName("attention_mask");
-
-        NDList inputNew;
-        if (input.size() == 3) {
-            // pastKeyValue == null
-            NDArray useCacheBranch = manager.create(new boolean[] {false}, new Shape(1));
-            useCacheBranch.setName("use_cache_branch");
-            inputNew = new NDList(inputIds, attentionMask, useCacheBranch);
-            initialDummyPastKeyValues(inputIds, manager, inputNew);
-        } else {
-            NDArray useCacheBranch = manager.create(new boolean[] {true}, new Shape(1));
-            useCacheBranch.setName("use_cache_branch");
-            inputNew = new NDList(inputIds, attentionMask, useCacheBranch);
-            inputNew.addAll(input.subNDList(3));
-        }
-
-        int offset = 3;
-        for (int i = offset; i < numLayers * 2 + offset; i += 2) {
-            int order = (i - offset) / 2;
-            inputNew.get(i).setName(String.format("past_key_values.%s.key", order));
-            inputNew.get(i + 1).setName(String.format("past_key_values.%s.value", order));
-        }
-
-        return inputNew;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public CausalLMOutput processOutput(TranslatorContext ctx, NDList output) throws Exception {
-        return new CausalLMOutput(output.get(0), output.subNDList(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void initialDummyPastKeyValues(NDArray inputIds, NDManager manager, NDList list) {

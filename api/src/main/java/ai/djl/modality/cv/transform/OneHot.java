@@ -15,7 +15,9 @@ package ai.djl.modality.cv.transform;
 import ai.djl.ndarray.NDArray;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that converts the labels {@link NDArray} to one-hot labels. */
+/**
+ * A {@link Transform} that converts the labels {@link NDArray} to one-hot labels.
+ */
 public class OneHot implements Transform {
 
     private int numClass;
@@ -29,9 +31,8 @@ public class OneHot implements Transform {
         this.numClass = numClass;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return array.oneHot(numClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

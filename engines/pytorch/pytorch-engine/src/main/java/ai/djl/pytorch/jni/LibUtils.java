@@ -18,10 +18,8 @@ import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.Platform;
 import ai.djl.util.Utils;
 import ai.djl.util.cuda.CudaUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -62,28 +60,20 @@ public final class LibUtils {
     private static final Logger logger = LoggerFactory.getLogger(LibUtils.class);
 
     private static final String NATIVE_LIB_NAME = System.mapLibraryName("torch");
+
     private static final String JNI_LIB_NAME = System.mapLibraryName("djl_torch");
 
-    private static final Pattern VERSION_PATTERN =
-            Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)(-SNAPSHOT)?(-\\d+)?");
+    private static final Pattern VERSION_PATTERN = Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)(-SNAPSHOT)?(-\\d+)?");
+
     private static final Pattern LIB_PATTERN = Pattern.compile("(.*\\.(so(\\.\\d+)*|dll|dylib))");
 
     private static LibTorch libTorch;
 
-    private LibUtils() {}
+    private LibUtils() {
+    }
 
     public static synchronized void loadLibrary() {
-        // TODO workaround to make it work on Android Studio
-        // It should search for several places to find the native library
-        if ("http://www.android.com/".equals(System.getProperty("java.vendor.url"))) {
-            System.loadLibrary("djl_torch"); // NOPMD
-            return;
-        }
-        libTorch = getLibTorch();
-        loadLibTorch(libTorch);
-
-        Path path = findJniLibrary(libTorch).toAbsolutePath();
-        loadNativeLibrary(path.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static LibTorch getLibTorch() {
@@ -95,15 +85,11 @@ public final class LibUtils {
     }
 
     public static String getVersion() {
-        Matcher m = VERSION_PATTERN.matcher(libTorch.version);
-        if (m.matches()) {
-            return m.group(1);
-        }
-        return libTorch.version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getLibtorchPath() {
-        return libTorch.dir.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void loadLibTorch(LibTorch libTorch) {
@@ -122,54 +108,28 @@ public final class LibUtils {
         String libExclusion = Utils.getEnvOrSystemProperty("PYTORCH_LIBRARY_EXCLUSION", "");
         Set<String> exclusion = new HashSet<>(Arrays.asList(libExclusion.split(",")));
         boolean isCuda = libTorch.flavor.contains("cu");
-        List<String> deferred =
-                Arrays.asList(
-                        System.mapLibraryName("fbgemm"),
-                        System.mapLibraryName("caffe2_nvrtc"),
-                        System.mapLibraryName("torch_cpu"),
-                        System.mapLibraryName("c10_cuda"),
-                        System.mapLibraryName("torch_cuda_cpp"),
-                        System.mapLibraryName("torch_cuda_cu"),
-                        System.mapLibraryName("torch_cuda"),
-                        System.mapLibraryName("nvfuser_codegen"),
-                        System.mapLibraryName("torch"));
-
+        List<String> deferred = Arrays.asList(System.mapLibraryName("fbgemm"), System.mapLibraryName("caffe2_nvrtc"), System.mapLibraryName("torch_cpu"), System.mapLibraryName("c10_cuda"), System.mapLibraryName("torch_cuda_cpp"), System.mapLibraryName("torch_cuda_cu"), System.mapLibraryName("torch_cuda"), System.mapLibraryName("nvfuser_codegen"), System.mapLibraryName("torch"));
         Set<String> loadLater = new HashSet<>(deferred);
         try (Stream<Path> paths = Files.walk(libDir)) {
             Map<Path, Integer> rank = new ConcurrentHashMap<>();
-            paths.filter(
-                            path -> {
-                                String name = path.getFileName().toString();
-                                if (!LIB_PATTERN.matcher(name).matches()
-                                        || exclusion.contains(name)) {
-                                    return false;
-                                } else if (!isCuda
-                                        && name.contains("nvrtc")
-                                        && name.contains("cudart")
-                                        && name.contains("nvTools")) {
-                                    return false;
-                                } else if (name.startsWith("libarm_compute-")
-                                        || name.startsWith("libopenblasp")) {
-                                    rank.put(path, 2);
-                                    return true;
-                                } else if (name.startsWith("libarm_compute_")) {
-                                    rank.put(path, 3);
-                                    return true;
-                                } else if (!loadLater.contains(name)
-                                        && Files.isRegularFile(path)
-                                        && !name.endsWith(JNI_LIB_NAME)
-                                        && !name.contains("torch_")
-                                        && !name.contains("caffe2_")
-                                        && !name.startsWith("cudnn")) {
-                                    rank.put(path, 1);
-                                    return true;
-                                }
-                                return false;
-                            })
-                    .sorted(Comparator.comparingInt(rank::get))
-                    .map(Path::toString)
-                    .forEach(LibUtils::loadNativeLibrary);
-
+            paths.filter(path -> {
+                String name = path.getFileName().toString();
+                if (!LIB_PATTERN.matcher(name).matches() || exclusion.contains(name)) {
+                    return false;
+                } else if (!isCuda && name.contains("nvrtc") && name.contains("cudart") && name.contains("nvTools")) {
+                    return false;
+                } else if (name.startsWith("libarm_compute-") || name.startsWith("libopenblasp")) {
+                    rank.put(path, 2);
+                    return true;
+                } else if (name.startsWith("libarm_compute_")) {
+                    rank.put(path, 3);
+                    return true;
+                } else if (!loadLater.contains(name) && Files.isRegularFile(path) && !name.endsWith(JNI_LIB_NAME) && !name.contains("torch_") && !name.contains("caffe2_") && !name.startsWith("cudnn")) {
+                    rank.put(path, 1);
+                    return true;
+                }
+                return false;
+            }).sorted(Comparator.comparingInt(rank::get)).map(Path::toString).forEach(LibUtils::loadNativeLibrary);
             if (Files.exists((libDir.resolve("cudnn64_8.dll")))) {
                 loadNativeLibrary(libDir.resolve("cudnn64_8.dll").toString());
                 loadNativeLibrary(libDir.resolve("cudnn_ops_infer64_8.dll").toString());
@@ -181,15 +141,9 @@ public final class LibUtils {
             } else if (Files.exists((libDir.resolve("cudnn64_7.dll")))) {
                 loadNativeLibrary(libDir.resolve("cudnn64_7.dll").toString());
             }
-
             if (!isCuda) {
-                deferred =
-                        Arrays.asList(
-                                System.mapLibraryName("fbgemm"),
-                                System.mapLibraryName("torch_cpu"),
-                                System.mapLibraryName("torch"));
+                deferred = Arrays.asList(System.mapLibraryName("fbgemm"), System.mapLibraryName("torch_cpu"), System.mapLibraryName("torch"));
             }
-
             for (String dep : deferred) {
                 Path path = libDir.resolve(dep);
                 if (Files.exists(path)) {
@@ -216,11 +170,9 @@ public final class LibUtils {
             if (!p.exists()) {
                 continue;
             }
-
             if (p.isFile() && NATIVE_LIB_NAME.equals(p.getName())) {
                 return new LibTorch(p.getParentFile().toPath().toAbsolutePath());
             }
-
             File file = new File(path, NATIVE_LIB_NAME);
             if (file.exists() && file.isFile()) {
                 return new LibTorch(p.toPath().toAbsolutePath());
@@ -234,7 +186,6 @@ public final class LibUtils {
         String version = libTorch.version;
         String djlVersion = libTorch.apiVersion;
         String flavor = libTorch.flavor;
-
         // Looking for JNI in libTorch.dir first
         Path libDir = libTorch.dir.toAbsolutePath();
         Path path = libDir.resolve(djlVersion + '-' + JNI_LIB_NAME);
@@ -245,7 +196,6 @@ public final class LibUtils {
         if (Files.exists(path)) {
             return path;
         }
-
         // always use cache dir, cache dir might be different from libTorch.dir
         Path cacheDir = Utils.getEngineCacheDir("pytorch");
         Path dir = cacheDir.resolve(version + '-' + flavor + '-' + classifier);
@@ -253,13 +203,11 @@ public final class LibUtils {
         if (Files.exists(path)) {
             return path;
         }
-
         Matcher matcher = VERSION_PATTERN.matcher(version);
         if (!matcher.matches()) {
             throw new EngineException("Unexpected version: " + version);
         }
         version = matcher.group(1);
-
         try {
             URL url = ClassLoaderUtils.getResource("jnilib/pytorch.properties");
             String jniVersion = null;
@@ -284,7 +232,6 @@ public final class LibUtils {
         } catch (IOException e) {
             throw new AssertionError("Failed to read PyTorch jni properties file.", e);
         }
-
         Path tmp = null;
         String libPath = "jnilib/" + classifier + '/' + flavor + '/' + JNI_LIB_NAME;
         logger.info("Extracting {} to cache ...", libPath);
@@ -306,19 +253,15 @@ public final class LibUtils {
     private static LibTorch findNativeLibrary() {
         Platform platform = Platform.detectPlatform("pytorch");
         String overrideVersion = Utils.getEnvOrSystemProperty("PYTORCH_VERSION");
-        if (overrideVersion != null
-                && !overrideVersion.isEmpty()
-                && !platform.getVersion().startsWith(overrideVersion)) {
+        if (overrideVersion != null && !overrideVersion.isEmpty() && !platform.getVersion().startsWith(overrideVersion)) {
             // platform.version can be 1.8.1-20210421
             logger.warn("Override PyTorch version: {}.", overrideVersion);
             platform = Platform.detectPlatform("pytorch", overrideVersion);
             return downloadPyTorch(platform);
         }
-
         if (platform.isPlaceholder()) {
             return downloadPyTorch(platform);
         }
-
         return copyNativeLibraryFromClasspath(platform);
     }
 
@@ -326,13 +269,12 @@ public final class LibUtils {
         logger.debug("Found bundled PyTorch package: {}.", platform);
         String version = platform.getVersion();
         String flavor = platform.getFlavor();
-        if (!flavor.endsWith("-precxx11")
-                && Arrays.asList(platform.getLibraries()).contains("libstdc++.so.6")) {
+        if (!flavor.endsWith("-precxx11") && Arrays.asList(platform.getLibraries()).contains("libstdc++.so.6")) {
             // for PyTorch 1.9.1 and older
-            flavor += "-precxx11"; // NOPMD
+            // NOPMD
+            flavor += "-precxx11";
         }
         String classifier = platform.getClassifier();
-
         Path tmp = null;
         try {
             Path cacheDir = Utils.getEngineCacheDir("pytorch");
@@ -343,13 +285,11 @@ public final class LibUtils {
                 return new LibTorch(dir.toAbsolutePath(), platform, flavor);
             }
             Utils.deleteQuietly(dir);
-
             Matcher m = VERSION_PATTERN.matcher(version);
             if (!m.matches()) {
                 throw new AssertionError("Unexpected version: " + version);
             }
             String pathPrefix = "pytorch/" + flavor + '/' + classifier;
-
             Files.createDirectories(cacheDir);
             tmp = Files.createTempDirectory(cacheDir, "tmp");
             for (String file : platform.getLibraries()) {
@@ -359,7 +299,6 @@ public final class LibUtils {
                     Files.copy(is, tmp.resolve(file), StandardCopyOption.REPLACE_EXISTING);
                 }
             }
-
             Utils.moveQuietly(tmp, dir);
             return new LibTorch(dir.toAbsolutePath(), platform, flavor);
         } catch (IOException e) {
@@ -377,7 +316,8 @@ public final class LibUtils {
         if (nativeHelper != null && !nativeHelper.isEmpty()) {
             ClassLoaderUtils.nativeLoad(nativeHelper, path);
         } else {
-            System.load(path); // NOPMD
+            // NOPMD
+            System.load(path);
         }
     }
 
@@ -389,10 +329,7 @@ public final class LibUtils {
         boolean override;
         if (flavor == null || flavor.isEmpty()) {
             flavor = platform.getFlavor();
-            if (System.getProperty("os.name").startsWith("Linux")
-                    && (Boolean.parseBoolean(Utils.getEnvOrSystemProperty("PYTORCH_PRECXX11"))
-                            || ("aarch64".equals(platform.getOsArch())
-                                    && new Version(version).compareTo(new Version("2.7.1")) < 0))) {
+            if (System.getProperty("os.name").startsWith("Linux") && (Boolean.parseBoolean(Utils.getEnvOrSystemProperty("PYTORCH_PRECXX11")) || ("aarch64".equals(platform.getOsArch()) && new Version(version).compareTo(new Version("2.7.1")) < 0))) {
                 precxx11 = "-precxx11";
             } else {
                 precxx11 = "";
@@ -404,7 +341,6 @@ public final class LibUtils {
             precxx11 = flavor.endsWith("-precxx11") ? "-precxx11" : "";
             override = true;
         }
-
         Path cacheDir = Utils.getEngineCacheDir("pytorch");
         Path dir = cacheDir.resolve(version + '-' + flavor + '-' + classifier);
         Path path = dir.resolve(NATIVE_LIB_NAME);
@@ -412,14 +348,12 @@ public final class LibUtils {
             logger.debug("Using cache dir: {}", dir);
             return new LibTorch(dir.toAbsolutePath(), platform, flavor);
         }
-
         Matcher matcher = VERSION_PATTERN.matcher(version);
         if (!matcher.matches()) {
             throw new AssertionError("Unexpected version: " + version);
         }
         String link = "https://publish.djl.ai/pytorch/" + matcher.group(1);
         Path tmp = null;
-
         Path indexFile = cacheDir.resolve(version + ".txt");
         if (Files.notExists(indexFile)) {
             Path tempFile = cacheDir.resolve(version + ".tmp");
@@ -433,22 +367,13 @@ public final class LibUtils {
                 Utils.deleteQuietly(tempFile);
             }
         }
-
         try (InputStream is = Files.newInputStream(indexFile)) {
             // if files not found
             Files.createDirectories(cacheDir);
             List<String> lines = Utils.readLines(is);
             if (flavor.startsWith("cu")) {
                 int cudaVersion = Integer.parseInt(flavor.substring(2, 5));
-                Pattern pattern =
-                        Pattern.compile(
-                                "cu(\\d\\d\\d)"
-                                        + precxx11
-                                        + '/'
-                                        + classifier
-                                        + "/native/lib/"
-                                        + NATIVE_LIB_NAME
-                                        + ".gz");
+                Pattern pattern = Pattern.compile("cu(\\d\\d\\d)" + precxx11 + '/' + classifier + "/native/lib/" + NATIVE_LIB_NAME + ".gz");
                 List<Integer> cudaVersions = new ArrayList<>();
                 boolean match = false;
                 for (String line : lines) {
@@ -474,7 +399,6 @@ public final class LibUtils {
                     // fallback to CPU
                     flavor = "cpu" + precxx11;
                 }
-
                 // check again
                 dir = cacheDir.resolve(version + '-' + flavor + '-' + classifier);
                 path = dir.resolve(NATIVE_LIB_NAME);
@@ -482,9 +406,7 @@ public final class LibUtils {
                     return new LibTorch(dir.toAbsolutePath(), platform, flavor);
                 }
             }
-
             logger.debug("Using cache dir: {}", dir);
-
             tmp = Files.createTempDirectory(cacheDir, "tmp");
             boolean found = false;
             for (String line : lines) {
@@ -500,10 +422,8 @@ public final class LibUtils {
                 }
             }
             if (!found) {
-                throw new EngineException(
-                        "No PyTorch native library matches your operating system: " + platform);
+                throw new EngineException("No PyTorch native library matches your operating system: " + platform);
             }
-
             Utils.moveQuietly(tmp, dir);
             return new LibTorch(dir.toAbsolutePath(), platform, flavor);
         } catch (IOException e) {
@@ -515,24 +435,8 @@ public final class LibUtils {
         }
     }
 
-    private static void downloadJniLib(
-            Path cacheDir,
-            Path path,
-            String djlVersion,
-            String version,
-            String classifier,
-            String flavor) {
-        String url =
-                "https://publish.djl.ai/pytorch/"
-                        + version
-                        + "/jnilib/"
-                        + djlVersion
-                        + '/'
-                        + classifier
-                        + '/'
-                        + flavor
-                        + '/'
-                        + JNI_LIB_NAME;
+    private static void downloadJniLib(Path cacheDir, Path path, String djlVersion, String version, String classifier, String flavor) {
+        String url = "https://publish.djl.ai/pytorch/" + version + "/jnilib/" + djlVersion + '/' + classifier + '/' + flavor + '/' + JNI_LIB_NAME;
         logger.info("Downloading jni {} to cache ...", url);
         Path tmp = null;
         try (InputStream is = Utils.openUrl(url)) {
@@ -552,9 +456,13 @@ public final class LibUtils {
     private static final class LibTorch {
 
         Path dir;
+
         String version;
+
         String apiVersion;
+
         String flavor;
+
         String classifier;
 
         LibTorch(Path dir) {

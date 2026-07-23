@@ -17,33 +17,19 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.nn.Block;
 import ai.djl.nn.BlockFactory;
 import ai.djl.translate.ArgumentsUtil;
-
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
-/** A {@link BlockFactory} class that creates {@link ResNetV1} block. */
+/**
+ * A {@link BlockFactory} class that creates {@link ResNetV1} block.
+ */
 public class ResnetBlockFactory implements BlockFactory {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) {
-        int numLayers = ArgumentsUtil.intValue(arguments, "numLayers");
-        long outSize = ArgumentsUtil.longValue(arguments, "outSize");
-
-        @SuppressWarnings("unchecked")
-        Shape shape =
-                new Shape(
-                        ((List<Double>) arguments.get("imageShape"))
-                                .stream().mapToLong(Double::longValue).toArray());
-        ResNetV1.Builder blockBuilder =
-                ResNetV1.builder().setNumLayers(numLayers).setOutSize(outSize).setImageShape(shape);
-        if (arguments.containsKey("batchNormMomentum")) {
-            float batchNormMomentum = ArgumentsUtil.floatValue(arguments, "batchNormMomentum");
-            blockBuilder.optBatchNormMomentum(batchNormMomentum);
-        }
-        return blockBuilder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

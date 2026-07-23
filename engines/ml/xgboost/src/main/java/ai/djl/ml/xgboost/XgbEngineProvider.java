@@ -15,28 +15,28 @@ package ai.djl.ml.xgboost;
 import ai.djl.engine.Engine;
 import ai.djl.engine.EngineProvider;
 
-/** {@code XgbEngineProvider} is the XGBoost implementation of {@link EngineProvider}. */
+/**
+ * {@code XgbEngineProvider} is the XGBoost implementation of {@link EngineProvider}.
+ */
 public class XgbEngineProvider implements EngineProvider {
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return XgbEngine.ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getEngineRank() {
-        return XgbEngine.RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getEngine() {
-        return InstanceHolder.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class InstanceHolder {
+
         static final Engine INSTANCE = XgbEngine.newInstance();
     }
 }

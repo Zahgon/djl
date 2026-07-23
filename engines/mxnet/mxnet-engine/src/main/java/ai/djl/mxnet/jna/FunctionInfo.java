@@ -20,19 +20,20 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.training.Trainer;
 import ai.djl.util.PairList;
-
 import com.sun.jna.Pointer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.List;
 
-/** A FunctionInfo represents an operator (ie function) within the MXNet Engine. */
+/**
+ * A FunctionInfo represents an operator (ie function) within the MXNet Engine.
+ */
 public class FunctionInfo {
 
     private Pointer handle;
+
     private String name;
+
     private PairList<String, String> arguments;
 
     private static final Logger logger = LoggerFactory.getLogger(Trainer.class);
@@ -43,73 +44,24 @@ public class FunctionInfo {
         this.arguments = arguments;
     }
 
-    /**
-     * Calls an operator with the given arguments.
-     *
-     * @param manager the manager to attach the result to
-     * @param src the input NDArray(s) to the operator
-     * @param dest the destination NDArray(s) to be overwritten with the result of the operator
-     * @param params the non-NDArray arguments to the operator. Should be a {@code PairList<String,
-     *     String>}
-     * @return the error code or zero for no errors
-     */
-    public int invoke(
-            NDManager manager, NDArray[] src, NDArray[] dest, PairList<String, ?> params) {
-        checkDevices(src);
-        checkDevices(dest);
-        return JnaUtils.imperativeInvoke(handle, src, dest, params).size();
+    public int invoke(NDManager manager, NDArray[] src, NDArray[] dest, PairList<String, ?> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calls an operator with the given arguments.
-     *
-     * @param manager the manager to attach the result to
-     * @param src the input NDArray(s) to the operator
-     * @param params the non-NDArray arguments to the operator. Should be a {@code PairList<String,
-     *     String>}
-     * @return the error code or zero for no errors
-     */
     public NDArray[] invoke(NDManager manager, NDArray[] src, PairList<String, ?> params) {
-        checkDevices(src);
-        PairList<Pointer, SparseFormat> pairList =
-                JnaUtils.imperativeInvoke(handle, src, null, params);
-        final MxNDManager mxManager = (MxNDManager) manager;
-        return pairList.stream()
-                .map(
-                        pair -> {
-                            if (pair.getValue() != SparseFormat.DENSE) {
-                                return mxManager.create(pair.getKey(), pair.getValue());
-                            }
-                            return mxManager.create(pair.getKey());
-                        })
-                .toArray(MxNDArray[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the name of the operator.
-     *
-     * @return the name of the operator
-     */
     public String getFunctionName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the names of the params to the operator.
-     *
-     * @return the names of the params to the operator
-     */
     public List<String> getArgumentNames() {
-        return arguments.keys();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the types of the operator arguments.
-     *
-     * @return the types of the operator arguments
-     */
     public List<String> getArgumentTypes() {
-        return arguments.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void checkDevices(NDArray[] src) {
@@ -118,9 +70,7 @@ public class FunctionInfo {
             Device device = src[0].getDevice();
             for (int i = 1; i < src.length; ++i) {
                 if (!device.equals(src[i].getDevice())) {
-                    logger.warn(
-                            "Please make sure all the NDArrays are in the same device. You can call"
-                                    + " toDevice() to move the NDArray to the desired Device.");
+                    logger.warn("Please make sure all the NDArrays are in the same device. You can call" + " toDevice() to move the NDArray to the desired Device.");
                 }
             }
         }

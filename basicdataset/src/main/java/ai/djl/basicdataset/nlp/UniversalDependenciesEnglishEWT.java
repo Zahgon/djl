@@ -23,7 +23,6 @@ import ai.djl.repository.Artifact;
 import ai.djl.repository.MRL;
 import ai.djl.training.dataset.Record;
 import ai.djl.util.Progress;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -41,6 +40,7 @@ import java.util.List;
 public class UniversalDependenciesEnglishEWT extends TextDataset {
 
     private static final String VERSION = "2.0";
+
     private static final String ARTIFACT_ID = "universal-dependencies-en-ewt";
 
     private List<List<Integer>> universalPosTags;
@@ -56,138 +56,49 @@ public class UniversalDependenciesEnglishEWT extends TextDataset {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a new builder to build a {@link UniversalDependenciesEnglishEWT}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Prepares the dataset for use with tracked progress. In this method the TXT file will be
-     * parsed. The texts will be added to {@code sourceTextData} and the Universal POS tags will be
-     * added to {@code universalPosTags}. Only {@code sourceTextData} will then be preprocessed.
-     *
-     * @param progress the progress tracker
-     * @throws IOException for various exceptions depending on the dataset
-     * @throws EmbeddingException if there are exceptions during the embedding process
-     */
     @Override
     public void prepare(Progress progress) throws IOException, EmbeddingException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Path root = mrl.getRepository().getResourceDirectory(artifact);
-        Path usagePath = null;
-        switch (usage) {
-            case TRAIN:
-                usagePath = Paths.get("en-ud-v2/en-ud-v2/en-ud-tag.v2.train.txt");
-                break;
-            case TEST:
-                usagePath = Paths.get("en-ud-v2/en-ud-v2/en-ud-tag.v2.test.txt");
-                break;
-            case VALIDATION:
-                usagePath = Paths.get("en-ud-v2/en-ud-v2/en-ud-tag.v2.dev.txt");
-                break;
-            default:
-                break;
-        }
-        usagePath = root.resolve(usagePath);
-
-        StringBuilder sourceTextDatum = new StringBuilder();
-        List<String> sourceTextData = new ArrayList<>();
-        universalPosTags = new ArrayList<>();
-        List<Integer> universalPosTag = new ArrayList<>();
-        try (BufferedReader reader = Files.newBufferedReader(usagePath)) {
-            String row;
-            while ((row = reader.readLine()) != null) {
-                if (("").equals(row)) {
-                    sourceTextData.add(sourceTextDatum.toString());
-                    universalPosTags.add(universalPosTag);
-
-                    sourceTextDatum.delete(0, sourceTextDatum.length());
-                    universalPosTag = new ArrayList<>();
-
-                    continue;
-                }
-                String[] splits = row.split("\t");
-                if (sourceTextDatum.length() != 0) {
-                    sourceTextDatum.append(' ');
-                }
-                sourceTextDatum.append(splits[0]);
-                universalPosTag.add(UniversalPosTag.valueOf(splits[1]).ordinal());
-            }
-        }
-
-        preprocess(sourceTextData, true);
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the {@link Record} for the given index from the dataset.
-     *
-     * @param manager the manager used to create the arrays
-     * @param index the index of the requested data item
-     * @return a {@link Record} that contains the data and label of the requested data item. The
-     *     data {@link NDList} contains one {@link NDArray} representing the text embedding, The
-     *     label {@link NDList} contains one {@link NDArray} including the indices of the Universal
-     *     POS tags of each token. For the index of each Universal POS tag, see the enum class
-     *     {@link UniversalPosTag}.
-     */
     @Override
     public Record get(NDManager manager, long index) {
-        NDList data = new NDList(sourceTextData.getEmbedding(manager, index));
-        NDList labels =
-                new NDList(
-                        manager.create(
-                                        universalPosTags.get(Math.toIntExact(index)).stream()
-                                                .mapToInt(Integer::intValue)
-                                                .toArray())
-                                .toType(DataType.INT32, false));
-        return new Record(data, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    protected long availableSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns the number of records available to be read in this {@code Dataset}.
-     *
-     * @return the number of records available to be read in this {@code Dataset}
+     * A builder for a {@link UniversalDependenciesEnglishEWT}.
      */
-    @Override
-    protected long availableSize() {
-        return sourceTextData.getSize();
-    }
-
-    /** A builder for a {@link UniversalDependenciesEnglishEWT}. */
     public static class Builder extends TextDataset.Builder<Builder> {
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         public Builder() {
             groupId = BasicDatasets.GROUP_ID + ".universal-dependencies";
             artifactId = ARTIFACT_ID;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link UniversalDependenciesEnglishEWT}.
-         *
-         * @return the {@link UniversalDependenciesEnglishEWT}
-         */
         public UniversalDependenciesEnglishEWT build() {
-            return new UniversalDependenciesEnglishEWT(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -197,6 +108,7 @@ public class UniversalDependenciesEnglishEWT extends TextDataset {
      * @see <a href="https://universaldependencies.org/u/pos/">Universal POS tags</a>
      */
     enum UniversalPosTag {
+
         ADJ,
         ADV,
         INTJ,
@@ -213,6 +125,6 @@ public class UniversalDependenciesEnglishEWT extends TextDataset {
         SCONJ,
         PUNCT,
         SYM,
-        X;
+        X
     }
 }

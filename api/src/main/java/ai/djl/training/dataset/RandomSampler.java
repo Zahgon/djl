@@ -13,7 +13,6 @@
 package ai.djl.training.dataset;
 
 import ai.djl.util.RandomUtils;
-
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.stream.LongStream;
@@ -32,15 +31,15 @@ public class RandomSampler implements Sampler.SubSampler {
         arr[j] = tmp;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<Long> sample(RandomAccessDataset dataset) {
-        return new Iterate(dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Iterate implements Iterator<Long> {
 
         private long[] indices;
+
         private long current;
 
         Iterate(RandomAccessDataset dataset) {
@@ -54,21 +53,14 @@ public class RandomSampler implements Sampler.SubSampler {
             }
         }
 
-        /** {@inheritDoc} */
         @Override
         public boolean hasNext() {
-            return current < indices.length;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Long next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-            // java array didn't support index greater than max integer
-            // so cast to int for now
-            return indices[Math.toIntExact(current++)];
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -16,14 +16,16 @@ import ai.djl.Application.CV;
 import ai.djl.repository.RemoteRepository;
 import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.ModelZoo;
-
 import java.util.HashSet;
 import java.util.Set;
 
-/** Model Zoo is a repository that contains all models for DJL. */
+/**
+ * Model Zoo is a repository that contains all models for DJL.
+ */
 public class BasicModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("zoo", DJL_REPO_URL);
+
     public static final String GROUP_ID = "ai.djl.zoo";
 
     BasicModelZoo() {
@@ -32,20 +34,13 @@ public class BasicModelZoo extends ModelZoo {
         addModel(REPOSITORY.model(CV.OBJECT_DETECTION, GROUP_ID, "ssd", "0.0.2"));
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        Set<String> set = new HashSet<>();
-        set.add("MXNet");
-        set.add("PyTorch");
-        // TODO Currently WIP in supporting these two engines in the basic model zoo
-        //        set.add("TensorFlow");
-        return set;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

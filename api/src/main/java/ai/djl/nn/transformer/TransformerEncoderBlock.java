@@ -22,29 +22,42 @@ import ai.djl.nn.norm.BatchNorm;
 import ai.djl.nn.norm.Dropout;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.util.Collections;
 import java.util.function.Function;
 
-/** Self-Attention based transformer encoder block. */
+/**
+ * Self-Attention based transformer encoder block.
+ */
 public class TransformerEncoderBlock extends AbstractBlock {
 
-    /** The attention mechanism. */
+    /**
+     * The attention mechanism.
+     */
     private ScaledDotProductAttentionBlock selfAttentionBlock;
 
-    /** Dropout before residual & layer normalization. */
+    /**
+     * Dropout before residual & layer normalization.
+     */
     private Dropout selfAttentionDropout;
 
-    /** Normalization of attention output and residual. */
+    /**
+     * Normalization of attention output and residual.
+     */
     private BatchNorm attentionNorm;
 
-    /** Fully connected pointwise block for output projection. */
+    /**
+     * Fully connected pointwise block for output projection.
+     */
     private PointwiseFeedForwardBlock pointWisefullyConnected;
 
-    /** Dropout after fully connected and before last residual & layer normalization. */
+    /**
+     * Dropout after fully connected and before last residual & layer normalization.
+     */
     private Dropout fullyConnectedDropout;
 
-    /** Another normalization for the output and residual. */
+    /**
+     * Another normalization for the output and residual.
+     */
     private BatchNorm outputNorm;
 
     /**
@@ -57,71 +70,27 @@ public class TransformerEncoderBlock extends AbstractBlock {
      * @param activationFunction activation function
      */
     @SuppressWarnings("this-escape")
-    public TransformerEncoderBlock(
-            int embeddingSize,
-            int headCount,
-            int hiddenSize,
-            float dropoutProbability,
-            Function<NDList, NDList> activationFunction) {
-        this.selfAttentionBlock =
-                addChildBlock(
-                        "selfAttention",
-                        ScaledDotProductAttentionBlock.builder()
-                                .setEmbeddingSize(embeddingSize)
-                                .setHeadCount(headCount)
-                                .optAttentionProbsDropoutProb(dropoutProbability)
-                                .build());
+    public TransformerEncoderBlock(int embeddingSize, int headCount, int hiddenSize, float dropoutProbability, Function<NDList, NDList> activationFunction) {
+        this.selfAttentionBlock = addChildBlock("selfAttention", ScaledDotProductAttentionBlock.builder().setEmbeddingSize(embeddingSize).setHeadCount(headCount).optAttentionProbsDropoutProb(dropoutProbability).build());
         this.selfAttentionDropout = Dropout.builder().optRate(dropoutProbability).build();
         this.attentionNorm = addChildBlock("attentionNorm", BatchNorm.builder().optAxis(2).build());
-        this.pointWisefullyConnected =
-                addChildBlock(
-                        "outputBlock",
-                        new PointwiseFeedForwardBlock(
-                                Collections.singletonList(hiddenSize),
-                                embeddingSize,
-                                activationFunction));
+        this.pointWisefullyConnected = addChildBlock("outputBlock", new PointwiseFeedForwardBlock(Collections.singletonList(hiddenSize), embeddingSize, activationFunction));
         this.fullyConnectedDropout = Dropout.builder().optRate(dropoutProbability).build();
         this.outputNorm = addChildBlock("outputNorm", BatchNorm.builder().optAxis(2).build());
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return inputShapes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void initializeChildBlocks(NDManager manager, DataType dataType, Shape... inputShapes) {
-        selfAttentionBlock.initialize(manager, dataType, inputShapes);
-        attentionNorm.initialize(manager, dataType, inputShapes);
-        pointWisefullyConnected.initialize(manager, dataType, inputShapes);
-        outputNorm.initialize(manager, dataType, inputShapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore ps, NDList inputs, boolean training, PairList<String, Object> params) {
-        NDArray embedding = inputs.head();
-        // perform attention lookup
-        NDList attentionOutput = selfAttentionBlock.forward(ps, inputs, training);
-        // add dropout to attention Output
-        NDList attentionOutputAfterDropout =
-                selfAttentionDropout.forward(ps, attentionOutput, training);
-        // add input as residual
-        NDArray withResidual = attentionOutputAfterDropout.singletonOrThrow().add(embedding);
-        // apply normalization
-        NDList normalized = attentionNorm.forward(ps, new NDList(withResidual), training);
-        // apply pointwise projection
-        NDList afterFullyConnected = pointWisefullyConnected.forward(ps, normalized, training);
-        // apply dropout to fully connected output
-        NDList afterFullyConnectedDropout =
-                fullyConnectedDropout.forward(ps, afterFullyConnected, training);
-        // add residual again
-        NDList outputWithResidual =
-                new NDList(afterFullyConnectedDropout.singletonOrThrow().add(embedding));
-        // normalize result
-        return outputNorm.forward(ps, new NDList(outputWithResidual), training);
+    protected NDList forwardInternal(ParameterStore ps, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

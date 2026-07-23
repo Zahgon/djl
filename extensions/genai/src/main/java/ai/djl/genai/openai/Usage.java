@@ -14,7 +14,9 @@ package ai.djl.genai.openai;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents chat completion schema. */
+/**
+ * A data class represents chat completion schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Usage {
 
@@ -34,14 +36,14 @@ public class Usage {
     }
 
     public int getCompletionTokens() {
-        return completionTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getPromptTokens() {
-        return promptTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getTotalTokens() {
-        return totalTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

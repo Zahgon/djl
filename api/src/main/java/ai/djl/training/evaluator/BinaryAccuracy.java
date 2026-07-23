@@ -63,27 +63,15 @@ public class BinaryAccuracy extends AbstractAccuracy {
         this("BinaryAccuracy", threshold, 1);
     }
 
-    /** Creates a binary (two class) accuracy evaluator with 0 threshold. */
+    /**
+     * Creates a binary (two class) accuracy evaluator with 0 threshold.
+     */
     public BinaryAccuracy() {
         this(0);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Pair<Long, NDArray> accuracyHelper(NDList labels, NDList predictions) {
-        Preconditions.checkArgument(
-                labels.size() == predictions.size(),
-                "labels and prediction length does not match.");
-        NDArray label = labels.head();
-        NDArray prediction = predictions.head();
-        checkLabelShapes(label, prediction, false);
-        NDArray predictionReduced = prediction.gte(threshold);
-        // result of sum is int64 now
-        long total = label.size();
-        NDArray correct =
-                label.toType(DataType.INT64, false)
-                        .eq(predictionReduced.toType(DataType.INT64, false))
-                        .countNonzero();
-        return new Pair<>(total, correct);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

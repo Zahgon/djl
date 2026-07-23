@@ -36,10 +36,8 @@ import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.Utils;
 import ai.djl.util.ZipUtils;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -49,50 +47,21 @@ import java.util.Map;
 public class BlockFactoryTest {
 
     @Test
-    public void testBlockFactoryLoadingFromZip()
-            throws ModelException, IOException, TranslateException {
-        Path savedDir = Paths.get("build/testBlockFactory");
-        Utils.deleteQuietly(savedDir);
-        Path zipPath;
-        try {
-            zipPath = prepareModel(savedDir);
-        } catch (ModelNotFoundException e) {
-            throw new UnsupportedOperationException(
-                    "No test model for engine: " + TestUtils.getEngine(), e);
-        }
-        // load model from here
-        Criteria<NDList, NDList> criteria =
-                Criteria.builder()
-                        .setTypes(NDList.class, NDList.class)
-                        .optModelPath(zipPath)
-                        .optModelName("exported")
-                        .optEngine(TestUtils.getEngine())
-                        .build();
-        try (ZooModel<NDList, NDList> model = criteria.loadModel();
-                Predictor<NDList, NDList> pred = model.newPredictor()) {
-            NDManager manager = model.getNDManager();
-            NDList destOut = pred.predict(new NDList(manager.ones(new Shape(1, 3, 32, 32))));
-            Assert.assertEquals(destOut.singletonOrThrow().getShape(), new Shape(1, 10));
-        }
+    public void testBlockFactoryLoadingFromZip() throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Path prepareModel(Path savedDir) throws IOException, ModelException {
         TestBlockFactory factory = new TestBlockFactory();
         try (Model model = factory.getRemoveLastBlockModel();
-                NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
+            NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
             Block block = model.getBlock();
-            block.forward(
-                    new ParameterStore(manager, true),
-                    new NDList(manager.ones(new Shape(1, 3, 32, 32))),
-                    true);
+            block.forward(new ParameterStore(manager, true), new NDList(manager.ones(new Shape(1, 3, 32, 32))), true);
             model.save(savedDir, "exported");
         }
         Path classDir = savedDir.resolve("classes/ai/djl/integration/tests/nn");
         Files.createDirectories(classDir);
-        Files.copy(
-                Paths.get(
-                        "build/classes/java/main/ai/djl/integration/tests/nn/BlockFactoryTest$TestBlockFactory.class"),
-                classDir.resolve("BlockFactoryTest$TestBlockFactory.class"));
+        Files.copy(Paths.get("build/classes/java/main/ai/djl/integration/tests/nn/BlockFactoryTest$TestBlockFactory.class"), classDir.resolve("BlockFactoryTest$TestBlockFactory.class"));
         Path zipPath = Paths.get("build/testBlockFactory" + TestUtils.getEngine() + ".zip");
         Files.deleteIfExists(zipPath);
         ZipUtils.zip(savedDir, zipPath, false);
@@ -106,32 +75,11 @@ public class BlockFactoryTest {
 
         @Override
         public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) {
-            SequentialBlock newBlock = new SequentialBlock();
-            newBlock.add(SymbolBlock.newInstance(model.getNDManager()));
-            newBlock.add(Linear.builder().setUnits(10).build());
-            return newBlock;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Model getRemoveLastBlockModel()
-                throws MalformedModelException, ModelNotFoundException, IOException {
-            String name = TestUtils.getEngine();
-            Criteria.Builder<Image, Classifications> builder =
-                    Criteria.builder()
-                            .optApplication(Application.CV.IMAGE_CLASSIFICATION)
-                            .setTypes(Image.class, Classifications.class)
-                            .optProgress(new ProgressBar())
-                            .optArtifactId("resnet")
-                            .optEngine(name)
-                            .optGroupId("ai.djl." + name.toLowerCase())
-                            .optFilter("layers", "50")
-                            .optFilter("flavor", "v2");
-            Model model = builder.build().loadModel();
-            SequentialBlock newBlock = new SequentialBlock();
-            SymbolBlock block = (SymbolBlock) model.getBlock();
-            newBlock.add(block);
-            newBlock.add(Linear.builder().setUnits(10).build());
-            model.setBlock(newBlock);
-            return model;
+        public Model getRemoveLastBlockModel() throws MalformedModelException, ModelNotFoundException, IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

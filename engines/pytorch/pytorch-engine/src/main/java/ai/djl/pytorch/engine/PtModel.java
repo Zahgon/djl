@@ -26,7 +26,6 @@ import ai.djl.training.initializer.Initializer;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
 import ai.djl.util.Utils;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -61,101 +60,18 @@ public class PtModel extends BaseModel {
         dataType = DataType.FLOAT32;
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(Path modelPath, String prefix, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        setModelDir(modelPath);
-        wasLoaded = true;
-
-        Path modelFile;
-        if (prefix != null) {
-            modelFile = findModelFile(prefix);
-        } else {
-            // search for .pt file with modelName, folder name or "model.pt"
-            modelFile = findModelFile(modelName, modelDir.toFile().getName(), "model.pt");
-            prefix = modelName;
-        }
-
-        if (block == null) {
-            if (modelFile == null) {
-                String fileName = prefix.endsWith(".pt") ? prefix : prefix + ".pt";
-                throw new FileNotFoundException(fileName + " file not found in: " + modelDir);
-            }
-            String[] extraFileKeys = Utils.EMPTY_ARRAY;
-            String[] extraFileValues = Utils.EMPTY_ARRAY;
-            boolean mapLocation = false;
-            boolean trainParam = false;
-            // load jit extra files
-            if (options != null) {
-                if (options.containsKey("extraFiles")) {
-                    extraFileKeys = ((String) options.get("extraFiles")).split(",");
-                    extraFileValues = new String[extraFileKeys.length];
-                }
-                trainParam = Boolean.parseBoolean((String) options.get("trainParam"));
-                mapLocation = Boolean.parseBoolean((String) options.get("mapLocation"));
-            }
-            block =
-                    JniUtils.loadModule(
-                            (PtNDManager) manager,
-                            modelFile,
-                            mapLocation,
-                            extraFileKeys,
-                            extraFileValues,
-                            trainParam);
-            for (int i = 0; i < extraFileKeys.length; i++) {
-                properties.put(extraFileKeys[i], extraFileValues[i]);
-            }
-
-            /*
-             * By default, the parameters are frozen, since the previous version before adding this
-             * trainParam, they were frozen due to the setting JITCallGuard guard, which disables
-             * autograd. Also, the pretrained parameters usually should not be updated too much. It
-             * is safe to freeze it. Users may unfreeze it and set their learning rate small.
-             */
-            block.freezeParameters(!trainParam);
-        } else {
-            loadBlock(prefix, options);
-        }
+    public void load(Path modelPath, String prefix, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(InputStream modelStream, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        boolean mapLocation = false;
-        if (options != null) {
-            mapLocation = Boolean.parseBoolean((String) options.get("mapLocation"));
-        }
-        load(modelStream, mapLocation);
+    public void load(InputStream modelStream, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Load PyTorch model from {@link InputStream}.
-     *
-     * @param modelStream the stream of the model file
-     * @param mapLocation force load to specified device if true
-     * @throws IOException model loading error
-     * @throws MalformedModelException if model file is corrupted
-     */
-    public void load(InputStream modelStream, boolean mapLocation)
-            throws IOException, MalformedModelException {
-        wasLoaded = true;
-        if (block == null) {
-            modelDir = Files.createTempDirectory("pt-model");
-            modelDir.toFile().deleteOnExit();
-            block = JniUtils.loadModule((PtNDManager) manager, modelStream, mapLocation, false);
-
-            /*
-             * By default, the parameters are frozen, since the previous version before adding this
-             * trainParam, they were frozen due to the setting JITCallGuard guard, which disables
-             * autograd. Also, the pretrained parameters usually should not be updated too much. It
-             * is safe to freeze it. Users may unfreeze it and set their learning rate small.
-             */
-            block.freezeParameters(true);
-        } else {
-            readParameters(modelStream, Collections.emptyMap());
-        }
+    public void load(InputStream modelStream, boolean mapLocation) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Path findModelFile(String... prefixes) {
@@ -185,47 +101,13 @@ public class PtModel extends BaseModel {
         return null;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Trainer newTrainer(TrainingConfig trainingConfig) {
-        PairList<Initializer, Predicate<Parameter>> initializer = trainingConfig.getInitializers();
-        if (block == null) {
-            throw new IllegalStateException(
-                    "You must set a block for the model before creating a new trainer");
-        }
-        if (wasLoaded) {
-            // Unfreeze parameters if training directly
-            block.freezeParameters(
-                    false,
-                    p -> p.getType() != Type.RUNNING_MEAN && p.getType() != Type.RUNNING_VAR);
-        }
-        for (Pair<Initializer, Predicate<Parameter>> pair : initializer) {
-            if (pair.getKey() != null && pair.getValue() != null) {
-                block.setInitializer(pair.getKey(), pair.getValue());
-            }
-        }
-
-        return new Trainer(this, trainingConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] getArtifactNames() {
-        try (Stream<Path> stream = Files.walk(modelDir)) {
-            List<Path> files = stream.filter(Files::isRegularFile).collect(Collectors.toList());
-            List<String> ret = new ArrayList<>(files.size());
-            for (Path path : files) {
-                String fileName = path.toFile().getName();
-                if (fileName.endsWith(".pt")) {
-                    // ignore model files.
-                    continue;
-                }
-                Path relative = modelDir.relativize(path);
-                ret.add(relative.toString());
-            }
-            return ret.toArray(Utils.EMPTY_ARRAY);
-        } catch (IOException e) {
-            throw new AssertionError("Failed list files", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

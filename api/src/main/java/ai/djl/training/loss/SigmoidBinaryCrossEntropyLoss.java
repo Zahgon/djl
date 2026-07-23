@@ -26,9 +26,12 @@ import ai.djl.nn.Activation;
 public class SigmoidBinaryCrossEntropyLoss extends Loss {
 
     private float weight;
+
     private boolean fromSigmoid;
 
-    /** Performs Sigmoid cross-entropy loss for binary classification. */
+    /**
+     * Performs Sigmoid cross-entropy loss for binary classification.
+     */
     public SigmoidBinaryCrossEntropyLoss() {
         this("SigmoidBinaryCrossEntropyLoss");
     }
@@ -55,29 +58,9 @@ public class SigmoidBinaryCrossEntropyLoss extends Loss {
         this.fromSigmoid = fromSigmoid;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList label, NDList prediction) {
-        NDArray pred = prediction.singletonOrThrow();
-        NDArray lab = label.singletonOrThrow();
-        lab = lab.reshape(pred.getShape());
-        NDArray loss;
-        if (!fromSigmoid) {
-            // TODO: Add Position weight option
-            loss =
-                    Activation.relu(pred)
-                            .sub(pred.mul(lab))
-                            .add(Activation.softPlus(pred.abs().neg()));
-        } else {
-            loss =
-                    epsLog(pred)
-                            .mul(lab)
-                            .add(epsLog(NDArrays.sub(1., pred)).mul(NDArrays.sub(1., lab)));
-        }
-        if (weight != 1f) {
-            loss = loss.mul(weight);
-        }
-        return loss.mean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

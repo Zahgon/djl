@@ -17,25 +17,23 @@ import ai.djl.modality.cv.Image;
 import ai.djl.modality.cv.output.Joints;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
-
 import java.io.Serializable;
 import java.util.Map;
 
-/** An {@link TranslatorFactory} that creates a {@link SimplePoseTranslator} instance. */
-public class SimplePoseTranslatorFactory extends BaseImageTranslatorFactory<Joints>
-        implements Serializable {
+/**
+ * An {@link TranslatorFactory} that creates a {@link SimplePoseTranslator} instance.
+ */
+public class SimplePoseTranslatorFactory extends BaseImageTranslatorFactory<Joints> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     protected Translator<Image, Joints> buildBaseTranslator(Model model, Map<String, ?> arguments) {
-        return SimplePoseTranslator.builder(arguments).build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<Joints> getBaseOutputType() {
-        return Joints.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -12,7 +12,9 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class PrebuiltVoiceConfig {
 
@@ -23,25 +25,26 @@ public class PrebuiltVoiceConfig {
     }
 
     public String getVoiceName() {
-        return voiceName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code PrebuiltVoiceConfig}. */
+    /**
+     * Builder class for {@code PrebuiltVoiceConfig}.
+     */
     public static final class Builder {
 
         String voiceName;
 
         public Builder voiceName(String voiceName) {
-            this.voiceName = voiceName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public PrebuiltVoiceConfig build() {
-            return new PrebuiltVoiceConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

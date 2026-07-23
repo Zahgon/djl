@@ -19,36 +19,20 @@ import ai.djl.nn.Block;
 import ai.djl.nn.BlockFactory;
 import ai.djl.translate.ArgumentsUtil;
 import ai.djl.util.Utils;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
-/** A {@link BlockFactory} class that creates Glove word embedding block. */
+/**
+ * A {@link BlockFactory} class that creates Glove word embedding block.
+ */
 public class GloveWordEmbeddingBlockFactory implements BlockFactory {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
-    public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments)
-            throws IOException {
-        List<String> idxToToken = Utils.readLines(modelPath.resolve("idx_to_token.txt"));
-        String dimension = ArgumentsUtil.stringValue(arguments, "dimensions");
-        String unknownToken = ArgumentsUtil.stringValue(arguments, "unknownToken");
-        TrainableWordEmbedding wordEmbedding =
-                TrainableWordEmbedding.builder()
-                        .setEmbeddingSize(Integer.parseInt(dimension))
-                        .setVocabulary(
-                                DefaultVocabulary.builder()
-                                        .add(idxToToken)
-                                        .optUnknownToken(unknownToken)
-                                        .build())
-                        .optUnknownToken(unknownToken)
-                        .optUseDefault(true)
-                        .build();
-        model.setProperty("unknownToken", unknownToken);
-        return wordEmbedding;
+    public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

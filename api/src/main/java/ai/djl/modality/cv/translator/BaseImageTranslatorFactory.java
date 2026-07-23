@@ -22,7 +22,6 @@ import ai.djl.modality.cv.translator.wrapper.UrlImagePreProcessor;
 import ai.djl.translate.ExpansionTranslatorFactory;
 import ai.djl.translate.PreProcessor;
 import ai.djl.util.Pair;
-
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.net.URL;
@@ -39,30 +38,18 @@ import java.util.function.Function;
  */
 public abstract class BaseImageTranslatorFactory<O> extends ExpansionTranslatorFactory<Image, O> {
 
-    /** {@inheritDoc} */
     @Override
-    protected Map<Type, Function<PreProcessor<Image>, PreProcessor<?>>>
-            getPreprocessorExpansions() {
-        Map<Type, Function<PreProcessor<Image>, PreProcessor<?>>> expansions =
-                new ConcurrentHashMap<>();
-        expansions.put(Path.class, FileImagePreProcessor::new);
-        expansions.put(URL.class, UrlImagePreProcessor::new);
-        expansions.put(String.class, StringImagePreProcessor::new);
-        expansions.put(InputStream.class, InputStreamImagePreProcessor::new);
-        return expansions;
+    protected Map<Type, Function<PreProcessor<Image>, PreProcessor<?>>> getPreprocessorExpansions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Map<Pair<Type, Type>, TranslatorExpansion<Image, O>> getExpansions() {
-        Map<Pair<Type, Type>, TranslatorExpansion<Image, O>> expansions = new ConcurrentHashMap<>();
-        expansions.put(new Pair<>(Input.class, Output.class), ImageServingTranslator::new);
-        return expansions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<Image> getBaseInputType() {
-        return Image.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

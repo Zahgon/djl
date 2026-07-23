@@ -15,20 +15,25 @@ package ai.djl.mxnet.jna;
 import com.sun.jna.Memory;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
-
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 
-/** An abstraction for a native string array data type ({@code char**}). */
+/**
+ * An abstraction for a native string array data type ({@code char**}).
+ */
 @SuppressWarnings("checkstyle:EqualsHashCode")
 final class StringArray extends Memory {
 
     private static final Charset ENCODING = Native.DEFAULT_CHARSET;
+
     private static final ObjectPool<StringArray> POOL = new ObjectPool<>(null, null);
 
-    /** Hold all {@code NativeString}, avoid be GCed. */
-    private List<NativeString> natives; // NOPMD
+    /**
+     * Hold all {@code NativeString}, avoid be GCed.
+     */
+    // NOPMD
+    private List<NativeString> natives;
 
     private int length;
 
@@ -61,30 +66,16 @@ final class StringArray extends Memory {
         setPointer(Native.POINTER_SIZE * strings.length, null);
     }
 
-    /**
-     * Acquires a pooled {@code StringArray} object if available, otherwise a new instance is
-     * created.
-     *
-     * @param strings the pointers to include in the array
-     * @return a {@code StringArray} object
-     */
     public static StringArray of(String[] strings) {
-        StringArray array = POOL.acquire();
-        if (array != null && array.length >= strings.length) {
-            array.setPointers(strings);
-            return array;
-        }
-        return new StringArray(strings);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Recycles this instance and return it back to the pool. */
     public void recycle() {
-        POOL.recycle(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        return this == o;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

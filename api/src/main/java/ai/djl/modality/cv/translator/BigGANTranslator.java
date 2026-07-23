@@ -21,11 +21,15 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslatorContext;
 
-/** Built-in {@code Translator} that provides preprocessing and postprocessing for BigGAN. */
+/**
+ * Built-in {@code Translator} that provides preprocessing and postprocessing for BigGAN.
+ */
 public final class BigGANTranslator implements NoBatchifyTranslator<int[], Image[]> {
 
     private static final int NUMBER_OF_CATEGORIES = 1000;
+
     private static final int SEED_COLUMN_SIZE = 128;
+
     private float truncation;
 
     /**
@@ -37,28 +41,13 @@ public final class BigGANTranslator implements NoBatchifyTranslator<int[], Image
         this.truncation = truncation;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image[] processOutput(TranslatorContext ctx, NDList list) {
-        NDArray output = list.get(0).duplicate().addi(1).muli(128).clip(0, 255);
-        int sampleSize = (int) output.getShape().get(0);
-        Image[] images = new Image[sampleSize];
-
-        for (int i = 0; i < sampleSize; ++i) {
-            images[i] = ImageFactory.getInstance().fromNDArray(output.get(i));
-        }
-        return images;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, int[] input) throws Exception {
-        NDManager manager = ctx.getNDManager();
-
-        NDArray classes = manager.create(input).oneHot(NUMBER_OF_CATEGORIES);
-        NDArray seed =
-                manager.truncatedNormal(new Shape(input.length, SEED_COLUMN_SIZE)).muli(truncation);
-
-        return new NDList(seed, classes, manager.create(truncation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

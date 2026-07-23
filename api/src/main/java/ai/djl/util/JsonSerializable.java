@@ -13,11 +13,9 @@
 package ai.djl.util;
 
 import ai.djl.ndarray.BytesSupplier;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
-
 import java.io.Serializable;
 import java.lang.reflect.Type;
 import java.nio.ByteBuffer;
@@ -28,38 +26,33 @@ import java.nio.charset.StandardCharsets;
  */
 public interface JsonSerializable extends Serializable, BytesSupplier {
 
-    /**
-     * Returns a json presentation of the object.
-     *
-     * @return a json string
-     */
     default String toJson() {
-        return JsonUtils.GSON_COMPACT.toJson(serialize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     default String getAsString() {
-        return toJson();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     default ByteBuffer toByteBuffer() {
-        return ByteBuffer.wrap(toJson().getBytes(StandardCharsets.UTF_8));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     JsonElement serialize();
 
-    /** A customized Gson serializer to serialize the {@code JsonSerializable} object. */
+    /**
+     * A customized Gson serializer to serialize the {@code JsonSerializable} object.
+     */
     final class Serializer implements JsonSerializer<JsonSerializable> {
 
-        /** {@inheritDoc} */
         @Override
-        public JsonElement serialize(
-                JsonSerializable src, Type type, JsonSerializationContext ctx) {
-            return src.serialize();
+        public JsonElement serialize(JsonSerializable src, Type type, JsonSerializationContext ctx) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

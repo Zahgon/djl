@@ -15,7 +15,9 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class CitationMetadata {
 
@@ -26,36 +28,34 @@ public class CitationMetadata {
     }
 
     public List<Citation> getCitations() {
-        return citations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code CitationMetadata}. */
+    /**
+     * Builder class for {@code CitationMetadata}.
+     */
     public static final class Builder {
 
         List<Citation> citations = new ArrayList<>();
 
         public Builder citations(List<Citation> citations) {
-            this.citations.clear();
-            this.citations.addAll(citations);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCitation(Citation citation) {
-            this.citations.add(citation);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCitation(Citation.Builder citation) {
-            this.citations.add(citation.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public CitationMetadata build() {
-            return new CitationMetadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

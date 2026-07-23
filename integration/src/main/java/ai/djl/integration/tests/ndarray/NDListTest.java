@@ -15,7 +15,6 @@ package ai.djl.integration.tests.ndarray;
 import ai.djl.integration.util.TestUtils;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -23,37 +22,6 @@ public class NDListTest {
 
     @Test
     public void testEncode() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            Assert.assertThrows(
-                    () -> {
-                        // invalid NDList length
-                        byte[] data = {-1, 0, 0, 0};
-                        NDList.decode(manager, data);
-                    });
-            Assert.assertThrows(
-                    () -> {
-                        // large NDList size should not cause OOM
-                        byte[] data = {0x7f, 0, 0, 0};
-                        NDList.decode(manager, data);
-                    });
-            Assert.assertThrows(
-                    () -> {
-                        // Test invalid NDArray header
-                        byte[] data = {0, 0, 0, 1, 0, 4, 78, 68, 65, 81};
-                        NDList.decode(manager, data);
-                    });
-            Assert.assertThrows(
-                    () -> {
-                        // Test invalid NDArray version
-                        byte[] data = {0, 0, 0, 1, 0, 4, 78, 68, 65, 82, -1, 0, 0, 0};
-                        NDList.decode(manager, data);
-                    });
-            Assert.assertThrows(
-                    () -> {
-                        // corrupted NDArray data
-                        byte[] data = {0, 0, 0, 1, 0, 4, 78, 68, 65, 82, 0, 0, 0, 2, 1, 5};
-                        NDList.decode(manager, data);
-                    });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

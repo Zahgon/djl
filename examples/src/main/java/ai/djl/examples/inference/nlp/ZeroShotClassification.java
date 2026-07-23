@@ -22,49 +22,22 @@ import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.JsonUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 
 public final class ZeroShotClassification {
 
     private static final Logger logger = LoggerFactory.getLogger(ZeroShotClassification.class);
 
-    private ZeroShotClassification() {}
-
-    public static void main(String[] args) throws ModelException, IOException, TranslateException {
-        ZeroShotClassificationOutput ret = predict(false);
-        logger.info("{}", JsonUtils.GSON_PRETTY.toJson(ret));
-
-        ret = predict(true);
-        logger.info("{}", JsonUtils.GSON_PRETTY.toJson(ret));
+    private ZeroShotClassification() {
     }
 
-    public static ZeroShotClassificationOutput predict(boolean multiLabels)
-            throws ModelException, IOException, TranslateException {
-        Criteria<ZeroShotClassificationInput, ZeroShotClassificationOutput> criteria =
-                Criteria.builder()
-                        .setTypes(
-                                ZeroShotClassificationInput.class,
-                                ZeroShotClassificationOutput.class)
-                        .optModelUrls(
-                                "djl://ai.djl.huggingface.pytorch/MoritzLaurer/ModernBERT-large-zeroshot-v2.0")
-                        .optEngine("PyTorch")
-                        .optTranslatorFactory(new ZeroShotClassificationTranslatorFactory())
-                        .optProgress(new ProgressBar())
-                        .build();
-        String prompt = "one day I will see the world";
-        String[] candidates = {"travel", "cooking", "dancing", "exploration"};
+    public static void main(String[] args) throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        try (ZooModel<ZeroShotClassificationInput, ZeroShotClassificationOutput> model =
-                        criteria.loadModel();
-                Predictor<ZeroShotClassificationInput, ZeroShotClassificationOutput> predictor =
-                        model.newPredictor()) {
-            ZeroShotClassificationInput input =
-                    new ZeroShotClassificationInput(prompt, candidates, multiLabels);
-            return predictor.predict(input);
-        }
+    public static ZeroShotClassificationOutput predict(boolean multiLabels) throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

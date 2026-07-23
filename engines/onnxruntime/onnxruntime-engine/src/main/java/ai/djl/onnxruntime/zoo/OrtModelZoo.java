@@ -18,14 +18,16 @@ import ai.djl.onnxruntime.engine.OrtEngine;
 import ai.djl.repository.RemoteRepository;
 import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.ModelZoo;
-
 import java.util.Collections;
 import java.util.Set;
 
-/** OrtModelZoo is a repository that contains all Onnx models for DJL. */
+/**
+ * OrtModelZoo is a repository that contains all Onnx models for DJL.
+ */
 public class OrtModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("Ort", DJL_REPO_URL);
+
     public static final String GROUP_ID = "ai.djl.onnxruntime";
 
     OrtModelZoo() {
@@ -44,15 +46,13 @@ public class OrtModelZoo extends ModelZoo {
         addModel(REPOSITORY.model(Tabular.SOFTMAX_REGRESSION, GROUP_ID, "iris_flowers", "0.0.1"));
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Collections.singleton(OrtEngine.ENGINE_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

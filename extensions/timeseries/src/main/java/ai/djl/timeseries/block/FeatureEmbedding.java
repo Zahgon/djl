@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.block;
 
 import ai.djl.Device;
@@ -24,12 +23,15 @@ import ai.djl.nn.core.Embedding;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
 
-/** An implement of nn.embedding. */
+/**
+ * An implement of nn.embedding.
+ */
 public final class FeatureEmbedding extends AbstractBlock {
 
     private static final String EMBEDDING_PARAM_NAME = "embedding";
 
     private int embeddingSize;
+
     private int numEmbeddings;
 
     private Parameter embedding;
@@ -37,85 +39,42 @@ public final class FeatureEmbedding extends AbstractBlock {
     FeatureEmbedding(Builder builder) {
         embeddingSize = builder.embeddingSize;
         numEmbeddings = builder.numEmbeddings;
-        embedding =
-                addParameter(
-                        Parameter.builder()
-                                .setName(EMBEDDING_PARAM_NAME)
-                                .setType(Parameter.Type.WEIGHT)
-                                .optShape(new Shape(numEmbeddings, embeddingSize))
-                                .build());
+        embedding = addParameter(Parameter.builder().setName(EMBEDDING_PARAM_NAME).setType(Parameter.Type.WEIGHT).optShape(new Shape(numEmbeddings, embeddingSize)).build());
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        Device device = input.getDevice();
-        NDArray weight = parameterStore.getValue(embedding, device, training);
-        return Embedding.embedding(input, weight, SparseFormat.DENSE);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[] {inputShapes[0].addAll(new Shape(embeddingSize))};
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Return a builder to build an {@code FeatureEmbedding}.
-     *
-     * @return a new builder
+     * The builder to construct a {@link FeatureEmbedding} type of {@link ai.djl.nn.Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder to construct a {@link FeatureEmbedding} type of {@link ai.djl.nn.Block}. */
     public static final class Builder {
 
         private int embeddingSize;
+
         private int numEmbeddings;
 
-        /**
-         * Sets the size of the embeddings.
-         *
-         * @param embeddingSize the size of the embeddings
-         * @return this Builder
-         */
         public Builder setEmbeddingSize(int embeddingSize) {
-            this.embeddingSize = embeddingSize;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the size of the dictionary of embeddings.
-         *
-         * @param numEmbeddings the size of the dictionary of embeddings
-         * @return this Builder
-         */
         public Builder setNumEmbeddings(int numEmbeddings) {
-            this.numEmbeddings = numEmbeddings;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Return the constructed {@code FeatureEmbedding}.
-         *
-         * @return the constructed {@code FeatureEmbedding}
-         */
         public FeatureEmbedding build() {
-            if (numEmbeddings <= 0) {
-                throw new IllegalArgumentException(
-                        "You must specify the dictionary Size for the embedding.");
-            }
-            if (embeddingSize == 0) {
-                throw new IllegalArgumentException("You must specify the embedding size");
-            }
-            return new FeatureEmbedding(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -22,7 +22,6 @@ import ai.djl.repository.MRL;
 import ai.djl.training.dataset.Dataset;
 import ai.djl.training.dataset.Record;
 import ai.djl.util.Progress;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -38,6 +37,7 @@ import java.util.List;
 public class PennTreebankText extends TextDataset {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "penntreebank-unlabeled-processed";
 
     /**
@@ -51,73 +51,33 @@ public class PennTreebankText extends TextDataset {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a builder to build a {@link PennTreebankText}.
-     *
-     * @return a new {@link PennTreebankText.Builder} object
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) throws IOException {
-        NDList data = new NDList();
-        NDList labels = null;
-        data.add(sourceTextData.getEmbedding(manager, index));
-        return new Record(data, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return sourceTextData.getSize();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void prepare(Progress progress) throws IOException, EmbeddingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Prepares the dataset for use with tracked progress.
-     *
-     * @param progress the progress tracker
-     * @throws IOException for various exceptions depending on the dataset
+     * A builder to construct a {@link PennTreebankText} .
      */
-    @Override
-    public void prepare(Progress progress) throws IOException, EmbeddingException {
-        if (prepared) {
-            return;
-        }
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-        Artifact.Item item;
-        switch (usage) {
-            case TRAIN:
-                item = artifact.getFiles().get("train");
-                break;
-            case TEST:
-                item = artifact.getFiles().get("test");
-                break;
-            case VALIDATION:
-                item = artifact.getFiles().get("valid");
-                break;
-            default:
-                throw new UnsupportedOperationException("Unsupported usage type.");
-        }
-        Path path = mrl.getRepository().getFile(item, "").toAbsolutePath();
-        List<String> lineArray = new ArrayList<>();
-        try (BufferedReader reader = Files.newBufferedReader(path)) {
-            String row;
-            while ((row = reader.readLine()) != null) {
-                lineArray.add(row);
-            }
-        }
-        preprocess(lineArray, true);
-        prepared = true;
-    }
-
-    /** A builder to construct a {@link PennTreebankText} . */
     public static class Builder extends TextDataset.Builder<Builder> {
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         public Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -125,23 +85,17 @@ public class PennTreebankText extends TextDataset {
             usage = Dataset.Usage.TRAIN;
         }
 
-        /**
-         * Builds a new {@link PennTreebankText} object.
-         *
-         * @return the new {@link PennTreebankText} object
-         */
         public PennTreebankText build() {
-            return new PennTreebankText(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(Application.NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -22,17 +22,19 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.translate.TranslatorOptions;
-
 import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-/** A {@link Translator} that can be used for {@link ai.djl.Application.Tabular} tasks. */
+/**
+ * A {@link Translator} that can be used for {@link ai.djl.Application.Tabular} tasks.
+ */
 public class TabularTranslator implements Translator<ListFeatures, TabularResults> {
 
     private List<Feature> features;
+
     private List<Feature> labels;
 
     /**
@@ -52,71 +54,32 @@ public class TabularTranslator implements Translator<ListFeatures, TabularResult
      * @param model the model
      * @param arguments the arguments to build the translator with
      */
-    @SuppressWarnings("PMD.UnusedFormalParameter") // TODO: Remove when implementing function
+    // TODO: Remove when implementing function
+    @SuppressWarnings("PMD.UnusedFormalParameter")
     public TabularTranslator(Model model, Map<String, ?> arguments) {
-        throw new UnsupportedOperationException(
-                "Constructing the TabularTranslator from arguments is not currently supported");
+        throw new UnsupportedOperationException("Constructing the TabularTranslator from arguments is not currently supported");
     }
 
-    /** {@inheritDoc} */
     @Override
     public TabularResults processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        List<TabularResult> results = new ArrayList<>(labels.size());
-        float[] data = list.head().toFloatArray();
-        int dataIndex = 0;
-        for (Feature label : labels) {
-            Featurizer featurizer = label.getFeaturizer();
-            int dataRequired = featurizer.dataRequired();
-            Object deFeaturized =
-                    featurizer.deFeaturize(
-                            Arrays.copyOfRange(data, dataIndex, dataIndex + dataRequired));
-            results.add(new TabularResult(label.getName(), deFeaturized));
-            dataIndex += dataRequired;
-        }
-        return new TabularResults(results);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, ListFeatures input) throws Exception {
-        if (input.size() != features.size()) {
-            throw new IllegalArgumentException(
-                    "The TabularTranslator expects "
-                            + features.size()
-                            + " arguments but received "
-                            + input.size());
-        }
-
-        DynamicBuffer bb = new DynamicBuffer();
-        for (int i = 0; i < features.size(); i++) {
-            String value = input.get(i);
-            features.get(i).getFeaturizer().featurize(bb, value);
-        }
-        FloatBuffer buf = bb.getBuffer();
-        return new NDList(ctx.getNDManager().create(buf, new Shape(bb.getLength())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public TranslatorOptions getExpansions() {
-        return new TabularTranslatorFactory().withTranslator(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the features for the translator.
-     *
-     * @return the features for the translator
-     */
     public List<Feature> getFeatures() {
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the labels for the translator.
-     *
-     * @return the labels for the translator
-     */
     public List<Feature> getLabels() {
-        return labels;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

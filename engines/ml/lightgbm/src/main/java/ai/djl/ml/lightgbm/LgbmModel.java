@@ -18,14 +18,15 @@ import ai.djl.ml.lightgbm.jni.JniUtils;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.translate.ArgumentsUtil;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
-/** {@code LgbmModel} is the LightGBM implementation of {@link Model}. */
+/**
+ * {@code LgbmModel} is the LightGBM implementation of {@link Model}.
+ */
 public class LgbmModel extends BaseModel {
 
     /**
@@ -41,28 +42,9 @@ public class LgbmModel extends BaseModel {
         manager.setName("LgbmModel");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void load(Path modelPath, String prefix, Map<String, ?> options) throws IOException {
-        setModelDir(modelPath);
-        wasLoaded = true;
-        if (block != null) {
-            throw new UnsupportedOperationException("LightGBM does not support dynamic blocks");
-        }
-        Path modelFile = findModelFile(prefix);
-        if (modelFile == null) {
-            modelFile = findModelFile(modelDir.toFile().getName());
-            if (modelFile == null) {
-                throw new FileNotFoundException(".json file not found in: " + modelPath);
-            }
-        }
-        block = JniUtils.loadModel((LgbmNDManager) manager, modelFile.toAbsolutePath().toString());
-        if (options != null) {
-            String inferenceType = ArgumentsUtil.stringValue(options, "inference_type");
-            if (inferenceType != null) {
-                setInferenceType(inferenceType);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Path findModelFile(String prefix) {
@@ -93,35 +75,16 @@ public class LgbmModel extends BaseModel {
         return modelFile;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        if (block != null) {
-            ((LgbmSymbolBlock) block).close();
-            block = null;
-        }
-        super.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the inference type of the model based on the given string.
-     *
-     * <p>Supported inference types include NORMAL, RAW_SCORE, LEAF_INDEX, CONTRIB.
-     *
-     * @param inferenceType the string representing the inference type
-     * @throws IllegalArgumentException if the given inference type is not supported
-     */
     public void setInferenceType(String inferenceType) {
-        ((LgbmSymbolBlock) block).setInferenceType(inferenceType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the string representation of the current model inference type.
-     *
-     * @return the string representation of the current inference type
-     * @throws IllegalStateException if the current inference type is unknown
-     */
     public String getInferenceType() {
-        return ((LgbmSymbolBlock) block).getInferenceType();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

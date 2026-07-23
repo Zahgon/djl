@@ -13,10 +13,11 @@
 package ai.djl.genai.huggingface;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.List;
 
-/** A data class represents text generation schema. */
+/**
+ * A data class represents text generation schema.
+ */
 public class Details {
 
     @SerializedName("finish_reason")
@@ -26,7 +27,9 @@ public class Details {
     private int generatedTokens;
 
     private String inputs;
+
     private List<Token> tokens;
+
     private List<Token> prefill;
 
     /**
@@ -38,12 +41,7 @@ public class Details {
      * @param tokens the tokens
      * @param prefill the prefill tokens
      */
-    public Details(
-            String finishReason,
-            int generatedTokens,
-            String inputs,
-            List<Token> tokens,
-            List<Token> prefill) {
+    public Details(String finishReason, int generatedTokens, String inputs, List<Token> tokens, List<Token> prefill) {
         this.finishReason = finishReason;
         this.generatedTokens = generatedTokens;
         this.inputs = inputs;
@@ -51,48 +49,23 @@ public class Details {
         this.prefill = prefill;
     }
 
-    /**
-     * Returns the finish reason.
-     *
-     * @return the finish reason
-     */
     public String getFinishReason() {
-        return finishReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of generated tokens.
-     *
-     * @return the number of generated tokens
-     */
     public int getGeneratedTokens() {
-        return generatedTokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the input text.
-     *
-     * @return the input text
-     */
     public String getInputs() {
-        return inputs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the tokens details.
-     *
-     * @return the tokens details
-     */
     public List<Token> getTokens() {
-        return tokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the prefill tokens information.
-     *
-     * @return the prefill tokens information
-     */
     public List<Token> getPrefill() {
-        return prefill;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

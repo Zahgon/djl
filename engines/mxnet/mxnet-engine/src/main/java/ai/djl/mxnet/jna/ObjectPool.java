@@ -26,7 +26,9 @@ import java.util.function.Supplier;
 public class ObjectPool<T> {
 
     private Queue<T> queue;
+
     private Supplier<T> supplier;
+
     private Consumer<T> consumer;
 
     public ObjectPool(Supplier<T> supplier, Consumer<T> consumer) {
@@ -36,19 +38,10 @@ public class ObjectPool<T> {
     }
 
     public T acquire() {
-        T item = queue.poll();
-        if (item == null) {
-            if (supplier != null) {
-                return supplier.get();
-            }
-        }
-        return item;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void recycle(T item) {
-        if (consumer != null) {
-            consumer.accept(item);
-        }
-        queue.add(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

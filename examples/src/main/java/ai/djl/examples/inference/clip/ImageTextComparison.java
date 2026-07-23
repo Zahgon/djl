@@ -16,10 +16,8 @@ import ai.djl.ModelException;
 import ai.djl.modality.cv.Image;
 import ai.djl.modality.cv.ImageFactory;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -27,25 +25,14 @@ public final class ImageTextComparison {
 
     private static final Logger logger = LoggerFactory.getLogger(ImageTextComparison.class);
 
-    private ImageTextComparison() {}
-
-    public static void main(String[] args) throws ModelException, IOException, TranslateException {
-        String text = "A photo of cats";
-        String text2 = "A photo of dogs";
-        double[] probs = compareTextAndImage(text, text2);
-        logger.info("{} Probability: {}", text, probs[0]);
-        logger.info("{} Probability: {}", text2, probs[1]);
+    private ImageTextComparison() {
     }
 
-    static double[] compareTextAndImage(String text, String text2)
-            throws ModelException, IOException, TranslateException {
-        try (ClipModel model = new ClipModel()) {
-            String url = "https://resources.djl.ai/images/000000039769.jpg";
-            Image img = ImageFactory.getInstance().fromUrl(url);
-            float[] logit0 = model.compareTextAndImage(img, text);
-            float[] logit1 = model.compareTextAndImage(img, text2);
-            double total = Arrays.stream(new double[] {logit0[0], logit1[0]}).map(Math::exp).sum();
-            return new double[] {Math.exp(logit0[0]) / total, Math.exp(logit1[0]) / total};
-        }
+    public static void main(String[] args) throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    static double[] compareTextAndImage(String text, String text2) throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

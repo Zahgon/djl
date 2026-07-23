@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class UrlMetadata {
 
     private String retrievedUrl;
+
     private UrlRetrievalStatus urlRetrievalStatus;
 
     UrlMetadata(Builder builder) {
@@ -25,35 +28,36 @@ public class UrlMetadata {
     }
 
     public String getRetrievedUrl() {
-        return retrievedUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UrlRetrievalStatus getUrlRetrievalStatus() {
-        return urlRetrievalStatus;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code UrlMetadata}. */
+    /**
+     * Builder class for {@code UrlMetadata}.
+     */
     public static final class Builder {
 
         String retrievedUrl;
+
         UrlRetrievalStatus urlRetrievalStatus;
 
         public Builder retrievedUrl(String retrievedUrl) {
-            this.retrievedUrl = retrievedUrl;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder urlRetrievalStatus(UrlRetrievalStatus urlRetrievalStatus) {
-            this.urlRetrievalStatus = urlRetrievalStatus;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UrlMetadata build() {
-            return new UrlMetadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

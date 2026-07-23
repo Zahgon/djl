@@ -32,7 +32,6 @@ import ai.djl.training.loss.Loss;
 import ai.djl.training.loss.YOLOv3Loss;
 import ai.djl.translate.Batchifier;
 import ai.djl.util.PairList;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -40,114 +39,11 @@ public class YOLOv3Test {
 
     @Test
     public void testDarkNet() {
-        TrainingConfig config =
-                new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                        .optDevices(TestUtils.getDevices(2))
-                        .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-        Block darkNet = YOLOV3.builder().buildDarkNet();
-        try (Model model = Model.newInstance("darkNet", TestUtils.getEngine())) {
-            model.setBlock(darkNet);
-            try (Trainer trainer = model.newTrainer(config)) {
-                int batchSize = 1;
-                Shape inputShape = new Shape(batchSize, 3, 224, 224);
-                trainer.initialize(inputShape);
-                NDManager manager = trainer.getManager();
-                NDArray input = manager.ones(inputShape);
-                NDArray label = manager.ones(new Shape(batchSize, 1));
-                Batch batch =
-                        new Batch(
-                                manager.newSubManager(),
-                                new NDList(input),
-                                new NDList(label),
-                                batchSize,
-                                Batchifier.STACK,
-                                Batchifier.STACK,
-                                0,
-                                0);
-                PairList<String, Parameter> parameters = darkNet.getParameters();
-                EasyTrain.trainBatch(trainer, batch);
-                trainer.step();
-
-                // expected kernelShapes
-                NDArray expectedAtIndex0 =
-                        manager.ones(new Shape(32, 3, 3, 3)); // 32*3*3*3 for first layer
-                NDArray expectedAtIndex6 =
-                        manager.ones(new Shape(64, 32, 3, 3)); // 64*32*3*3 for second layer
-                NDArray expectedAtIndex120 =
-                        manager.ones(new Shape(128, 256, 1, 1)); // 128*256*1*1  for 20th layer
-                NDArray expectedLinear =
-                        manager.ones(
-                                new Shape(
-                                        10,
-                                        1024)); // outSize = 10, linear layer size should be 10*1024
-
-                // test if the shape of the kernel sizes are right
-                Assertions.assertAlmostEquals(
-                        parameters.get(0).getValue().getArray(), expectedAtIndex0);
-                Assertions.assertAlmostEquals(
-                        parameters.get(6).getValue().getArray(), expectedAtIndex6);
-                Assertions.assertAlmostEquals(
-                        parameters.get(120).getValue().getArray(), expectedAtIndex120);
-                Assertions.assertAlmostEquals(
-                        parameters.get(312).getValue().getArray(), expectedLinear);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testYoloV3() {
-        TestUtils.requiresEngine("PyTorch");
-
-        float[] anchorsArray = YOLOv3Loss.getPresetAnchors();
-        for (int i = 0; i < anchorsArray.length; i++) {
-            anchorsArray[i] = anchorsArray[i] * 256 / 416; // reshaping into the
-        }
-        TrainingConfig config =
-                new DefaultTrainingConfig(
-                                YOLOv3Loss.builder()
-                                        .setNumClasses(1)
-                                        .setInputShape(new Shape(256, 256))
-                                        .setAnchorsArray(anchorsArray)
-                                        .build())
-                        .optDevices(TestUtils.getDevices(2))
-                        .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-
-        Block yolov3 = YOLOV3.builder().setNumClasses(1).build();
-        try (Model model = Model.newInstance("yolov3", TestUtils.getEngine())) {
-            model.setBlock(yolov3);
-            try (Trainer trainer = model.newTrainer(config)) {
-                int batchSize = 4;
-                Shape inputShape = new Shape(batchSize, 3, 256, 256);
-                trainer.initialize(inputShape);
-                NDManager manager = trainer.getManager();
-                NDArray input = manager.ones(inputShape);
-                NDArray label = manager.zeros(new Shape(batchSize, 1, 5));
-                Batch batch =
-                        new Batch(
-                                manager.newSubManager(),
-                                new NDList(input),
-                                new NDList(label),
-                                batchSize,
-                                Batchifier.STACK,
-                                Batchifier.STACK,
-                                0,
-                                0);
-                PairList<String, Parameter> parameters = yolov3.getParameters();
-                EasyTrain.trainBatch(trainer, batch);
-                trainer.step();
-
-                // expected shapes
-                Shape expectedAtIndex312 =
-                        new Shape(512, 1024, 1, 1); // the layer where output0 concat to 1
-                Shape expectedAtIndex330 =
-                        new Shape(1024, 512, 3, 3); // the layer where output1 concat to 2
-
-                // test if the shape of the kernel sizes are right
-                Assert.assertEquals(
-                        parameters.get(312).getValue().getArray().getShape(), expectedAtIndex312);
-                Assert.assertEquals(
-                        parameters.get(330).getValue().getArray().getShape(), expectedAtIndex330);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

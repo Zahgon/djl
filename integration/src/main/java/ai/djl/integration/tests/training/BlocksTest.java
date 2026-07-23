@@ -27,30 +27,14 @@ import ai.djl.training.Trainer;
 import ai.djl.training.TrainingConfig;
 import ai.djl.training.initializer.Initializer;
 import ai.djl.training.loss.Loss;
-
 import org.testng.annotations.Test;
 
 public class BlocksTest {
 
-    TrainingConfig config =
-            new DefaultTrainingConfig(Loss.l2Loss())
-                    .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
+    TrainingConfig config = new DefaultTrainingConfig(Loss.l2Loss()).optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
 
     @Test
     public void testFlattenBlock() {
-        try (Model model = Model.newInstance("model", TestUtils.getEngine())) {
-            model.setBlock(Blocks.batchFlattenBlock());
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                NDManager manager = trainer.getManager();
-                ParameterStore parameterStore = new ParameterStore(manager, false);
-
-                NDArray data = manager.randomUniform(0, 255, new Shape(10, 28, 28));
-                NDArray expected = data.reshape(10, 28 * 28);
-                NDArray result =
-                        model.getBlock().forward(parameterStore, new NDList(data), true).head();
-                Assertions.assertAlmostEquals(result, expected);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

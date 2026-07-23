@@ -22,7 +22,6 @@ import ai.djl.training.dataset.Batch;
 import ai.djl.training.dataset.Dataset;
 import ai.djl.training.dataset.RawDataset;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.nio.file.Path;
 
@@ -33,12 +32,15 @@ import java.nio.file.Path;
 public class CookingStackExchange implements RawDataset<Path> {
 
     private static final String ARTIFACT_ID = "cooking_stackexchange";
+
     private static final String VERSION = "1.0";
 
     private Dataset.Usage usage;
+
     private Path root;
 
     private MRL mrl;
+
     private boolean prepared;
 
     CookingStackExchange(Builder builder) {
@@ -46,63 +48,41 @@ public class CookingStackExchange implements RawDataset<Path> {
         mrl = builder.getMrl();
     }
 
-    /** {@inheritDoc} */
     @Override
     public Path getData() throws IOException {
-        prepare(null);
-        return root;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterable<Batch> getData(NDManager manager) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-
-        Artifact.Item item;
-        switch (usage) {
-            case TRAIN:
-                item = artifact.getFiles().get("train");
-                break;
-            case TEST:
-                item = artifact.getFiles().get("test");
-                break;
-            case VALIDATION:
-            default:
-                throw new IOException("Only training and testing dataset supported.");
-        }
-        root = mrl.getRepository().getFile(item, "").toAbsolutePath();
-        prepared = true;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code CookingStackExchange}.
-     *
-     * @return a new builder
+     * A builder to construct a {@link CookingStackExchange}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** A builder to construct a {@link CookingStackExchange}. */
     public static final class Builder {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         Dataset.Usage usage;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -110,67 +90,28 @@ public class CookingStackExchange implements RawDataset<Path> {
             usage = Dataset.Usage.TRAIN;
         }
 
-        /**
-         * Sets the optional repository for the dataset.
-         *
-         * @param repository the new repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage for the dataset.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
         public Builder optUsage(Dataset.Usage usage) {
-            this.usage = usage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a new {@code CookingStackExchange}.
-         *
-         * @return the new {@code CookingStackExchange}
-         */
         public CookingStackExchange build() {
-            return new CookingStackExchange(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -21,7 +21,6 @@ import ai.djl.training.GradientCollector;
 import ai.djl.training.Trainer;
 import ai.djl.training.listener.TrainingListener.BatchData;
 import ai.djl.translate.Batchifier;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -44,7 +43,9 @@ import java.util.stream.Stream;
 public class QAgent implements RlAgent {
 
     private Trainer trainer;
+
     private float rewardDiscount;
+
     private Batchifier batchifier;
 
     /**
@@ -72,53 +73,14 @@ public class QAgent implements RlAgent {
         this.batchifier = batchifier;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList chooseAction(RlEnv env, boolean training) {
-        ActionSpace actionSpace = env.getActionSpace();
-        NDList[] inputs = buildInputs(env.getObservation(), actionSpace);
-        NDArray actionScores =
-                trainer.evaluate(batchifier.batchify(inputs)).singletonOrThrow().squeeze(-1);
-        int bestAction = Math.toIntExact(actionScores.argMax().getLong());
-        return actionSpace.get(bestAction);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void trainBatch(Step[] batchSteps) {
-        BatchData batchData =
-                new BatchData(null, new ConcurrentHashMap<>(), new ConcurrentHashMap<>());
-        for (Step step : batchSteps) {
-
-            NDList[] preInput =
-                    buildInputs(
-                            step.getPreObservation(), Collections.singletonList(step.getAction()));
-            NDList[] postInputs = buildInputs(step.getPostObservation(), step.getPostActionSpace());
-            NDList[] allInputs =
-                    Stream.concat(Arrays.stream(preInput), Arrays.stream(postInputs))
-                            .toArray(NDList[]::new);
-
-            try (GradientCollector collector = trainer.newGradientCollector()) {
-                NDArray results =
-                        trainer.forward(batchifier.batchify(allInputs))
-                                .singletonOrThrow()
-                                .squeeze(-1);
-                NDList preQ = new NDList(results.get(0));
-                NDList postQ;
-                if (step.isDone()) {
-                    postQ = new NDList(step.getReward());
-                } else {
-                    NDArray bestAction = results.get("1:").max();
-                    postQ = new NDList(bestAction.mul(rewardDiscount).add(step.getReward()));
-                }
-                NDArray lossValue = trainer.getLoss().evaluate(postQ, preQ);
-                collector.backward(lossValue);
-                batchData.getLabels().put(postQ.get(0).getDevice(), postQ);
-                batchData.getPredictions().put(preQ.get(0).getDevice(), preQ);
-            }
-        }
-
-        trainer.notifyListeners(listener -> listener.onTrainingBatch(trainer, batchData));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDList[] buildInputs(NDList observation, List<NDList> actions) {

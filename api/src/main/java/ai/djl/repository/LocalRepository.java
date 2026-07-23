@@ -14,10 +14,8 @@ package ai.djl.repository;
 
 import ai.djl.Application;
 import ai.djl.util.JsonUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.net.URI;
@@ -54,69 +52,23 @@ public class LocalRepository extends AbstractRepository {
         this.path = path;
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean isRemote() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Metadata locate(MRL mrl) throws IOException {
-        URI uri = mrl.toURI();
-        Path base = path.resolve(uri.getPath());
-        Path file = base.resolve("metadata.json");
-        if (!Files.isRegularFile(file)) {
-            return null;
-        }
-        try (Reader reader = Files.newBufferedReader(file)) {
-            Metadata metadata = JsonUtils.GSON_PRETTY.fromJson(reader, Metadata.class);
-            metadata.init(arguments);
-            metadata.setRepositoryUri(uri);
-            return metadata;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Artifact resolve(MRL mrl, Map<String, String> filter) throws IOException {
-        Metadata metadata = locate(mrl);
-        VersionRange range = VersionRange.parse(mrl.getVersion());
-        List<Artifact> artifacts = metadata.search(range, filter);
-        if (artifacts.isEmpty()) {
-            return null;
-        }
-        return artifacts.stream().max(Comparator.comparing(o -> new Version(o.getVersion()))).get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<MRL> getResources() {
-        List<MRL> list = new ArrayList<>();
-        try (Stream<Path> stream = Files.walk(path)) {
-            stream.forEach(
-                    f -> {
-                        if (f.endsWith("metadata.json") && Files.isRegularFile(f)) {
-                            Path relative = path.relativize(f);
-                            String type = relative.getName(0).toString();
-                            try (Reader reader = Files.newBufferedReader(f)) {
-                                Metadata metadata = JsonUtils.GSON.fromJson(reader, Metadata.class);
-                                Application application = metadata.getApplication();
-                                String groupId = metadata.getGroupId();
-                                String artifactId = metadata.getArtifactId();
-                                if ("dataset".equals(type)) {
-                                    list.add(dataset(application, groupId, artifactId));
-                                } else if ("model".equals(type)) {
-                                    list.add(model(application, groupId, artifactId));
-                                }
-                            } catch (IOException e) {
-                                logger.warn("Failed to read metadata.json", e);
-                            }
-                        }
-                    });
-        } catch (IOException e) {
-            logger.warn("", e);
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

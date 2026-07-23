@@ -27,9 +27,8 @@ package ai.djl.translate;
  */
 public interface NoBatchifyTranslator<I, O> extends Translator<I, O> {
 
-    /** {@inheritDoc} */
     @Override
     default Batchifier getBatchifier() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

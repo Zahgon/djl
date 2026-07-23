@@ -18,72 +18,60 @@ import ai.djl.engine.Engine;
 import ai.djl.ndarray.NDManager;
 import ai.djl.util.passthrough.PassthroughNDManager;
 
-/** The {@code RpcEngine} is a client side implementation for remote model server. */
+/**
+ * The {@code RpcEngine} is a client side implementation for remote model server.
+ */
 public class RpcEngine extends Engine {
 
     public static final String ENGINE_NAME = "RPC";
+
     static final int RANK = 15;
 
     private Engine alternativeEngine;
+
     private boolean initialized;
 
     static Engine newInstance() {
-        return new RpcEngine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        if (!initialized && !Boolean.getBoolean("ai.djl.java.disable_alternative")) {
-            Engine engine = Engine.getInstance();
-            if (engine.getRank() < getRank()) {
-                // alternativeEngine should not have the same rank as OnnxRuntime
-                alternativeEngine = engine;
-            }
-            initialized = true;
-        }
-        return alternativeEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        return Engine.class.getPackage().getSpecificationVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasCapability(String capability) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new RpcModel(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return newBaseManager(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return PassthroughNDManager.INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

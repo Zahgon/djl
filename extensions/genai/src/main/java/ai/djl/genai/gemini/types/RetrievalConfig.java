@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RetrievalConfig {
 
     private String languageCode;
+
     private LatLng latLng;
 
     RetrievalConfig(Builder builder) {
@@ -25,35 +28,36 @@ public class RetrievalConfig {
     }
 
     public String getLanguageCode() {
-        return languageCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LatLng getLatLng() {
-        return latLng;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RetrievalConfig}. */
+    /**
+     * Builder class for {@code RetrievalConfig}.
+     */
     public static final class Builder {
 
         String languageCode;
+
         LatLng latLng;
 
         public Builder languageCode(String languageCode) {
-            this.languageCode = languageCode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder latLng(LatLng latLng) {
-            this.latLng = latLng;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RetrievalConfig build() {
-            return new RetrievalConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

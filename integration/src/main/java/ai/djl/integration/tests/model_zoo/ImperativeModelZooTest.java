@@ -28,61 +28,14 @@ import ai.djl.repository.zoo.ModelNotFoundException;
 import ai.djl.training.DefaultTrainingConfig;
 import ai.djl.training.Trainer;
 import ai.djl.training.loss.SoftmaxCrossEntropyLoss;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 
 public class ImperativeModelZooTest {
 
     @Test
-    public void testImperativeModelInputOutput()
-            throws MalformedModelException, ModelNotFoundException, IOException {
-        TestUtils.requiresEngine("MXNet"); // Resnet50-cifar10 model only available in MXNet
-
-        // from model zoo
-        Criteria<Image, Classifications> criteria =
-                Criteria.builder()
-                        .optApplication(Application.CV.IMAGE_CLASSIFICATION)
-                        .setTypes(Image.class, Classifications.class)
-                        .optGroupId(BasicModelZoo.GROUP_ID)
-                        .optArtifactId("resnet")
-                        .optEngine(TestUtils.getEngine())
-                        .optFilter("layers", "50")
-                        .optFilter("dataset", "cifar10")
-                        .build();
-        try (Model model = criteria.loadModel()) {
-            Assert.assertEquals(model.describeInput().values().get(0), new Shape(1, 3, 32, 32));
-            Assert.assertEquals(model.describeOutput().values().get(0), new Shape(1, 10));
-        }
-
-        Criteria<Image, DetectedObjects> ssdCriteria =
-                Criteria.builder()
-                        .optApplication(Application.CV.OBJECT_DETECTION)
-                        .setTypes(Image.class, DetectedObjects.class)
-                        .optEngine(TestUtils.getEngine())
-                        .optGroupId(BasicModelZoo.GROUP_ID)
-                        .build();
-        try (Model model = ssdCriteria.loadModel()) {
-            Assert.assertEquals(model.describeInput().values().get(0), new Shape(32, 3, 256, 256));
-            Assert.assertEquals(model.describeOutput().values().get(0), new Shape(1, 5444, 4));
-            Assert.assertEquals(model.describeOutput().values().get(1), new Shape(32, 5444, 2));
-            Assert.assertEquals(model.describeOutput().values().get(2), new Shape(32, 21776));
-        }
-
-        // from builder
-        Block alexNet = AlexNet.builder().build();
-        try (Model model = Model.newInstance("alexnet", TestUtils.getEngine())) {
-            model.setBlock(alexNet);
-            try (Trainer trainer =
-                    model.newTrainer(new DefaultTrainingConfig(new SoftmaxCrossEntropyLoss()))) {
-                Shape inputShape = new Shape(32, 3, 224, 224);
-                trainer.initialize(inputShape);
-                Assert.assertEquals(
-                        model.describeInput().values().get(0), new Shape(32, 3, 224, 224));
-                Assert.assertEquals(model.describeOutput().values().get(0), new Shape(32, 10));
-            }
-        }
+    public void testImperativeModelInputOutput() throws MalformedModelException, ModelNotFoundException, IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

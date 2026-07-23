@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.evaluator;
 
 import ai.djl.ndarray.NDArray;
@@ -48,11 +47,8 @@ public class Coverage extends AbstractAccuracy {
         super(name, axis);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Pair<Long, NDArray> accuracyHelper(NDList labels, NDList predictions) {
-        NDArray labl = labels.head();
-        NDArray pred = predictions.head();
-        return new Pair<>(labl.size(), labl.lt(pred));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

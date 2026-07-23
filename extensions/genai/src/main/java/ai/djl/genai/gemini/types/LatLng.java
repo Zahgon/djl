@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class LatLng {
 
     private Double latitude;
+
     private Double longitude;
 
     LatLng(Double latitude, Double longitude) {
@@ -25,14 +28,14 @@ public class LatLng {
     }
 
     public Double getLatitude() {
-        return latitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getLongitude() {
-        return longitude;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LatLng of(Double latitude, Double longitude) {
-        return new LatLng(latitude, longitude);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -25,7 +25,6 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.util.RandomUtils;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.FontMetrics;
@@ -41,10 +40,11 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import javax.imageio.ImageIO;
 
-/** {@code BufferedImageFactory} is the default implementation of {@link ImageFactory}. */
+/**
+ * {@code BufferedImageFactory} is the default implementation of {@link ImageFactory}.
+ */
 public class BufferedImageFactory extends ImageFactory {
 
     static {
@@ -54,91 +54,33 @@ public class BufferedImageFactory extends ImageFactory {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image fromFile(Path path) throws IOException {
-        BufferedImage image = ImageIO.read(path.toFile());
-        if (image == null) {
-            throw new IOException("Failed to read image from: " + path);
-        }
-        return new BufferedImageWrapper(image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image fromInputStream(InputStream is) throws IOException {
-        BufferedImage image = ImageIO.read(is);
-        if (image == null) {
-            throw new IOException("Failed to read image from input stream");
-        }
-        return new BufferedImageWrapper(image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image fromImage(Object image) {
-        if (!(image instanceof BufferedImage)) {
-            throw new IllegalArgumentException("only BufferedImage allowed");
-        }
-        return new BufferedImageWrapper((BufferedImage) image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image fromNDArray(NDArray array) {
-        Shape shape = array.getShape();
-        if (shape.dimension() == 4) {
-            throw new UnsupportedOperationException("Batch is not supported");
-        } else if (shape.get(0) == 1 || shape.get(2) == 1) {
-            throw new UnsupportedOperationException("Grayscale image is not supported");
-        }
-        int[] raw = array.toType(DataType.UINT8, false).toUint8Array();
-        if (NDImageUtils.isCHW(shape)) {
-            int height = (int) shape.get(1);
-            int width = (int) shape.get(2);
-            BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-            int[] pixels = new int[width * height];
-            int imageArea = height * width;
-            for (int h = 0; h < height; ++h) {
-                for (int w = 0; w < width; ++w) {
-                    int index = h * width + w;
-                    int red = raw[index];
-                    int green = raw[imageArea + index];
-                    int blue = raw[imageArea * 2 + index];
-                    pixels[index] = (red << 16) | (green << 8) | blue;
-                }
-            }
-            image.setRGB(0, 0, width, height, pixels, 0, width);
-            return new BufferedImageWrapper(image);
-        }
-        int height = (int) shape.get(0);
-        int width = (int) shape.get(1);
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-        int[] pixels = new int[width * height];
-        for (int h = 0; h < height; ++h) {
-            for (int w = 0; w < width; ++w) {
-                int index = h * width + w;
-                int pos = index * 3;
-                int red = raw[pos];
-                int green = raw[pos + 1];
-                int blue = raw[pos + 2];
-                pixels[index] = (red << 16) | (green << 8) | blue;
-            }
-        }
-        image.setRGB(0, 0, width, height, pixels, 0, width);
-        return new BufferedImageWrapper(image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image fromPixels(int[] pixels, int width, int height) {
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-        image.setRGB(0, 0, width, height, pixels, 0, width);
-        return new BufferedImageWrapper(image);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void save(BufferedImage image, OutputStream os, String type) throws IOException {
-        ImageIO.write(image, type, os);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private class BufferedImageWrapper implements Image {
@@ -149,285 +91,93 @@ public class BufferedImageFactory extends ImageFactory {
             this.image = image;
         }
 
-        /** {@inheritDoc} */
         @Override
         public int getWidth() {
-            return image.getWidth();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public int getHeight() {
-            return image.getHeight();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public BufferedImage getWrappedImage() {
-            return image;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public BufferedImageWrapper resize(int width, int height, boolean copy) {
-            if (!copy && image.getWidth() == width && image.getHeight() == height) {
-                return this;
-            }
-
-            java.awt.Image img =
-                    image.getScaledInstance(width, height, java.awt.Image.SCALE_SMOOTH);
-            BufferedImage scaled = new BufferedImage(width, height, image.getType());
-            Graphics2D g2d = scaled.createGraphics();
-            g2d.drawImage(img, 0, 0, null);
-            g2d.dispose();
-            return new BufferedImageWrapper(scaled);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Image getSubImage(int x, int y, int w, int h) {
-            return new BufferedImageWrapper(image.getSubimage(x, y, w, h));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Image duplicate() {
-            BufferedImage copy =
-                    new BufferedImage(image.getWidth(), image.getHeight(), image.getType());
-            byte[] sourceData = ((DataBufferByte) image.getRaster().getDataBuffer()).getData();
-            byte[] biData = ((DataBufferByte) copy.getRaster().getDataBuffer()).getData();
-            System.arraycopy(sourceData, 0, biData, 0, sourceData.length);
-            return new BufferedImageWrapper(copy);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Image getMask(int[][] mask) {
-            int w = mask[0].length;
-            int h = mask.length;
-            BufferedImageWrapper resized = resize(w, h, true);
-            BufferedImage img = resized.getWrappedImage();
-            int[] pixels = new int[w * h];
-            int index = 0;
-            for (int y = 0; y < h; ++y) {
-                for (int x = 0; x < w; ++x) {
-                    if (mask[y][x] != 0) {
-                        pixels[index] = img.getRGB(x, y);
-                    }
-                    index++;
-                }
-            }
-            return fromPixels(pixels, w, h);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void convertIdNeeded() {
             if (image.getType() == BufferedImage.TYPE_INT_ARGB) {
                 return;
             }
-
-            BufferedImage newImage =
-                    new BufferedImage(
-                            image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            BufferedImage newImage = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
             Graphics2D g = newImage.createGraphics();
             g.drawImage(image, 0, 0, null);
             g.dispose();
             image = newImage;
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDArray toNDArray(NDManager manager, Flag flag) {
-            int width = image.getWidth();
-            int height = image.getHeight();
-            int channel;
-            if (flag == Flag.GRAYSCALE) {
-                channel = 1;
-            } else {
-                channel = 3;
-            }
-
-            ByteBuffer bb = manager.allocateDirect(channel * height * width);
-            if (image.getType() == BufferedImage.TYPE_BYTE_GRAY) {
-                int[] data = new int[width * height];
-                image.getData().getPixels(0, 0, width, height, data);
-                for (int gray : data) {
-                    byte b = (byte) gray;
-                    bb.put(b);
-                    if (flag != Flag.GRAYSCALE) {
-                        bb.put(b);
-                        bb.put(b);
-                    }
-                }
-            } else {
-                // get an array of integer pixels in the default RGB color mode
-                int[] pixels = image.getRGB(0, 0, width, height, null, 0, width);
-                for (int rgb : pixels) {
-                    int red = (rgb >> 16) & 0xFF;
-                    int green = (rgb >> 8) & 0xFF;
-                    int blue = rgb & 0xFF;
-
-                    if (flag == Flag.GRAYSCALE) {
-                        int gray = Math.round(0.299f * red + 0.587f * green + 0.114f * blue);
-                        bb.put((byte) gray);
-                    } else {
-                        bb.put((byte) red);
-                        bb.put((byte) green);
-                        bb.put((byte) blue);
-                    }
-                }
-            }
-            bb.rewind();
-            return manager.create(bb, new Shape(height, width, channel), DataType.UINT8);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void save(OutputStream os, String type) throws IOException {
-            BufferedImageFactory.this.save(image, os, type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public List<BoundingBox> findBoundingBoxes() {
-            // TODO: Add grayscale conversion and use BoundFinder to implement
-            throw new UnsupportedOperationException("Not supported for BufferedImage");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void drawBoundingBoxes(DetectedObjects detections, float opacity) {
-            // Make image copy with alpha channel because original image was jpg
-            convertIdNeeded();
-
-            Graphics2D g = (Graphics2D) image.getGraphics();
-            int stroke = 2;
-            g.setStroke(new BasicStroke(stroke));
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-            int imageWidth = image.getWidth();
-            int imageHeight = image.getHeight();
-
-            List<DetectedObjects.DetectedObject> list = detections.items();
-            int k = 10;
-            Map<String, Integer> classNumberTable = new ConcurrentHashMap<>();
-            for (DetectedObjects.DetectedObject result : list) {
-                String className = result.getClassName();
-                BoundingBox box = result.getBoundingBox();
-                if (classNumberTable.containsKey(className)) {
-                    g.setPaint(new Color(classNumberTable.get(className)));
-                } else {
-                    g.setPaint(new Color(k));
-                    classNumberTable.put(className, k);
-                    k = (k + 100) % 255;
-                }
-
-                if (!className.isEmpty()) {
-                    Rectangle rectangle = box.getBounds();
-                    int x = (int) (rectangle.getX() * imageWidth);
-                    int y = (int) (rectangle.getY() * imageHeight);
-                    g.drawRect(
-                            x,
-                            y,
-                            (int) (rectangle.getWidth() * imageWidth),
-                            (int) (rectangle.getHeight() * imageHeight));
-                    drawText(g, className, x, y, stroke, 4);
-                }
-                // If we have a mask instead of a plain rectangle, draw tha mask
-                if (box instanceof Mask) {
-                    drawMask((Mask) box, opacity);
-                } else if (box instanceof Landmark) {
-                    drawLandmarks(box);
-                }
-            }
-            g.dispose();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void drawRectangle(Rectangle rect, int rgb, int thickness) {
-            Graphics2D g = (Graphics2D) image.getGraphics();
-            g.setStroke(new BasicStroke(thickness));
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setPaint(new Color(rgb));
-            int x = (int) rect.getX();
-            int y = (int) rect.getY();
-            g.drawRect(x, y, (int) rect.getWidth(), (int) rect.getHeight());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void drawMarks(List<Point> points, int radius) {
-            Graphics2D g = (Graphics2D) image.getGraphics();
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setColor(new Color(246, 96, 0));
-            for (Point point : points) {
-                int[][] star = createStar(point, radius);
-                g.fillPolygon(star[0], star[1], 10);
-            }
-            g.dispose();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void drawJoints(Joints joints) {
-            // Make image copy with alpha channel because original image was jpg
-            convertIdNeeded();
-
-            Graphics2D g = (Graphics2D) image.getGraphics();
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-            int imageWidth = image.getWidth();
-            int imageHeight = image.getHeight();
-
-            List<Joints.Joint> list = joints.getJoints();
-            if (list.size() == 17) {
-                g.setColor(new Color(224, 255, 37));
-                g.setStroke(new BasicStroke(3));
-                drawLine(g, list.get(5), list.get(7), imageWidth, imageHeight);
-                drawLine(g, list.get(7), list.get(9), imageWidth, imageHeight);
-                drawLine(g, list.get(6), list.get(8), imageWidth, imageHeight);
-                drawLine(g, list.get(8), list.get(10), imageWidth, imageHeight);
-                drawLine(g, list.get(11), list.get(13), imageWidth, imageHeight);
-                drawLine(g, list.get(12), list.get(14), imageWidth, imageHeight);
-                drawLine(g, list.get(13), list.get(15), imageWidth, imageHeight);
-                drawLine(g, list.get(14), list.get(16), imageWidth, imageHeight);
-                drawLine(g, list.get(5), list.get(6), imageWidth, imageHeight);
-                drawLine(g, list.get(11), list.get(12), imageWidth, imageHeight);
-                drawLine(g, list.get(5), list.get(11), imageWidth, imageHeight);
-                drawLine(g, list.get(6), list.get(12), imageWidth, imageHeight);
-            }
-
-            g.setColor(new Color(37, 150, 190));
-            g.setStroke(new BasicStroke(2));
-            for (Joints.Joint joint : list) {
-                int x = (int) (joint.getX() * imageWidth);
-                int y = (int) (joint.getY() * imageHeight);
-                g.fillOval(x - 6, y - 6, 12, 12);
-            }
-
-            g.dispose();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void drawImage(Image overlay, boolean resize) {
-            if (!(overlay.getWrappedImage() instanceof BufferedImage)) {
-                throw new IllegalArgumentException("Only BufferedImage allowed");
-            }
-            if (resize) {
-                overlay = overlay.resize(getWidth(), getHeight(), false);
-            }
-            BufferedImage target =
-                    new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g = (Graphics2D) target.getGraphics();
-            g.drawImage(image, 0, 0, null);
-            g.drawImage((BufferedImage) overlay.getWrappedImage(), 0, 0, null);
-            g.dispose();
-            image = target;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private void drawLine(
-                Graphics2D g, Joints.Joint from, Joints.Joint to, int width, int height) {
+        private void drawLine(Graphics2D g, Joints.Joint from, Joints.Joint to, int width, int height) {
             int x0 = (int) (from.getX() * width);
             int y0 = (int) (from.getY() * height);
             int x1 = (int) (to.getX() * width);
@@ -481,10 +231,7 @@ public class BufferedImageFactory extends ImageFactory {
                 }
                 ratio = 0.5f / max;
             }
-
-            BufferedImage maskImage =
-                    new BufferedImage(
-                            probDist[0].length, probDist.length, BufferedImage.TYPE_INT_ARGB);
+            BufferedImage maskImage = new BufferedImage(probDist[0].length, probDist.length, BufferedImage.TYPE_INT_ARGB);
             for (int yCor = 0; yCor < probDist.length; yCor++) {
                 for (int xCor = 0; xCor < probDist[0].length; xCor++) {
                     float opacity = probDist[yCor][xCor] * ratio;
@@ -492,7 +239,6 @@ public class BufferedImageFactory extends ImageFactory {
                 }
             }
             java.awt.Image scaled = maskImage.getScaledInstance(w, h, java.awt.Image.SCALE_SMOOTH);
-
             Graphics2D gR = (Graphics2D) image.getGraphics();
             gR.drawImage(scaled, x, y, null);
             gR.dispose();

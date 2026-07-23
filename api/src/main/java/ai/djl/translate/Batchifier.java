@@ -14,7 +14,6 @@ package ai.djl.translate;
 
 import ai.djl.ndarray.NDList;
 import ai.djl.util.ClassLoaderUtils;
-
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.stream.IntStream;
@@ -32,29 +31,8 @@ public interface Batchifier extends Serializable {
 
     Batchifier STACK = new StackBatchifier();
 
-    /**
-     * Returns a batchifier from a batchifier name.
-     *
-     * @param name the batchifier name
-     * @return the batchifier with the given name
-     * @throws IllegalArgumentException if an invalid name is given
-     */
     static Batchifier fromString(String name) {
-        switch (name) {
-            case "stack":
-                return STACK;
-            case "padding":
-                return new SimplePaddingStackBatchifier();
-            case "none":
-                return null;
-            default:
-                ClassLoader cl = ClassLoaderUtils.getContextClassLoader();
-                Batchifier b = ClassLoaderUtils.initClass(cl, Batchifier.class, name);
-                if (b == null) {
-                    throw new IllegalArgumentException("Invalid batchifier name: " + name);
-                }
-                return b;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,48 +59,7 @@ public interface Batchifier extends Serializable {
      */
     NDList[] unbatchify(NDList inputs);
 
-    /**
-     * Partitions the given {@link ai.djl.training.dataset.Batch} {@link NDList} into multiple
-     * {@link ai.djl.training.dataset.Batch} lists with smaller batch size.
-     *
-     * <p>As an example, this function might be used for multi-GPU training where it takes the main
-     * batch and splits it into sub-batches that can be run on each GPU.
-     *
-     * <p>This function unbatchifies the input {@link NDList}, redistributes them into the given
-     * number of slices, and then batchify each of the slices to form an array of {@link NDList}.
-     *
-     * @param list the {@link NDList} that needs to be split
-     * @param numOfSlices the number of slices the list must be sliced into
-     * @param evenSplit whether each slice must have the same shape
-     * @return an array of {@link NDList} that contains all the slices
-     */
     default NDList[] split(NDList list, int numOfSlices, boolean evenSplit) {
-        NDList[] unbatched = unbatchify(list);
-        int batchSize = unbatched.length;
-        numOfSlices = Math.min(numOfSlices, batchSize);
-        if (evenSplit && batchSize % numOfSlices != 0) {
-            throw new IllegalArgumentException(
-                    "data with shape "
-                            + batchSize
-                            + " cannot be evenly split into "
-                            + numOfSlices
-                            + ". Use a batch size that's multiple of "
-                            + numOfSlices
-                            + " or set even_split=true to allow"
-                            + " uneven partitioning of data.");
-        }
-
-        NDList[] splitted = new NDList[numOfSlices];
-        Arrays.setAll(splitted, i -> new NDList());
-
-        int step = (int) Math.ceil((double) batchSize / numOfSlices);
-        for (int i = 0; i < numOfSlices; i++) {
-            NDList[] currentUnbatched =
-                    IntStream.range(i * step, Math.min((i + 1) * step, batchSize))
-                            .mapToObj(j -> unbatched[j])
-                            .toArray(NDList[]::new);
-            splitted[i] = batchify(currentUnbatched);
-        }
-        return splitted;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.dataset;
 
 import ai.djl.Application;
@@ -22,9 +21,7 @@ import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Progress;
-
 import org.apache.commons.csv.CSVFormat;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -47,11 +44,15 @@ import java.util.Set;
 public class M5Forecast extends CsvTimeSeriesDataset {
 
     private static final String ARTIFACT_ID = "m5forecast";
+
     private static final String VERSION = "1.0";
 
     private Usage usage;
+
     private MRL mrl;
+
     private boolean prepared;
+
     private List<Integer> cardinality;
 
     /**
@@ -66,46 +67,23 @@ public class M5Forecast extends CsvTimeSeriesDataset {
         cardinality = builder.cardinality;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-
-        Path root = mrl.getRepository().getResourceDirectory(artifact);
-        Path csvFile = root.resolve(getUsagePath(usage));
-
-        csvUrl = csvFile.toUri().toURL();
-        super.prepare(progress);
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the cardinality of the dataset.
-     *
-     * @return the cardinality of the dataset
-     */
     public List<Integer> getCardinality() {
-        return cardinality;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@link M5Forecast}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getUsagePath(Usage usage) {
         // We coarse graining the data by summing the sale amount every 7 days and rename the .csv
         // file as 'weekly_***'
-        switch (usage) {
+        switch(usage) {
             case TRAIN:
                 return "weekly_sales_train_validation.csv";
             case TEST:
@@ -116,14 +94,21 @@ public class M5Forecast extends CsvTimeSeriesDataset {
         }
     }
 
-    /** Used to build a {@code M5Forecast}. */
+    /**
+     * Used to build a {@code M5Forecast}.
+     */
     public static class Builder extends CsvBuilder<Builder> {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         Usage usage;
+
         M5Features mf;
+
         List<Integer> cardinality;
 
         Builder() {
@@ -131,141 +116,59 @@ public class M5Forecast extends CsvTimeSeriesDataset {
             groupId = BasicDatasets.GROUP_ID;
             artifactId = ARTIFACT_ID;
             usage = Usage.TRAIN;
-            csvFormat =
-                    CSVFormat.DEFAULT
-                            .builder()
-                            .setHeader()
-                            .setSkipHeaderRecord(true)
-                            .setIgnoreHeaderCase(true)
-                            .setTrim(true)
-                            .get();
+            csvFormat = CSVFormat.DEFAULT.builder().setHeader().setSkipHeaderRecord(true).setIgnoreHeaderCase(true).setTrim(true).get();
             cardinality = new ArrayList<>();
         }
 
         MRL getMrl() {
-            return repository.dataset(Application.Tabular.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
         public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Add a feature to the features set of the filed name.
-         *
-         * @param name the name of the feature
-         * @param fieldName the field name
-         * @return this builder
-         */
         public Builder addFeature(String name, FieldName fieldName) {
-            return addFeature(name, fieldName, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Add a feature to the features set of the filed name with onehot encoding.
-         *
-         * @param name the name of the feature
-         * @param fieldName the field name
-         * @param onehotEncode true if use onehot encoding
-         * @return this builder
-         */
         public Builder addFeature(String name, FieldName fieldName, boolean onehotEncode) {
-            parseFeatures();
-            if (mf.categorical.contains(name)) {
-                Map<String, Integer> map = mf.featureToMap.get(name);
-                if (map == null) {
-                    return addFieldFeature(
-                            fieldName,
-                            new Feature(name, Featurizers.getStringFeaturizer(onehotEncode)));
-                }
-                cardinality.add(map.size());
-                return addFieldFeature(fieldName, new Feature(name, map, onehotEncode));
-            }
-            return addFieldFeature(fieldName, new Feature(name, true));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the available features of this dataset.
-         *
-         * @return a list of feature names
-         */
         public List<String> getAvailableFeatures() {
-            parseFeatures();
-            return mf.featureArray;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Build the new {@code M5Forecast}.
-         *
-         * @return the new {@code M5Forecast}
-         */
         @Override
         public M5Forecast build() {
-            validate();
-            return new M5Forecast(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void parseFeatures() {
             if (mf == null) {
-                try (InputStream is =
-                                M5Forecast.class.getResourceAsStream("m5forecast_parser.json");
-                        Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
+                try (InputStream is = M5Forecast.class.getResourceAsStream("m5forecast_parser.json");
+                    Reader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
                     mf = JsonUtils.GSON.fromJson(reader, M5Features.class);
                 } catch (IOException e) {
-                    throw new AssertionError(
-                            "Failed to read m5forecast_parser.json from classpath", e);
+                    throw new AssertionError("Failed to read m5forecast_parser.json from classpath", e);
                 }
             }
         }
@@ -274,35 +177,22 @@ public class M5Forecast extends CsvTimeSeriesDataset {
     private static final class M5Features {
 
         List<String> featureArray;
+
         Set<String> categorical;
+
         // categorical = String in featureArray its value indicate a String in featureToMap
         Map<String, Map<String, Integer>> featureToMap;
 
-        /**
-         * Sets the feature array.
-         *
-         * @param featureArray the feature array
-         */
         public void setFeatureArray(List<String> featureArray) {
-            this.featureArray = featureArray;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the categorical value.
-         *
-         * @param categorical the categorical value
-         */
         public void setCategorical(Set<String> categorical) {
-            this.categorical = categorical;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the feature map.
-         *
-         * @param featureToMap the feature map
-         */
         public void setFeatureToMap(Map<String, Map<String, Integer>> featureToMap) {
-            this.featureToMap = featureToMap;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

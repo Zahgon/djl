@@ -15,18 +15,26 @@ package ai.djl.modality.nlp.preprocess;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A {@link TextProcessor} that adds a beginning of string and end of string token. */
+/**
+ * A {@link TextProcessor} that adds a beginning of string and end of string token.
+ */
 public class TextTerminator implements TextProcessor {
 
     private static final String DEFAULT_EOS_TOKEN = "<eos>";
+
     private static final String DEFAULT_BOS_TOKEN = "<bos>";
 
     private boolean addBosToken;
+
     private boolean addEosToken;
+
     private String eosToken;
+
     private String bosToken;
 
-    /** Constructs a default {@link TextTerminator}. */
+    /**
+     * Constructs a default {@link TextTerminator}.
+     */
     public TextTerminator() {
         this(true, true);
     }
@@ -52,25 +60,15 @@ public class TextTerminator implements TextProcessor {
      * @param bosToken the token to add to the beginning of the text
      * @param eosToken the token to add to the end of the text
      */
-    public TextTerminator(
-            boolean addBosToken, boolean addEosToken, String bosToken, String eosToken) {
+    public TextTerminator(boolean addBosToken, boolean addEosToken, String bosToken, String eosToken) {
         this.addBosToken = addBosToken;
         this.addEosToken = addEosToken;
         this.bosToken = bosToken;
         this.eosToken = eosToken;
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(List<String> tokens) {
-        List<String> list = new ArrayList<>(tokens.size() + 2);
-        if (addBosToken) {
-            list.add(bosToken);
-        }
-        list.addAll(tokens);
-        if (addEosToken) {
-            list.add(eosToken);
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

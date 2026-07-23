@@ -13,93 +13,52 @@
 package ai.djl.training;
 
 import ai.djl.util.JsonUtils;
-
 import java.util.Collections;
 import java.util.Map;
 
-/** A class that is responsible for holding the training result produced by {@link Trainer}. */
+/**
+ * A class that is responsible for holding the training result produced by {@link Trainer}.
+ */
 public class TrainingResult {
 
     private int epoch;
+
     private Map<String, Float> evaluations = Collections.emptyMap();
 
-    /**
-     * Returns the train loss.
-     *
-     * @return the train loss
-     */
     public Float getTrainLoss() {
-        return evaluations.get("train_loss");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the validate loss.
-     *
-     * @return the validate loss
-     */
     public Float getValidateLoss() {
-        return evaluations.get("validate_loss");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the evaluation to which the specified key is mapped.
-     *
-     * @param key the key whose associated value is to be returned
-     * @return the evaluation to which the specified key is mapped
-     */
     public Float getTrainEvaluation(String key) {
-        return evaluations.get("train_" + key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the evaluation to which the specified key is mapped.
-     *
-     * @param key the key whose associated value is to be returned
-     * @return the evaluation to which the specified key is mapped
-     */
     public Float getValidateEvaluation(String key) {
-        return evaluations.get("validate_" + key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the actual number of epoch.
-     *
-     * @return the actual number of epoch
-     */
     public int getEpoch() {
-        return epoch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the actual number of epoch.
-     *
-     * @param epoch the actual number of epoch
-     */
     public void setEpoch(int epoch) {
-        this.epoch = epoch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the raw evaluation metrics.
-     *
-     * @return the raw evaluation metrics
-     */
     public Map<String, Float> getEvaluations() {
-        return evaluations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the raw evaluation metrics.
-     *
-     * @param evaluations the raw evaluation metrics
-     */
     public void setEvaluations(Map<String, Float> evaluations) {
-        this.evaluations = evaluations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} * */
     @Override
     public String toString() {
-        return JsonUtils.GSON_PRETTY.toJson(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

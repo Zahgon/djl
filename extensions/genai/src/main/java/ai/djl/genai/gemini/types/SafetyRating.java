@@ -12,16 +12,24 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class SafetyRating {
 
     private Boolean blocked;
+
     private HarmCategory category;
+
     private HarmBlockThreshold overwrittenThreshold;
+
     private HarmProbability probability;
+
     private Float probabilityScore;
+
     private HarmSeverity severity;
+
     private Float severityScore;
 
     SafetyRating(Builder builder) {
@@ -35,85 +43,86 @@ public class SafetyRating {
     }
 
     public Boolean getBlocked() {
-        return blocked;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HarmCategory getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HarmBlockThreshold getOverwrittenThreshold() {
-        return overwrittenThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HarmProbability getProbability() {
-        return probability;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getProbabilityScore() {
-        return probabilityScore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HarmSeverity getSeverity() {
-        return severity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getSeverityScore() {
-        return severityScore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code SafetyRating}. */
+    /**
+     * Builder class for {@code SafetyRating}.
+     */
     public static final class Builder {
 
         Boolean blocked;
+
         HarmCategory category;
+
         HarmBlockThreshold overwrittenThreshold;
+
         HarmProbability probability;
+
         Float probabilityScore;
+
         HarmSeverity severity;
+
         Float severityScore;
 
         public Builder blocked(Boolean blocked) {
-            this.blocked = blocked;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder category(HarmCategory category) {
-            this.category = category;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder overwrittenThreshold(HarmBlockThreshold overwrittenThreshold) {
-            this.overwrittenThreshold = overwrittenThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder probability(HarmProbability probability) {
-            this.probability = probability;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder probabilityScore(Float probabilityScore) {
-            this.probabilityScore = probabilityScore;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder severity(HarmSeverity severity) {
-            this.severity = severity;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder severityScore(Float severityScore) {
-            this.severityScore = severityScore;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SafetyRating build() {
-            return new SafetyRating(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

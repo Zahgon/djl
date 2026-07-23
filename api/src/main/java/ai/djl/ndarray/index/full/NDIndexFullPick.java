@@ -18,13 +18,15 @@ import ai.djl.ndarray.index.dim.NDIndexAll;
 import ai.djl.ndarray.index.dim.NDIndexElement;
 import ai.djl.ndarray.index.dim.NDIndexPick;
 import ai.djl.ndarray.types.Shape;
-
 import java.util.Optional;
 
-/** A simplified representation of a pick-based {@link NDIndex}. */
+/**
+ * A simplified representation of a pick-based {@link NDIndex}.
+ */
 public final class NDIndexFullPick {
 
     private NDArray indices;
+
     private int axis;
 
     /**
@@ -38,53 +40,15 @@ public final class NDIndexFullPick {
         this.axis = axis;
     }
 
-    /**
-     * Returns (if possible) the {@link NDIndexFullPick} representation of an {@link NDIndex}.
-     *
-     * @param index the index to represent
-     * @param target the shape of the array to index
-     * @return the full pick representation or nothing if it can't represent the index
-     */
     public static Optional<NDIndexFullPick> fromIndex(NDIndex index, Shape target) {
-        int axis = 0;
-        NDIndexFullPick fullPick = null;
-        for (NDIndexElement el : index.getIndices()) {
-            if (el instanceof NDIndexAll) {
-                axis++;
-            } else if (el instanceof NDIndexPick) {
-                if (fullPick != null) {
-                    // Don't support multiple picks
-                    throw new UnsupportedOperationException(
-                            "Only one pick per get is currently supported. Check if the array index"
-                                + " is supposed to be boolean index. If so, remember to change the"
-                                + " datatype of index to boolean. Or you can explicitly do new"
-                                + " NDIndex().addBooleanIndex(array)");
-                }
-                NDArray indexElem = ((NDIndexPick) el).getIndex();
-                fullPick = new NDIndexFullPick(indexElem, axis);
-            } else {
-                // Invalid dim for fullPick
-                return Optional.empty();
-            }
-        }
-        return Optional.ofNullable(fullPick);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the indices to pick.
-     *
-     * @return the indices to pick
-     */
     public NDArray getIndices() {
-        return indices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the axis to pick.
-     *
-     * @return the axis to pick
-     */
     public int getAxis() {
-        return axis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

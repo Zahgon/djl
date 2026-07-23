@@ -23,7 +23,6 @@ import ai.djl.training.dataset.Dataset;
 import ai.djl.translate.Batchifier;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.Progress;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -40,26 +39,37 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-/** An example code dataset using the code within the DJL path. */
+/**
+ * An example code dataset using the code within the DJL path.
+ */
 public class BertCodeDataset implements Dataset {
 
     private static final String UNK = "<unk>";
+
     private static final String CLS = "<cls>";
+
     private static final String SEP = "<sep>";
+
     private static final String MSK = "<msk>";
 
-    private static final List<String> RESERVED_TOKENS =
-            Collections.unmodifiableList(Arrays.asList(UNK, CLS, SEP, MSK));
+    private static final List<String> RESERVED_TOKENS = Collections.unmodifiableList(Arrays.asList(UNK, CLS, SEP, MSK));
 
     private static final int MAX_VOCABULARY_SIZE = 35000;
+
     private static final int MAX_SEQUENCE_LENGTH = 128;
+
     private static final int MAX_MASKING_PER_INSTANCE = 20;
 
     private List<ParsedFile> parsedFiles;
+
     private Vocabulary vocabulary;
+
     private Random rand;
+
     private int batchSize;
+
     private long epochLimit;
+
     private NDManager manager;
 
     public BertCodeDataset(int batchSize, long epochLimit, String engine) {
@@ -68,37 +78,27 @@ public class BertCodeDataset implements Dataset {
         this.manager = NDManager.newBaseManager(engine);
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterable<Batch> getData(NDManager manager) {
-        return new EpochIterable();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException, TranslateException {
-        rand = new Random(89724308);
-        // get all applicable files
-        List<Path> files = listSourceFiles(new File(".").toPath());
-        // read & tokenize them
-        parsedFiles = files.stream().map(ParsedFile::parse).collect(Collectors.toList());
-        // determine vocabulary
-        vocabulary = buildVocabulary();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getVocabularySize() {
-        return vocabulary.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxSequenceLength() {
-        return MAX_SEQUENCE_LENGTH;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static List<Path> listSourceFiles(Path root) {
         try (Stream<Path> stream = Files.walk(root)) {
-            return stream.filter(Files::isRegularFile)
-                    .filter(path -> path.toString().toLowerCase().endsWith(".java"))
-                    .collect(Collectors.toList());
+            return stream.filter(Files::isRegularFile).filter(path -> path.toString().toLowerCase().endsWith(".java")).collect(Collectors.toList());
         } catch (IOException ioe) {
             throw new IllegalStateException("Could not list files for " + root, ioe);
         }
@@ -106,26 +106,19 @@ public class BertCodeDataset implements Dataset {
 
     private Vocabulary buildVocabulary() {
         if (MAX_VOCABULARY_SIZE < RESERVED_TOKENS.size()) {
-            throw new IllegalArgumentException(
-                    "maxSize must be at least size "
-                            + RESERVED_TOKENS.size()
-                            + " to account for reserved tokens.");
+            throw new IllegalArgumentException("maxSize must be at least size " + RESERVED_TOKENS.size() + " to account for reserved tokens.");
         }
-        DefaultVocabulary.Builder vocabBuilder =
-                DefaultVocabulary.builder()
-                        .optMaxTokens(MAX_VOCABULARY_SIZE)
-                        .optReservedTokens(RESERVED_TOKENS);
-
+        DefaultVocabulary.Builder vocabBuilder = DefaultVocabulary.builder().optMaxTokens(MAX_VOCABULARY_SIZE).optReservedTokens(RESERVED_TOKENS);
         for (ParsedFile file : parsedFiles) {
             vocabBuilder.addAll(file.tokenizedLines);
         }
-
         return vocabBuilder.build();
     }
 
     private final class EpochIterable implements Iterable<Batch>, Iterator<Batch> {
 
         List<MaskedInstance> maskedInstances;
+
         int idx;
 
         public EpochIterable() {
@@ -138,102 +131,55 @@ public class BertCodeDataset implements Dataset {
                 sentencePairs.get(i - 1).maybeSwap(rand, sentencePairs.get(i));
             }
             // Create masked instances for training
-            maskedInstances =
-                    sentencePairs.stream()
-                            .limit(epochLimit)
-                            .map(
-                                    sentencePair ->
-                                            new MaskedInstance(
-                                                    rand,
-                                                    vocabulary,
-                                                    sentencePair,
-                                                    MAX_SEQUENCE_LENGTH,
-                                                    MAX_MASKING_PER_INSTANCE))
-                            .collect(Collectors.toList());
+            maskedInstances = sentencePairs.stream().limit(epochLimit).map(sentencePair -> new MaskedInstance(rand, vocabulary, sentencePair, MAX_SEQUENCE_LENGTH, MAX_MASKING_PER_INSTANCE)).collect(Collectors.toList());
             idx = batchSize;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Iterator<Batch> iterator() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public boolean hasNext() {
-            return idx < maskedInstances.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Batch next() {
-            NDManager ndManager = manager.newSubManager();
-            List<MaskedInstance> instances = maskedInstances.subList(idx - batchSize, idx);
-            idx++;
-            NDList inputs =
-                    new NDList(
-                            batchFromList(ndManager, instances, MaskedInstance::getTokenIds),
-                            batchFromList(ndManager, instances, MaskedInstance::getTypeIds),
-                            batchFromList(ndManager, instances, MaskedInstance::getInputMask),
-                            batchFromList(
-                                    ndManager, instances, MaskedInstance::getMaskedPositions));
-            NDList labels =
-                    new NDList(
-                            nextSentenceLabelsFromList(ndManager, instances),
-                            batchFromList(ndManager, instances, MaskedInstance::getMaskedIds),
-                            batchFromList(ndManager, instances, MaskedInstance::getLabelMask));
-            return new Batch(
-                    ndManager,
-                    inputs,
-                    labels,
-                    instances.size(),
-                    Batchifier.STACK,
-                    Batchifier.STACK,
-                    idx,
-                    instances.size());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private NDArray batchFromList(NDManager ndManager, List<int[]> batchData) {
             return ndManager.create(batchData.toArray(new int[0][]));
         }
 
-        private NDArray batchFromList(
-                NDManager ndManager,
-                List<MaskedInstance> instances,
-                Function<MaskedInstance, int[]> f) {
+        private NDArray batchFromList(NDManager ndManager, List<MaskedInstance> instances, Function<MaskedInstance, int[]> f) {
             return batchFromList(ndManager, instances.stream().map(f).collect(Collectors.toList()));
         }
 
-        private NDArray nextSentenceLabelsFromList(
-                NDManager ndManager, List<MaskedInstance> instances) {
-            return ndManager.create(
-                    instances.stream().mapToInt(MaskedInstance::getNextSentenceLabel).toArray());
+        private NDArray nextSentenceLabelsFromList(NDManager ndManager, List<MaskedInstance> instances) {
+            return ndManager.create(instances.stream().mapToInt(MaskedInstance::getNextSentenceLabel).toArray());
         }
     }
 
     private static final class ParsedFile {
+
         final Path sourceFile;
+
         final List<String> normalizedLines;
+
         final List<List<String>> tokenizedLines;
 
-        private ParsedFile(
-                Path sourceFile, List<String> normalizedLines, List<List<String>> tokenizedLines) {
+        private ParsedFile(Path sourceFile, List<String> normalizedLines, List<List<String>> tokenizedLines) {
             this.sourceFile = sourceFile;
             this.normalizedLines = normalizedLines;
             this.tokenizedLines = tokenizedLines;
         }
 
         private static ParsedFile parse(Path file) {
-            List<String> normalizedLines =
-                    fileToLines(file).stream()
-                            .map(ParsedFile::normalizeLine)
-                            .filter(line -> !line.isEmpty())
-                            .collect(Collectors.toList());
-            List<List<String>> tokens =
-                    normalizedLines.stream()
-                            .map(ParsedFile::tokenizeLine)
-                            .collect(Collectors.toList());
+            List<String> normalizedLines = fileToLines(file).stream().map(ParsedFile::normalizeLine).filter(line -> !line.isEmpty()).collect(Collectors.toList());
+            List<List<String>> tokens = normalizedLines.stream().map(ParsedFile::tokenizeLine).collect(Collectors.toList());
             return new ParsedFile(file, normalizedLines, tokens);
         }
 
@@ -253,10 +199,8 @@ public class BertCodeDataset implements Dataset {
 
         private static List<String> fileToLines(Path file) {
             try {
-                return Files.lines(file, StandardCharsets.UTF_8)
-                        .map(ParsedFile::normalizeLine)
-                        .filter(line -> !line.trim().isEmpty()) // NOPMD
-                        .collect(Collectors.toList());
+                return Files.lines(file, StandardCharsets.UTF_8).map(ParsedFile::normalizeLine).filter(// NOPMD
+                line -> !line.trim().isEmpty()).collect(Collectors.toList());
             } catch (IOException ioe) {
                 throw new IllegalArgumentException("Could not read file " + file, ioe);
             }
@@ -304,28 +248,23 @@ public class BertCodeDataset implements Dataset {
         }
 
         public String toDebugString() {
-            return sourceFile
-                    + "\n"
-                    + "=======================\n"
-                    + tokenizedLines.stream()
-                            .map(tokens -> String.join("|", tokens))
-                            .collect(Collectors.joining("\n"));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void addToSentencePairs(List<SentencePair> sentencePairs) {
-            for (int idx = 1; idx < tokenizedLines.size(); idx += 2) {
-                sentencePairs.add(
-                        new SentencePair(
-                                new ArrayList<>(tokenizedLines.get(idx - 1)),
-                                new ArrayList<>(tokenizedLines.get(idx))));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** Helper class to preprocess data for the next sentence prediction task. */
+    /**
+     * Helper class to preprocess data for the next sentence prediction task.
+     */
     private static final class SentencePair {
+
         List<String> sentenceA;
+
         List<String> sentenceB;
+
         boolean consecutive = true;
 
         private SentencePair(List<String> sentenceA, List<String> sentenceB) {
@@ -334,50 +273,42 @@ public class BertCodeDataset implements Dataset {
         }
 
         public void maybeSwap(Random rand, SentencePair other) {
-            if (rand.nextBoolean()) {
-                List<String> otherA = other.sentenceA;
-                other.sentenceA = this.sentenceA;
-                this.sentenceA = otherA;
-                this.consecutive = false;
-                other.consecutive = false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getTotalLength() {
-            return sentenceA.size() + sentenceB.size();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void truncateToTotalLength(int totalLength) {
-            int count = 0;
-            while (getTotalLength() > totalLength) {
-                if (count % 2 == 0 && !sentenceA.isEmpty()) {
-                    sentenceA.remove(sentenceA.size() - 1);
-                } else if (!sentenceB.isEmpty()) {
-                    sentenceB.remove(sentenceB.size() - 1);
-                }
-                count++;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** A single bert pretraining instance. Applies masking to a given sentence pair. */
+    /**
+     * A single bert pretraining instance. Applies masking to a given sentence pair.
+     */
     private static final class MaskedInstance {
+
         final Vocabulary vocabulary;
+
         final SentencePair originalSentencePair;
+
         final List<String> label;
+
         final List<String> masked;
+
         final int seperatorIdx;
+
         final List<Integer> typeIds;
+
         final List<Integer> maskedIndices;
+
         final int maxSequenceLength;
+
         final int maxMasking;
 
-        public MaskedInstance(
-                Random rand,
-                Vocabulary vocabulary,
-                SentencePair originalSentencePair,
-                int maxSequenceLength,
-                int maxMasking) {
+        public MaskedInstance(Random rand, Vocabulary vocabulary, SentencePair originalSentencePair, int maxSequenceLength, int maxMasking) {
             this.vocabulary = vocabulary;
             this.originalSentencePair = originalSentencePair;
             this.maxSequenceLength = maxSequenceLength;
@@ -405,8 +336,7 @@ public class BertCodeDataset implements Dataset {
             }
             // Randomly pick 20% of indices to mask
             int maskedCount = Math.min((int) (0.2f * label.size()), maxMasking);
-            List<Integer> temp =
-                    IntStream.range(0, label.size()).boxed().collect(Collectors.toList());
+            List<Integer> temp = IntStream.range(0, label.size()).boxed().collect(Collectors.toList());
             Collections.shuffle(temp, rand);
             maskedIndices = new ArrayList<>(temp.subList(0, maskedCount));
             Collections.sort(maskedIndices);
@@ -414,11 +344,14 @@ public class BertCodeDataset implements Dataset {
             for (int maskedIdx : maskedIndices) {
                 // decide what to mask
                 float r = rand.nextFloat();
-                if (r < 0.8f) { // 80% probability -> mask
+                if (r < 0.8f) {
+                    // 80% probability -> mask
                     masked.set(maskedIdx, MSK);
-                } else if (r < 0.9f) { // 10% probability -> random token
+                } else if (r < 0.9f) {
+                    // 10% probability -> random token
                     masked.set(maskedIdx, getRandomToken(rand));
-                } // 10% probability: leave token as-is
+                }
+                // 10% probability: leave token as-is
             }
         }
 
@@ -427,64 +360,35 @@ public class BertCodeDataset implements Dataset {
         }
 
         public int[] getTokenIds() {
-            int[] result = new int[maxSequenceLength];
-            for (int idx = 0; idx < masked.size(); ++idx) {
-                result[idx] = Math.toIntExact(vocabulary.getIndex(masked.get(idx)));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int[] getTypeIds() {
-            int[] result = new int[maxSequenceLength];
-            for (int idx = 0; idx < typeIds.size(); ++idx) {
-                result[idx] = typeIds.get(idx);
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int[] getInputMask() {
-            int[] result = new int[maxSequenceLength];
-            for (int idx = 0; idx < typeIds.size(); ++idx) {
-                result[idx] = 1;
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int[] getMaskedPositions() {
-            int[] result = new int[maxMasking];
-            for (int idx = 0; idx < maskedIndices.size(); ++idx) {
-                result[idx] = maskedIndices.get(idx);
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getNextSentenceLabel() {
-            return originalSentencePair.consecutive ? 1 : 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int[] getMaskedIds() {
-            int[] result = new int[maxMasking];
-            for (int idx = 0; idx < maskedIndices.size(); ++idx) {
-                result[idx] =
-                        Math.toIntExact(vocabulary.getIndex(label.get(maskedIndices.get(idx))));
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int[] getLabelMask() {
-            int[] result = new int[maxMasking];
-            for (int idx = 0; idx < maskedIndices.size(); ++idx) {
-                result[idx] = 1;
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String toDebugString() {
-            return originalSentencePair.consecutive
-                    + "\n"
-                    + String.join("", label)
-                    + "\n"
-                    + String.join("", masked);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

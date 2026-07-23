@@ -21,7 +21,6 @@ import ai.djl.modality.nlp.preprocess.SimpleTokenizer;
 import ai.djl.modality.nlp.preprocess.TextCleaner;
 import ai.djl.modality.nlp.preprocess.TextProcessor;
 import ai.djl.modality.nlp.preprocess.UnicodeNormalizer;
-
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -40,7 +39,9 @@ import java.util.List;
 public class BertFullTokenizer extends BertTokenizer {
 
     private Vocabulary vocabulary;
+
     private List<TextProcessor> basicBertPreprocessors;
+
     private WordpieceTokenizer wordpieceTokenizer;
 
     /**
@@ -55,51 +56,21 @@ public class BertFullTokenizer extends BertTokenizer {
         wordpieceTokenizer = new WordpieceTokenizer(vocabulary, "[UNK]", 200);
     }
 
-    /**
-     * Returns the {@link Vocabulary} used for tokenization.
-     *
-     * @return the {@link Vocabulary} used for tokenization
-     */
     public Vocabulary getVocabulary() {
-        return vocabulary;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> tokenize(String input) {
-        List<String> tokens = new ArrayList<>(Collections.singletonList(input));
-        for (TextProcessor processor : basicBertPreprocessors) {
-            tokens = processor.preprocess(tokens);
-        }
-        return wordpieceTokenizer.preprocess(tokens);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String buildSentence(List<String> tokens) {
-        return String.join(" ", tokens).replace(" ##", "").trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get a list of {@link TextProcessor}s to process input text for Bert models.
-     *
-     * @param lowerCase whether to convert input to lowercase
-     * @return List of {@code TextProcessor}s
-     */
     public static List<TextProcessor> getPreprocessors(boolean lowerCase) {
-        List<TextProcessor> processors = new ArrayList<>(10);
-        processors.add(new TextCleaner(c -> c == 0 || c == 0xfffd || NlpUtils.isControl(c), '\0'));
-        processors.add(new TextCleaner(NlpUtils::isWhiteSpace, ' '));
-        processors.add(new LambdaProcessor(String::trim));
-        processors.add(new SimpleTokenizer());
-        if (lowerCase) {
-            processors.add(new LowerCaseConvertor());
-        }
-        processors.add(new UnicodeNormalizer(Normalizer.Form.NFD));
-        processors.add(
-                new TextCleaner(c -> Character.getType(c) == Character.NON_SPACING_MARK, '\0'));
-        processors.add(new PunctuationSeparator());
-        processors.add(new LambdaProcessor(String::trim));
-        return processors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

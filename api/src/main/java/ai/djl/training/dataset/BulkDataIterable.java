@@ -17,7 +17,6 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
 import ai.djl.translate.Batchifier;
 import ai.djl.translate.Pipeline;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -43,92 +42,16 @@ public class BulkDataIterable extends DataIterable {
      * @param preFetchNumber the number of samples to prefetch
      * @param device the {@link Device}
      */
-    public BulkDataIterable(
-            ArrayDataset dataset,
-            NDManager manager,
-            Sampler sampler,
-            Batchifier dataBatchifier,
-            Batchifier labelBatchifier,
-            Pipeline pipeline,
-            Pipeline targetPipeline,
-            ExecutorService executor,
-            int preFetchNumber,
-            Device device) {
-        super(
-                dataset,
-                manager,
-                sampler,
-                dataBatchifier,
-                labelBatchifier,
-                pipeline,
-                targetPipeline,
-                executor,
-                preFetchNumber,
-                device);
+    public BulkDataIterable(ArrayDataset dataset, NDManager manager, Sampler sampler, Batchifier dataBatchifier, Batchifier labelBatchifier, Pipeline pipeline, Pipeline targetPipeline, ExecutorService executor, int preFetchNumber, Device device) {
+        super(dataset, manager, sampler, dataBatchifier, labelBatchifier, pipeline, targetPipeline, executor, preFetchNumber, device);
     }
 
     @Override
     protected Batch fetch(List<Long> indices, int progress) throws IOException {
-        NDManager subManager = manager.newSubManager();
-        subManager.setName("dataIter fetch");
-        int batchSize = indices.size();
-
-        Batch raw;
-        if (isRange(indices)) {
-            long fromIndex = indices.get(0);
-            long toIndex = fromIndex + indices.size();
-            raw = ((ArrayDataset) dataset).getByRange(subManager, fromIndex, toIndex);
-        } else {
-            long[] indicesArr = indices.stream().mapToLong(Long::longValue).toArray();
-            raw = ((ArrayDataset) dataset).getByIndices(subManager, indicesArr);
-        }
-
-        NDList batchData = raw.getData();
-        // apply transform
-        if (pipeline != null) {
-            batchData = pipeline.transform(batchData);
-        }
-
-        NDList batchLabels = raw.getLabels();
-
-        // apply label transform
-        if (targetPipeline != null) {
-            batchLabels = targetPipeline.transform(batchLabels);
-        }
-        // pin to a specific device
-        if (device != null) {
-            batchData = batchData.toDevice(device, false);
-            batchLabels = batchLabels.toDevice(device, false);
-        }
-        return new Batch(
-                subManager,
-                batchData,
-                batchLabels,
-                batchSize,
-                dataBatchifier,
-                labelBatchifier,
-                progress,
-                dataset.size(),
-                indices);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks whether the given indices actually represents a range.
-     *
-     * @param indices the indices to examine
-     * @return whether the given indices are sorted in ascending order with no gap and has at least
-     *     one element
-     */
     public static boolean isRange(List<Long> indices) {
-        if (indices.isEmpty()) {
-            return false;
-        }
-        long from = indices.get(0);
-        for (long index : indices) {
-            if (index != from++) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

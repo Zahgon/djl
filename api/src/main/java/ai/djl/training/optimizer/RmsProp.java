@@ -18,7 +18,6 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.internal.NDArrayEx;
 import ai.djl.training.tracker.ParameterTracker;
 import ai.djl.training.tracker.Tracker;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -57,13 +56,19 @@ import java.util.concurrent.ConcurrentHashMap;
 public class RmsProp extends Optimizer {
 
     private ParameterTracker learningRateTracker;
+
     private float rho;
+
     private float momentum;
+
     private float epsilon;
+
     private boolean centered;
 
     private Map<String, Map<Device, NDArray>> means;
+
     private Map<String, Map<Device, NDArray>> variances;
+
     private Map<String, Map<Device, NDArray>> momentums;
 
     /**
@@ -83,162 +88,60 @@ public class RmsProp extends Optimizer {
         momentums = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(String parameterId, NDArray weight, NDArray grad) {
-        float newLearningRate =
-                learningRateTracker.getNewValue(parameterId, updateCount(parameterId));
-        float weightDecay = getWeightDecay();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        if (Float.isNaN(newLearningRate)
-                || Float.isNaN(weightDecay)
-                || Float.isInfinite(newLearningRate)
-                || Float.isInfinite(weightDecay)) {
-            throw new IllegalStateException("learning rate or weight decay is nan or infinite");
-        }
-
-        NDList inputs;
-        if (!centered) {
-            inputs =
-                    new NDList(
-                            weight,
-                            grad,
-                            withDefaultState(
-                                    means,
-                                    parameterId,
-                                    weight.getDevice(),
-                                    k -> weight.zerosLike()));
-        } else {
-            inputs =
-                    new NDList(
-                            weight,
-                            grad,
-                            withDefaultState(
-                                    means,
-                                    parameterId,
-                                    weight.getDevice(),
-                                    k -> weight.zerosLike()),
-                            withDefaultState(
-                                    variances,
-                                    parameterId,
-                                    weight.getDevice(),
-                                    k -> weight.zerosLike()),
-                            withDefaultState(
-                                    momentums,
-                                    parameterId,
-                                    weight.getDevice(),
-                                    k -> weight.zerosLike()));
-        }
-        NDList weights = new NDList(weight);
-
-        float gamma1 = rho;
-        float gamma2 = momentum;
-
-        NDArrayEx ex = weight.getNDArrayInternal();
-
-        ex.rmspropUpdate(
-                inputs,
-                weights,
-                newLearningRate,
-                weightDecay,
-                rescaleGrad,
-                clipGrad,
-                gamma1,
-                gamma2,
-                epsilon,
-                centered);
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code RMSProp}.
-     *
-     * @return a new builder
+     * The Builder to construct an {@link RmsProp} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct an {@link RmsProp} object. */
     public static final class Builder extends OptimizerBuilder<Builder> {
 
         private ParameterTracker learningRateTracker = Tracker.fixed(0.001f);
+
         private float rho = 0.9f;
+
         private float momentum = 0.9f;
+
         private float epsilon = 1e-8f;
+
         private boolean centered;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link ParameterTracker} for this optimizer.
-         *
-         * @param learningRateTracker the {@link ParameterTracker} to be set
-         * @return this {@code Builder}
-         */
         public Builder optLearningRateTracker(ParameterTracker learningRateTracker) {
-            this.learningRateTracker = learningRateTracker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the decay factor for the moving average over the past squared gradient.
-         *
-         * @param rho the decay factor for the moving average over past squared gradient
-         * @return this {@code Builder}
-         */
         public Builder optRho(float rho) {
-            this.rho = rho;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the momentum factor. This is only used if centered is set to true.
-         *
-         * @param momentum the momentum factor
-         * @return this {@code Builder}
-         */
         public Builder optMomentum(float momentum) {
-            this.momentum = momentum;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets \(epsilon\) - a small quantity for numerical stability.
-         *
-         * @param epsilon a small quantity for numerical stability
-         * @return this {@code Builder}
-         */
         public Builder optEpsilon(float epsilon) {
-            this.epsilon = epsilon;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets which version of RMSProp to use.
-         *
-         * <p>True: Grave's version False: Tieleman and Hinton's version
-         *
-         * @param centered the RMSProp version
-         * @return this {@code Builder}
-         */
         public Builder optCentered(boolean centered) {
-            this.centered = centered;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link RmsProp} block.
-         *
-         * @return the {@link RmsProp} block
-         */
         public RmsProp build() {
-            return new RmsProp(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -36,14 +36,11 @@ import ai.djl.translate.Translator;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Utils;
 import ai.djl.util.ZipUtils;
-
 import com.google.gson.reflect.TypeToken;
-
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -61,208 +58,65 @@ import java.util.concurrent.ConcurrentHashMap;
 public class CustomTranslatorTest {
 
     private Path modelDir = Paths.get("build/models/mlp");
+
     private byte[] data;
 
     @BeforeClass
     public void setup() throws IOException, ModelNotFoundException, MalformedModelException {
-        if (!"MXNet".equals(TestUtils.getEngine())) {
-            return; // do not throw exception here
-        }
-
-        Utils.deleteQuietly(modelDir);
-        Files.createDirectories(modelDir);
-        Criteria<Image, Classifications> criteria =
-                Criteria.builder()
-                        .setTypes(Image.class, Classifications.class)
-                        .optArtifactId("ai.djl.mxnet:mlp")
-                        .optEngine(TestUtils.getEngine())
-                        .build();
-
-        try (ZooModel<Image, Classifications> model = criteria.loadModel()) {
-            Path symbolFile = modelDir.resolve("mlp-symbol.json");
-            try (InputStream is = model.getArtifactAsStream("mlp-symbol.json")) {
-                Files.copy(is, symbolFile, StandardCopyOption.REPLACE_EXISTING);
-            }
-
-            Path synsetFile = modelDir.resolve("synset.txt");
-            try (InputStream is = model.getArtifactAsStream("synset.txt")) {
-                Files.copy(is, synsetFile, StandardCopyOption.REPLACE_EXISTING);
-            }
-
-            Path paramFile = modelDir.resolve("mlp-0000.params");
-            try (InputStream is = model.getArtifactAsStream("mlp-0000.params")) {
-                Files.copy(is, paramFile, StandardCopyOption.REPLACE_EXISTING);
-            }
-        }
-
-        Path imageFile = Paths.get("../examples/src/test/resources/0.png");
-        try (InputStream is = Files.newInputStream(imageFile)) {
-            data = Utils.toByteArray(is);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AfterClass
     public void tearDown() {
-        Utils.deleteQuietly(modelDir);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
-    public void testImageClassificationTranslator()
-            throws IOException, ModelException, TranslateException {
-        TestUtils.requiresEngine("MXNet");
-
-        // load RawTranslator
-        runRawTranslator();
-
-        // load default translator with criteria
-        Map<String, Object> arguments = new ConcurrentHashMap<>();
-        arguments.put("width", "28");
-        arguments.put("height", "28");
-        arguments.put("flag", Image.Flag.GRAYSCALE.name());
-        arguments.put("applySoftmax", "true");
-        runImageClassification(
-                Application.CV.IMAGE_CLASSIFICATION, arguments, "ImageServingTranslator");
-
-        Path libDir = modelDir.resolve("lib");
-        Path classesDir = libDir.resolve("classes");
-        Files.createDirectories(classesDir);
-
-        Properties prop = new Properties();
-        prop.put("application", Application.CV.IMAGE_CLASSIFICATION.getPath());
-        prop.put("width", "28");
-        prop.put("height", "28");
-        prop.put("flag", Image.Flag.GRAYSCALE.name());
-        prop.put("applySoftmax", "true");
-        Path confFile = modelDir.resolve("serving.properties");
-        try (Writer writer = Files.newBufferedWriter(confFile)) {
-            prop.store(writer, "");
-        }
-        runImageClassification(Application.UNDEFINED, null, "ImageServingTranslator");
-
-        Path libsDir = modelDir.resolve("libs");
-        Files.move(libDir, libsDir, StandardCopyOption.REPLACE_EXISTING);
-        classesDir = libsDir.resolve("classes");
-        Path srcFile = Paths.get("src/test/translator/MyTranslator.java");
-        Path destFile = classesDir.resolve("MyTranslator.java");
-        Files.copy(srcFile, destFile, StandardCopyOption.REPLACE_EXISTING);
-
-        // load translator from classes folder
-        runImageClassification(Application.UNDEFINED, null, "MyTranslator");
-
-        Path jarFile = libsDir.resolve("example.jar");
-        ZipUtils.zip(classesDir, jarFile, false);
-        Utils.deleteQuietly(classesDir);
-
-        // load translator from jar file
-        runImageClassification(Application.UNDEFINED, null, "MyTranslator");
+    public void testImageClassificationTranslator() throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testSsdTranslator() throws IOException, ModelException, TranslateException {
-        TestUtils.requiresEngine("MXNet");
-
-        Criteria<Image, DetectedObjects> c =
-                Criteria.builder()
-                        .setTypes(Image.class, DetectedObjects.class)
-                        .optArtifactId("ai.djl.mxnet:ssd")
-                        .optEngine(TestUtils.getEngine())
-                        .build();
-        String modelUrl;
-        try (ZooModel<Image, DetectedObjects> model = c.loadModel()) {
-            modelUrl = model.getModelPath().toUri().toURL().toString();
-        }
-
-        Criteria<Input, Output> criteria =
-                Criteria.builder()
-                        .setTypes(Input.class, Output.class)
-                        .optModelUrls(modelUrl)
-                        .optArgument("width", 512)
-                        .optArgument("height", 512)
-                        .optArgument("resize", true)
-                        .optArgument("rescale", true)
-                        .optArgument("synsetFileName", "classes.txt")
-                        .optArgument(
-                                "translatorFactory",
-                                "ai.djl.modality.cv.translator.SingleShotDetectionTranslatorFactory")
-                        .optModelName("ssd_512_resnet50_v1_voc")
-                        .optEngine(TestUtils.getEngine())
-                        .build();
-
-        Path imageFile = Paths.get("../examples/src/test/resources/dog_bike_car.jpg");
-        byte[] buf;
-        try (InputStream is = Files.newInputStream(imageFile)) {
-            buf = Utils.toByteArray(is);
-        }
-
-        try (ZooModel<Input, Output> model = criteria.loadModel();
-                Predictor<Input, Output> predictor = model.newPredictor()) {
-            Input input = new Input();
-            input.add(buf);
-            Output output = predictor.predict(input);
-            Assert.assertEquals(output.getCode(), 200);
-            String content = output.getAsString(0);
-            Type type = new TypeToken<List<Classification>>() {}.getType();
-            List<Classification> result = JsonUtils.GSON.fromJson(content, type);
-            Assert.assertEquals(result.get(0).getClassName(), "car");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void runImageClassification(
-            Application application, Map<String, Object> arguments, String translatorName)
-            throws IOException, ModelException, TranslateException {
-        Criteria<Input, Output> criteria =
-                Criteria.builder()
-                        .setTypes(Input.class, Output.class)
-                        .optApplication(application)
-                        .optArguments(arguments)
-                        .optModelPath(modelDir)
-                        .optEngine(TestUtils.getEngine())
-                        .build();
-
+    private void runImageClassification(Application application, Map<String, Object> arguments, String translatorName) throws IOException, ModelException, TranslateException {
+        Criteria<Input, Output> criteria = Criteria.builder().setTypes(Input.class, Output.class).optApplication(application).optArguments(arguments).optModelPath(modelDir).optEngine(TestUtils.getEngine()).build();
         try (ZooModel<Input, Output> model = criteria.loadModel();
-                Predictor<Input, Output> predictor = model.newPredictor()) {
+            Predictor<Input, Output> predictor = model.newPredictor()) {
             Translator<Input, Output> translator = model.getTranslator();
             Assert.assertEquals(translator.getClass().getSimpleName(), translatorName);
-
             Input input = new Input();
             input.add("data", data);
             Output output = predictor.predict(input);
             Assert.assertEquals(output.getCode(), 200);
             String content = output.getAsString(0);
-            Type type = new TypeToken<List<Classification>>() {}.getType();
+            Type type = new TypeToken<List<Classification>>() {
+            }.getType();
             List<Classification> result = JsonUtils.GSON.fromJson(content, type);
             Assert.assertEquals(result.get(0).getClassName(), "0");
         }
     }
 
     private void runRawTranslator() throws IOException, ModelException, TranslateException {
-        Criteria<Input, Output> criteria =
-                Criteria.builder()
-                        .setTypes(Input.class, Output.class)
-                        .optModelPath(modelDir)
-                        .optEngine(TestUtils.getEngine())
-                        .build();
-
+        Criteria<Input, Output> criteria = Criteria.builder().setTypes(Input.class, Output.class).optModelPath(modelDir).optEngine(TestUtils.getEngine()).build();
         try (ZooModel<Input, Output> model = criteria.loadModel();
-                Predictor<Input, Output> predictor = model.newPredictor()) {
+            Predictor<Input, Output> predictor = model.newPredictor()) {
             NDManager manager = model.getNDManager();
-
             // manually pre process
             ByteArrayInputStream is = new ByteArrayInputStream(data);
             Image image = ImageFactory.getInstance().fromInputStream(is);
             NDArray array = image.toNDArray(manager, Image.Flag.GRAYSCALE);
             array = NDImageUtils.toTensor(array).expandDims(0);
             NDList list = new NDList(array);
-
             Input input = new Input();
             input.add(list);
             Output output = predictor.predict(input);
             Assert.assertEquals(output.getCode(), 200);
-
             // manually post process
             list = output.getDataAsNDList(manager);
             NDArray probabilities = list.singletonOrThrow().get(0).softmax(0);
-
             List<String> classes = model.getArtifact("synset.txt", Utils::readLines);
             Classifications result = new Classifications(classes, probabilities);
             Assert.assertEquals(result.best().getClassName(), "0");

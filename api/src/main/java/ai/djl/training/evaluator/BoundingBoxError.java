@@ -15,7 +15,6 @@ package ai.djl.training.evaluator;
 import ai.djl.modality.cv.MultiBoxTarget;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -27,6 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class BoundingBoxError extends Evaluator {
 
     private Map<String, Float> ssdBoxPredictionError;
+
     private MultiBoxTarget multiBoxTarget = MultiBoxTarget.builder().build();
 
     /**
@@ -39,61 +39,33 @@ public class BoundingBoxError extends Evaluator {
         ssdBoxPredictionError = new ConcurrentHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        NDArray anchors = predictions.get(0);
-        NDArray classPredictions = predictions.get(1);
-        NDArray boundingBoxPredictions = predictions.get(2);
-        NDList targets =
-                multiBoxTarget.target(
-                        new NDList(anchors, labels.head(), classPredictions.transpose(0, 2, 1)));
-        NDArray boundingBoxLabels = targets.get(0);
-        NDArray boundingBoxMasks = targets.get(1);
-        return boundingBoxLabels.sub(boundingBoxPredictions).mul(boundingBoxMasks).abs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addAccumulator(String key) {
-        totalInstances.put(key, 0L);
-        ssdBoxPredictionError.put(key, 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulator(String key, NDList labels, NDList predictions) {
-        updateAccumulators(new String[] {key}, labels, predictions);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        NDArray boundingBoxError = evaluate(labels, predictions);
-        float update = boundingBoxError.sum().getFloat();
-        for (String key : keys) {
-            totalInstances.compute(key, (k, v) -> v + boundingBoxError.size());
-            ssdBoxPredictionError.compute(key, (k, v) -> v + update);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void resetAccumulator(String key) {
-        totalInstances.compute(key, (k, v) -> 0L);
-        ssdBoxPredictionError.compute(key, (k, v) -> 0f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getAccumulator(String key) {
-        Long total = totalInstances.get(key);
-        Objects.requireNonNull(total, "No evaluator found at that path");
-
-        if (total == 0) {
-            return Float.NaN;
-        }
-
-        return ssdBoxPredictionError.get(key) / totalInstances.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

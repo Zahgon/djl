@@ -20,12 +20,10 @@ import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.DefaultModelZoo;
 import ai.djl.util.Utils;
 import ai.djl.util.ZipUtils;
-
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 import java.io.Writer;
 import java.nio.file.Files;
@@ -38,107 +36,26 @@ public class RepositoryTest {
 
     @BeforeClass
     public void setUp() throws IOException {
-        Path dir = Paths.get("build/models/archive/");
-        Files.createDirectories(dir);
-        Files.createDirectories(dir.resolve("test_dir"));
-        try (Writer writer = Files.newBufferedWriter(dir.resolve("test_dir/test_file.txt"))) {
-            writer.append("N/A");
-        }
-        Path synset = dir.resolve("synset.txt");
-        try (Writer writer = Files.newBufferedWriter(synset)) {
-            writer.append("cat");
-        }
-        Path dest = Paths.get("build/models/test_model.zip");
-        ZipUtils.zip(dir, dest, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @AfterClass
     public void tearDown() {
-        Utils.deleteQuietly(Paths.get("build/models"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testSimpleRepositoryArchive() throws IOException {
-        Repository repo = Repository.newInstance("archive", "build/models/test_model.zip");
-        List<MRL> resources = repo.getResources();
-
-        Assert.assertEquals(resources.size(), 1);
-
-        Metadata metadata = repo.locate(resources.get(0));
-        Assert.assertEquals(metadata.getApplication(), Application.UNDEFINED);
-        Assert.assertEquals(metadata.getGroupId(), DefaultModelZoo.GROUP_ID);
-        Assert.assertEquals(metadata.getArtifactId(), "test_model");
-
-        List<Artifact> artifacts = metadata.getArtifacts();
-        Assert.assertEquals(artifacts.size(), 1);
-
-        Artifact artifact = artifacts.get(0);
-        Assert.assertEquals(artifact.getName(), "test_model");
-
-        Map<String, Artifact.Item> files = artifact.getFiles();
-        Assert.assertEquals(files.size(), 1);
-
-        Artifact.Item item = files.get("test_model");
-
-        repo.prepare(artifact);
-
-        Path modelPath = repo.getResourceDirectory(artifact);
-        Assert.assertTrue(Files.exists(modelPath));
-
-        String[] list = repo.listDirectory(item, "test_dir");
-        Assert.assertEquals(list[0], "test_file.txt");
-
-        List<String> classes = Utils.readLines(repo.openStream(item, "synset.txt"));
-        Assert.assertEquals(classes.size(), 1);
-
-        Utils.deleteQuietly(modelPath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testSimpleRepositoryArchiveWithQueryString() throws IOException {
-        Path modelFile = Paths.get("build/models/test_model.zip").toAbsolutePath();
-        String url = modelFile.toUri().toString() + "?artifact_id=resnet&model_name=resnet18";
-        Repository repo = Repository.newInstance("archive", url);
-        List<MRL> resources = repo.getResources();
-
-        Assert.assertEquals(resources.size(), 1);
-
-        Metadata metadata = repo.locate(resources.get(0));
-        Assert.assertEquals(metadata.getApplication(), Application.UNDEFINED);
-        Assert.assertEquals(metadata.getGroupId(), DefaultModelZoo.GROUP_ID);
-        Assert.assertEquals(metadata.getArtifactId(), "resnet");
-
-        List<Artifact> artifacts = metadata.getArtifacts();
-        Assert.assertEquals(artifacts.size(), 1);
-
-        Artifact artifact = artifacts.get(0);
-        Assert.assertEquals(artifact.getName(), "resnet18");
-
-        Map<String, Artifact.Item> files = artifact.getFiles();
-        Assert.assertEquals(files.size(), 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testSimpleRepositoryDir() throws IOException {
-        Repository repo =
-                Repository.newInstance(
-                        "archive", "build/models/archive?artifact_id=resnet&model_name=resnet18");
-        List<MRL> resources = repo.getResources();
-
-        Assert.assertEquals(resources.size(), 1);
-
-        Metadata metadata = repo.locate(resources.get(0));
-        Assert.assertEquals(metadata.getApplication(), Application.UNDEFINED);
-        Assert.assertEquals(metadata.getGroupId(), DefaultModelZoo.GROUP_ID);
-        Assert.assertEquals(metadata.getArtifactId(), "resnet");
-
-        List<Artifact> artifacts = metadata.getArtifacts();
-        Assert.assertEquals(artifacts.size(), 1);
-
-        Artifact artifact = artifacts.get(0);
-        Assert.assertEquals(artifact.getName(), "resnet18");
-
-        Map<String, Artifact.Item> files = artifact.getFiles();
-        Assert.assertEquals(files.size(), 2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

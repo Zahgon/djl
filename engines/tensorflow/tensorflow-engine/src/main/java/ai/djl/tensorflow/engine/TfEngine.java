@@ -21,14 +21,12 @@ import ai.djl.ndarray.NDManager;
 import ai.djl.nn.SymbolBlock;
 import ai.djl.tensorflow.engine.javacpp.JavacppUtils;
 import ai.djl.tensorflow.engine.javacpp.LibUtils;
-
 import org.bytedeco.javacpp.PointerScope;
 import org.tensorflow.TensorFlow;
 import org.tensorflow.internal.c_api.TFE_Context;
 import org.tensorflow.internal.c_api.TF_DeviceList;
 import org.tensorflow.internal.c_api.TF_Status;
 import org.tensorflow.internal.c_api.global.tensorflow;
-
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -42,148 +40,75 @@ import java.util.concurrent.atomic.AtomicReference;
 public final class TfEngine extends Engine implements AutoCloseable {
 
     public static final String ENGINE_NAME = "TensorFlow";
+
     static final int RANK = 3;
 
     private static AtomicReference<TFE_Context> eagerSessionHandle;
 
-    private TfEngine() {}
+    private TfEngine() {
+    }
 
     static TfEngine newInstance() {
-        try {
-            LibUtils.loadLibrary();
-            eagerSessionHandle =
-                    new AtomicReference<>(
-                            JavacppUtils.createEagerSession(
-                                    true, 2, JavacppUtils.getSessionConfig()));
-            // call a function from tensorflow-java package to
-            // load the native library right here
-            // if it throws exception, we can catch it here
-            TensorFlow.version();
-            return new TfEngine();
-        } catch (Throwable t) {
-            if (t.getMessage() != null && t.getMessage().contains("libstdc++")) {
-                // Does not mention .so to work with osx .dylib
-                String msg =
-                        "There was an issue with your libstdc++ file required for the Tensorflow"
-                                + " native library.\n"
-                                + "It can be installed or upgraded through gcc by following the"
-                                + " instructions on the TensorFlow install page:"
-                                + " https://docs.djl.ai/master/engines/tensorflow/index.html#note";
-                throw new EngineException(msg, t);
-            }
-
-            throw new EngineException("Failed to load TensorFlow native library", t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new TfModel(name, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public SymbolBlock newSymbolBlock(NDManager manager) {
-        throw new UnsupportedOperationException("TensorFlow does not support empty SymbolBlock");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        return TensorFlow.version();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    @SuppressWarnings({"unchecked", "try"})
+    @SuppressWarnings({ "unchecked", "try" })
     public boolean hasCapability(String capability) {
-        if (StandardCapabilities.MKL.equals(capability)) {
-            return true;
-        } else if (StandardCapabilities.CUDA.equals(capability)) {
-            TF_DeviceList deviceList = null;
-            try (PointerScope ignore = new PointerScope()) {
-                TF_Status status = tensorflow.TF_NewStatus();
-                deviceList = tensorflow.TFE_ContextListDevices(eagerSessionHandle.get(), status);
-                int deviceCount = tensorflow.TF_DeviceListCount(deviceList);
-                for (int i = 0; i < deviceCount; i++) {
-                    if (tensorflow.TF_DeviceListName(deviceList, i, status)
-                            .getString()
-                            .toLowerCase()
-                            .contains("gpu")) {
-                        return true;
-                    }
-                }
-            } finally {
-                // deviceList isn't registered with deallocator
-                // so it's not closed by PointerScope
-                // close it manually
-                synchronized (Objects.requireNonNull(deviceList)) {
-                    if (!deviceList.isNull()) {
-                        tensorflow.TF_DeleteDeviceList(deviceList);
-                    }
-                }
-            }
-            return false;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return TfNDManager.getSystemManager().newSubManager();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return TfNDManager.getSystemManager().newSubManager(device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TFE_Context getEagerSession() {
-        return eagerSessionHandle.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(getEngineName())
-                .append(':')
-                .append(getVersion())
-                .append(", capabilities: [\n\t" + StandardCapabilities.MKL + ",\n");
-        if (hasCapability(StandardCapabilities.CUDA)) {
-            sb.append("\t").append(StandardCapabilities.CUDA).append(",\n"); // NOPMD
-        }
-        sb.append("]\nTensorFlow Library: ").append(LibUtils.getLibName());
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        TFE_Context handle = eagerSessionHandle.getAndSet(null);
-        if (handle != null && !handle.isNull()) {
-            handle.close();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

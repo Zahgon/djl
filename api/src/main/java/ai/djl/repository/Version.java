@@ -28,7 +28,9 @@ import java.util.Objects;
 public class Version implements Comparable<Version> {
 
     private String version;
+
     private boolean snapshot;
+
     private List<Object> comparable;
 
     /**
@@ -55,75 +57,35 @@ public class Version implements Comparable<Version> {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public int compareTo(Version otherVersion) {
-        Comp comp = new Comp();
-        List<Object> other = otherVersion.comparable;
-        int currentSize = comparable.size();
-        int otherSize = other.size();
-        int size = Math.min(currentSize, otherSize);
-        for (int i = 0; i < size; ++i) {
-            int ret = comp.compare(comparable.get(i), other.get(i));
-            if (ret != 0) {
-                return ret;
-            }
-        }
-        return Integer.compare(currentSize, otherSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        return compareTo((Version) o) == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int hashCode() {
-        return Objects.hash(comparable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the major version (assuming major.minor.incremental...) of the version.
-     *
-     * @return the major version
-     */
     public int getMajorVersion() {
-        return get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the minor version (assuming major.minor.incremental...) of the version.
-     *
-     * @return the minor version
-     */
     public int getMinorVersion() {
-        return get(1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the incremental version (assuming major.minor.incremental...) of the version.
-     *
-     * @return the incremental version
-     */
     public int getIncrementalVersion() {
-        return get(2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if this is a snapshot version.
-     *
-     * @return true if this is a snapshot version
-     */
     public boolean isSnapshot() {
-        return snapshot;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,31 +116,21 @@ public class Version implements Comparable<Version> {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A version component that can be either an integer or string. */
+    /**
+     * A version component that can be either an integer or string.
+     */
     private static final class Comp implements Comparator<Object>, Serializable {
 
         private static final long serialVersionUID = 1L;
 
-        /** {@inheritDoc} */
         @Override
         public int compare(Object o1, Object o2) {
-            if (o1 instanceof Integer) {
-                if (o2 instanceof Integer) {
-                    return ((Integer) o1).compareTo((Integer) o2);
-                }
-                return -1;
-            }
-
-            if (o2 instanceof Integer) {
-                return 1;
-            }
-            return ((String) o1).compareTo((String) o2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

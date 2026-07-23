@@ -14,13 +14,16 @@ package ai.djl.genai.huggingface;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents text generation schema. */
+/**
+ * A data class represents text generation schema.
+ */
 public class GenerationOutput {
 
     @SerializedName("generated_text")
     private String generatedText;
 
     private Details details;
+
     private Token token;
 
     /**
@@ -36,30 +39,15 @@ public class GenerationOutput {
         this.token = token;
     }
 
-    /**
-     * Returns the generated text.
-     *
-     * @return the generated text
-     */
     public String getGeneratedText() {
-        return generatedText;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the details.
-     *
-     * @return the details
-     */
     public Details getDetails() {
-        return details;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the token.
-     *
-     * @return the token
-     */
     public Token getToken() {
-        return token;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

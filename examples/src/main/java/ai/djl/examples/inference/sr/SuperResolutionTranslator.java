@@ -23,17 +23,13 @@ import ai.djl.translate.TranslatorContext;
 
 public class SuperResolutionTranslator implements Translator<Image, Image> {
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Image input) {
-        NDManager manager = ctx.getNDManager();
-        return new NDList(input.toNDArray(manager).toType(DataType.FLOAT32, false));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Image processOutput(TranslatorContext ctx, NDList list) {
-        NDArray output = list.get(0).clip(0, 255);
-        return ImageFactory.getInstance().fromNDArray(output.squeeze());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

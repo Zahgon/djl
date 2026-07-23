@@ -24,7 +24,9 @@ public class L2Loss extends Loss {
 
     private float weight;
 
-    /** Calculate L2Loss between the label and prediction, a.k.a. MSE(Mean Square Error). */
+    /**
+     * Calculate L2Loss between the label and prediction, a.k.a. MSE(Mean Square Error).
+     */
     public L2Loss() {
         this("L2Loss");
     }
@@ -49,12 +51,8 @@ public class L2Loss extends Loss {
         this.weight = weight;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList label, NDList prediction) {
-        NDArray pred = prediction.singletonOrThrow();
-        NDArray labelReshaped = label.singletonOrThrow().reshape(pred.getShape());
-        NDArray loss = labelReshaped.sub(pred).square().mul(weight);
-        return loss.mean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

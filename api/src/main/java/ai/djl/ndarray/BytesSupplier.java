@@ -15,40 +15,21 @@ package ai.djl.ndarray;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 
-/** Represents a supplier of {@code byte[]}. */
+/**
+ * Represents a supplier of {@code byte[]}.
+ */
 public interface BytesSupplier {
 
-    /**
-     * Returns the {@code byte[]} presentation of the object.
-     *
-     * @return the {@code byte[]} presentation of the object
-     */
     default byte[] getAsBytes() {
-        ByteBuffer bb = toByteBuffer();
-        if (bb.hasArray() && bb.remaining() == bb.array().length) {
-            return bb.array();
-        }
-        byte[] buf = new byte[bb.remaining()];
-        bb.get(buf);
-        return buf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@code String} presentation of the object.
-     *
-     * @return the {@code String} presentation of the object
-     */
     default String getAsString() {
-        return new String(getAsBytes(), StandardCharsets.UTF_8);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the object that backs this {@code BytesSupplier}.
-     *
-     * @return the object that backs this {@code BytesSupplier}
-     */
     default Object getAsObject() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,33 +39,15 @@ public interface BytesSupplier {
      */
     ByteBuffer toByteBuffer();
 
-    /**
-     * Wraps a byte array into a {code BytesSupplier}.
-     *
-     * @param buf the byte array that will back this {code BytesSupplier}
-     * @return a {@code BytesSupplier}
-     */
     static BytesSupplier wrap(byte[] buf) {
-        return new BytesSupplierImpl(buf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps a string into a {code BytesSupplier}.
-     *
-     * @param value the string that will back this {code BytesSupplier}
-     * @return a {@code BytesSupplier}
-     */
     static BytesSupplier wrap(String value) {
-        return new BytesSupplierImpl(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Wraps an object as json into a {code BytesSupplier}.
-     *
-     * @param object the object that will back this {code BytesSupplier}
-     * @return a {@code BytesSupplier}
-     */
     static BytesSupplier wrapAsJson(Object object) {
-        return new BytesSupplierImpl(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,9 +14,7 @@ package ai.djl.modality.cv.output;
 
 import ai.djl.util.JsonSerializable;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonObject;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
@@ -38,6 +36,7 @@ public class Rectangle implements BoundingBox, JsonSerializable {
     private List<Point> corners;
 
     private double width;
+
     private double height;
 
     /**
@@ -71,171 +70,69 @@ public class Rectangle implements BoundingBox, JsonSerializable {
         corners.add(new Point(point.getX(), point.getY() + height));
     }
 
-    /** {@inheritDoc} */
     @Override
     public Rectangle getBounds() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterable<Point> getPath() {
-        return corners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Point getPoint() {
-        return corners.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public double getIoU(BoundingBox box) {
-        Rectangle rect = box.getBounds();
-
-        // computing area of each rectangles
-        double s1 = (width + 1) * (height + 1);
-        double s2 = (rect.getWidth() + 1) * (rect.getHeight() + 1);
-        double sumArea = s1 + s2;
-
-        // find each edge of intersect rectangle
-        double left = Math.max(getX(), rect.getX());
-        double top = Math.max(getY(), rect.getY());
-        double right = Math.min(getX() + getWidth(), rect.getX() + rect.getWidth());
-        double bottom = Math.min(getY() + getHeight(), rect.getY() + rect.getHeight());
-
-        // judge if there is a intersect
-        if (left > right || top > bottom) {
-            return 0.0;
-        }
-
-        double intersect = (right - left + 1) * (bottom - top + 1);
-        return intersect / (sumArea - intersect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the left x-coordinate of the Rectangle.
-     *
-     * @return the left x-coordinate of the Rectangle (0-1)
-     */
     public double getX() {
-        return getPoint().getX();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the top y-coordinate of the Rectangle.
-     *
-     * @return the top y-coordinate of the Rectangle (0-1)
-     */
     public double getY() {
-        return getPoint().getY();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the width of the Rectangle.
-     *
-     * @return the width of the Rectangle (0-1)
-     */
     public double getWidth() {
-        return width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the height of the Rectangle.
-     *
-     * @return the height of the Rectangle (0-1)
-     */
     public double getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the upper left and bottom right coordinates.
-     *
-     * @return the upper left and bottom right coordinates
-     */
     public double[] getCoordinates() {
-        Point upLeft = corners.get(0);
-        Point bottomRight = corners.get(2);
-        return new double[] {upLeft.getX(), upLeft.getY(), bottomRight.getX(), bottomRight.getY()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public JsonObject serialize() {
-        JsonObject ret = new JsonObject();
-        ret.add("rect", JsonUtils.GSON.toJsonTree(getCoordinates()));
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return toJson();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies nms (non-maximum suppression) to the list of rectangles.
-     *
-     * @param boxes an list of {@code Rectangle}
-     * @param scores a list of scores
-     * @param nmsThreshold the nms threshold
-     * @return the filtered list with the index of the original list
-     */
-    public static List<Integer> nms(
-            List<Rectangle> boxes, List<Double> scores, float nmsThreshold) {
-        List<Integer> ret = new ArrayList<>();
-        PriorityQueue<Integer> pq =
-                new PriorityQueue<>(
-                        50,
-                        (lhs, rhs) -> {
-                            // Intentionally reversed to put high confidence at the head of the
-                            // queue.
-                            return Double.compare(scores.get(rhs), scores.get(lhs));
-                        });
-        for (int i = 0; i < boxes.size(); ++i) {
-            pq.add(i);
-        }
-
-        // do non maximum suppression
-        while (!pq.isEmpty()) {
-            // insert detection with max confidence
-            int[] detections = pq.stream().mapToInt(Integer::intValue).toArray();
-            ret.add(detections[0]);
-            Rectangle box = boxes.get(detections[0]);
-            pq.clear();
-            for (int i = 1; i < detections.length; i++) {
-                int detection = detections[i];
-                Rectangle location = boxes.get(detection);
-                if (box.boxIou(location) < nmsThreshold) {
-                    pq.add(detection);
-                }
-            }
-        }
-        return ret;
+    public static List<Integer> nms(List<Rectangle> boxes, List<Double> scores, float nmsThreshold) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private double boxIou(Rectangle other) {
         double intersection = intersection(other);
-        double union =
-                getWidth() * getHeight() + other.getWidth() * other.getHeight() - intersection;
+        double union = getWidth() * getHeight() + other.getWidth() * other.getHeight() - intersection;
         return intersection / union;
     }
 
     private double intersection(Rectangle b) {
-        double w =
-                overlap(
-                        (getX() * 2 + getWidth()) / 2,
-                        getWidth(),
-                        (b.getX() * 2 + b.getWidth()) / 2,
-                        b.getWidth());
-        double h =
-                overlap(
-                        (getY() * 2 + getHeight()) / 2,
-                        getHeight(),
-                        (b.getY() * 2 + b.getHeight()) / 2,
-                        b.getHeight());
+        double w = overlap((getX() * 2 + getWidth()) / 2, getWidth(), (b.getX() * 2 + b.getWidth()) / 2, b.getWidth());
+        double h = overlap((getY() * 2 + getHeight()) / 2, getHeight(), (b.getY() * 2 + b.getHeight()) / 2, b.getHeight());
         if (w < 0 || h < 0) {
             return 0;
         }

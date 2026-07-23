@@ -21,9 +21,8 @@ import ai.djl.repository.zoo.ZooProvider;
  */
 public class OrtZooProvider implements ZooProvider {
 
-    /** {@inheritDoc} */
     @Override
     public ModelZoo getModelZoo() {
-        return new OrtModelZoo();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

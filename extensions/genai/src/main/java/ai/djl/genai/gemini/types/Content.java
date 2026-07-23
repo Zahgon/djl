@@ -15,11 +15,14 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Content {
 
     private List<Part> parts;
+
     private String role;
 
     Content(Builder builder) {
@@ -28,58 +31,56 @@ public class Content {
     }
 
     public List<Part> getParts() {
-        return parts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRole() {
-        return role;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder text(String text) {
-        return builder().addPart(Part.text(text)).role("user");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder fileData(String fileUri, String mimeType) {
-        return builder().addPart(Part.fileData(fileUri, mimeType)).role("user");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder inlineData(byte[] bytes, String mimeType) {
-        return builder().addPart(Part.inlineData(bytes, mimeType)).role("user");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Content}. */
+    /**
+     * Builder class for {@code Content}.
+     */
     public static final class Builder {
 
         List<Part> parts = new ArrayList<>();
+
         String role;
 
         public Builder parts(List<Part> parts) {
-            this.parts.clear();
-            this.parts.addAll(parts);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addPart(Part part) {
-            this.parts.add(part);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addPart(Part.Builder part) {
-            this.parts.add(part.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder role(String role) {
-            this.role = role;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Content build() {
-            return new Content(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

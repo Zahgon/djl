@@ -23,7 +23,6 @@ import ai.djl.nn.Parameter;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
 import ai.djl.util.Preconditions;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -53,11 +52,13 @@ public class LinearCollection extends AbstractBlock {
     private static final byte VERSION = 1;
 
     private long units;
+
     private long inputFeatures;
 
     private Shape inputShape;
 
     private Parameter weight;
+
     private Parameter bias;
 
     private int[] shiftBatchAxis;
@@ -67,177 +68,77 @@ public class LinearCollection extends AbstractBlock {
     LinearCollection(Builder builder) {
         super(VERSION);
         units = builder.units;
-        weight =
-                addParameter(
-                        Parameter.builder()
-                                .setName("weight")
-                                .setType(Parameter.Type.WEIGHT)
-                                .build());
+        weight = addParameter(Parameter.builder().setName("weight").setType(Parameter.Type.WEIGHT).build());
         if (builder.bias) {
-            bias =
-                    addParameter(
-                            Parameter.builder()
-                                    .setName("bias")
-                                    .setType(Parameter.Type.BIAS)
-                                    .build());
+            bias = addParameter(Parameter.builder().setName("bias").setType(Parameter.Type.BIAS).build());
         }
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        Device device = input.getDevice();
-        NDArray weightArr = parameterStore.getValue(weight, device, training);
-        NDArray biasArr = parameterStore.getValue(bias, device, training);
-        return linear(input, weightArr, biasArr);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputs) {
-        return new Shape[] {inputs[0].slice(0, inputs[0].dimension() - 1).add(units)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PairList<String, Shape> describeInput() {
-        return new PairList<>(
-                Collections.singletonList("linearInput"), Collections.singletonList(inputShape));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void beforeInitialize(Shape... inputShapes) {
-        super.beforeInitialize(inputShapes);
-        Preconditions.checkArgument(inputShapes.length == 1, "Linear block only support 1 input");
-        Shape input = inputShapes[0];
-        inputFeatures = input.slice(1).size();
-        inputShape = input.slice(0, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Shape[] inputShapes) {
-        Shape input = inputShapes[0];
-        weight.setShape(input.slice(1).add(units));
-        if (bias != null) {
-            bias.setShape(input.slice(1, input.dimension() - 1).add(units));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void saveMetadata(DataOutputStream os) throws IOException {
-        os.writeLong(units);
-        os.writeLong(inputFeatures);
-        os.write(inputShape.getEncoded());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        switch (loadVersion) {
-            case VERSION:
-                units = is.readLong();
-                inputFeatures = is.readLong();
-                break;
-            default:
-                throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
-        inputShape = Shape.decode(is);
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies linear transformations to the incoming data.
-     *
-     * @param input input X: [x_1, s_1, s_2, …, s_t, input_dim]
-     * @param weight weight W: [s_1, s_2, …, s_t, input_dim, units]
-     * @param bias bias b: [s_1, s_2, …, s_t, units]
-     * @return output Y: [x_1, s_1, s_2, …, s_t, units]
-     */
     public NDList linear(NDArray input, NDArray weight, NDArray bias) {
-        if (shiftBatchAxis == null) {
-            // as the batch axis is the first axis in the shape of the input resp. output
-            // arrays, it needs to be shifted in order to bring the split axes in front resp. back
-            // again to be suitable for matMul;
-            // in case there is only one split axis, the transpose array (1,0,2) could be used for
-            // both shifts, but for the general case we calculate the transpose arrays here
-            int dim = input.getShape().dimension();
-            shiftBatchAxis = new int[dim];
-            reverseShiftBatchAxis = new int[dim];
-            for (int d = 0; d < dim - 2; d++) {
-                shiftBatchAxis[d] = d + 1;
-                reverseShiftBatchAxis[d + 1] = d;
-            }
-            shiftBatchAxis[dim - 1] = dim - 1;
-            reverseShiftBatchAxis[dim - 1] = dim - 1;
-            shiftBatchAxis[dim - 2] = 0;
-            reverseShiftBatchAxis[0] = dim - 2;
-        }
-        NDArray resultArr =
-                input.transpose(shiftBatchAxis).matMul(weight).transpose(reverseShiftBatchAxis);
-        if (bias != null) {
-            resultArr.addi(bias);
-        }
-        return new NDList(resultArr);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code Linear}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link LinearCollection} type of {@link Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link LinearCollection} type of {@link Block}. */
     public static final class Builder {
 
         private long units;
+
         private boolean bias = true;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /**
-         * Sets the number of output channels.
-         *
-         * @param units the number of desired output channels
-         * @return this Builder
-         */
         public Builder setUnits(long units) {
-            this.units = units;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional parameter that indicates whether to include a bias vector with default
-         * value of true.
-         *
-         * @param bias whether to use a bias vector parameter
-         * @return this Builder
-         */
         public Builder optBias(boolean bias) {
-            this.bias = bias;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Returns the constructed {@code Linear}.
-         *
-         * @return the constructed {@code Linear}
-         * @throws IllegalArgumentException if all required parameters (outChannels) have not been
-         *     set
-         */
         public LinearCollection build() {
-            Preconditions.checkArgument(units > 0, "You must specify unit");
-            return new LinearCollection(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

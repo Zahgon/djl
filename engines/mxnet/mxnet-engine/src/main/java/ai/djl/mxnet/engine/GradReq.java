@@ -12,13 +12,15 @@
  */
 package ai.djl.mxnet.engine;
 
-/** An enum that indicates whether gradient is required. */
+/**
+ * An enum that indicates whether gradient is required.
+ */
 public enum GradReq {
-    NULL("null", 0),
-    WRITE("write", 1),
-    ADD("add", 3);
+
+    NULL("null", 0), WRITE("write", 1), ADD("add", 3);
 
     private String type;
+
     private int value;
 
     GradReq(String type, int value) {
@@ -26,21 +28,11 @@ public enum GradReq {
         this.value = value;
     }
 
-    /**
-     * Gets the type of this {@code GradReq}.
-     *
-     * @return the type
-     */
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the value of this {@code GradType}.
-     *
-     * @return the value
-     */
     public int getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

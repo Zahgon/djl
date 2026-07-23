@@ -22,7 +22,6 @@ import ai.djl.training.Trainer;
 import ai.djl.training.TrainingConfig;
 import ai.djl.translate.Translator;
 import ai.djl.util.PairList;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -51,75 +50,28 @@ import java.util.function.Function;
  */
 public interface Model extends AutoCloseable {
 
-    /**
-     * Creates an empty model instance.
-     *
-     * @param name the model name
-     * @return a new Model instance
-     */
     static Model newInstance(String name) {
-        return newInstance(name, (Device) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an empty model instance on the specified {@link Device}.
-     *
-     * @param name the model name
-     * @param device the device to load the model onto
-     * @return a new model instance
-     */
     static Model newInstance(String name, Device device) {
-        return Engine.getInstance().newModel(name, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an empty model instance on the specified {@link Device} and engine.
-     *
-     * @param name the model name
-     * @param engineName the name of the engine
-     * @return a new model instance
-     */
     static Model newInstance(String name, String engineName) {
-        Engine engine = Engine.getEngine(engineName);
-        return engine.newModel(name, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates an empty model instance on the specified {@link Device} and engine.
-     *
-     * @param name the model name
-     * @param device the device to load the model onto
-     * @param engineName the name of the engine
-     * @return a new model instance
-     */
     static Model newInstance(String name, Device device, String engineName) {
-        if (engineName == null || engineName.isEmpty()) {
-            return newInstance(name, device);
-        }
-        return Engine.getEngine(engineName).newModel(name, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads the model from the {@code modelPath}.
-     *
-     * @param modelPath the directory or file path of the model location
-     * @throws IOException when IO operation fails in loading a resource
-     * @throws MalformedModelException if model file is corrupted
-     */
     default void load(Path modelPath) throws IOException, MalformedModelException {
-        load(modelPath, null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Loads the model from the {@code modelPath} and the given name.
-     *
-     * @param modelPath the directory or file path of the model location
-     * @param prefix the model file name or path prefix
-     * @throws IOException when IO operation fails in loading a resource
-     * @throws MalformedModelException if model file is corrupted
-     */
     default void load(Path modelPath, String prefix) throws IOException, MalformedModelException {
-        load(modelPath, prefix, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,18 +83,10 @@ public interface Model extends AutoCloseable {
      * @throws IOException when IO operation fails in loading a resource
      * @throws MalformedModelException if model file is corrupted
      */
-    void load(Path modelPath, String prefix, Map<String, ?> options)
-            throws IOException, MalformedModelException;
+    void load(Path modelPath, String prefix, Map<String, ?> options) throws IOException, MalformedModelException;
 
-    /**
-     * Loads the model from the {@code InputStream}.
-     *
-     * @param is the {@code InputStream} to load the model from
-     * @throws IOException when IO operation fails in loading a resource
-     * @throws MalformedModelException if model file is corrupted
-     */
     default void load(InputStream is) throws IOException, MalformedModelException {
-        load(is, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -207,19 +151,8 @@ public interface Model extends AutoCloseable {
      */
     String getProperty(String key);
 
-    /**
-     * Returns the property of the model based on property name.
-     *
-     * @param key the name of the property
-     * @param defValue the default value if key not found
-     * @return the value of the property
-     */
     default String getProperty(String key, String defValue) {
-        String value = getProperty(key);
-        if (value == null || value.isEmpty()) {
-            return defValue;
-        }
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -233,34 +166,12 @@ public interface Model extends AutoCloseable {
      */
     void setProperty(String key, String value);
 
-    /**
-     * Returns the property of the model based on property name.
-     *
-     * @param key the name of the property
-     * @param defValue the default value if key not found
-     * @return the value of the property
-     */
     default int intProperty(String key, int defValue) {
-        String value = getProperty(key);
-        if (value == null || value.isEmpty()) {
-            return defValue;
-        }
-        return Integer.parseInt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the property of the model based on property name.
-     *
-     * @param key the name of the property
-     * @param defValue the default value if key not found
-     * @return the value of the property
-     */
     default long longProperty(String key, long defValue) {
-        String value = getProperty(key);
-        if (value == null || value.isEmpty()) {
-            return defValue;
-        }
-        return Integer.parseInt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -278,16 +189,8 @@ public interface Model extends AutoCloseable {
      */
     Trainer newTrainer(TrainingConfig trainingConfig);
 
-    /**
-     * Creates a new Predictor based on the model on the current device.
-     *
-     * @param translator the object used for pre-processing and postprocessing
-     * @param <I> the input object for pre-processing
-     * @param <O> the output object from postprocessing
-     * @return an instance of {@code Predictor}
-     */
     default <I, O> Predictor<I, O> newPredictor(Translator<I, O> translator) {
-        return newPredictor(translator, getNDManager().getDevice());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,29 +283,17 @@ public interface Model extends AutoCloseable {
      */
     DataType getDataType();
 
-    /**
-     * Casts the model to support a different precision level.
-     *
-     * <p>For example, you can cast the precision from Float to Int
-     *
-     * @param dataType the target dataType you would like to cast to
-     */
     default void cast(DataType dataType) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default void quantize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Converts the model to use a lower precision quantized network.
-     *
-     * <p>Quantization converts the network to use int8 data type where possible for smaller model
-     * size and faster computation without too large a drop in accuracy. See <a
-     * href="https://arxiv.org/abs/1412.6115">original paper</a>.
+     * {@inheritDoc}
      */
-    default void quantize() {
-        throw new UnsupportedOperationException("Not implemented yet");
-    }
-
-    /** {@inheritDoc} */
     @Override
     void close();
 }

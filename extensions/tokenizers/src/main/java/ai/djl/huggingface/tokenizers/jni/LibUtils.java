@@ -16,10 +16,8 @@ import ai.djl.engine.EngineException;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.Platform;
 import ai.djl.util.Utils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -33,19 +31,21 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Utilities for finding the Huggingface tokenizer native binary on the System. */
+/**
+ * Utilities for finding the Huggingface tokenizer native binary on the System.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public final class LibUtils {
 
     private static final Logger logger = LoggerFactory.getLogger(LibUtils.class);
 
     private static final String LIB_NAME = System.mapLibraryName("tokenizers");
-    private static final Pattern VERSION_PATTERN =
-            Pattern.compile(
-                    "(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)-(\\d+\\.\\d+\\.\\d+)(-SNAPSHOT)?(-\\d+)?");
-    private static final int[] SUPPORTED_CUDA_VERSIONS = {122};
-    private static final Set<String> SUPPORTED_CUDA_ARCH =
-            new HashSet<>(Arrays.asList("80", "86", "89", "90"));
+
+    private static final Pattern VERSION_PATTERN = Pattern.compile("(\\d+\\.\\d+\\.\\d+(-[a-z]+)?)-(\\d+\\.\\d+\\.\\d+)(-SNAPSHOT)?(-\\d+)?");
+
+    private static final int[] SUPPORTED_CUDA_VERSIONS = { 122 };
+
+    private static final Set<String> SUPPORTED_CUDA_ARCH = new HashSet<>(Arrays.asList("80", "86", "89", "90"));
 
     private static EngineException exception;
 
@@ -57,37 +57,31 @@ public final class LibUtils {
         }
     }
 
-    private LibUtils() {}
+    private LibUtils() {
+    }
 
     public static void checkStatus() {
-        if (exception != null) {
-            throw exception;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void loadLibrary() {
         if ("http://www.android.com/".equals(System.getProperty("java.vendor.url"))) {
-            System.loadLibrary("djl_tokenizer"); // NOPMD
+            // NOPMD
+            System.loadLibrary("djl_tokenizer");
             return;
         }
-
         String[] libs;
         if (System.getProperty("os.name").startsWith("Windows")) {
-            libs =
-                    new String[] {
-                        "libwinpthread-1.dll", "libgcc_s_seh-1.dll", "libstdc++-6.dll", LIB_NAME
-                    };
+            libs = new String[] { "libwinpthread-1.dll", "libgcc_s_seh-1.dll", "libstdc++-6.dll", LIB_NAME };
         } else {
-            libs = new String[] {LIB_NAME};
+            libs = new String[] { LIB_NAME };
         }
-
         Platform platform = Platform.detectPlatform("tokenizers");
         Path dir = findOverrideLibrary(platform);
         if (dir == null) {
             dir = copyJniLibrary(libs, platform);
         }
         logger.debug("Loading huggingface library from: {}", dir);
-
         for (String libName : libs) {
             String path = dir.resolve(libName).toString();
             logger.debug("Loading native library: {}", path);
@@ -95,7 +89,8 @@ public final class LibUtils {
             if (nativeHelper != null && !nativeHelper.isEmpty()) {
                 ClassLoaderUtils.nativeLoad(nativeHelper, path);
             } else {
-                System.load(path); // NOPMD
+                // NOPMD
+                System.load(path);
             }
         }
     }
@@ -143,7 +138,6 @@ public final class LibUtils {
                 flavor = platform.getFlavor();
             }
         }
-
         // Find the highest matching CUDA version
         if (flavor.startsWith("cu")) {
             boolean match = false;
@@ -161,16 +155,12 @@ public final class LibUtils {
                 }
             }
             if (!match) {
-                logger.warn(
-                        "No matching cuda flavor for {} found: {}/sm_{}.",
-                        classifier,
-                        flavor,
-                        cudaArch);
-                flavor = "cpu"; // Fallback to CPU
+                logger.warn("No matching cuda flavor for {} found: {}/sm_{}.", classifier, flavor, cudaArch);
+                // Fallback to CPU
+                flavor = "cpu";
                 cudaArch = "";
             }
         }
-
         Path dir = cacheDir.resolve(version + '-' + flavor + '-' + classifier);
         if (!cudaArch.isEmpty()) {
             dir = dir.resolve(cudaArch);
@@ -180,12 +170,10 @@ public final class LibUtils {
         if (Files.exists(path)) {
             return dir.toAbsolutePath();
         }
-
         // Copy JNI library from classpath
         if (copyJniLibraryFromClasspath(libs, dir, classifier, flavor)) {
             return dir.toAbsolutePath();
         }
-
         // Download JNI library
         if (flavor.startsWith("cu")) {
             Matcher matcher = VERSION_PATTERN.matcher(version);
@@ -194,21 +182,18 @@ public final class LibUtils {
             }
             String jniVersion = matcher.group(1);
             String djlVersion = matcher.group(3);
-
             downloadJniLib(path, djlVersion, jniVersion, classifier, flavor + '-' + cudaArch);
             return dir.toAbsolutePath();
         }
         throw new EngineException("Unexpected flavor: " + flavor);
     }
 
-    private static boolean copyJniLibraryFromClasspath(
-            String[] libs, Path dir, String classifier, String flavor) {
+    private static boolean copyJniLibraryFromClasspath(String[] libs, Path dir, String classifier, String flavor) {
         Path tmp = null;
         try {
             Path parent = Objects.requireNonNull(dir.getParent());
             Files.createDirectories(parent);
             tmp = Files.createTempDirectory(parent, "tmp");
-
             for (String libName : libs) {
                 String libPath = "native/lib/" + classifier + "/" + flavor + "/" + libName;
                 if (ClassLoaderUtils.getResource(libPath) == null) {
@@ -233,19 +218,8 @@ public final class LibUtils {
         return false;
     }
 
-    private static void downloadJniLib(
-            Path path, String djlVersion, String version, String classifier, String flavor) {
-        String url =
-                "https://publish.djl.ai/tokenizers/"
-                        + version
-                        + "/jnilib/"
-                        + djlVersion
-                        + '/'
-                        + classifier
-                        + '/'
-                        + flavor
-                        + '/'
-                        + LIB_NAME;
+    private static void downloadJniLib(Path path, String djlVersion, String version, String classifier, String flavor) {
+        String url = "https://publish.djl.ai/tokenizers/" + version + "/jnilib/" + djlVersion + '/' + classifier + '/' + flavor + '/' + LIB_NAME;
         logger.info("Downloading jni {} to cache ...", url);
         Path parent = Objects.requireNonNull(path.getParent());
         Path tmp = null;

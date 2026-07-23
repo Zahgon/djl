@@ -18,16 +18,15 @@ import ai.djl.modality.cv.output.DetectedObjects;
 import ai.djl.modality.cv.translator.ObjectDetectionTranslatorFactory;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
-
 import java.util.Map;
 
-/** An {@link TranslatorFactory} that creates a {@link TfSsdTranslator} instance. */
+/**
+ * An {@link TranslatorFactory} that creates a {@link TfSsdTranslator} instance.
+ */
 public class TfSsdTranslatorFactory extends ObjectDetectionTranslatorFactory {
 
-    /** {@inheritDoc} */
     @Override
-    protected Translator<Image, DetectedObjects> buildBaseTranslator(
-            Model model, Map<String, ?> arguments) {
-        return TfSsdTranslator.builder(arguments).build();
+    protected Translator<Image, DetectedObjects> buildBaseTranslator(Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

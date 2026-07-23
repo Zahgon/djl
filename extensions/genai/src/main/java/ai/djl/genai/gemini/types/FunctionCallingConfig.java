@@ -14,11 +14,14 @@ package ai.djl.genai.gemini.types;
 
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class FunctionCallingConfig {
 
     private List<String> allowedFunctionNames;
+
     private FunctionCallingConfigMode mode;
 
     FunctionCallingConfig(Builder builder) {
@@ -27,35 +30,36 @@ public class FunctionCallingConfig {
     }
 
     public List<String> getAllowedFunctionNames() {
-        return allowedFunctionNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FunctionCallingConfigMode getMode() {
-        return mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code FunctionCallingConfig}. */
+    /**
+     * Builder class for {@code FunctionCallingConfig}.
+     */
     public static final class Builder {
 
         List<String> allowedFunctionNames;
+
         FunctionCallingConfigMode mode;
 
         public Builder allowedFunctionNames(List<String> allowedFunctionNames) {
-            this.allowedFunctionNames = allowedFunctionNames;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder mode(FunctionCallingConfigMode mode) {
-            this.mode = mode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FunctionCallingConfig build() {
-            return new FunctionCallingConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

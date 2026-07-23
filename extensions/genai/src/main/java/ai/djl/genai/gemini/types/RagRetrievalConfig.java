@@ -12,13 +12,18 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RagRetrievalConfig {
 
     private RagRetrievalConfigFilter filter;
+
     private RagRetrievalConfigHybridSearch hybridSearch;
+
     private RagRetrievalConfigRanking ranking;
+
     private Integer topK;
 
     RagRetrievalConfig(Builder builder) {
@@ -29,70 +34,68 @@ public class RagRetrievalConfig {
     }
 
     public RagRetrievalConfigFilter getFilter() {
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RagRetrievalConfigHybridSearch getHybridSearch() {
-        return hybridSearch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public RagRetrievalConfigRanking getRanking() {
-        return ranking;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getTopK() {
-        return topK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RagRetrievalConfig}. */
+    /**
+     * Builder class for {@code RagRetrievalConfig}.
+     */
     public static final class Builder {
 
         RagRetrievalConfigFilter filter;
+
         RagRetrievalConfigHybridSearch hybridSearch;
+
         RagRetrievalConfigRanking ranking;
+
         Integer topK;
 
         public Builder filter(RagRetrievalConfigFilter filter) {
-            this.filter = filter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder filter(RagRetrievalConfigFilter.Builder filter) {
-            this.filter = filter.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder hybridSearch(RagRetrievalConfigHybridSearch hybridSearch) {
-            this.hybridSearch = hybridSearch;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder hybridSearch(RagRetrievalConfigHybridSearch.Builder hybridSearch) {
-            this.hybridSearch = hybridSearch.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ranking(RagRetrievalConfigRanking ranking) {
-            this.ranking = ranking;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder ranking(RagRetrievalConfigRanking.Builder ranking) {
-            this.ranking = ranking.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder topK(Integer topK) {
-            this.topK = topK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RagRetrievalConfig build() {
-            return new RagRetrievalConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

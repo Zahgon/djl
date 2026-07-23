@@ -22,7 +22,9 @@ import ai.djl.ndarray.NDList;
 public class IndexLoss extends Loss {
 
     private Loss loss;
+
     private Integer predictionsIndex;
+
     private Integer labelsIndex;
 
     /**
@@ -49,10 +51,9 @@ public class IndexLoss extends Loss {
         this.labelsIndex = labelsIndex;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        return loss.evaluate(getLabels(labels), getPredictions(predictions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDList getPredictions(NDList predictions) {

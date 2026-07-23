@@ -14,7 +14,9 @@ package ai.djl.ndarray.index.dim;
 
 import ai.djl.ndarray.NDArray;
 
-/** An {@link NDIndexElement} that gets elements by index in the specified axis. */
+/**
+ * An {@link NDIndexElement} that gets elements by index in the specified axis.
+ */
 public class NDIndexPick implements NDIndexElement {
 
     private NDArray index;
@@ -28,18 +30,12 @@ public class NDIndexPick implements NDIndexElement {
         this.index = index;
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the index to pick.
-     *
-     * @return the index to pick
-     */
     public NDArray getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

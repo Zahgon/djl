@@ -14,47 +14,19 @@ package ai.djl.pytorch.engine;
 
 import ai.djl.Device;
 
-/** DeviceType is the PyTorch equivalent of the types in {@link Device}. */
+/**
+ * DeviceType is the PyTorch equivalent of the types in {@link Device}.
+ */
 public final class PtDeviceType {
 
-    private PtDeviceType() {}
-
-    /**
-     * Converts a {@link Device} to the corresponding PyTorch device number.
-     *
-     * @param device the java {@link Device}
-     * @return the PyTorch device number
-     */
-    public static int toDeviceType(Device device) {
-        String deviceType = device.getDeviceType();
-
-        if (Device.Type.CPU.equals(deviceType)) {
-            return 0;
-        } else if (Device.Type.GPU.equals(deviceType)) {
-            return 1;
-        } else if ("mps".equals(deviceType)) {
-            return 13;
-        } else {
-            throw new IllegalArgumentException("Unsupported device: " + device);
-        }
+    private PtDeviceType() {
     }
 
-    /**
-     * Converts from an PyTorch device number to {@link Device}.
-     *
-     * @param deviceType the PyTorch device number
-     * @return the corresponding {@link Device}
-     */
+    public static int toDeviceType(Device device) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public static String fromDeviceType(int deviceType) {
-        switch (deviceType) {
-            case 0:
-                return Device.Type.CPU;
-            case 1:
-                return Device.Type.GPU;
-            case 13:
-                return "mps";
-            default:
-                throw new IllegalArgumentException("Unsupported deviceType: " + deviceType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

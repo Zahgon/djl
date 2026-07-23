@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.evaluator;
 
 import ai.djl.modality.cv.MultiBoxTarget;
@@ -38,20 +37,8 @@ public class SingleShotDetectionAccuracy extends AbstractAccuracy {
         super(name, 0);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Pair<Long, NDArray> accuracyHelper(NDList labels, NDList predictions) {
-        NDArray anchors = predictions.get(0);
-        NDArray classPredictions = predictions.get(1);
-        NDList targets =
-                multiBoxTarget.target(
-                        new NDList(anchors, labels.head(), classPredictions.transpose(0, 2, 1)));
-        NDArray classLabels = targets.get(2);
-        checkLabelShapes(classLabels, classPredictions);
-        NDArray predictionReduced = classPredictions.argMax(-1);
-        long total = classLabels.size();
-        NDArray numCorrect =
-                classLabels.toType(DataType.INT64, false).eq(predictionReduced).countNonzero();
-        return new Pair<>(total, numCorrect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

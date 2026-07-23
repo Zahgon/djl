@@ -32,18 +32,19 @@ public class SimpleTokenizer implements Tokenizer {
         this.delimiter = delimiter;
     }
 
-    /** Creates an instance of {@code SimpleTokenizer} with the default delimiter (" "). */
-    public SimpleTokenizer() {}
-
-    /** {@inheritDoc} */
-    @Override
-    public List<String> tokenize(String sentence) {
-        return Arrays.asList(sentence.split(delimiter));
+    /**
+     * Creates an instance of {@code SimpleTokenizer} with the default delimiter (" ").
+     */
+    public SimpleTokenizer() {
     }
 
-    /** {@inheritDoc} */
+    @Override
+    public List<String> tokenize(String sentence) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     @Override
     public String buildSentence(List<String> tokens) {
-        return String.join(delimiter, tokens);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

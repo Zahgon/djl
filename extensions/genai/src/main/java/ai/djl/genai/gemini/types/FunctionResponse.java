@@ -14,14 +14,20 @@ package ai.djl.genai.gemini.types;
 
 import java.util.Map;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class FunctionResponse {
 
     private String id;
+
     private String name;
+
     private Map<String, Object> response;
+
     private FunctionResponseScheduling scheduling;
+
     private Boolean willContinue;
 
     FunctionResponse(Builder builder) {
@@ -33,65 +39,66 @@ public class FunctionResponse {
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getResponse() {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FunctionResponseScheduling getScheduling() {
-        return scheduling;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getWillContinue() {
-        return willContinue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code FunctionResponse}. */
+    /**
+     * Builder class for {@code FunctionResponse}.
+     */
     public static final class Builder {
 
         String id;
+
         String name;
+
         Map<String, Object> response;
+
         FunctionResponseScheduling scheduling;
+
         Boolean willContinue;
 
         public Builder id(String id) {
-            this.id = id;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder response(Map<String, Object> response) {
-            this.response = response;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder scheduling(FunctionResponseScheduling scheduling) {
-            this.scheduling = scheduling;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder willContinue(Boolean willContinue) {
-            this.willContinue = willContinue;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FunctionResponse build() {
-            return new FunctionResponse(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

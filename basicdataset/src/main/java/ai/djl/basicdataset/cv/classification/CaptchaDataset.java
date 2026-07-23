@@ -28,7 +28,6 @@ import ai.djl.training.dataset.RandomAccessDataset;
 import ai.djl.training.dataset.Record;
 import ai.djl.translate.Pipeline;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -44,19 +43,27 @@ import java.util.List;
 public class CaptchaDataset extends RandomAccessDataset {
 
     private static final String ARTIFACT_ID = "captcha";
+
     private static final String VERSION = "1.1";
 
     public static final int IMAGE_WIDTH = 160;
+
     public static final int IMAGE_HEIGHT = 60;
+
     public static final int CAPTCHA_LENGTH = 6;
+
     public static final int CAPTCHA_OPTIONS = 12;
 
     private Usage usage;
+
     private List<String> items;
+
     private Artifact.Item dataItem;
+
     private String pathPrefix;
 
     private MRL mrl;
+
     private boolean prepared;
 
     /**
@@ -70,70 +77,27 @@ public class CaptchaDataset extends RandomAccessDataset {
         mrl = builder.getMrl();
     }
 
-    /**
-     * Creates a builder to build a {@link CaptchaDataset}.
-     *
-     * @return a new builder
-     */
     public static CaptchaDataset.Builder builder() {
-        return new CaptchaDataset.Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Record get(NDManager manager, long index) throws IOException {
-        String item = items.get(Math.toIntExact(index));
-        Path imagePath = mrl.getRepository().getFile(dataItem, pathPrefix + '/' + item + ".jpeg");
-        NDArray imageArray =
-                ImageFactory.getInstance()
-                        .fromFile(imagePath)
-                        .toNDArray(manager, Image.Flag.GRAYSCALE);
-        NDList data = new NDList(imageArray);
-
-        NDList labels = new NDList(CAPTCHA_LENGTH);
-        char[] labelChars = item.toCharArray();
-        for (int i = 0; i < CAPTCHA_LENGTH; i++) {
-            if (i < item.length()) {
-                int labelDigit = Integer.parseInt(Character.toString(labelChars[i]));
-                labels.add(manager.create(labelDigit));
-            } else {
-                labels.add(manager.create(11));
-            }
-        }
-
-        return new Record(data, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected long availableSize() {
-        return items.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
-
-        Artifact artifact = mrl.getDefaultArtifact();
-        mrl.prepare(artifact, progress);
-
-        dataItem = artifact.getFiles().get("data");
-        pathPrefix = getUsagePath();
-        items = new ArrayList<>();
-        for (String filenameWithExtension :
-                mrl.getRepository().listDirectory(dataItem, pathPrefix)) {
-            String captchaFilename =
-                    filenameWithExtension.substring(0, filenameWithExtension.lastIndexOf('.'));
-            items.add(captchaFilename);
-        }
-        prepared = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getUsagePath() {
-        switch (usage) {
+        switch(usage) {
             case TRAIN:
                 return "train";
             case TEST:
@@ -145,15 +109,22 @@ public class CaptchaDataset extends RandomAccessDataset {
         }
     }
 
-    /** A builder for a {@link CaptchaDataset}. */
+    /**
+     * A builder for a {@link CaptchaDataset}.
+     */
     public static final class Builder extends BaseBuilder<Builder> {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         Usage usage;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -162,73 +133,33 @@ public class CaptchaDataset extends RandomAccessDataset {
             pipeline = new Pipeline(new ToTensor());
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
         public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link CaptchaDataset}.
-         *
-         * @return the {@link CaptchaDataset}
-         */
         public CaptchaDataset build() {
-            return new CaptchaDataset(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(CV.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

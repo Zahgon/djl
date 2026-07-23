@@ -32,6 +32,7 @@ import java.util.stream.IntStream;
  * </ul>
  */
 public enum LayoutType {
+
     BATCH('N'),
     CHANNEL('C'),
     DEPTH('D'),
@@ -46,56 +47,19 @@ public enum LayoutType {
         this.value = value;
     }
 
-    /**
-     * Returns the character representation of the layout type.
-     *
-     * @return the character representation of the layout type
-     */
     public char getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts the character to the matching layout type.
-     *
-     * @param value the character to convert
-     * @return the matching layout type
-     * @throws IllegalArgumentException thrown if the character does not match any layout type
-     */
     public static LayoutType fromValue(char value) {
-        for (LayoutType type : LayoutType.values()) {
-            if (value == type.value) {
-                return type;
-            }
-        }
-        throw new IllegalArgumentException(
-                "The value does not match any layoutTypes. Use '?' for Unknown");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts each character to the matching layout type.
-     *
-     * @param layout the character string to convert
-     * @return the list of layout types for each character in the string
-     * @throws IllegalArgumentException thrown if the character does not match any layout type
-     */
     public static LayoutType[] fromValue(String layout) {
-        return IntStream.range(0, layout.length())
-                .mapToObj(i -> fromValue(layout.charAt(i)))
-                .toArray(LayoutType[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts a layout type array to a string of the character representations.
-     *
-     * @param layouts the layout type to convert
-     * @return the string of the character representations
-     */
     public static String toString(LayoutType[] layouts) {
-        StringBuilder sb = new StringBuilder(layouts.length);
-        for (LayoutType layout : layouts) {
-            sb.append(layout.getValue());
-        }
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

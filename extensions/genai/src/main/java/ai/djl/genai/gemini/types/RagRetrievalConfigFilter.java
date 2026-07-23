@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RagRetrievalConfigFilter {
 
     private String metadataFilter;
+
     private Double vectorDistanceThreshold;
+
     private Double vectorSimilarityThreshold;
 
     RagRetrievalConfigFilter(Builder builder) {
@@ -27,45 +31,46 @@ public class RagRetrievalConfigFilter {
     }
 
     public String getMetadataFilter() {
-        return metadataFilter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getVectorDistanceThreshold() {
-        return vectorDistanceThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getVectorSimilarityThreshold() {
-        return vectorSimilarityThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RagRetrievalConfigFilter}. */
+    /**
+     * Builder class for {@code RagRetrievalConfigFilter}.
+     */
     public static final class Builder {
 
         String metadataFilter;
+
         Double vectorDistanceThreshold;
+
         Double vectorSimilarityThreshold;
 
         public Builder metadataFilter(String metadataFilter) {
-            this.metadataFilter = metadataFilter;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder vectorDistanceThreshold(Double vectorDistanceThreshold) {
-            this.vectorDistanceThreshold = vectorDistanceThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder vectorSimilarityThreshold(Double vectorSimilarityThreshold) {
-            this.vectorSimilarityThreshold = vectorSimilarityThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RagRetrievalConfigFilter build() {
-            return new RagRetrievalConfigFilter(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

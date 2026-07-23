@@ -12,7 +12,9 @@
  */
 package ai.djl.ndarray.index.dim;
 
-/** An NDIndexElement that returns only a specific value in the corresponding dimension. */
+/**
+ * An NDIndexElement that returns only a specific value in the corresponding dimension.
+ */
 public class NDIndexFixed implements NDIndexElement {
 
     private long index;
@@ -26,18 +28,12 @@ public class NDIndexFixed implements NDIndexElement {
         this.index = index;
     }
 
-    /**
-     * Returns the dimension of the index.
-     *
-     * @return the dimension of the index
-     */
     public long getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

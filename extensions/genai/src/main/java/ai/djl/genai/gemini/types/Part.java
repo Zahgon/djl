@@ -14,19 +14,30 @@ package ai.djl.genai.gemini.types;
 
 import java.util.Base64;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Part {
 
     private CodeExecutionResult codeExecutionResult;
+
     private ExecutableCode executableCode;
+
     private FileData fileData;
+
     private FunctionCall functionCall;
+
     private FunctionResponse functionResponse;
+
     private Blob inlineData;
+
     private String text;
+
     private Boolean thought;
+
     private String thoughtSignature;
+
     private VideoMetadata videoMetadata;
 
     Part(Builder builder) {
@@ -43,162 +54,156 @@ public class Part {
     }
 
     public CodeExecutionResult getCodeExecutionResult() {
-        return codeExecutionResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutableCode getExecutableCode() {
-        return executableCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FileData getFileData() {
-        return fileData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FunctionCall getFunctionCall() {
-        return functionCall;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FunctionResponse getFunctionResponse() {
-        return functionResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Blob getInlineData() {
-        return inlineData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getThought() {
-        return thought;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getThoughtSignature() {
-        return thoughtSignature;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VideoMetadata getVideoMetadata() {
-        return videoMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder text(String text) {
-        return builder().text(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder fileData(String fileUri, String mimeType) {
-        return builder().fileData(FileData.builder().fileUri(fileUri).mimeType(mimeType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder inlineData(byte[] bytes, String mimeType) {
-        return builder().inlineData(Blob.builder().data(bytes).mimeType(mimeType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Part}. */
+    /**
+     * Builder class for {@code Part}.
+     */
     public static final class Builder {
 
         CodeExecutionResult codeExecutionResult;
+
         ExecutableCode executableCode;
+
         FileData fileData;
+
         FunctionCall functionCall;
+
         FunctionResponse functionResponse;
+
         Blob inlineData;
+
         String text;
+
         Boolean thought;
+
         String thoughtSignature;
+
         VideoMetadata videoMetadata;
 
         public Builder codeExecutionResult(CodeExecutionResult codeExecutionResult) {
-            this.codeExecutionResult = codeExecutionResult;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder codeExecutionResult(CodeExecutionResult.Builder codeExecutionResult) {
-            this.codeExecutionResult = codeExecutionResult.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder executableCode(ExecutableCode executableCode) {
-            this.executableCode = executableCode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder executableCode(ExecutableCode.Builder executableCode) {
-            this.executableCode = executableCode.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder fileData(FileData fileData) {
-            this.fileData = fileData;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder fileData(FileData.Builder fileData) {
-            this.fileData = fileData.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder functionCall(FunctionCall functionCall) {
-            this.functionCall = functionCall;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder functionCall(FunctionCall.Builder functionCall) {
-            this.functionCall = functionCall.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder functionResponse(FunctionResponse functionResponse) {
-            this.functionResponse = functionResponse;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder functionResponse(FunctionResponse.Builder functionResponse) {
-            this.functionResponse = functionResponse.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder inlineData(Blob inlineData) {
-            this.inlineData = inlineData;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder inlineData(Blob.Builder inlineData) {
-            this.inlineData = inlineData.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder text(String text) {
-            this.text = text;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thought(Boolean thought) {
-            this.thought = thought;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thoughtSignature(byte[] thoughtSignature) {
-            this.thoughtSignature = Base64.getEncoder().encodeToString(thoughtSignature);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder videoMetadata(VideoMetadata videoMetadata) {
-            this.videoMetadata = videoMetadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder videoMetadata(VideoMetadata.Builder videoMetadata) {
-            this.videoMetadata = videoMetadata.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Part build() {
-            return new Part(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

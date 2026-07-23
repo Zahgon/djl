@@ -28,7 +28,6 @@ import ai.djl.training.TrainingConfig;
 import ai.djl.training.loss.Loss;
 import ai.djl.translate.NoopTranslator;
 import ai.djl.translate.TranslateException;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -36,49 +35,15 @@ public class PredictorTest {
 
     @Test
     public void testPredictorWithDeviceGpu() throws TranslateException {
-        TestRequirements.gpu(TestUtils.getEngine());
-
-        // CPU model, GPU predictor
-        predictWithDeviceHelper(Device.cpu(), Device.gpu());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testPredictorWithDeviceCpu() throws TranslateException {
-        TestRequirements.gpu(TestUtils.getEngine());
-
-        // GPU model, CPU predictor
-        predictWithDeviceHelper(Device.gpu(), Device.cpu());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void predictWithDeviceHelper(Device device, Device predictorDevice)
-            throws TranslateException {
-        // Create simple model on modelDevice
-        try (NDManager manager = NDManager.newBaseManager(device, TestUtils.getEngine());
-                Model model = Model.newInstance("mlp", device, TestUtils.getEngine())) {
-            Block block = new Mlp(10, 10, new int[] {10});
-            model.setBlock(block);
-
-            // Use trainer for initialization
-            TrainingConfig config =
-                    new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                            .optDevices(new Device[] {device});
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(new Shape(1, 10));
-            }
-
-            // Create predictor on predictorDevice
-            try (Predictor<NDList, NDList> predictor =
-                    model.newPredictor(new NoopTranslator(null), predictorDevice)) {
-
-                // Pass in predictorDevice input
-                try (NDManager gpuManager = manager.newSubManager(predictorDevice)) {
-                    NDList input = new NDList(gpuManager.ones(new Shape(1, 10)));
-
-                    // The result should still be on predictorDevice
-                    NDList result = predictor.predict(input);
-                    Assert.assertEquals(result.get(0).getDevice(), predictorDevice);
-                }
-            }
-        }
+    public void predictWithDeviceHelper(Device device, Device predictorDevice) throws TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

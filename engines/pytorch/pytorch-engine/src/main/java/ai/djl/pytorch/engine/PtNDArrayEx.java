@@ -24,12 +24,13 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.nn.recurrent.RNN;
 import ai.djl.pytorch.jni.JniUtils;
-
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
-/** {@code PtNDArrayEx} is the PyTorch implementation of the {@link NDArrayEx}. */
+/**
+ * {@code PtNDArrayEx} is the PyTorch implementation of the {@link NDArrayEx}.
+ */
 public class PtNDArrayEx implements NDArrayEx {
 
     private PtNDArray array;
@@ -43,784 +44,252 @@ public class PtNDArrayEx implements NDArrayEx {
         this.array = parent;
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray rdivi(NDArray b) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray rmodi(NDArray b) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray rpowi(Number n) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray relu() {
-        return JniUtils.relu(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray sigmoid() {
-        return JniUtils.sigmoid(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray tanh() {
-        return JniUtils.tanh(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray softPlus() {
-        return JniUtils.softPlus(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray softSign() {
-        return JniUtils.softSign(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray leakyRelu(float alpha) {
-        return JniUtils.leakyRelu(array, alpha);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray elu(float alpha) {
-        return JniUtils.elu(array, alpha);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray selu() {
-        return JniUtils.selu(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray gelu() {
-        return JniUtils.gelu(array);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray maxPool(Shape kernelShape, Shape stride, Shape padding, boolean ceilMode) {
-        return JniUtils.maxPool(array, kernelShape, stride, padding, ceilMode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray globalMaxPool() {
-        Shape shape = getPoolShape(array);
-        try (NDArray temp = JniUtils.adaptiveMaxPool(array, shape)) {
-            return (PtNDArray) temp.reshape(array.getShape().slice(0, 2));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public PtNDArray avgPool(
-            Shape kernelShape,
-            Shape stride,
-            Shape padding,
-            boolean ceilMode,
-            boolean countIncludePad) {
-        return JniUtils.avgPool(array, kernelShape, stride, padding, ceilMode, countIncludePad);
+    public PtNDArray avgPool(Shape kernelShape, Shape stride, Shape padding, boolean ceilMode, boolean countIncludePad) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray globalAvgPool() {
-        Shape shape = getPoolShape(array);
-        try (NDArray temp = JniUtils.adaptiveAvgPool(array, shape)) {
-            return (PtNDArray) temp.reshape(array.getShape().slice(0, 2));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public PtNDArray lpPool(
-            float normType, Shape kernelShape, Shape stride, Shape padding, boolean ceilMode) {
-        if (padding.size() != 0) {
-            throw new IllegalArgumentException("padding is not supported for PyTorch engine");
-        }
-        return JniUtils.lpPool(array, normType, kernelShape, stride, ceilMode);
+    public PtNDArray lpPool(float normType, Shape kernelShape, Shape stride, Shape padding, boolean ceilMode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray globalLpPool(float normType) {
-        try (NDArray temp =
-                JniUtils.lpPool(
-                        array, normType, array.getShape().slice(2), getPoolShape(array), false)) {
-            return (PtNDArray) temp.reshape(array.getShape().slice(0, 2));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void adadeltaUpdate(
-            NDList inputs,
-            NDList weights,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float rho,
-            float epsilon) {
-        throw new UnsupportedOperationException(
-                "AdaDelta optimzier is not supported for PyTorch engine!");
+    public void adadeltaUpdate(NDList inputs, NDList weights, float weightDecay, float rescaleGrad, float clipGrad, float rho, float epsilon) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void adagradUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float epsilon) {
-        throw new UnsupportedOperationException("Not implemented");
+    public void adagradUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float epsilon) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void adamUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float learningRateBiasCorrection,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float beta1,
-            float beta2,
-            float epsilon,
-            boolean lazyUpdate,
-            boolean adamw) {
-        // TODO: Lazy update not used
-        PtNDManager manager = array.getManager();
-        JniUtils.adamUpdate(
-                manager.from(inputs.get(0)),
-                manager.from(inputs.get(1)),
-                manager.from(inputs.get(2)),
-                manager.from(inputs.get(3)),
-                learningRate,
-                learningRateBiasCorrection,
-                weightDecay,
-                rescaleGrad,
-                clipGrad,
-                beta1,
-                beta2,
-                epsilon,
-                adamw);
-        // call zero-grad
-        JniUtils.zeroGrad(manager.from(weights.singletonOrThrow()));
+    public void adamUpdate(NDList inputs, NDList weights, float learningRate, float learningRateBiasCorrection, float weightDecay, float rescaleGrad, float clipGrad, float beta1, float beta2, float epsilon, boolean lazyUpdate, boolean adamw) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void nagUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float momentum) {
-        throw new UnsupportedOperationException("Not implemented");
+    public void nagUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float momentum) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void rmspropUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float rho,
-            float momentum,
-            float epsilon,
-            boolean centered) {
-        throw new UnsupportedOperationException("Not implemented");
+    public void rmspropUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float rho, float momentum, float epsilon, boolean centered) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void sgdUpdate(
-            NDList inputs,
-            NDList weights,
-            float learningRate,
-            float weightDecay,
-            float rescaleGrad,
-            float clipGrad,
-            float momentum,
-            boolean lazyUpdate) {
-        // TODO: Lazy update not used
-        PtNDManager manager = array.getManager();
-        JniUtils.sgdUpdate(
-                manager.from(inputs.get(0)),
-                manager.from(inputs.get(1)),
-                (momentum == 0f) ? null : manager.from(inputs.get(2)),
-                learningRate,
-                weightDecay,
-                rescaleGrad,
-                clipGrad,
-                momentum);
-        // call zero-grad
-        JniUtils.zeroGrad(manager.from(weights.singletonOrThrow()));
+    public void sgdUpdate(NDList inputs, NDList weights, float learningRate, float weightDecay, float rescaleGrad, float clipGrad, float momentum, boolean lazyUpdate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList convolution(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape dilation,
-            int groups) {
-        PtNDManager manager = array.getManager();
-        return new NDList(
-                JniUtils.convolution(
-                        manager.from(input),
-                        manager.from(weight),
-                        manager.from(bias),
-                        stride,
-                        padding,
-                        dilation,
-                        groups));
+    public NDList convolution(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape dilation, int groups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList deconvolution(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape outPadding,
-            Shape dilation,
-            int groups) {
-        throw new UnsupportedOperationException("Not implemented");
+    public NDList deconvolution(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape outPadding, Shape dilation, int groups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList linear(NDArray input, NDArray weight, NDArray bias) {
-        PtNDManager manager = array.getManager();
-        return new NDList(
-                JniUtils.linear(manager.from(input), manager.from(weight), manager.from(bias)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList embedding(NDArray input, NDArray weight, SparseFormat sparseFormat) {
-        if (!sparseFormat.equals(SparseFormat.DENSE) && !sparseFormat.equals(SparseFormat.COO)) {
-            throw new IllegalArgumentException("PyTorch only supports COO");
-        }
-        PtNDManager manager = array.getManager();
-        return new NDList(
-                JniUtils.embedding(
-                        manager.from(input),
-                        manager.from(weight),
-                        sparseFormat.equals(SparseFormat.COO)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList prelu(NDArray input, NDArray alpha) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList dropout(NDArray input, float rate, boolean training) {
-        PtNDManager manager = array.getManager();
-        return new NDList(JniUtils.dropout(manager.from(input), rate, training));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList layerNorm(
-            NDArray input, Shape normalizedShape, NDArray gamma, NDArray beta, float eps) {
-        PtNDManager manager = array.getManager();
-        return new NDList(
-                JniUtils.layerNorm(
-                        manager.from(input),
-                        normalizedShape,
-                        manager.from(gamma),
-                        manager.from(beta),
-                        eps));
+    public NDList layerNorm(NDArray input, Shape normalizedShape, NDArray gamma, NDArray beta, float eps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList batchNorm(
-            NDArray input,
-            NDArray runningMean,
-            NDArray runningVar,
-            NDArray gamma,
-            NDArray beta,
-            int axis,
-            float momentum,
-            float eps,
-            boolean training) {
-        // TODO PyTorch will support axis argument
-        // https://github.com/pytorch/pytorch/issues/21856
-        PtNDManager manager = array.getManager();
-        if (axis == -1) {
-            return new NDList(
-                    JniUtils.batchNorm(
-                            manager.from(input),
-                            manager.from(runningMean),
-                            manager.from(runningVar),
-                            manager.from(gamma),
-                            manager.from(beta),
-                            training,
-                            // momentum is defined differently in PyTorch
-                            1f - momentum,
-                            eps));
-        }
-        // apply the swapAxes to simulate BatchNorm with axis
-        try (NDManager subManager = input.getManager().newSubManager()) {
-            input.attach(subManager);
-            NDArray result = input;
-            result = result.swapAxes(1, axis);
-            result =
-                    JniUtils.batchNorm(
-                            manager.from(result),
-                            manager.from(runningMean),
-                            manager.from(runningVar),
-                            manager.from(gamma),
-                            manager.from(beta),
-                            training,
-                            // momentum is defined differently in PyTorch
-                            1f - momentum,
-                            eps);
-            result = result.swapAxes(1, axis);
-            input.attach(subManager.getParentManager());
-            result.attach(subManager.getParentManager());
-            return new NDList(result);
-        }
+    public NDList batchNorm(NDArray input, NDArray runningMean, NDArray runningVar, NDArray gamma, NDArray beta, int axis, float momentum, float eps, boolean training) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList rnn(
-            NDArray input,
-            NDArray state,
-            NDList params,
-            boolean hasBiases,
-            int numLayers,
-            RNN.Activation activation,
-            double dropRate,
-            boolean training,
-            boolean bidirectional,
-            boolean batchFirst) {
-        PtNDManager manager = array.getManager();
-        return JniUtils.rnn(
-                manager.from(input),
-                manager.from(state),
-                params,
-                hasBiases,
-                numLayers,
-                activation,
-                dropRate,
-                training,
-                bidirectional,
-                batchFirst);
+    public NDList rnn(NDArray input, NDArray state, NDList params, boolean hasBiases, int numLayers, RNN.Activation activation, double dropRate, boolean training, boolean bidirectional, boolean batchFirst) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList gru(
-            NDArray input,
-            NDArray state,
-            NDList params,
-            boolean hasBiases,
-            int numLayers,
-            double dropRate,
-            boolean training,
-            boolean bidirectional,
-            boolean batchFirst) {
-        PtNDManager manager = array.getManager();
-        return JniUtils.gru(
-                manager.from(input),
-                manager.from(state),
-                params,
-                hasBiases,
-                numLayers,
-                dropRate,
-                training,
-                bidirectional,
-                batchFirst);
+    public NDList gru(NDArray input, NDArray state, NDList params, boolean hasBiases, int numLayers, double dropRate, boolean training, boolean bidirectional, boolean batchFirst) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList lstm(
-            NDArray input,
-            NDList states,
-            NDList params,
-            boolean hasBiases,
-            int numLayers,
-            double dropRate,
-            boolean training,
-            boolean bidirectional,
-            boolean batchFirst) {
-        return JniUtils.lstm(
-                array.getManager().from(input),
-                states,
-                params,
-                hasBiases,
-                numLayers,
-                dropRate,
-                training,
-                bidirectional,
-                batchFirst);
+    public NDList lstm(NDArray input, NDList states, NDList params, boolean hasBiases, int numLayers, double dropRate, boolean training, boolean bidirectional, boolean batchFirst) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray interpolation(long[] size, int mode, boolean alignCorners) {
-        return JniUtils.interpolate(
-                array.getManager().from(array), size, getInterpolationMode(mode), false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray resize(int width, int height, int interpolation) {
-        // create subManager to help close intermediate NDArray
-        PtNDManager manager = array.getManager();
-        try (NDManager subManager = manager.newSubManager()) {
-            array.attach(subManager);
-            NDArray result = array;
-            if (result.isEmpty()) {
-                throw new IllegalArgumentException("attempt to resize of an empty NDArray");
-            }
-            if (result.getDataType() != DataType.FLOAT32) {
-                result = result.toType(DataType.FLOAT32, true);
-            }
-            int dim = result.getShape().dimension();
-            if (dim == 3) {
-                result = result.expandDims(0);
-            }
-            // change from HWC to CHW order
-            result = result.transpose(0, 3, 1, 2);
-            result =
-                    JniUtils.interpolate(
-                                    array.getManager().from(result),
-                                    new long[] {height, width},
-                                    getInterpolationMode(interpolation),
-                                    false)
-                            .transpose(0, 2, 3, 1);
-            if (dim == 3) {
-                result = result.squeeze(0);
-            }
-            result = result.toType(array.getDataType(), false);
-            array.attach(subManager.getParentManager());
-            result.attach(subManager.getParentManager());
-            return (PtNDArray) result;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomFlipLeftRight() {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomFlipTopBottom() {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomBrightness(float brightness) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomHue(float hue) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDArray randomColorJitter(
-            float brightness, float contrast, float saturation, float hue) {
-        throw new UnsupportedOperationException("Not implemented");
+    public NDArray randomColorJitter(float brightness, float contrast, float saturation, float hue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArrayIndexer getIndexer(NDManager manager) {
-        return new PtNDArrayIndexer((PtNDManager) manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray where(NDArray condition, NDArray other) {
-        // Try to broadcast if shape mismatch
-        if (!condition.getShape().equals(array.getShape())) {
-            throw new UnsupportedOperationException(
-                    "condition and self shape mismatch, broadcast is not supported");
-        }
-        PtNDManager manager = array.getManager();
-        return JniUtils.where(manager.from(condition), array, manager.from(other));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray stack(NDList arrays, int axis) {
-        PtNDArray[] srcArray = new PtNDArray[arrays.size() + 1];
-        srcArray[0] = array;
-        int i = 1;
-        PtNDManager manager = array.getManager();
-        for (NDArray arr : arrays) {
-            srcArray[i++] = manager.from(arr);
-        }
-        return JniUtils.stack(srcArray, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray concat(NDList list, int axis) {
-        NDUtils.checkConcatInput(list);
-
-        PtNDArray[] srcArray = new PtNDArray[list.size() + 1];
-        srcArray[0] = array;
-        int i = 1;
-        PtNDManager manager = array.getManager();
-        for (NDArray arr : list) {
-            srcArray[i++] = manager.from(arr);
-        }
-        return JniUtils.cat(srcArray, axis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList multiBoxTarget(
-            NDList inputs,
-            float iouThreshold,
-            float ignoreLabel,
-            float negativeMiningRatio,
-            float negativeMiningThreshold,
-            int minNegativeSamples) {
-        throw new UnsupportedOperationException("Not implemented");
+    public NDList multiBoxTarget(NDList inputs, float iouThreshold, float ignoreLabel, float negativeMiningRatio, float negativeMiningThreshold, int minNegativeSamples) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList multiBoxPrior(
-            List<Float> sizes,
-            List<Float> ratios,
-            List<Float> steps,
-            List<Float> offsets,
-            boolean clip) {
-
-        NDManager ndManager = array.getManager();
-
-        Shape input = array.getShape();
-        int inHeight = Math.toIntExact(input.get(2));
-        int inWidth = Math.toIntExact(input.get(3));
-
-        if (steps.get(0) <= 0 || steps.get(1) <= 0) {
-            // estimate using layer shape
-            steps.set(0, 1.f / inHeight);
-            steps.set(1, 1.f / inWidth);
-        }
-
-        float stepX = steps.get(1);
-        float stepY = steps.get(0);
-        int numSizes = sizes.size();
-        int numRatios = ratios.size();
-        int count = 0;
-
-        float[][] out = new float[inHeight * inWidth * numSizes * 2][4];
-
-        for (int r = 0; r < inHeight; ++r) {
-            float centerY = (r + offsets.get(0)) * stepY;
-            for (int c = 0; c < inWidth; ++c) {
-                float centerX = (c + offsets.get(1)) * stepX;
-                // ratio = first ratio, various sizes
-                float ratio = numRatios > 0 ? (float) Math.sqrt(ratios.get(0)) : 1.f;
-                for (int i = 0; i < numSizes; ++i) {
-                    float size = sizes.get(i);
-                    float w = size * inHeight / inWidth * ratio / 2;
-                    float h = size / ratio / 2;
-
-                    out[count][0] = centerX - w; // xmin
-                    out[count][1] = centerY - h; // ymin
-                    out[count][2] = centerX + w; // xmax
-                    out[count][3] = centerY + h; // ymax
-                    ++count;
-                }
-                // various ratios, size = min_size = size[0]
-                float size = sizes.get(0);
-                for (int j = 1; j < numRatios; ++j) {
-                    float ratioLocal = (float) Math.sqrt(ratios.get(j));
-                    float w = size * inHeight / inWidth * ratioLocal / 2;
-                    float h = size / ratioLocal / 2;
-                    out[count][0] = centerX - w; // xmin
-                    out[count][1] = centerY - h; // ymin
-                    out[count][2] = centerX + w; // xmax
-                    out[count][3] = centerY + h; // ymax
-                    ++count;
-                }
-            }
-        }
-        NDArray ndArray = ndManager.create(out).expandDims(0);
-        return new NDList(ndArray);
+    public NDList multiBoxPrior(List<Float> sizes, List<Float> ratios, List<Float> steps, List<Float> offsets, boolean clip) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public NDList multiBoxDetection(
-            NDList inputs,
-            boolean clip,
-            float threshold,
-            int backgroundId,
-            float nmsThreshold,
-            boolean forceSuppress,
-            int nmsTopK) {
-        assert (inputs.size() == 3);
-
-        NDArray clsProb = inputs.get(0);
-        NDArray locPred = inputs.get(1);
-        NDArray anchors = inputs.get(2).reshape(new Shape(-1, 4));
-
-        NDManager ndManager = array.getManager();
-
-        NDArray variances = ndManager.create(new float[] {0.1f, 0.1f, 0.2f, 0.2f});
-
-        assert (variances.size() == 4); // << "Variance size must be 4";
-        final int numClasses = (int) clsProb.size(1);
-        final int numAnchors = (int) clsProb.size(2);
-        final int numBatches = (int) clsProb.size(0);
-
-        final float[] pAnchor = anchors.toFloatArray();
-
-        // [id, prob, xmin, ymin, xmax, ymax]
-        // TODO Move to NDArray-based implementation
-        NDList batchOutputs = new NDList();
-        for (int nbatch = 0; nbatch < numBatches; ++nbatch) {
-            float[][] outputs = new float[numAnchors][6];
-            final float[] pClsProb = clsProb.get(nbatch).toFloatArray();
-            final float[] pLocPred = locPred.get(nbatch).toFloatArray();
-
-            for (int i = 0; i < numAnchors; ++i) {
-                // find the predicted class id and probability
-                float score = -1;
-                int id = 0;
-                for (int j = 1; j < numClasses; ++j) {
-                    float temp = pClsProb[j * numAnchors + i];
-                    if (temp > score) {
-                        score = temp;
-                        id = j;
-                    }
-                }
-
-                if (id > 0 && score < threshold) {
-                    id = 0;
-                }
-
-                // [id, prob, xmin, ymin, xmax, ymax]
-                outputs[i][0] = id - 1;
-                outputs[i][1] = score;
-                int offset = i * 4;
-                float[] pAnchorRow4 = new float[4];
-                pAnchorRow4[0] = pAnchor[offset];
-                pAnchorRow4[1] = pAnchor[offset + 1];
-                pAnchorRow4[2] = pAnchor[offset + 2];
-                pAnchorRow4[3] = pAnchor[offset + 3];
-                float[] pLocPredRow4 = new float[4];
-                pLocPredRow4[0] = pLocPred[offset];
-                pLocPredRow4[1] = pLocPred[offset + 1];
-                pLocPredRow4[2] = pLocPred[offset + 2];
-                pLocPredRow4[3] = pLocPred[offset + 3];
-                float[] outRowLast4 =
-                        transformLocations(
-                                pAnchorRow4,
-                                pLocPredRow4,
-                                clip,
-                                variances.toFloatArray()[0],
-                                variances.toFloatArray()[1],
-                                variances.toFloatArray()[2],
-                                variances.toFloatArray()[3]);
-                outputs[i][2] = outRowLast4[0];
-                outputs[i][3] = outRowLast4[1];
-                outputs[i][4] = outRowLast4[2];
-                outputs[i][5] = outRowLast4[3];
-            }
-
-            outputs =
-                    Arrays.stream(outputs)
-                            .filter(o -> o[0] >= 0)
-                            .sorted(Comparator.comparing(o -> -o[1]))
-                            .toArray(float[][]::new);
-
-            // apply nms
-            for (int i = 0; i < outputs.length; ++i) {
-                for (int j = i + 1; j < outputs.length; ++j) {
-                    if (outputs[i][0] == outputs[j][0]) {
-                        float[] outputsIRow4 = new float[4];
-                        float[] outputsJRow4 = new float[4];
-                        outputsIRow4[0] = outputs[i][2];
-                        outputsIRow4[1] = outputs[i][3];
-                        outputsIRow4[2] = outputs[i][4];
-                        outputsIRow4[3] = outputs[i][5];
-                        outputsJRow4[0] = outputs[j][2];
-                        outputsJRow4[1] = outputs[j][3];
-                        outputsJRow4[2] = outputs[j][4];
-                        outputsJRow4[3] = outputs[j][5];
-                        float iou = calculateOverlap(outputsIRow4, outputsJRow4);
-                        if (iou >= nmsThreshold) {
-                            outputs[j][0] = -1;
-                        }
-                    }
-                }
-            }
-            batchOutputs.add(ndManager.create(outputs));
-        } // end iter batch
-
-        NDArray pOutNDArray = NDArrays.stack(batchOutputs);
-        NDList resultNDList = new NDList();
-        resultNDList.add(pOutNDArray);
-        assert (resultNDList.size() == 1);
-        return resultNDList;
+    public NDList multiBoxDetection(NDList inputs, boolean clip, float threshold, int backgroundId, float nmsThreshold, boolean forceSuppress, int nmsTopK) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private float[] transformLocations(
-            final float[] anchors,
-            final float[] locPred,
-            final boolean clip,
-            final float vx,
-            final float vy,
-            final float vw,
-            final float vh) {
+    private float[] transformLocations(final float[] anchors, final float[] locPred, final boolean clip, final float vx, final float vy, final float vw, final float vh) {
         float[] outRowLast4 = new float[4];
         // transform predictions to detection results
         float al = anchors[0];
@@ -854,14 +323,13 @@ public class PtNDArrayEx implements NDArrayEx {
         return u <= 0.f ? 0f : (i / u);
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray getArray() {
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Shape getPoolShape(NDArray array) {
-        switch (array.getShape().dimension() - 2) {
+        switch(array.getShape().dimension() - 2) {
             case 1:
                 return new Shape(1);
             case 2:
@@ -876,7 +344,7 @@ public class PtNDArrayEx implements NDArrayEx {
     // Here is the list of PyTorch C++ interpolation mapping: kNearest, kLinear, kBilinear,
     // kBicubic, kTrilinear, kArea
     private int getInterpolationMode(int interpolation) {
-        switch (interpolation) {
+        switch(interpolation) {
             case 0:
                 return 0;
             case 1:
@@ -886,8 +354,7 @@ public class PtNDArrayEx implements NDArrayEx {
             case 3:
                 return 3;
             default:
-                throw new UnsupportedOperationException(
-                        "The kind of interpolation is not supported.");
+                throw new UnsupportedOperationException("The kind of interpolation is not supported.");
         }
     }
 }

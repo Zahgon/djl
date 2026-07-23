@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class FileData {
 
     private String displayName;
+
     private String fileUri;
+
     private String mimeType;
 
     FileData(Builder builder) {
@@ -27,45 +31,46 @@ public class FileData {
     }
 
     public String getDisplayName() {
-        return displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFileUri() {
-        return fileUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMimeType() {
-        return mimeType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code FileData}. */
+    /**
+     * Builder class for {@code FileData}.
+     */
     public static final class Builder {
 
         String displayName;
+
         String fileUri;
+
         String mimeType;
 
         public Builder displayName(String displayName) {
-            this.displayName = displayName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder fileUri(String fileUri) {
-            this.fileUri = fileUri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder mimeType(String mimeType) {
-            this.mimeType = mimeType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FileData build() {
-            return new FileData(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

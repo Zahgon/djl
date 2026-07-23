@@ -12,12 +12,17 @@
  */
 package ai.djl.onnxruntime.zoo.tabular.softmax_regression;
 
-/** A class holds the iris flower features. */
+/**
+ * A class holds the iris flower features.
+ */
 public class IrisFlower {
 
     private float sepalLength;
+
     private float sepalWidth;
+
     private float petalLength;
+
     private float petalWidth;
 
     /**
@@ -35,39 +40,19 @@ public class IrisFlower {
         this.petalWidth = petalWidth;
     }
 
-    /**
-     * Returns the sepal length.
-     *
-     * @return the sepal length
-     */
     public float getSepalLength() {
-        return sepalLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the sepal width.
-     *
-     * @return the sepal width
-     */
     public float getSepalWidth() {
-        return sepalWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the petal length.
-     *
-     * @return the petal length
-     */
     public float getPetalLength() {
-        return petalLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the petal width.
-     *
-     * @return the petal width
-     */
     public float getPetalWidth() {
-        return petalWidth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

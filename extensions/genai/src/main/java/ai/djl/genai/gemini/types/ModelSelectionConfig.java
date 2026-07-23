@@ -12,7 +12,9 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ModelSelectionConfig {
 
@@ -23,26 +25,26 @@ public class ModelSelectionConfig {
     }
 
     public FeatureSelectionPreference getFeatureSelectionPreference() {
-        return featureSelectionPreference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code ModelSelectionConfig}. */
+    /**
+     * Builder class for {@code ModelSelectionConfig}.
+     */
     public static final class Builder {
 
         FeatureSelectionPreference featureSelectionPreference;
 
-        public Builder featureSelectionPreference(
-                FeatureSelectionPreference featureSelectionPreference) {
-            this.featureSelectionPreference = featureSelectionPreference;
-            return this;
+        public Builder featureSelectionPreference(FeatureSelectionPreference featureSelectionPreference) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ModelSelectionConfig build() {
-            return new ModelSelectionConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -19,10 +19,8 @@ import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.net.URL;
 
@@ -37,28 +35,14 @@ public final class ActionRecognition {
 
     private static final Logger logger = LoggerFactory.getLogger(ActionRecognition.class);
 
-    private ActionRecognition() {}
+    private ActionRecognition() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        Classifications classification = predict();
-        logger.info("{}", classification);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Classifications predict() throws IOException, ModelException, TranslateException {
-        URL url = new URL("https://resources.djl.ai/images/action_dance.jpg");
-        // Use DJL PyTorch model zoo model
-        Criteria<URL, Classifications> criteria =
-                Criteria.builder()
-                        .setTypes(URL.class, Classifications.class)
-                        .optModelUrls(
-                                "djl://ai.djl.pytorch/Human-Action-Recognition-VIT-Base-patch16-224")
-                        .optEngine("PyTorch")
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<URL, Classifications> inception = criteria.loadModel();
-                Predictor<URL, Classifications> action = inception.newPredictor()) {
-            return action.predict(url);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

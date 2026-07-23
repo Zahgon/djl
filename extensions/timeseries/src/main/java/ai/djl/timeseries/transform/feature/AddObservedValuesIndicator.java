@@ -17,10 +17,13 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
 
-/** Add observed value for the target data. */
+/**
+ * Add observed value for the target data.
+ */
 public class AddObservedValuesIndicator implements TimeSeriesTransform {
 
     private FieldName targetField;
+
     private FieldName outputField;
 
     /**
@@ -34,10 +37,8 @@ public class AddObservedValuesIndicator implements TimeSeriesTransform {
         this.outputField = outputField;
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        Feature.addObservedValuesIndicator(manager, targetField, outputField, data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

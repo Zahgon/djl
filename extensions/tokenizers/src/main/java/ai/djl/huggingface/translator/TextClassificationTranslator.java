@@ -23,7 +23,6 @@ import ai.djl.translate.Batchifier;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonUtils;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -32,76 +31,56 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** The translator for Huggingface text classification model. */
+/**
+ * The translator for Huggingface text classification model.
+ */
 public class TextClassificationTranslator implements Translator<String, Classifications> {
 
     private HuggingFaceTokenizer tokenizer;
+
     private boolean includeTokenTypes;
+
     private boolean int32;
+
     private Batchifier batchifier;
+
     private PretrainedConfig config;
 
-    TextClassificationTranslator(
-            HuggingFaceTokenizer tokenizer,
-            boolean includeTokenTypes,
-            boolean int32,
-            Batchifier batchifier) {
+    TextClassificationTranslator(HuggingFaceTokenizer tokenizer, boolean includeTokenTypes, boolean int32, Batchifier batchifier) {
         this.tokenizer = tokenizer;
         this.includeTokenTypes = includeTokenTypes;
         this.int32 = int32;
         this.batchifier = batchifier;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return batchifier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        Path path = ctx.getModel().getModelPath();
-        Path file = path.resolve("config.json");
-        try (Reader reader = Files.newBufferedReader(file)) {
-            config = JsonUtils.GSON.fromJson(reader, PretrainedConfig.class);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, String input) {
-        Encoding encoding = tokenizer.encode(input);
-        return encoding.toNDList(ctx.getNDManager(), includeTokenTypes, int32);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList batchProcessInput(TranslatorContext ctx, List<String> inputs) {
-        NDManager manager = ctx.getNDManager();
-        Encoding[] encodings = tokenizer.batchEncode(inputs);
-        NDList[] batch = new NDList[encodings.length];
-        for (int i = 0; i < encodings.length; ++i) {
-            batch[i] = encodings[i].toNDList(manager, includeTokenTypes, int32);
-        }
-        return batchifier.batchify(batch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Classifications processOutput(TranslatorContext ctx, NDList list) {
-        return toClassifications(list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<Classifications> batchProcessOutput(TranslatorContext ctx, NDList list) {
-        NDList[] batches = batchifier.unbatchify(list);
-        List<Classifications> ret = new ArrayList<>(batches.length);
-        for (NDList batch : batches) {
-            ret.add(toClassifications(batch));
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Classifications toClassifications(NDList list) {
@@ -124,95 +103,49 @@ public class TextClassificationTranslator implements Translator<String, Classifi
         return new Classifications(classes, probabilities);
     }
 
-    /**
-     * Creates a builder to build a {@code TextClassificationTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @return a new builder
-     */
     public static Builder builder(HuggingFaceTokenizer tokenizer) {
-        return new Builder(tokenizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code TextClassificationTranslator}.
-     *
-     * @param tokenizer the tokenizer
-     * @param arguments the models' arguments
-     * @return a new builder
+     * The builder for token classification translator.
      */
-    public static Builder builder(HuggingFaceTokenizer tokenizer, Map<String, ?> arguments) {
-        Builder builder = builder(tokenizer);
-        builder.configure(arguments);
-
-        return builder;
-    }
-
-    /** The builder for token classification translator. */
     public static final class Builder {
 
         private HuggingFaceTokenizer tokenizer;
+
         private boolean includeTokenTypes;
+
         private boolean int32;
+
         private Batchifier batchifier = Batchifier.STACK;
 
         Builder(HuggingFaceTokenizer tokenizer) {
             this.tokenizer = tokenizer;
         }
 
-        /**
-         * Sets if include token types for the {@link Translator}.
-         *
-         * @param includeTokenTypes true to include token types
-         * @return this builder
-         */
         public Builder optIncludeTokenTypes(boolean includeTokenTypes) {
-            this.includeTokenTypes = includeTokenTypes;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets if use int32 datatype for the {@link Translator}.
-         *
-         * @param int32 true to include token types
-         * @return this builder
-         */
         public Builder optInt32(boolean int32) {
-            this.int32 = int32;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the {@link Batchifier} for the {@link Translator}.
-         *
-         * @param batchifier true to include token types
-         * @return this builder
-         */
         public Builder optBatchifier(Batchifier batchifier) {
-            this.batchifier = batchifier;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Configures the builder with the model arguments.
-         *
-         * @param arguments the model arguments
-         */
         public void configure(Map<String, ?> arguments) {
-            optIncludeTokenTypes(ArgumentsUtil.booleanValue(arguments, "includeTokenTypes"));
-            optInt32(ArgumentsUtil.booleanValue(arguments, "int32"));
-            String batchifierStr = ArgumentsUtil.stringValue(arguments, "batchifier", "stack");
-            optBatchifier(Batchifier.fromString(batchifierStr));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         public TextClassificationTranslator build() {
-            return new TextClassificationTranslator(
-                    tokenizer, includeTokenTypes, int32, batchifier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

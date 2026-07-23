@@ -25,15 +25,25 @@ import ai.djl.timeseries.transform.TimeSeriesTransform;
 public class InstanceSplit implements TimeSeriesTransform {
 
     private FieldName targetField;
+
     private FieldName isPadField;
+
     private FieldName startField;
+
     private FieldName forecastStartField;
+
     private InstanceSampler instanceSampler;
+
     private int pastLength;
+
     private int futureLength;
+
     private int leadTime;
+
     private boolean outputNTC;
+
     private FieldName[] timeSeriesFields;
+
     private float dummyValue;
 
     /**
@@ -51,18 +61,7 @@ public class InstanceSplit implements TimeSeriesTransform {
      * @param timeSeriesFields time series field names to be split
      * @param dummyValue value for padding
      */
-    public InstanceSplit(
-            FieldName targetField,
-            FieldName isPadField,
-            FieldName startField,
-            FieldName forecastStartField,
-            InstanceSampler instanceSampler,
-            int pastLength,
-            int futureLength,
-            int leadTime,
-            boolean outputNTC,
-            FieldName[] timeSeriesFields,
-            float dummyValue) {
+    public InstanceSplit(FieldName targetField, FieldName isPadField, FieldName startField, FieldName forecastStartField, InstanceSampler instanceSampler, int pastLength, int futureLength, int leadTime, boolean outputNTC, FieldName[] timeSeriesFields, float dummyValue) {
         this.targetField = targetField;
         this.isPadField = isPadField;
         this.startField = startField;
@@ -89,47 +88,12 @@ public class InstanceSplit implements TimeSeriesTransform {
      * @param timeSeriesFields time series field names to be split
      * @param dummyValue value for padding
      */
-    public InstanceSplit(
-            FieldName targetField,
-            FieldName isPadField,
-            FieldName startField,
-            FieldName forecastStartField,
-            InstanceSampler instanceSampler,
-            int pastLength,
-            int futureLength,
-            FieldName[] timeSeriesFields,
-            float dummyValue) {
-        this(
-                targetField,
-                isPadField,
-                startField,
-                forecastStartField,
-                instanceSampler,
-                pastLength,
-                futureLength,
-                0,
-                true,
-                timeSeriesFields,
-                dummyValue);
+    public InstanceSplit(FieldName targetField, FieldName isPadField, FieldName startField, FieldName forecastStartField, InstanceSampler instanceSampler, int pastLength, int futureLength, FieldName[] timeSeriesFields, float dummyValue) {
+        this(targetField, isPadField, startField, forecastStartField, instanceSampler, pastLength, futureLength, 0, true, timeSeriesFields, dummyValue);
     }
 
-    /** {@inheritDoc}. */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        Split.instanceSplit(
-                manager,
-                targetField,
-                isPadField,
-                startField,
-                forecastStartField,
-                instanceSampler,
-                pastLength,
-                futureLength,
-                leadTime,
-                outputNTC,
-                timeSeriesFields,
-                dummyValue,
-                data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -12,15 +12,22 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Citation {
 
     private Integer endIndex;
+
     private String license;
+
     private GoogleTypeDate publicationDate;
+
     private Integer startIndex;
+
     private String title;
+
     private String uri;
 
     Citation(Builder builder) {
@@ -33,80 +40,80 @@ public class Citation {
     }
 
     public Integer getEndIndex() {
-        return endIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLicense() {
-        return license;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GoogleTypeDate getPublicationDate() {
-        return publicationDate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getStartIndex() {
-        return startIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Citation}. */
+    /**
+     * Builder class for {@code Citation}.
+     */
     public static final class Builder {
 
         Integer endIndex;
+
         String license;
+
         GoogleTypeDate publicationDate;
+
         Integer startIndex;
+
         String title;
+
         String uri;
 
         public Builder endIndex(Integer endIndex) {
-            this.endIndex = endIndex;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder license(String license) {
-            this.license = license;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder publicationDate(GoogleTypeDate publicationDate) {
-            this.publicationDate = publicationDate;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder publicationDate(GoogleTypeDate.Builder publicationDate) {
-            this.publicationDate = publicationDate.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder startIndex(Integer startIndex) {
-            this.startIndex = startIndex;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder title(String title) {
-            this.title = title;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder uri(String uri) {
-            this.uri = uri;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Citation build() {
-            return new Citation(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

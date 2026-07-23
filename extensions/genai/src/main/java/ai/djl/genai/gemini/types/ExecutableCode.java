@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ExecutableCode {
 
     private String code;
+
     private Language language;
 
     ExecutableCode(Builder builder) {
@@ -25,35 +28,36 @@ public class ExecutableCode {
     }
 
     public String getCode() {
-        return code;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Language getLanguage() {
-        return language;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code ExecutableCode}. */
+    /**
+     * Builder class for {@code ExecutableCode}.
+     */
     public static final class Builder {
 
         String code;
+
         Language language;
 
         public Builder code(String code) {
-            this.code = code;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder language(Language language) {
-            this.language = language;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public ExecutableCode build() {
-            return new ExecutableCode(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

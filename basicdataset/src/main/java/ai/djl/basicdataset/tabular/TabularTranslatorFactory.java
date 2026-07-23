@@ -21,54 +21,39 @@ import ai.djl.translate.PostProcessor;
 import ai.djl.translate.PreProcessor;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
-/** A {@link ai.djl.translate.TranslatorFactory} to extend the {@link TabularTranslator}. */
-public class TabularTranslatorFactory
-        extends ExpansionTranslatorFactory<ListFeatures, TabularResults> {
+/**
+ * A {@link ai.djl.translate.TranslatorFactory} to extend the {@link TabularTranslator}.
+ */
+public class TabularTranslatorFactory extends ExpansionTranslatorFactory<ListFeatures, TabularResults> {
 
-    /** {@inheritDoc} */
     @Override
-    protected Translator<ListFeatures, TabularResults> buildBaseTranslator(
-            Model model, Map<String, ?> arguments) {
-        return new TabularTranslator(model, arguments);
+    protected Translator<ListFeatures, TabularResults> buildBaseTranslator(Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<ListFeatures> getBaseInputType() {
-        return ListFeatures.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<TabularResults> getBaseOutputType() {
-        return TabularResults.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected Map<Type, Function<PreProcessor<ListFeatures>, PreProcessor<?>>>
-            getPreprocessorExpansions() {
-        Map<Type, Function<PreProcessor<ListFeatures>, PreProcessor<?>>> expansions =
-                new ConcurrentHashMap<>();
-        expansions.put(MapFeatures.class, MapPreProcessor::new);
-        return expansions;
+    protected Map<Type, Function<PreProcessor<ListFeatures>, PreProcessor<?>>> getPreprocessorExpansions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected Map<Type, Function<PostProcessor<TabularResults>, PostProcessor<?>>>
-            getPostprocessorExpansions() {
-        Map<Type, Function<PostProcessor<TabularResults>, PostProcessor<?>>> expansions =
-                new ConcurrentHashMap<>();
-        expansions.put(Classifications.class, ClassificationsTabularPostProcessor::new);
-        expansions.put(Float.class, RegressionTabularPostProcessor::new);
-        return expansions;
+    protected Map<Type, Function<PostProcessor<TabularResults>, PostProcessor<?>>> getPostprocessorExpansions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class MapPreProcessor implements PreProcessor<MapFeatures> {
@@ -77,33 +62,18 @@ public class TabularTranslatorFactory
 
         MapPreProcessor(PreProcessor<ListFeatures> preProcessor) {
             if (!(preProcessor instanceof TabularTranslator)) {
-                throw new IllegalArgumentException(
-                        "The MapPreProcessor for the TabularTranslatorFactory expects a"
-                                + " TabularTranslator, but received "
-                                + preProcessor.getClass().getName());
+                throw new IllegalArgumentException("The MapPreProcessor for the TabularTranslatorFactory expects a" + " TabularTranslator, but received " + preProcessor.getClass().getName());
             }
             this.preProcessor = (TabularTranslator) preProcessor;
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList processInput(TranslatorContext ctx, MapFeatures input) throws Exception {
-            ListFeatures list = new ListFeatures(preProcessor.getFeatures().size());
-            for (Feature feature : preProcessor.getFeatures()) {
-                if (input.containsKey(feature.getName())) {
-                    list.add(input.get(feature.getName()));
-                } else {
-                    throw new IllegalArgumentException(
-                            "The input to the TabularTranslator is missing the feature: "
-                                    + feature.getName());
-                }
-            }
-            return preProcessor.processInput(ctx, list);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    static final class ClassificationsTabularPostProcessor
-            implements PostProcessor<Classifications> {
+    static final class ClassificationsTabularPostProcessor implements PostProcessor<Classifications> {
 
         private PostProcessor<TabularResults> postProcessor;
 
@@ -111,26 +81,9 @@ public class TabularTranslatorFactory
             this.postProcessor = postProcessor;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Classifications processOutput(TranslatorContext ctx, NDList list) throws Exception {
-            TabularResults results = postProcessor.processOutput(ctx, list);
-
-            if (results.size() != 1) {
-                throw new IllegalStateException(
-                        "The ClassificationsTabularPostProcessor expected the model to produce one"
-                                + " output, but instead it produced "
-                                + results.size());
-            }
-
-            Object result = results.getFeature(0).getResult();
-            if (result instanceof Classifications) {
-                return (Classifications) result;
-            }
-            throw new IllegalStateException(
-                    "The ClassificationsTabularPostProcessor expected the model to produce a"
-                            + " Classifications, but instead it produced "
-                            + result.getClass().getName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -142,26 +95,9 @@ public class TabularTranslatorFactory
             this.postProcessor = postProcessor;
         }
 
-        /** {@inheritDoc} */
         @Override
         public Float processOutput(TranslatorContext ctx, NDList list) throws Exception {
-            TabularResults results = postProcessor.processOutput(ctx, list);
-
-            if (results.size() != 1) {
-                throw new IllegalStateException(
-                        "The RegressionTabularPostProcessor expected the model to produce one"
-                                + " output, but instead it produced "
-                                + results.size());
-            }
-
-            Object result = results.getFeature(0).getResult();
-            if (result instanceof Float) {
-                return (Float) result;
-            }
-            throw new IllegalStateException(
-                    "The RegressionTabularPostProcessor expected the model to produce a float, but"
-                            + " instead it produced "
-                            + result.getClass().getName());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

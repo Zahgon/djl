@@ -19,9 +19,7 @@ import ai.djl.repository.Artifact;
 import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
 import ai.djl.util.Progress;
-
 import org.apache.commons.csv.CSVFormat;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
@@ -35,10 +33,13 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AmazonReview extends CsvDataset {
 
     private static final String VERSION = "1.0";
+
     private static final String ARTIFACT_ID = "amazon_reviews";
 
     private MRL mrl;
+
     private String datasetName;
+
     private boolean prepared;
 
     /**
@@ -52,43 +53,31 @@ public class AmazonReview extends CsvDataset {
         datasetName = builder.datasetName;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (prepared) {
-            return;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        Map<String, String> filter = new ConcurrentHashMap<>();
-        filter.put("dataset", datasetName);
-        Artifact artifact = Objects.requireNonNull(mrl.match(filter));
-        mrl.prepare(artifact, progress);
-
-        Path dir = mrl.getRepository().getResourceDirectory(artifact);
-        Path csvFile = dir.resolve(artifact.getFiles().values().iterator().next().getName());
-        csvUrl = csvFile.toUri().toURL();
-        super.prepare(progress);
-        prepared = true;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a new builder to build a {@code AmazonReview}.
-     *
-     * @return a new builder
+     * A builder to construct a {@code AmazonReview}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** A builder to construct a {@code AmazonReview}. */
     public static final class Builder extends CsvBuilder<AmazonReview.Builder> {
 
         Repository repository;
+
         String groupId;
+
         String artifactId;
+
         String datasetName;
 
-        /** Constructs a new builder. */
+        /**
+         * Constructs a new builder.
+         */
         Builder() {
             repository = BasicDatasets.REPOSITORY;
             groupId = BasicDatasets.GROUP_ID;
@@ -97,76 +86,34 @@ public class AmazonReview extends CsvDataset {
             datasetName = "us_Digital_Software";
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional repository.
-         *
-         * @param repository the repository
-         * @return this builder
-         */
         public Builder optRepository(Repository repository) {
-            this.repository = repository;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets optional groupId.
-         *
-         * @param groupId the groupId}
-         * @return this builder
-         */
         public Builder optGroupId(String groupId) {
-            this.groupId = groupId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional artifactId.
-         *
-         * @param artifactId the artifactId
-         * @return this builder
-         */
         public Builder optArtifactId(String artifactId) {
-            if (artifactId.contains(":")) {
-                String[] tokens = artifactId.split(":");
-                groupId = tokens[0];
-                this.artifactId = tokens[1];
-            } else {
-                this.artifactId = artifactId;
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the name of the subset of Amazon Reviews.
-         *
-         * @param datasetName the name of the dataset
-         * @return this builder
-         */
         public Builder optDatasetName(String datasetName) {
-            this.datasetName = datasetName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public AmazonReview build() {
-            if (features.isEmpty()) {
-                throw new IllegalStateException("Missing features.");
-            }
-            if (labels.isEmpty()) {
-                addNumericLabel("star_rating");
-            }
-            return new AmazonReview(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         MRL getMrl() {
-            return repository.dataset(NLP.ANY, groupId, artifactId, VERSION);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

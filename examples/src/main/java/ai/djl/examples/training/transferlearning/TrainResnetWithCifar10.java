@@ -43,10 +43,8 @@ import ai.djl.training.loss.Loss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.Pipeline;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -62,64 +60,20 @@ public final class TrainResnetWithCifar10 {
 
     private static final Logger logger = LoggerFactory.getLogger(TrainResnetWithCifar10.class);
 
-    private TrainResnetWithCifar10() {}
-
-    public static void main(String[] args) throws ModelException, IOException, TranslateException {
-        TrainResnetWithCifar10.runExample(args);
+    private TrainResnetWithCifar10() {
     }
 
-    public static TrainingResult runExample(String[] args)
-            throws IOException, ModelException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
+    public static void main(String[] args) throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        try (Model model = getModel(arguments)) {
-            // get training dataset
-            RandomAccessDataset trainDataset = getDataset(Dataset.Usage.TRAIN, arguments);
-            RandomAccessDataset validationDataset = getDataset(Dataset.Usage.TEST, arguments);
-
-            // setup training configuration
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-
-                /*
-                 * CIFAR10 is 32x32 image and pre processed into NCHW NDArray.
-                 * 1st axis is batch axis, we can use 1 for initialization.
-                 */
-                Shape inputShape = new Shape(1, 3, 32, 32);
-
-                // initialize trainer with proper input shape
-                trainer.initialize(inputShape);
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainDataset, validationDataset);
-
-                TrainingResult result = trainer.getTrainingResult();
-                model.setProperty("Epoch", String.valueOf(result.getEpoch()));
-                model.setProperty(
-                        "Accuracy",
-                        String.format("%.5f", result.getValidateEvaluation("Accuracy")));
-                model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-
-                Path modelPath = Paths.get("build/model");
-                model.save(modelPath, "resnetv1");
-
-                Classifications classifications = testSaveParameters(modelPath, arguments);
-                logger.info("Predict result: {}", classifications.topK(3));
-                return result;
-            }
-        }
+    public static TrainingResult runExample(String[] args) throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Model getModel(Arguments arguments) throws IOException, ModelException {
         boolean preTrained = arguments.isPreTrained();
-        Criteria.Builder<Image, Classifications> builder =
-                Criteria.builder()
-                        .setTypes(Image.class, Classifications.class)
-                        .optEngine(arguments.getEngine())
-                        .optProgress(new ProgressBar());
+        Criteria.Builder<Image, Classifications> builder = Criteria.builder().setTypes(Image.class, Classifications.class).optEngine(arguments.getEngine()).optProgress(new ProgressBar());
         // imperative resnet50
         if (preTrained) {
             builder.optModelUrls("djl://ai.djl.zoo/resnet/0.0.2/resnetv1");
@@ -128,75 +82,23 @@ public final class TrainResnetWithCifar10 {
         } else {
             // construct new ResNet50 without pre-trained weights
             Model model = Model.newInstance("resnetv1", arguments.getEngine());
-            Block resNet50 =
-                    ResNetV1.builder()
-                            .setImageShape(new Shape(3, 32, 32))
-                            .setNumLayers(50)
-                            .setOutSize(10)
-                            .build();
+            Block resNet50 = ResNetV1.builder().setImageShape(new Shape(3, 32, 32)).setNumLayers(50).setOutSize(10).build();
             model.setBlock(resNet50);
             return model;
         }
     }
 
-    static Classifications testSaveParameters(Path path, Arguments arguments)
-            throws IOException, ModelException, TranslateException {
-        String synsetUrl =
-                "https://mlrepo.djl.ai/model/cv/image_classification/ai/djl/mxnet/synset_cifar10.txt";
-        ImageClassificationTranslator translator =
-                ImageClassificationTranslator.builder()
-                        .addTransform(new ToTensor())
-                        .addTransform(new Normalize(Cifar10.NORMALIZE_MEAN, Cifar10.NORMALIZE_STD))
-                        .optSynsetUrl(synsetUrl)
-                        .optApplySoftmax(true)
-                        .build();
-        BlockFactory resnetFactory =
-                (model, modelPath, arguments1) ->
-                        ResNetV1.builder()
-                                .setImageShape(new Shape(3, 32, 32))
-                                .setNumLayers(50)
-                                .setOutSize(10)
-                                .build();
-
-        Image img = ImageFactory.getInstance().fromUrl("src/test/resources/airplane1.png");
-
-        Criteria<Image, Classifications> criteria =
-                Criteria.builder()
-                        .setTypes(Image.class, Classifications.class)
-                        .optModelPath(path)
-                        .optEngine(arguments.getEngine())
-                        .optTranslator(translator)
-                        .optArgument("blockFactory", resnetFactory)
-                        .optModelName("resnetv1")
-                        .build();
-
-        try (ZooModel<Image, Classifications> model = criteria.loadModel();
-                Predictor<Image, Classifications> predictor = model.newPredictor()) {
-            return predictor.predict(img);
-        }
+    static Classifications testSaveParameters(Path path, Arguments arguments) throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static DefaultTrainingConfig setupTrainingConfig(Arguments arguments) {
-        return new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                .addEvaluator(new Accuracy())
-                .optDevices(arguments.getMaxGpus())
-                .addTrainingListeners(TrainingListener.Defaults.logging(arguments.getOutputDir()));
+        return new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss()).addEvaluator(new Accuracy()).optDevices(arguments.getMaxGpus()).addTrainingListeners(TrainingListener.Defaults.logging(arguments.getOutputDir()));
     }
 
-    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments)
-            throws IOException {
-        Pipeline pipeline =
-                new Pipeline(
-                        new ToTensor(),
-                        new Normalize(Cifar10.NORMALIZE_MEAN, Cifar10.NORMALIZE_STD));
-        Cifar10 cifar10 =
-                Cifar10.builder()
-                        .optUsage(usage)
-                        .optManager(NDManager.newBaseManager(arguments.getEngine()))
-                        .setSampling(arguments.getBatchSize(), true)
-                        .optLimit(arguments.getLimit())
-                        .optPipeline(pipeline)
-                        .build();
+    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments) throws IOException {
+        Pipeline pipeline = new Pipeline(new ToTensor(), new Normalize(Cifar10.NORMALIZE_MEAN, Cifar10.NORMALIZE_STD));
+        Cifar10 cifar10 = Cifar10.builder().optUsage(usage).optManager(NDManager.newBaseManager(arguments.getEngine())).setSampling(arguments.getBatchSize(), true).optLimit(arguments.getLimit()).optPipeline(pipeline).build();
         cifar10.prepare(new ProgressBar());
         return cifar10;
     }

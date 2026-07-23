@@ -20,39 +20,35 @@ import ai.djl.nn.AbstractBlock;
 import ai.djl.nn.core.Linear;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.util.Collections;
 
-/** Block to perform the Bert next-sentence-prediction task. */
+/**
+ * Block to perform the Bert next-sentence-prediction task.
+ */
 public class BertNextSentenceBlock extends AbstractBlock {
 
     private Linear binaryClassifier;
 
-    /** Creates a next sentence block. */
+    /**
+     * Creates a next sentence block.
+     */
     @SuppressWarnings("this-escape")
     public BertNextSentenceBlock() {
-        binaryClassifier =
-                addChildBlock(
-                        "binaryClassifier", Linear.builder().setUnits(2).optBias(true).build());
+        binaryClassifier = addChildBlock("binaryClassifier", Linear.builder().setUnits(2).optBias(true).build());
     }
 
-    /** {@inheritDoc} */
     @Override
     public void initializeChildBlocks(NDManager manager, DataType dataType, Shape... inputShapes) {
-        this.inputNames = Collections.singletonList("pooledOutput");
-        this.binaryClassifier.initialize(manager, dataType, inputShapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore ps, NDList inputs, boolean training, PairList<String, Object> params) {
-        return new NDList(binaryClassifier.forward(ps, inputs, training).head().logSoftmax(1));
+    protected NDList forwardInternal(ParameterStore ps, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[] {new Shape(inputShapes[0].get(0), 2)};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

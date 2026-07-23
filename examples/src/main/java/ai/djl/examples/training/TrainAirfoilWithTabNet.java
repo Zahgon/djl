@@ -35,88 +35,39 @@ import ai.djl.training.loss.TabNetRegressionLoss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
-
 import java.io.IOException;
 
 public final class TrainAirfoilWithTabNet {
-    private TrainAirfoilWithTabNet() {}
+
+    private TrainAirfoilWithTabNet() {
+    }
 
     public static void main(String[] args) throws TranslateException, IOException {
-        TrainAirfoilWithTabNet.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        // Construct a tabNet instance
-        Block tabNet = TabNet.builder().setInputDim(5).setOutDim(1).build();
-
-        try (Model model = Model.newInstance("tabNet", arguments.getEngine())) {
-            model.setBlock(tabNet);
-
-            // get the training and validation dataset
-            TabularDataset dataset = getDataset(arguments);
-            RandomAccessDataset[] split = dataset.randomSplit(8, 2);
-            RandomAccessDataset trainingSet = split[0];
-            RandomAccessDataset validateSet = split[1];
-
-            // setup training configuration
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-
-                Shape inputShape = new Shape(arguments.getBatchSize(), 5);
-
-                // initialize trainer with proper input shape
-                trainer.initialize(inputShape);
-
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainingSet, validateSet);
-
-                Translator<ListFeatures, TabularResults> translator =
-                        dataset.matchingTranslatorOptions()
-                                .option(ListFeatures.class, TabularResults.class);
-                try (Predictor<ListFeatures, TabularResults> predictor =
-                        model.newPredictor(translator)) {
-                    ListFeatures input =
-                            new ListFeatures(dataset.getRowDirect(3, dataset.getFeatures()));
-                    predictor.predict(input);
-                }
-
-                return trainer.getTrainingResult();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static DefaultTrainingConfig setupTrainingConfig(Arguments arguments) {
         String outputDir = arguments.getOutputDir();
         SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
-        return new DefaultTrainingConfig(new TabNetRegressionLoss())
-                .optDevices(arguments.getMaxGpus())
-                .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                .addTrainingListeners(listener);
+        listener.setSaveModelCallback(trainer -> {
+            TrainingResult result = trainer.getTrainingResult();
+            Model model = trainer.getModel();
+            model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
+        });
+        return new DefaultTrainingConfig(new TabNetRegressionLoss()).optDevices(arguments.getMaxGpus()).addTrainingListeners(TrainingListener.Defaults.logging(outputDir)).addTrainingListeners(listener);
     }
 
     private static TabularDataset getDataset(Arguments arguments) throws IOException {
         AirfoilRandomAccess.Builder airfoilBuilder = AirfoilRandomAccess.builder();
-
         // only train dataset is available, so we get train dataset and split them
         airfoilBuilder.optUsage(Dataset.Usage.TRAIN).setSampling(arguments.getBatchSize(), true);
-
         for (int i = 0; i < airfoilBuilder.getAvailableFeatures().size() - 1; i++) {
             airfoilBuilder.addFeature(airfoilBuilder.getAvailableFeatures().get(i));
         }
-
         AirfoilRandomAccess airfoilRandomAccess = airfoilBuilder.build();
         airfoilRandomAccess.prepare(new ProgressBar());
         // split the dataset into

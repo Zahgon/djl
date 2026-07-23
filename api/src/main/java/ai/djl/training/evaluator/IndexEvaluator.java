@@ -22,7 +22,9 @@ import ai.djl.ndarray.NDList;
 public class IndexEvaluator extends Evaluator {
 
     private Evaluator evaluator;
+
     private Integer predictionsIndex;
+
     private Integer labelsIndex;
 
     /**
@@ -49,40 +51,34 @@ public class IndexEvaluator extends Evaluator {
         this.labelsIndex = labelsIndex;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        return evaluator.evaluate(getLabels(labels), getPredictions(predictions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addAccumulator(String key) {
-        evaluator.addAccumulator(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulator(String key, NDList labels, NDList predictions) {
-        evaluator.updateAccumulator(key, getLabels(labels), getPredictions(predictions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void updateAccumulators(String[] keys, NDList labels, NDList predictions) {
-        evaluator.updateAccumulators(keys, getLabels(labels), getPredictions(predictions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void resetAccumulator(String key) {
-        evaluator.resetAccumulator(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getAccumulator(String key) {
-        return evaluator.getAccumulator(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NDList getPredictions(NDList predictions) {

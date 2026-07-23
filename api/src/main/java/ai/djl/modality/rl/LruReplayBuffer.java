@@ -24,7 +24,9 @@ public class LruReplayBuffer implements ReplayBuffer {
     private int batchSize;
 
     private Step[] steps;
+
     private int firstStepIndex;
+
     private int stepsActualSize;
 
     /**
@@ -40,30 +42,14 @@ public class LruReplayBuffer implements ReplayBuffer {
         stepsActualSize = 0;
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("PMD.AvoidArrayLoops")
     public Step[] getBatch() {
-        Step[] batch = new Step[batchSize];
-        for (int i = 0; i < batchSize; i++) {
-            int baseIndex = RandomUtils.nextInt(stepsActualSize);
-            int index = Math.floorMod(firstStepIndex + baseIndex, steps.length);
-            batch[i] = steps[index];
-        }
-        return batch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void addStep(Step step) {
-        if (stepsActualSize == steps.length) {
-            int stepToReplace = Math.floorMod(firstStepIndex, steps.length);
-            steps[stepToReplace].close();
-            steps[stepToReplace] = step;
-            firstStepIndex = Math.floorMod(firstStepIndex + 1, steps.length);
-        } else {
-            steps[stepsActualSize] = step;
-            stepsActualSize++;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

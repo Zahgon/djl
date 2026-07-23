@@ -13,18 +13,18 @@
 package ai.djl.nn;
 
 import ai.djl.Model;
-
 import java.nio.file.Path;
 import java.util.Map;
 
-/** A {@link BlockFactory} class that creates IdentityBlock. */
+/**
+ * A {@link BlockFactory} class that creates IdentityBlock.
+ */
 public class IdentityBlockFactory implements BlockFactory {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) {
-        return Blocks.identityBlock();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

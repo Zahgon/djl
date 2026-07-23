@@ -14,7 +14,6 @@ package ai.djl.sentencepiece;
 
 import ai.djl.modality.nlp.preprocess.Tokenizer;
 import ai.djl.util.Utils;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -74,37 +73,28 @@ public class SpTokenizer implements Tokenizer, AutoCloseable {
         processor.loadModelFromBytes(Utils.toByteArray(is));
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> tokenize(String sentence) {
-        return Arrays.asList(processor.tokenize(sentence));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String buildSentence(List<String> tokens) {
-        return processor.buildSentence(tokens.toArray(Utils.EMPTY_ARRAY));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        processor.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get SentencePiece processor.
-     *
-     * @return {@link SpProcessor}
-     */
     public SpProcessor getProcessor() {
-        return processor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadModel(Path modelPath, String prefix) throws IOException {
         if (Files.notExists(modelPath)) {
-            throw new FileNotFoundException(
-                    "Model path doesn't exist: " + modelPath.toAbsolutePath());
+            throw new FileNotFoundException("Model path doesn't exist: " + modelPath.toAbsolutePath());
         }
         Path modelDir = modelPath.toAbsolutePath();
         if (prefix == null || prefix.isEmpty()) {
@@ -115,7 +105,6 @@ public class SpTokenizer implements Tokenizer, AutoCloseable {
             // TODO: support proto and IOStream model
             throw new FileNotFoundException("No .model found in : " + modelPath);
         }
-
         String modelFilePath = modelFile.toString();
         processor.loadModel(modelFilePath);
     }

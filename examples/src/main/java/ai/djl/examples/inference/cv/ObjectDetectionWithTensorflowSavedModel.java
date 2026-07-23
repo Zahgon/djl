@@ -31,12 +31,9 @@ import ai.djl.translate.NoBatchifyTranslator;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.annotations.SerializedName;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -65,50 +62,23 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class ObjectDetectionWithTensorflowSavedModel {
 
-    private static final Logger logger =
-            LoggerFactory.getLogger(ObjectDetectionWithTensorflowSavedModel.class);
+    private static final Logger logger = LoggerFactory.getLogger(ObjectDetectionWithTensorflowSavedModel.class);
 
-    private ObjectDetectionWithTensorflowSavedModel() {}
+    private ObjectDetectionWithTensorflowSavedModel() {
+    }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        DetectedObjects detection = predict();
-        logger.info("{}", detection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DetectedObjects predict() throws IOException, ModelException, TranslateException {
-        Path imageFile = Paths.get("src/test/resources/dog_bike_car.jpg");
-        Image img = ImageFactory.getInstance().fromFile(imageFile);
-
-        String modelUrl =
-                "http://download.tensorflow.org/models/object_detection/tf2/20200711/ssd_mobilenet_v2_320x320_coco17_tpu-8.tar.gz";
-
-        Criteria<Image, DetectedObjects> criteria =
-                Criteria.builder()
-                        .optApplication(Application.CV.OBJECT_DETECTION)
-                        .setTypes(Image.class, DetectedObjects.class)
-                        .optModelUrls(modelUrl)
-                        // saved_model.pb file is in the subfolder of the model archive file
-                        .optModelName("saved_model")
-                        .optTranslator(new MyTranslator())
-                        .optEngine("TensorFlow")
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<Image, DetectedObjects> model = criteria.loadModel();
-                Predictor<Image, DetectedObjects> predictor = model.newPredictor()) {
-            DetectedObjects detection = predictor.predict(img);
-            saveBoundingBoxImage(img, detection);
-            return detection;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static void saveBoundingBoxImage(Image img, DetectedObjects detection)
-            throws IOException {
+    private static void saveBoundingBoxImage(Image img, DetectedObjects detection) throws IOException {
         Path outputDir = Paths.get("build/output");
         Files.createDirectories(outputDir);
-
         img.drawBoundingBoxes(detection);
-
         Path imagePath = outputDir.resolve("detected-tensorflow-model-dog_bike_car.png");
         // OpenJDK can't save jpg with alpha channel
         img.save(Files.newOutputStream(imagePath), "png");
@@ -116,39 +86,23 @@ public final class ObjectDetectionWithTensorflowSavedModel {
     }
 
     static Map<Integer, String> loadSynset() throws IOException {
-        URL synsetUrl =
-                new URL(
-                        "https://raw.githubusercontent.com/tensorflow/models/master/research/object_detection/data/mscoco_label_map.pbtxt");
-        Map<Integer, String> map = new ConcurrentHashMap<>();
-        int maxId = 0;
-        try (InputStream is = new BufferedInputStream(synsetUrl.openStream());
-                Scanner scanner = new Scanner(is, StandardCharsets.UTF_8.name())) {
-            scanner.useDelimiter("item ");
-            while (scanner.hasNext()) {
-                String content = scanner.next();
-                content = content.replaceAll("(\"|\\d)\\n\\s", "$1,");
-                Item item = JsonUtils.GSON.fromJson(content, Item.class);
-                map.put(item.id, item.displayName);
-                if (item.id > maxId) {
-                    maxId = item.id;
-                }
-            }
-        }
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static final class Item {
+
         int id;
 
         @SerializedName("display_name")
         String displayName;
     }
 
-    private static final class MyTranslator
-            implements NoBatchifyTranslator<Image, DetectedObjects> {
+    private static final class MyTranslator implements NoBatchifyTranslator<Image, DetectedObjects> {
 
         private Map<Integer, String> classes;
+
         private int maxBoxes;
+
         private float threshold;
 
         MyTranslator() {
@@ -156,74 +110,19 @@ public final class ObjectDetectionWithTensorflowSavedModel {
             threshold = 0.7f;
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList processInput(TranslatorContext ctx, Image input) {
-            // input to tf object-detection models is a list of tensors, hence NDList
-            NDArray array = input.toNDArray(ctx.getNDManager(), Image.Flag.COLOR);
-            // optionally resize the image for faster processing
-            array = NDImageUtils.resize(array, 224);
-            // tf object-detection models expect 8 bit unsigned integer tensor
-            array = array.toType(DataType.UINT8, true);
-            array = array.expandDims(0); // tf object-detection models expect a 4 dimensional input
-            return new NDList(array);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void prepare(TranslatorContext ctx) throws IOException {
-            if (classes == null) {
-                classes = loadSynset();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public DetectedObjects processOutput(TranslatorContext ctx, NDList list) {
-            // output of tf object-detection models is a list of tensors, hence NDList in djl
-            // output NDArray order in the list are not guaranteed
-
-            int[] classIds = null;
-            float[] probabilities = null;
-            NDArray boundingBoxes = null;
-            for (NDArray array : list) {
-                if ("detection_boxes".equals(array.getName())) {
-                    boundingBoxes = array.get(0);
-                } else if ("detection_scores".equals(array.getName())) {
-                    probabilities = array.get(0).toFloatArray();
-                } else if ("detection_classes".equals(array.getName())) {
-                    // class id is between 1 - number of classes
-                    classIds = array.get(0).toType(DataType.INT32, true).toIntArray();
-                }
-            }
-            Objects.requireNonNull(classIds);
-            Objects.requireNonNull(probabilities);
-            Objects.requireNonNull(boundingBoxes);
-
-            List<String> retNames = new ArrayList<>();
-            List<Double> retProbs = new ArrayList<>();
-            List<BoundingBox> retBB = new ArrayList<>();
-
-            // result are already sorted
-            for (int i = 0; i < Math.min(classIds.length, maxBoxes); ++i) {
-                int classId = classIds[i];
-                double probability = probabilities[i];
-                // classId starts from 1, -1 means background
-                if (classId > 0 && probability > threshold) {
-                    String className = classes.getOrDefault(classId, "#" + classId);
-                    float[] box = boundingBoxes.get(i).toFloatArray();
-                    float yMin = box[0];
-                    float xMin = box[1];
-                    float yMax = box[2];
-                    float xMax = box[3];
-                    Rectangle rect = new Rectangle(xMin, yMin, xMax - xMin, yMax - yMin);
-                    retNames.add(className);
-                    retProbs.add(probability);
-                    retBB.add(rect);
-                }
-            }
-
-            return new DetectedObjects(retNames, retProbs, retBB);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

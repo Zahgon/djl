@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.loss;
 
 import ai.djl.ndarray.NDArray;
@@ -25,7 +24,9 @@ public class L1Loss extends Loss {
 
     private float weight;
 
-    /** Calculates L1 Loss between the label and prediction, a.k.a. MAE(Mean Absolute Error). */
+    /**
+     * Calculates L1 Loss between the label and prediction, a.k.a. MAE(Mean Absolute Error).
+     */
     public L1Loss() {
         this("L1Loss");
     }
@@ -50,16 +51,8 @@ public class L1Loss extends Loss {
         this.weight = weight;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList label, NDList prediction) {
-        NDArray pred = prediction.singletonOrThrow();
-        NDArray labelReshaped = label.singletonOrThrow().reshape(pred.getShape());
-        NDArray loss = labelReshaped.sub(pred).abs();
-        if (weight != 1) {
-            // avoid broadcast mul
-            loss = labelReshaped.mul(weight);
-        }
-        return loss.mean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

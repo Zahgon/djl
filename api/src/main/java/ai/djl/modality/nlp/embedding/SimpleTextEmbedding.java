@@ -15,11 +15,12 @@ package ai.djl.modality.nlp.embedding;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDArrays;
 import ai.djl.ndarray.NDList;
-
 import java.util.ArrayList;
 import java.util.List;
 
-/** A {@link TextEmbedding} that applies a {@link WordEmbedding} to each word independently. */
+/**
+ * A {@link TextEmbedding} that applies a {@link WordEmbedding} to each word independently.
+ */
 public class SimpleTextEmbedding implements TextEmbedding {
 
     private WordEmbedding wordEmbedding;
@@ -33,34 +34,18 @@ public class SimpleTextEmbedding implements TextEmbedding {
         this.wordEmbedding = wordEmbedding;
     }
 
-    /** {@inheritDoc} */
     @Override
     public long[] preprocessTextToEmbed(List<String> text) {
-        long[] result = new long[text.size()];
-        for (int i = 0; i < text.size(); i++) {
-            result[i] = wordEmbedding.preprocessWordToEmbed(text.get(i));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embedText(NDArray textIndices) throws EmbeddingException {
-        NDList result = new NDList();
-        for (int i = 0; i < textIndices.size(); i++) {
-            result.add(wordEmbedding.embedWord(textIndices.get(i)));
-        }
-        return NDArrays.stack(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> unembedText(NDArray textEmbedding) {
-        NDList split = textEmbedding.split(textEmbedding.getShape().get(0));
-        List<String> result = new ArrayList<>(split.size());
-        for (NDArray token : split) {
-            result.add(wordEmbedding.unembedWord(token.get(0)));
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

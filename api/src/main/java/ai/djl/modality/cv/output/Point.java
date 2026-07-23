@@ -13,7 +13,6 @@
 package ai.djl.modality.cv.output;
 
 import ai.djl.util.JsonUtils;
-
 import java.io.Serializable;
 
 /**
@@ -24,6 +23,7 @@ public class Point implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private double x;
+
     private double y;
 
     /**
@@ -38,27 +38,16 @@ public class Point implements Serializable {
         this.y = y;
     }
 
-    /**
-     * Returns the X coordinate of this {@code Point} in {@code double} precision.
-     *
-     * @return the X coordinate of this {@code Point}
-     */
     public double getX() {
-        return x;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the Y coordinate of this {@code Point} in {@code double} precision.
-     *
-     * @return the Y coordinate of this {@code Point}
-     */
     public double getY() {
-        return y;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return JsonUtils.GSON_COMPACT.toJson(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

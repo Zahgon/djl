@@ -17,10 +17,8 @@ import ai.djl.modality.cv.MultiBoxPrior;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.Shape;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.util.Arrays;
 import java.util.List;
 
@@ -28,16 +26,6 @@ public class MultiBoxPriorTest {
 
     @Test
     public void testMultiBoxPriors() {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            List<Float> sizes = Arrays.asList(0.2f, 0.272f);
-            List<Float> ratios = Arrays.asList(1f, 2f, 0.5f);
-            MultiBoxPrior multiBoxPriors =
-                    MultiBoxPrior.builder().setSizes(sizes).setRatios(ratios).build();
-            NDArray anchors =
-                    multiBoxPriors.generateAnchorBoxes(
-                            manager.arange(3.0f * 512.0f * 512.0f)
-                                    .reshape(new Shape(1, 3, 512, 512)));
-            Assert.assertEquals(anchors.getShape(), new Shape(1, 1048576, 4));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

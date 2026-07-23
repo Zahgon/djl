@@ -54,176 +54,80 @@ import ai.djl.util.Preconditions;
  */
 public class Conv2d extends Convolution {
 
-    private static final LayoutType[] EXPECTED_LAYOUT = {
-        LayoutType.BATCH, LayoutType.CHANNEL, LayoutType.HEIGHT, LayoutType.WIDTH
-    };
+    private static final LayoutType[] EXPECTED_LAYOUT = { LayoutType.BATCH, LayoutType.CHANNEL, LayoutType.HEIGHT, LayoutType.WIDTH };
 
     private static final String STRING_LAYOUT = "NCHW";
+
     private static final int NUM_DIMENSIONS = 4;
 
     protected Conv2d(Builder builder) {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected LayoutType[] getExpectedLayout() {
-        return EXPECTED_LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected String getStringLayout() {
-        return STRING_LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected int numDimensions() {
-        return NUM_DIMENSIONS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @return the output of the conv2d operation
-     */
     public static NDList conv2d(NDArray input, NDArray weight) {
-        return conv2d(input, weight, null, new Shape(1, 1), new Shape(0, 0), new Shape(1, 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @return the output of the conv2d operation
-     */
     public static NDList conv2d(NDArray input, NDArray weight, NDArray bias) {
-        return conv2d(input, weight, bias, new Shape(1, 1), new Shape(0, 0), new Shape(1, 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(height, width)
-     * @return the output of the conv2d operation
-     */
     public static NDList conv2d(NDArray input, NDArray weight, NDArray bias, Shape stride) {
-        return conv2d(input, weight, bias, stride, new Shape(0, 0), new Shape(1, 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @return the output of the conv2d operation
-     */
-    public static NDList conv2d(
-            NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding) {
-        return conv2d(input, weight, bias, stride, padding, new Shape(1, 1));
+    public static NDList conv2d(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @param dilation the spacing between kernel elements: Shape(height, width)
-     * @return the output of the conv2d operation
-     */
-    public static NDList conv2d(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape dilation) {
-        return conv2d(input, weight, bias, stride, padding, dilation, 1);
+    public static NDList conv2d(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape dilation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 2D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, height, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, height,
-     *     width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(height, width)
-     * @param padding implicit paddings on both sides of the input: Shape(height, width)
-     * @param dilation the spacing between kernel elements: Shape(height, width)
-     * @param groups split input into groups: input channel(input.size(1)) should be divisible by
-     *     the number of groups
-     * @return the output of the conv2d operation
-     */
-    public static NDList conv2d(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape dilation,
-            int groups) {
-        Preconditions.checkArgument(
-                input.getShape().dimension() == 4 && weight.getShape().dimension() == 4,
-                "the shape of input or weight doesn't match the conv2d");
-        Preconditions.checkArgument(
-                stride.dimension() == 2 && padding.dimension() == 2 && dilation.dimension() == 2,
-                "the shape of stride or padding or dilation doesn't match the conv2d");
-        return Convolution.convolution(input, weight, bias, stride, padding, dilation, groups);
+    public static NDList conv2d(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape dilation, int groups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code Conv2d}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct a {@link Conv2d} type of {@link Block}. */
+    /**
+     * The Builder to construct a {@link Conv2d} type of {@link Block}.
+     */
     public static class Builder extends ConvolutionBuilder<Builder> {
 
-        /** Creates a builder that can build a {@link Conv2d} block. */
+        /**
+         * Creates a builder that can build a {@link Conv2d} block.
+         */
         protected Builder() {
             stride = new Shape(1, 1);
             padding = new Shape(0, 0);
             dilation = new Shape(1, 1);
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Conv2d} block.
-         *
-         * @return the {@link Conv2d} block
-         */
         public Conv2d build() {
-            validate();
-            return new Conv2d(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

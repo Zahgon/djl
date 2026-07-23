@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Retrieval {
 
     private Boolean disableAttribution;
+
     private VertexRagStore vertexRagStore;
 
     Retrieval(Builder builder) {
@@ -25,40 +28,40 @@ public class Retrieval {
     }
 
     public Boolean getDisableAttribution() {
-        return disableAttribution;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VertexRagStore getVertexRagStore() {
-        return vertexRagStore;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Retrieval}. */
+    /**
+     * Builder class for {@code Retrieval}.
+     */
     public static final class Builder {
 
         Boolean disableAttribution;
+
         VertexRagStore vertexRagStore;
 
         public Builder disableAttribution(Boolean disableAttribution) {
-            this.disableAttribution = disableAttribution;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder vertexRagStore(VertexRagStore vertexRagStore) {
-            this.vertexRagStore = vertexRagStore;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder vertexRagStore(VertexRagStore.Builder vertexRagStore) {
-            this.vertexRagStore = vertexRagStore.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Retrieval build() {
-            return new Retrieval(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

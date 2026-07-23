@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.nn.norm;
 
 import ai.djl.ndarray.NDArray;
@@ -31,6 +30,7 @@ import ai.djl.util.PairList;
 public class GhostBatchNorm extends BatchNorm {
 
     private int virtualBatchSize;
+
     private Batchifier batchifier;
 
     protected GhostBatchNorm(Builder builder) {
@@ -39,109 +39,49 @@ public class GhostBatchNorm extends BatchNorm {
         this.batchifier = new StackBatchifier();
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-
-        NDList[] subBatches = split(inputs);
-
-        for (int i = 0; i < subBatches.length; i++) {
-            subBatches[i] = super.forwardInternal(parameterStore, subBatches[i], training, params);
-        }
-
-        return batchify(subBatches);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Splits an {@link NDList} into the given <b>size</b> of sub-batch.
-     *
-     * <p>This function unbatchifies the input {@link NDList} into mini-batches, each with the size
-     * of virtualBatchSize. If the batch size is divisible by the virtual batch size, all returned
-     * sub-batches will be the same size. If the batch size is not divisible by virtual batch size,
-     * all returned sub-batches will be the same size, except the last one.
-     *
-     * @param list the {@link NDList} that needs to be split
-     * @return an array of {@link NDList} that contains all the mini-batches
-     */
     protected NDList[] split(NDList list) {
-        double batchSize = list.head().size(0);
-        int countBatches = (int) Math.ceil(batchSize / virtualBatchSize);
-
-        return batchifier.split(list, countBatches, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts an array of {@link NDList} into an NDList using {@link StackBatchifier} and squeezes
-     * the first dimension created by it. This makes the final {@link NDArray} same size as the
-     * splitted one.
-     *
-     * @param subBatches the input array of {@link NDList}
-     * @return the batchified {@link NDList}
-     */
     protected NDList batchify(NDList[] subBatches) {
-        NDList batch = batchifier.batchify(subBatches);
-
-        return squeezeExtraDimensions(batch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Squeezes first axes of {@link NDList}.
-     *
-     * @param batch input array of {@link NDList}
-     * @return the squeezed {@link NDList}
-     */
     protected NDList squeezeExtraDimensions(NDList batch) {
-        NDArray array = batch.singletonOrThrow().squeeze(0);
-        batch.set(0, array);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        return batch;
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code GhostBatchNorm}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link GhostBatchNorm}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link GhostBatchNorm}. */
     public static class Builder extends BatchNorm.BaseBuilder<Builder> {
 
         private int virtualBatchSize = 128;
 
-        Builder() {}
-
-        /**
-         * Sets the size of virtual batches in which to use when sub-batching. Defaults to 128.
-         *
-         * @param virtualBatchSize the virtual batch size
-         * @return this Builder
-         */
-        public Builder optVirtualBatchSize(int virtualBatchSize) {
-            this.virtualBatchSize = virtualBatchSize;
-            return this;
+        Builder() {
         }
 
-        /**
-         * Builds the new {@link GhostBatchNorm}.
-         *
-         * @return the new {@link GhostBatchNorm}
-         */
+        public Builder optVirtualBatchSize(int virtualBatchSize) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         @Override
         public GhostBatchNorm build() {
-            return new GhostBatchNorm(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

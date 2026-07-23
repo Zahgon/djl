@@ -19,12 +19,9 @@ import ai.djl.Model;
 import ai.djl.nn.Block;
 import ai.djl.tensorflow.engine.javacpp.JavacppUtils;
 import ai.djl.util.Utils;
-
 import com.google.protobuf.InvalidProtocolBufferException;
-
 import org.tensorflow.proto.ConfigProto;
 import org.tensorflow.proto.RunOptions;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -37,7 +34,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/** {@code TfModel} is the TensorFlow implementation of {@link Model}. */
+/**
+ * {@code TfModel} is the TensorFlow implementation of {@link Model}.
+ */
 public class TfModel extends BaseModel {
 
     private static final String DEFAULT_SERVING_SIGNATURE_DEF_KEY = "serving_default";
@@ -55,75 +54,9 @@ public class TfModel extends BaseModel {
         manager.setName("tfModel");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(Path modelPath, String prefix, Map<String, ?> options)
-            throws FileNotFoundException, MalformedModelException {
-        setModelDir(modelPath);
-        wasLoaded = true;
-        if (prefix == null) {
-            prefix = modelName;
-        }
-        Path exportDir = findModelDir(prefix);
-        if (exportDir == null) {
-            exportDir = findModelDir("saved_model.pb");
-            if (exportDir == null) {
-                throw new FileNotFoundException("No TensorFlow model found in: " + modelDir);
-            }
-        }
-        String[] tags = null;
-        ConfigProto configProto = null;
-        RunOptions runOptions = null;
-        String signatureDefKey = DEFAULT_SERVING_SIGNATURE_DEF_KEY;
-        if (options != null) {
-            Object tagOption = options.get("Tags");
-            if (tagOption instanceof String[]) {
-                tags = (String[]) tagOption;
-            } else if (tagOption instanceof String) {
-                if (((String) tagOption).isEmpty()) {
-                    tags = Utils.EMPTY_ARRAY;
-                } else {
-                    tags = ((String) tagOption).split(",");
-                }
-            }
-            Object config = options.get("ConfigProto");
-            if (config instanceof ConfigProto) {
-                configProto = (ConfigProto) config;
-            } else if (config instanceof String) {
-                try {
-                    byte[] buf = Base64.getDecoder().decode((String) config);
-                    configProto = ConfigProto.parseFrom(buf);
-                } catch (InvalidProtocolBufferException e) {
-                    throw new MalformedModelException("Invalid ConfigProto: " + config, e);
-                }
-            }
-            Object run = options.get("RunOptions");
-            if (run instanceof RunOptions) {
-                runOptions = (RunOptions) run;
-            } else if (run instanceof String) {
-                try {
-                    byte[] buf = Base64.getDecoder().decode((String) run);
-                    runOptions = RunOptions.parseFrom(buf);
-                } catch (InvalidProtocolBufferException e) {
-                    throw new MalformedModelException("Invalid RunOptions: " + run, e);
-                }
-            }
-            if (options.containsKey("SignatureDefKey")) {
-                signatureDefKey = (String) options.get("SignatureDefKey");
-            }
-        }
-        if (tags == null) {
-            tags = new String[] {"serve"};
-        }
-        if (configProto == null) {
-            // default one
-            configProto = JavacppUtils.getSessionConfig();
-        }
-
-        SavedModelBundle bundle =
-                JavacppUtils.loadSavedModelBundle(
-                        exportDir.toString(), tags, configProto, runOptions);
-        block = new TfSymbolBlock(bundle, signatureDefKey);
+    public void load(Path modelPath, String prefix, Map<String, ?> options) throws FileNotFoundException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Path findModelDir(String prefix) {
@@ -142,46 +75,23 @@ public class TfModel extends BaseModel {
         return null;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void save(Path modelPath, String newModelName) {
-        throw new UnsupportedOperationException("Not supported for TensorFlow Engine");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setBlock(Block block) {
-        throw new UnsupportedOperationException("Not supported for TensorFlow Engine");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String[] getArtifactNames() {
-        try (Stream<Path> stream = Files.walk(modelDir)) {
-            List<Path> files = stream.filter(Files::isRegularFile).collect(Collectors.toList());
-            List<String> ret = new ArrayList<>(files.size());
-            for (Path path : files) {
-                String fileName = path.toFile().getName();
-                if (fileName.endsWith(".pb")) {
-                    // ignore model files.
-                    continue;
-                }
-                Path relative = modelDir.relativize(path);
-                ret.add(relative.toString());
-            }
-            return ret.toArray(Utils.EMPTY_ARRAY);
-        } catch (IOException e) {
-            throw new AssertionError("Failed list files", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        if (block != null) {
-            ((TfSymbolBlock) block).close();
-            block = null;
-        }
-        super.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

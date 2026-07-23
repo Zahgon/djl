@@ -17,10 +17,14 @@ import ai.djl.modality.rl.agent.RlAgent;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 
-/** An environment to use for reinforcement learning. */
+/**
+ * An environment to use for reinforcement learning.
+ */
 public interface RlEnv extends AutoCloseable {
 
-    /** Resets the environment to it's default state. */
+    /**
+     * Resets the environment to it's default state.
+     */
     void reset();
 
     /**
@@ -46,25 +50,8 @@ public interface RlEnv extends AutoCloseable {
      */
     Step step(NDList action, boolean training);
 
-    /**
-     * Runs the environment from reset until done.
-     *
-     * @param agent the agent to choose the actions with
-     * @param training true to run while training. When training, the steps will be recorded
-     * @return the total reward
-     */
     default float runEnvironment(RlAgent agent, boolean training) {
-        float totalReward = 0;
-        reset();
-
-        while (true) {
-            NDList action = agent.chooseAction(this, training);
-            Step step = step(action, training);
-            totalReward += step.getReward().getFloat();
-            if (step.isDone()) {
-                return totalReward;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,11 +61,15 @@ public interface RlEnv extends AutoCloseable {
      */
     Step[] getBatch();
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     void close();
 
-    /** A record of taking a step in the environment. */
+    /**
+     * A record of taking a step in the environment.
+     */
     interface Step extends AutoCloseable {
 
         /**
@@ -123,7 +114,9 @@ public interface RlEnv extends AutoCloseable {
          */
         boolean isDone();
 
-        /** {@inheritDoc} */
+        /**
+         * {@inheritDoc}
+         */
         @Override
         void close();
     }

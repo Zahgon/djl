@@ -20,9 +20,8 @@ import ai.djl.repository.zoo.ZooProvider;
  */
 public class RsZooProvider implements ZooProvider {
 
-    /** {@inheritDoc} */
     @Override
     public ModelZoo getModelZoo() {
-        return new RsModelZoo();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

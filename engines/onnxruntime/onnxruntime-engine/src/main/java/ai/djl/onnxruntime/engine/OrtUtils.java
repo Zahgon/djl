@@ -19,7 +19,6 @@ import ai.onnxruntime.OnnxJavaType;
 import ai.onnxruntime.OnnxTensor;
 import ai.onnxruntime.OrtEnvironment;
 import ai.onnxruntime.OrtException;
-
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.DoubleBuffer;
@@ -29,81 +28,23 @@ import java.nio.LongBuffer;
 
 final class OrtUtils {
 
-    private OrtUtils() {}
-
-    public static OnnxTensor toTensor(
-            OrtEnvironment env, Buffer data, Shape shape, DataType dataType) {
-        long[] sh = shape.getShape();
-        try {
-            switch (dataType) {
-                case FLOAT32:
-                    return OnnxTensor.createTensor(env, asFloatBuffer(data), sh);
-                case FLOAT64:
-                    return OnnxTensor.createTensor(env, asDoubleBuffer(data), sh);
-                case FLOAT16:
-                    return OnnxTensor.createTensor(
-                            env, (ByteBuffer) data, sh, OnnxJavaType.FLOAT16);
-                case BFLOAT16:
-                    return OnnxTensor.createTensor(
-                            env, (ByteBuffer) data, sh, OnnxJavaType.BFLOAT16);
-                case INT32:
-                    return OnnxTensor.createTensor(env, asIntBuffer(data), sh);
-                case INT64:
-                    return OnnxTensor.createTensor(env, asLongBuffer(data), sh);
-                case INT8:
-                    return OnnxTensor.createTensor(env, (ByteBuffer) data, sh, OnnxJavaType.INT8);
-                case UINT8:
-                    return OnnxTensor.createTensor(env, (ByteBuffer) data, sh, OnnxJavaType.UINT8);
-                case BOOLEAN:
-                    return OnnxTensor.createTensor(env, (ByteBuffer) data, sh, OnnxJavaType.BOOL);
-                case STRING:
-                    throw new UnsupportedOperationException(
-                            "Use toTensor(OrtEnvironment env, String[] inputs, Shape shape)"
-                                    + " instead.");
-                default:
-                    throw new UnsupportedOperationException("Data type not supported: " + dataType);
-            }
-        } catch (OrtException e) {
-            throw new EngineException(e);
-        }
+    private OrtUtils() {
     }
 
-    public static OnnxTensor toTensor(OrtEnvironment env, String[] inputs, Shape shape)
-            throws OrtException {
-        return OnnxTensor.createTensor(env, inputs, shape.getShape());
+    public static OnnxTensor toTensor(OrtEnvironment env, Buffer data, Shape shape, DataType dataType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static OnnxTensor toTensor(OrtEnvironment env, String[] inputs, Shape shape) throws OrtException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static OnnxTensor toTensor(OrtEnvironment env, Object inputs) throws OrtException {
-        return OnnxTensor.createTensor(env, inputs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DataType toDataType(OnnxJavaType javaType) {
-        switch (javaType) {
-            case FLOAT:
-                return DataType.FLOAT32;
-            case FLOAT16:
-                return DataType.FLOAT16;
-            case BFLOAT16:
-                return DataType.BFLOAT16;
-            case DOUBLE:
-                return DataType.FLOAT64;
-            case INT8:
-                return DataType.INT8;
-            case UINT8:
-                return DataType.UINT8;
-            case INT32:
-                return DataType.INT32;
-            case INT64:
-                return DataType.INT64;
-            case BOOL:
-                return DataType.BOOLEAN;
-            case UNKNOWN:
-                return DataType.UNKNOWN;
-            case STRING:
-                return DataType.STRING;
-            default:
-                throw new UnsupportedOperationException("type is not supported: " + javaType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static FloatBuffer asFloatBuffer(Buffer data) {

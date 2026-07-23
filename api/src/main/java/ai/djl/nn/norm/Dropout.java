@@ -20,7 +20,6 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.nn.AbstractBlock;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.IOException;
 
@@ -64,104 +63,53 @@ public class Dropout extends AbstractBlock {
         rate = builder.rate;
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        return dropout(inputs.singletonOrThrow(), rate, training);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[] {inputShapes[0]};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        if (loadVersion == version) {
-            readInputShapes(is);
-        } else if (loadVersion != 1) {
-            throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies Dropout to the input.
-     *
-     * @param input input to apply dropout
-     * @return output
-     */
     public static NDList dropout(NDArray input) {
-        NDArrayEx ex = input.getNDArrayInternal();
-        return ex.dropout(input, 0.5f, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies Dropout to the input.
-     *
-     * @param input input to apply dropout
-     * @param rate Fraction of the input units to drop
-     * @return output
-     */
     public static NDList dropout(NDArray input, float rate) {
-        NDArrayEx ex = input.getNDArrayInternal();
-        return ex.dropout(input, rate, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies Dropout to the input.
-     *
-     * @param input input to apply dropout
-     * @param rate Fraction of the input units to drop
-     * @param training apply dropout if true
-     * @return output
-     */
     public static NDList dropout(NDArray input, float rate, boolean training) {
-        NDArrayEx ex = input.getNDArrayInternal();
-        return ex.dropout(input, rate, training);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@link Dropout}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link Dropout} type of {@link ai.djl.nn.Block}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link Dropout} type of {@link ai.djl.nn.Block}. */
     public static final class Builder {
 
         private float rate = 0.5f;
 
-        Builder() {}
-
-        /**
-         * Sets the probability or the fraction of the input that gets dropped out during training
-         * time. Defaults to 0.5.
-         *
-         * @param rate fraction of the input that gets dropped out during training
-         * @return this Builder
-         */
-        public Builder optRate(float rate) {
-            this.rate = rate;
-            return this;
+        Builder() {
         }
 
-        /**
-         * Builds a {@link Dropout} block.
-         *
-         * @return the {@link Dropout} block
-         */
+        public Builder optRate(float rate) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public Dropout build() {
-            return new Dropout(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

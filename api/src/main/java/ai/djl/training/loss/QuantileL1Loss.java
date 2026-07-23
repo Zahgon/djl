@@ -57,16 +57,8 @@ public class QuantileL1Loss extends Loss {
         this.quantile = quantile;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        NDArray pred = predictions.singletonOrThrow();
-        NDArray labelReshaped = labels.singletonOrThrow().reshape(pred.getShape());
-        NDArray loss =
-                pred.sub(labelReshaped)
-                        .mul(labelReshaped.lte(pred).toType(DataType.FLOAT32, false).sub(quantile))
-                        .abs()
-                        .mul(2);
-        return loss.mean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

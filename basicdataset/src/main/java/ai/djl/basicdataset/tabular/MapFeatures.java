@@ -15,7 +15,9 @@ package ai.djl.basicdataset.tabular;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** An extension of the {@link ConcurrentHashMap} for use in the {@link TabularTranslator}. */
+/**
+ * An extension of the {@link ConcurrentHashMap} for use in the {@link TabularTranslator}.
+ */
 public class MapFeatures extends ConcurrentHashMap<String, String> {
 
     private static final long serialVersionUID = 1L;
@@ -25,7 +27,8 @@ public class MapFeatures extends ConcurrentHashMap<String, String> {
      *
      * @see ConcurrentHashMap#ConcurrentHashMap()
      */
-    public MapFeatures() {}
+    public MapFeatures() {
+    }
 
     /**
      * Constructs a {@code MapFeatures} instance.
@@ -79,15 +82,7 @@ public class MapFeatures extends ConcurrentHashMap<String, String> {
         super(initialCapacity, loadFactor, concurrencyLevel);
     }
 
-    /**
-     * Creates a {@link MapFeatures} from a source list.
-     *
-     * @param source the source list
-     * @return a new {@link MapFeatures}
-     */
     public static MapFeatures fromMap(Map<String, String> source) {
-        MapFeatures map = new MapFeatures(source.size());
-        map.putAll(source);
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

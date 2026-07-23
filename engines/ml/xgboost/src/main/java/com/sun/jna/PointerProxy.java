@@ -12,7 +12,9 @@
  */
 package com.sun.jna;
 
-/** {@code PointerProxy} is a Pointer wrapper that can access to the peer value of the pointer. */
+/**
+ * {@code PointerProxy} is a Pointer wrapper that can access to the peer value of the pointer.
+ */
 public class PointerProxy extends Pointer {
 
     /**
@@ -24,12 +26,7 @@ public class PointerProxy extends Pointer {
         super(ptr.peer);
     }
 
-    /**
-     * Gets peer value from the {@link Pointer}. /
-     *
-     * @return peer value in long
-     */
     public long getPeer() {
-        return peer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

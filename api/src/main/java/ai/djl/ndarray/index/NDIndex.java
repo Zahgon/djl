@@ -21,7 +21,6 @@ import ai.djl.ndarray.index.dim.NDIndexNull;
 import ai.djl.ndarray.index.dim.NDIndexPick;
 import ai.djl.ndarray.index.dim.NDIndexSlice;
 import ai.djl.ndarray.index.dim.NDIndexTake;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -49,15 +48,17 @@ import java.util.stream.Stream;
 public class NDIndex {
 
     /* Android regex requires escape } char as well */
-    private static final Pattern ITEM_PATTERN =
-            Pattern.compile(
-                    "(\\*)|((-?\\d+|\\{\\})?:(-?\\d+|\\{\\})?(:(-?\\d+|\\{\\}))?)|(-?\\d+|\\{\\})|null");
+    private static final Pattern ITEM_PATTERN = Pattern.compile("(\\*)|((-?\\d+|\\{\\})?:(-?\\d+|\\{\\})?(:(-?\\d+|\\{\\}))?)|(-?\\d+|\\{\\})|null");
 
     private int rank;
+
     private List<NDIndexElement> indices;
+
     private int ellipsisIndex;
 
-    /** Creates an empty {@link NDIndex} to append values to. */
+    /**
+     * Creates an empty {@link NDIndex} to append values to.
+     */
     public NDIndex() {
         rank = 0;
         indices = new ArrayList<>();
@@ -140,213 +141,64 @@ public class NDIndex {
         addIndices(indices);
     }
 
-    /**
-     * Creates an {@link NDIndex} that just has one slice in the given axis.
-     *
-     * @param axis the axis to slice
-     * @param min the min of the slice
-     * @param max the max of the slice
-     * @return a new {@link NDIndex} with the given slice.
-     */
     public static NDIndex sliceAxis(int axis, long min, long max) {
-        NDIndex ind = new NDIndex();
-        for (int i = 0; i < axis; i++) {
-            ind.addAllDim();
-        }
-        ind.addSliceDim(min, max);
-        return ind;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of dimensions specified in the Index.
-     *
-     * @return the number of dimensions specified in the Index
-     */
     public int getRank() {
-        return rank;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the index of the ellipsis.
-     *
-     * @return the index of the ellipsis within this index or -1 for none.
-     */
     public int getEllipsisIndex() {
-        return ellipsisIndex;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the index affecting the given dimension.
-     *
-     * @param dimension the affected dimension
-     * @return the index affecting the given dimension
-     */
     public NDIndexElement get(int dimension) {
-        return indices.get(dimension);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the indices.
-     *
-     * @return the indices
-     */
     public List<NDIndexElement> getIndices() {
-        return indices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Updates the NDIndex by appending indices to the array.
-     *
-     * @param indices the indices to add similar to {@link #NDIndex(String, Object...)}
-     * @param args arguments to replace the variable "{}" in the indices string. Can be an integer,
-     *     long, boolean {@link NDArray}, or integer {@link NDArray}.
-     * @return the updated {@link NDIndex}
-     * @see #NDIndex(String, Object...)
-     */
     public final NDIndex addIndices(String indices, Object... args) {
-        String[] indexItems = indices.split(",");
-        rank += indexItems.length;
-        int argIndex = 0;
-        for (int i = 0; i < indexItems.length; ++i) {
-            if ("...".equals(indexItems[i].trim())) {
-                // make sure ellipsis appear only once
-                if (ellipsisIndex != -1) {
-                    throw new IllegalArgumentException(
-                            "an index can only have a single ellipsis (\"...\")");
-                }
-                ellipsisIndex = i;
-            } else {
-                argIndex = addIndexItem(indexItems[i], argIndex, args);
-            }
-        }
-        if (ellipsisIndex != -1) {
-            rank--;
-        }
-        if (argIndex != args.length) {
-            throw new IllegalArgumentException("Incorrect number of index arguments");
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Updates the NDIndex by appending indices as specified values on the NDArray.
-     *
-     * @param indices with each index corresponding to the dimensions and negative indices starting
-     *     from the end
-     * @return the updated {@link NDIndex}
-     */
     public final NDIndex addIndices(long... indices) {
-        rank += indices.length;
-        for (long i : indices) {
-            this.indices.add(new NDIndexFixed(i));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Updates the NDIndex by appending a boolean NDArray.
-     *
-     * <p>The NDArray should have a matching shape to the dimensions being fetched and will return
-     * where the values in NDIndex do not equal zero.
-     *
-     * @param index a boolean NDArray where all nonzero elements correspond to elements to return
-     * @return the updated {@link NDIndex}
-     */
     public NDIndex addBooleanIndex(NDArray index) {
-        rank += index.getShape().dimension();
-        indices.add(new NDIndexBooleans(index));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends ellipse index in the current dimension.
-     *
-     * @return the updated {@link NDIndex}
-     */
     public NDIndex addEllipseDim() {
-        ellipsisIndex = indices.size();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends a new index to get all values in the dimension.
-     *
-     * @return the updated {@link NDIndex}
-     */
     public NDIndex addAllDim() {
-        rank++;
-        indices.add(new NDIndexAll());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends multiple new index to get all values in the dimension.
-     *
-     * @param count how many axes of {@link NDIndexAll} to add.
-     * @return the updated {@link NDIndex}
-     * @throws IllegalArgumentException if count is negative
-     */
     public NDIndex addAllDim(int count) {
-        if (count < 0) {
-            throw new IllegalArgumentException(
-                    "The number of index dimensions to add can't be negative");
-        }
-        rank += count;
-        for (int i = 0; i < count; i++) {
-            indices.add(new NDIndexAll());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends a new index to slice the dimension and returns a range of values.
-     *
-     * @param min the minimum of the range
-     * @param max the maximum of the range
-     * @return the updated {@link NDIndex}
-     */
     public NDIndex addSliceDim(long min, long max) {
-        rank++;
-        indices.add(new NDIndexSlice(min, max, null));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends a new index to slice the dimension and returns a range of values.
-     *
-     * @param min the minimum of the range
-     * @param max the maximum of the range
-     * @param step the step of the slice
-     * @return the updated {@link NDIndex}
-     */
     public NDIndex addSliceDim(long min, long max, long step) {
-        rank++;
-        indices.add(new NDIndexSlice(min, max, step));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends a picking index that gets values by index in the axis.
-     *
-     * @param index the indices should be NDArray. For each element in the indices array, it acts
-     *     like a fixed index returning an element of that shape. So, the final shape would be
-     *     indices.getShape().addAll(target.getShape().slice(1)) (assuming it is the first index
-     *     element).
-     * @return the updated {@link NDIndex}
-     */
     public NDIndex addPickDim(NDArray index) {
-        rank++;
-        indices.add(new NDIndexPick(index));
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a stream of the NDIndexElements.
-     *
-     * @return a stream of the NDIndexElements
-     */
     public Stream<NDIndexElement> stream() {
-        return indices.stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int addIndexItem(String indexItem, int argIndex, Object[] args) {
@@ -382,8 +234,7 @@ public class NDIndex {
                     if (array.getDataType().isBoolean()) {
                         indices.add(new NDIndexBooleans(array));
                         return argIndex + 1;
-                    } else if (array.getDataType().isInteger()
-                            || array.getDataType().isFloating()) {
+                    } else if (array.getDataType().isInteger() || array.getDataType().isFloating()) {
                         indices.add(new NDIndexTake(array));
                         return argIndex + 1;
                     }
@@ -397,7 +248,6 @@ public class NDIndex {
                 return argIndex;
             }
         }
-
         // Slice
         Long min = null;
         Long max = null;

@@ -21,10 +21,8 @@ import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.JsonUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -33,33 +31,14 @@ public final class SparseRetrieval {
 
     private static final Logger logger = LoggerFactory.getLogger(SparseRetrieval.class);
 
-    private SparseRetrieval() {}
-
-    public static void main(String[] args) throws ModelException, IOException, TranslateException {
-        List<EmbeddingOutput> ret = predict();
-        for (EmbeddingOutput result : ret) {
-            logger.info("text embedding: {}", JsonUtils.GSON_PRETTY.toJson(result));
-        }
+    private SparseRetrieval() {
     }
 
-    public static List<EmbeddingOutput> predict()
-            throws ModelException, IOException, TranslateException {
-        Criteria<String, EmbeddingOutput> criteria =
-                Criteria.builder()
-                        .setTypes(String.class, EmbeddingOutput.class)
-                        .optModelUrls("djl://ai.djl.huggingface.pytorch/BAAI/bge-m3")
-                        .optEngine("PyTorch")
-                        .optArgument("sparse", true) // use SparseRetrievalTranslator
-                        .optArgument("returnDenseEmbedding", false) // only returns sparse embedding
-                        .optArgument("sparseLinear", "sparse_linear.safetensors")
-                        .optTranslatorFactory(new TextEmbeddingTranslatorFactory())
-                        .optProgress(new ProgressBar())
-                        .build();
-        List<String> inputs =
-                Arrays.asList("This is an example sentence", "What is sparse retrieval?");
-        try (ZooModel<String, EmbeddingOutput> model = criteria.loadModel();
-                Predictor<String, EmbeddingOutput> predictor = model.newPredictor()) {
-            return predictor.batchPredict(inputs);
-        }
+    public static void main(String[] args) throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static List<EmbeddingOutput> predict() throws ModelException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

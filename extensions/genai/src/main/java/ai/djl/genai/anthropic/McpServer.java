@@ -14,12 +14,16 @@ package ai.djl.genai.anthropic;
 
 import com.google.gson.annotations.SerializedName;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class McpServer {
 
     private String type;
+
     private String name;
+
     private String url;
 
     @SerializedName("authorization_token")
@@ -37,70 +41,66 @@ public class McpServer {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getAuthorizationToken() {
-        return authorizationToken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ToolConfiguration getToolConfiguration() {
-        return toolConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code McpServer}.
-     *
-     * @return a new builder
+     * The builder for {@code McpServer}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The builder for {@code McpServer}. */
     public static final class Builder {
 
         String type;
+
         String name;
+
         String url;
+
         String authorizationToken;
+
         ToolConfiguration toolConfiguration;
 
         public Builder type(String type) {
-            this.type = type;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder url(String url) {
-            this.url = url;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder authorizationToken(String authorizationToken) {
-            this.authorizationToken = authorizationToken;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder toolConfiguration(ToolConfiguration toolConfiguration) {
-            this.toolConfiguration = toolConfiguration;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public McpServer build() {
-            return new McpServer(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

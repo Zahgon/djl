@@ -24,10 +24,8 @@ import ai.djl.util.Ec2Utils;
 import ai.djl.util.RandomUtils;
 import ai.djl.util.Utils;
 import ai.djl.util.cuda.CudaUtils;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.management.MemoryUsage;
@@ -60,8 +58,8 @@ public abstract class Engine {
     private static final Map<String, EngineProvider> ALL_ENGINES = new ConcurrentHashMap<>();
 
     private static final String DEFAULT_ENGINE = initEngine();
-    private static final Pattern PATTERN =
-            Pattern.compile("KEY|TOKEN|PASSWORD", Pattern.CASE_INSENSITIVE);
+
+    private static final Pattern PATTERN = Pattern.compile("KEY|TOKEN|PASSWORD", Pattern.CASE_INSENSITIVE);
 
     private Device defaultDevice;
 
@@ -73,12 +71,10 @@ public abstract class Engine {
         for (EngineProvider provider : loaders) {
             registerEngine(provider);
         }
-
         if (ALL_ENGINES.isEmpty()) {
             logger.debug("No engine found from EngineProvider");
             return null;
         }
-
         String def = System.getProperty("ai.djl.default_engine");
         String defaultEngine = Utils.getenv("DJL_DEFAULT_ENGINE", def);
         boolean aarch64 = "aarch64".equals(System.getProperty("os.arch"));
@@ -123,76 +119,28 @@ public abstract class Engine {
      */
     public abstract int getRank();
 
-    /**
-     * Returns the default Engine name.
-     *
-     * @return the default Engine name
-     */
     public static String getDefaultEngineName() {
-        return System.getProperty("ai.djl.default_engine", DEFAULT_ENGINE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the default Engine.
-     *
-     * @return the instance of {@code Engine}
-     * @see EngineProvider
-     */
     public static Engine getInstance() {
-        if (DEFAULT_ENGINE == null) {
-            throw new EngineException(
-                    "No deep learning engine found."
-                            + System.lineSeparator()
-                            + "Please refer to"
-                            + " https://github.com/deepjavalibrary/djl/blob/master/docs/development/troubleshooting.md"
-                            + " for more details.");
-        }
-        return getEngine(getDefaultEngineName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns if the specified engine is available.
-     *
-     * @param engineName the name of Engine to check
-     * @return {@code true} if the specified engine is available
-     * @see EngineProvider
-     */
     public static boolean hasEngine(String engineName) {
-        return ALL_ENGINES.containsKey(engineName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Registers a {@link EngineProvider} if not registered.
-     *
-     * @param provider the {@code EngineProvider} to be registered
-     */
     public static void registerEngine(EngineProvider provider) {
-        logger.debug("Registering EngineProvider: {}", provider.getEngineName());
-        ALL_ENGINES.putIfAbsent(provider.getEngineName(), provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a set of engine names that are loaded.
-     *
-     * @return a set of engine names that are loaded
-     */
     public static Set<String> getAllEngines() {
-        return ALL_ENGINES.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@code Engine} with the given name.
-     *
-     * @param engineName the name of Engine to retrieve
-     * @return the instance of {@code Engine}
-     * @see EngineProvider
-     */
     public static Engine getEngine(String engineName) {
-        EngineProvider provider = ALL_ENGINES.get(engineName);
-        if (provider == null) {
-            throw new IllegalArgumentException("Deep learning engine not found: " + engineName);
-        }
-        return provider.getEngine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -210,78 +158,24 @@ public abstract class Engine {
      */
     public abstract boolean hasCapability(String capability);
 
-    /**
-     * Returns the engine's default {@link Device}.
-     *
-     * @return the engine's default {@link Device}
-     */
     public Device defaultDevice() {
-        if (defaultDevice == null) {
-            if (hasCapability(StandardCapabilities.CUDA) && CudaUtils.getGpuCount() > 0) {
-                defaultDevice = Device.gpu();
-            } else {
-                defaultDevice = Device.cpu();
-            }
-        }
-        return defaultDevice;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an array of devices.
-     *
-     * <p>If GPUs are available, it will return an array of {@code Device} of size
-     * \(min(numAvailable, maxGpus)\). Else, it will return an array with a single CPU device.
-     *
-     * @return an array of devices
-     */
     public Device[] getDevices() {
-        return getDevices(Integer.MAX_VALUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an array of devices given the maximum number of GPUs to use.
-     *
-     * <p>If GPUs are available, it will return an array of {@code Device} of size
-     * \(min(numAvailable, maxGpus)\). Else, it will return an array with a single CPU device.
-     *
-     * @param maxGpus the max number of GPUs to use. Use 0 for no GPUs.
-     * @return an array of devices
-     */
     public Device[] getDevices(int maxGpus) {
-        int count = getGpuCount();
-        if (maxGpus <= 0 || count <= 0) {
-            return new Device[] {Device.cpu()};
-        }
-
-        count = Math.min(maxGpus, count);
-
-        Device[] devices = new Device[count];
-        for (int i = 0; i < count; ++i) {
-            devices[i] = Device.gpu(i);
-        }
-        return devices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the number of GPUs available in the system.
-     *
-     * @return the number of GPUs available in the system
-     */
     public int getGpuCount() {
-        if (hasCapability(StandardCapabilities.CUDA)) {
-            return CudaUtils.getGpuCount();
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Construct an empty SymbolBlock for loading.
-     *
-     * @param manager the manager to manage parameters
-     * @return Empty {@link SymbolBlock} for static graph
-     */
     public SymbolBlock newSymbolBlock(NDManager manager) {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,131 +204,41 @@ public abstract class Engine {
      */
     public abstract NDManager newBaseManager(Device device);
 
-    /**
-     * Returns a new instance of {@link GradientCollector}.
-     *
-     * @return a new instance of {@link GradientCollector}
-     */
     public GradientCollector newGradientCollector() {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new instance of {@link ParameterServer}.
-     *
-     * @param optimizer the optimizer to update
-     * @return a new instance of {@link ParameterServer}
-     */
     public ParameterServer newParameterServer(Optimizer optimizer) {
-        return new LocalParameterServer(optimizer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Seeds the random number generator in DJL Engine.
-     *
-     * <p>This will affect all {@link Device}s and all operators using Engine's random number
-     * generator.
-     *
-     * @param seed the seed to be fixed in Engine
-     */
     public void setRandomSeed(int seed) {
-        this.seed = seed;
-        RandomUtils.RANDOM.setSeed(seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the random seed in DJL Engine.
-     *
-     * @return seed the seed to be fixed in Engine
-     */
     public Integer getSeed() {
-        return seed;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the DJL API version.
-     *
-     * @return seed the seed to be fixed in Engine
-     */
     public static String getDjlVersion() {
-        String version = Engine.class.getPackage().getSpecificationVersion();
-        if (version != null) {
-            return version;
-        }
-        try (InputStream is = Engine.class.getResourceAsStream("api.properties")) {
-            Properties prop = new Properties();
-            prop.load(is);
-            return prop.getProperty("djl_version");
-        } catch (IOException e) {
-            throw new AssertionError("Failed to open api.properties", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return getEngineName() + ':' + getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Prints debug information about the environment for debugging environment issues. */
     @SuppressWarnings("PMD.SystemPrintln")
     public static void debugEnvironment() {
-        System.out.println("----------- System Properties -----------");
-        System.getProperties().forEach((k, v) -> print((String) k, v));
-
-        System.out.println();
-        System.out.println("--------- Environment Variables ---------");
-        Utils.getenv().forEach(Engine::print);
-
-        System.out.println();
-        System.out.println("-------------- Directories --------------");
-        try {
-            Path temp = Paths.get(System.getProperty("java.io.tmpdir"));
-            System.out.println("temp directory: " + temp);
-            Path tmpFile = Files.createTempFile("test", ".tmp");
-            Files.delete(tmpFile);
-
-            Path cacheDir = Utils.getCacheDir();
-            System.out.println("DJL cache directory: " + cacheDir.toAbsolutePath());
-
-            Path path = Utils.getEngineCacheDir();
-            System.out.println("Engine cache directory: " + path.toAbsolutePath());
-            Files.createDirectories(path);
-            if (!Files.isWritable(path)) {
-                System.out.println("Engine cache directory is not writable!!!");
-            }
-        } catch (Throwable e) {
-            e.printStackTrace(System.out);
-        }
-
-        System.out.println();
-        System.out.println("------------------ CUDA -----------------");
-        int gpuCount = CudaUtils.getGpuCount();
-        System.out.println("GPU Count: " + gpuCount);
-        if (gpuCount > 0) {
-            System.out.println("CUDA: " + CudaUtils.getCudaVersionString());
-            System.out.println("ARCH: " + CudaUtils.getComputeCapability(0));
-        }
-        for (int i = 0; i < gpuCount; ++i) {
-            Device device = Device.gpu(i);
-            MemoryUsage mem = CudaUtils.getGpuMemory(device);
-            System.out.println("GPU(" + i + ") memory used: " + mem.getCommitted() + " bytes");
-        }
-
-        System.out.println();
-        System.out.println("----------------- Engines ---------------");
-        System.out.println("DJL version: " + getDjlVersion());
-        System.out.println("Default Engine: " + Engine.getInstance());
-        System.out.println("Default Device: " + Engine.getInstance().defaultDevice());
-        for (EngineProvider provider : ALL_ENGINES.values()) {
-            System.out.println(provider.getEngineName() + ": " + provider.getEngineRank());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void print(String key, Object value) {
         if (PATTERN.matcher(key).find()) {
             value = "*********";
         }
-        System.out.println(key + ": " + value); // NOPMD
+        // NOPMD
+        System.out.println(key + ": " + value);
     }
 }

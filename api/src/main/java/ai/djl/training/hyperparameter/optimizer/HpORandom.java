@@ -14,7 +14,9 @@ package ai.djl.training.hyperparameter.optimizer;
 
 import ai.djl.training.hyperparameter.param.HpSet;
 
-/** A simple {@link HpOptimizer} that tries random hyperparameter choices within the range. */
+/**
+ * A simple {@link HpOptimizer} that tries random hyperparameter choices within the range.
+ */
 public class HpORandom extends BaseHpOptimizer {
 
     /**
@@ -26,9 +28,8 @@ public class HpORandom extends BaseHpOptimizer {
         super(hyperParams);
     }
 
-    /** {@inheritDoc} */
     @Override
     public HpSet nextConfig() {
-        return hyperParams.random();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

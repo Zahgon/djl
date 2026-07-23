@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.tensorflow.zoo;
 
 import ai.djl.Application.CV;
@@ -18,14 +17,16 @@ import ai.djl.repository.RemoteRepository;
 import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.ModelZoo;
 import ai.djl.tensorflow.engine.TfEngine;
-
 import java.util.Collections;
 import java.util.Set;
 
-/** TfModelZoo is a repository that contains the TensorFlow models for DJL. */
+/**
+ * TfModelZoo is a repository that contains the TensorFlow models for DJL.
+ */
 public class TfModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("TensorFlow", DJL_REPO_URL);
+
     public static final String GROUP_ID = "ai.djl.tensorflow";
 
     TfModelZoo() {
@@ -34,15 +35,13 @@ public class TfModelZoo extends ModelZoo {
         addModel(REPOSITORY.model(CV.OBJECT_DETECTION, GROUP_ID, "ssd", "0.0.1"));
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Collections.singleton(TfEngine.ENGINE_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

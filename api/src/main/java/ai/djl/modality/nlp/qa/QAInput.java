@@ -12,11 +12,15 @@
  */
 package ai.djl.modality.nlp.qa;
 
-/** The input container for a {@link ai.djl.Application.NLP#QUESTION_ANSWER} model. */
+/**
+ * The input container for a {@link ai.djl.Application.NLP#QUESTION_ANSWER} model.
+ */
 public class QAInput {
 
     private String question;
+
     private String paragraph;
+
     private String context;
 
     /**
@@ -30,21 +34,11 @@ public class QAInput {
         this.paragraph = paragraph;
     }
 
-    /**
-     * Returns the question for the model.
-     *
-     * @return the question for the model
-     */
     public String getQuestion() {
-        return question;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the resource document that contains the answer.
-     *
-     * @return the resource document that contains the answer
-     */
     public String getParagraph() {
-        return paragraph == null ? context : paragraph;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

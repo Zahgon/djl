@@ -24,17 +24,14 @@ import ai.djl.translate.TranslatorContext;
  */
 public class PassthroughTranslator<I, O> implements NoBatchifyTranslator<I, O> {
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, I input) throws Exception {
-        return new NDList(new PassthroughNDArray(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
     public O processOutput(TranslatorContext ctx, NDList list) {
-        PassthroughNDArray wrapper = (PassthroughNDArray) list.singletonOrThrow();
-        return (O) wrapper.getObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

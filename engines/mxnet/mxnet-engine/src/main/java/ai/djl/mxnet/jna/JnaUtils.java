@@ -28,11 +28,9 @@ import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.nn.Parameter;
 import ai.djl.util.PairList;
 import ai.djl.util.Utils;
-
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.PointerByReference;
-
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
@@ -51,86 +49,51 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * A class containing utilities to interact with the MXNet Engine's Java Native Access (JNA) layer.
  */
-@SuppressWarnings({"MissingJavadocMethod", "dangling-doc-comments"})
+@SuppressWarnings({ "MissingJavadocMethod", "dangling-doc-comments" })
 public final class JnaUtils {
 
-    public static final ObjectPool<PointerByReference> REFS =
-            new ObjectPool<>(PointerByReference::new, r -> r.setValue(null));
+    public static final ObjectPool<PointerByReference> REFS = new ObjectPool<>(PointerByReference::new, r -> r.setValue(null));
 
-    /** An enum that enumerates the statuses of numpy mode. */
+    /**
+     * An enum that enumerates the statuses of numpy mode.
+     */
     public enum NumpyMode {
-        OFF,
-        THREAD_LOCAL_ON,
-        GLOBAL_ON
+
+        OFF, THREAD_LOCAL_ON, GLOBAL_ON
     }
 
-    private static final String[] OP_NAME_PREFIX = {
-        "_contrib_", "_linalg_", "_sparse_", "_image_", "_random_"
-    };
+    private static final String[] OP_NAME_PREFIX = { "_contrib_", "_linalg_", "_sparse_", "_image_", "_random_" };
 
     private static final MxnetLibrary LIB = LibUtils.loadLibrary();
 
     private static final Map<String, FunctionInfo> OPS = getNdArrayFunctions();
+
     private static final Set<String> FEATURES = getFeaturesInternal();
 
-    private JnaUtils() {}
+    private JnaUtils() {
+    }
 
     /////////////////////////////////
     // MXNet information
     /////////////////////////////////
-
     public static int getVersion() {
-        IntBuffer version = IntBuffer.allocate(1);
-        checkCall(LIB.MXGetVersion(version));
-
-        return version.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Set<String> getAllOpNames() {
-        IntBuffer outSize = IntBuffer.allocate(1);
-        PointerByReference outArray = REFS.acquire();
-
-        checkCall(LIB.MXListAllOpNames(outSize, outArray));
-
-        int size = outSize.get();
-        Pointer[] pointers = outArray.getValue().getPointerArray(0, size);
-
-        Set<String> set = new HashSet<>();
-        for (Pointer p : pointers) {
-            set.add(p.getString(0, StandardCharsets.UTF_8.name()));
-        }
-        REFS.recycle(outArray);
-        return set;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, FunctionInfo> getNdArrayFunctions() {
-        Set<String> opNames = JnaUtils.getAllOpNames();
-        Map<String, FunctionInfo> map = new ConcurrentHashMap<>();
-
-        PointerByReference ref = REFS.acquire();
-        for (String opName : opNames) {
-            checkCall(LIB.NNGetOpHandle(opName, ref));
-
-            String functionName = getOpNamePrefix(opName);
-
-            // System.out.println("Name: " + opName + "/" + functionName);
-            map.put(functionName, getFunctionByName(opName, functionName, ref.getValue()));
-            ref.setValue(null);
-        }
-        REFS.recycle(ref);
-        return map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static FunctionInfo op(String opName) {
-        if (!OPS.containsKey(opName)) {
-            throw new IllegalArgumentException("Unknown operator: " + opName);
-        }
-        return OPS.get(opName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static FunctionInfo getFunctionByName(
-            String name, String functionName, Pointer handle) {
-        String[] nameRef = {name};
+    private static FunctionInfo getFunctionByName(String name, String functionName, Pointer handle) {
+        String[] nameRef = { name };
         String[] description = new String[1];
         IntBuffer numArgs = IntBuffer.allocate(1);
         PointerByReference argNameRef = REFS.acquire();
@@ -138,35 +101,19 @@ public final class JnaUtils {
         PointerByReference argDescRef = REFS.acquire();
         String[] keyVarArgs = new String[1];
         String[] returnType = new String[1];
-
-        checkCall(
-                LIB.MXSymbolGetAtomicSymbolInfo(
-                        handle,
-                        nameRef,
-                        description,
-                        numArgs,
-                        argNameRef,
-                        argTypeRef,
-                        argDescRef,
-                        keyVarArgs,
-                        returnType));
-
+        checkCall(LIB.MXSymbolGetAtomicSymbolInfo(handle, nameRef, description, numArgs, argNameRef, argTypeRef, argDescRef, keyVarArgs, returnType));
         int count = numArgs.get();
         PairList<String, String> arguments = new PairList<>();
         if (count != 0) {
-            String[] argNames =
-                    argNameRef.getValue().getStringArray(0, count, StandardCharsets.UTF_8.name());
-            String[] argTypes =
-                    argTypeRef.getValue().getStringArray(0, count, StandardCharsets.UTF_8.name());
+            String[] argNames = argNameRef.getValue().getStringArray(0, count, StandardCharsets.UTF_8.name());
+            String[] argTypes = argTypeRef.getValue().getStringArray(0, count, StandardCharsets.UTF_8.name());
             for (int i = 0; i < argNames.length; i++) {
                 arguments.add(argNames[i], argTypes[i]);
             }
         }
-
         REFS.recycle(argNameRef);
         REFS.recycle(argTypeRef);
         REFS.recycle(argDescRef);
-
         return new FunctionInfo(handle, functionName, arguments);
     }
 
@@ -185,32 +132,15 @@ public final class JnaUtils {
                        PointerByReference mutate_vars, int num_params,
                        PointerByReference param_keys, PointerByReference param_vals);
     */
-
     /////////////////////////////////
     // System information
     /////////////////////////////////
-
     public static int getGpuCount() {
-        IntBuffer count = IntBuffer.allocate(1);
-        checkCall(LIB.MXGetGPUCount(count));
-
-        return count.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static long[] getGpuMemory(Device device) {
-        if (!device.isGpu()) {
-            throw new IllegalArgumentException("Only GPU device is allowed.");
-        }
-
-        int deviceId = device.getDeviceId();
-        long[] ret = new long[2];
-
-        LongBuffer freeMem = LongBuffer.wrap(ret, 0, 1);
-        LongBuffer totalMem = LongBuffer.wrap(ret, 1, 1);
-
-        checkCall(LIB.MXGetGPUMemoryInformation64(deviceId, freeMem, totalMem));
-
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -225,31 +155,25 @@ public final class JnaUtils {
         return prevBulkSize.get();
     }
     */
-
     /////////////////////////////////
     // Utilities
     /////////////////////////////////
-
     public static Set<String> getFeatures() {
-        return FEATURES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Set<String> getFeaturesInternal() {
         PointerByReference ref = REFS.acquire();
         NativeSizeByReference outSize = new NativeSizeByReference();
         checkCall(LIB.MXLibInfoFeatures(ref, outSize));
-
         int size = outSize.getValue().intValue();
         if (size == 0) {
             REFS.recycle(ref);
             return Collections.emptySet();
         }
-
         LibFeature pointer = new LibFeature(ref.getValue());
         pointer.read();
-
         LibFeature[] features = (LibFeature[]) pointer.toArray(size);
-
         Set<String> set = new HashSet<>();
         for (LibFeature feature : features) {
             if (feature.getEnabled() == 1) {
@@ -261,7 +185,7 @@ public final class JnaUtils {
     }
 
     public static int randomSeed(int seed) {
-        return LIB.MXRandomSeed(seed);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -275,11 +199,9 @@ public final class JnaUtils {
         checkCall(LIB.MXNotifyShutdown());
     }
     */
-
     /////////////////////////////////
     // Profiler information
     /////////////////////////////////
-
     /*
     public static int setProcessProfilerConfig(int numParams, String keys[], String vals[],
                                                Pointer kvstoreHandle) {
@@ -326,11 +248,9 @@ public final class JnaUtils {
 
     int MXProfileSetMarker(Pointer domain, String instant_marker_name, String scope);
     */
-
     /////////////////////////////////
     // NDArray
     /////////////////////////////////
-
     /* Need tests
     public static Pointer createNdArray() {
         PointerByReference ref = new PointerByReference();
@@ -339,63 +259,16 @@ public final class JnaUtils {
         return ref.getValue();
     }
      */
-
-    public static Pointer createNdArray(
-            Device device, Shape shape, DataType dtype, int size, boolean delayedAlloc) {
-        int deviceType = MxDeviceType.toDeviceType(device);
-        int deviceId = device.getDeviceId();
-        int delay = delayedAlloc ? 1 : 0;
-
-        PointerByReference ref = REFS.acquire();
-        long[] shapeArray = shape.getShape();
-        checkCall(
-                LIB.MXNDArrayCreateEx64(
-                        shapeArray, size, deviceType, deviceId, delay, dtype.ordinal(), ref));
-
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+    public static Pointer createNdArray(Device device, Shape shape, DataType dtype, int size, boolean delayedAlloc) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Pointer createSparseNdArray(
-            SparseFormat fmt,
-            Device device,
-            Shape shape,
-            DataType dtype,
-            DataType[] auxDTypes,
-            Shape[] auxShapes,
-            boolean delayedAlloc) {
-        long[] shapeArray = shape.getShape();
-        int deviceType = MxDeviceType.toDeviceType(device);
-        int deviceId = device.getDeviceId();
-        int delay = delayedAlloc ? 1 : 0;
-        PointerByReference ref = REFS.acquire();
-        IntBuffer auxDTypesInt =
-                IntBuffer.wrap(Arrays.stream(auxDTypes).mapToInt(DataType::ordinal).toArray());
-        IntBuffer auxNDims =
-                IntBuffer.wrap(Arrays.stream(auxShapes).mapToInt(Shape::dimension).toArray());
-        long[] auxShapesInt = Arrays.stream(auxShapes).mapToLong(Shape::head).toArray();
-        checkCall(
-                LIB.MXNDArrayCreateSparseEx64(
-                        fmt.getValue(),
-                        shapeArray,
-                        shapeArray.length,
-                        deviceType,
-                        deviceId,
-                        delay,
-                        dtype.ordinal(),
-                        auxDTypes.length,
-                        auxDTypesInt,
-                        auxNDims,
-                        auxShapesInt,
-                        ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+    public static Pointer createSparseNdArray(SparseFormat fmt, Device device, Shape shape, DataType dtype, DataType[] auxDTypes, Shape[] auxShapes, boolean delayedAlloc) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void ndArraySyncCopyFromNdArray(MxNDArray dest, MxNDArray src, int location) {
-        checkCall(LIB.MXNDArraySyncCopyFromNDArray(dest.getHandle(), src.getHandle(), location));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -414,45 +287,8 @@ public final class JnaUtils {
         checkCall(LIB.MXNDArraySave(file, ndArrays.length, array, keys));
     }
      */
-
     public static NDList loadNdArray(MxNDManager manager, Path path, Device device) {
-        IntBuffer handlesSize = IntBuffer.allocate(1);
-        PointerByReference handlesRef = REFS.acquire();
-        PointerByReference namesRef = REFS.acquire();
-        IntBuffer namesSize = IntBuffer.allocate(1);
-        checkCall(LIB.MXNDArrayLoad(path.toString(), handlesSize, handlesRef, namesSize, namesRef));
-        int ndArrayCount = handlesSize.get();
-        int nameCount = namesSize.get();
-        if (nameCount > 0 && ndArrayCount != nameCount) {
-            throw new IllegalStateException(
-                    "Mismatch between names and arrays in checkpoint file: " + path.toString());
-        }
-        Pointer[] handles = handlesRef.getValue().getPointerArray(0, ndArrayCount);
-        NDList ndList = new NDList();
-        if (nameCount == 0) {
-            for (Pointer handle : handles) {
-                ndList.add(manager.create(handle));
-            }
-        } else {
-            String[] names = namesRef.getValue().getStringArray(0, nameCount);
-            for (int i = 0; i < ndArrayCount; i++) {
-                NDArray array = manager.create(handles[i]);
-                array.setName(names[i]);
-                ndList.add(array);
-            }
-        }
-
-        REFS.recycle(namesRef);
-        REFS.recycle(handlesRef);
-
-        // MXNet always load NDArray on CPU
-        if (Device.cpu().equals(device)) {
-            return ndList;
-        }
-
-        NDList ret = ndList.toDevice(device, true);
-        ndList.close();
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -464,127 +300,48 @@ public final class JnaUtils {
         return ref.getValue().getByteBuffer(0, size.getValue().longValue());
     }
      */
-
     public static void freeNdArray(Pointer ndArray) {
-        checkNDArray(ndArray, "free");
-        checkCall(LIB.MXNDArrayFree(ndArray));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void waitToRead(Pointer ndArray) {
-        checkNDArray(ndArray, "wait to read");
-        checkCall(LIB.MXNDArrayWaitToRead(ndArray));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void waitToWrite(Pointer ndArray) {
-        checkNDArray(ndArray, "wait to write");
-        checkCall(LIB.MXNDArrayWaitToWrite(ndArray));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void waitAll() {
-        checkCall(LIB.MXNDArrayWaitAll());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void syncCopyToCPU(Pointer ndArray, Pointer data, int len) {
-        NativeSize size = new NativeSize(len);
-        checkNDArray(ndArray, "copy from");
-        checkNDArray(data, "copy to");
-        checkCall(LIB.MXNDArraySyncCopyToCPU(ndArray, data, size));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void syncCopyFromCPU(Pointer ndArray, Buffer data, int len) {
-        NativeSize size = new NativeSize(len);
-        Pointer pointer = Native.getDirectBufferPointer(data);
-        checkCall(LIB.MXNDArraySyncCopyFromCPU(ndArray, pointer, size));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static PairList<Pointer, SparseFormat> imperativeInvoke(
-            Pointer function, NDArray[] src, NDArray[] dest, PairList<String, ?> params) {
-        String[] keys;
-        String[] values;
-        if (params == null) {
-            keys = Utils.EMPTY_ARRAY;
-            values = Utils.EMPTY_ARRAY;
-        } else {
-            keys = params.keyArray(Utils.EMPTY_ARRAY);
-            values = params.values().stream().map(Object::toString).toArray(String[]::new);
-        }
-        StringArray keyArray = StringArray.of(keys);
-        StringArray valueArray = StringArray.of(values);
-        PointerArray srcArray = toPointerArray(src);
-        PointerArray destArray = toPointerArray(dest);
-        PointerByReference destRef = REFS.acquire();
-        destRef.setValue(destArray);
-        PointerByReference destSType = REFS.acquire();
-        IntBuffer numOutputs = IntBuffer.allocate(1);
-        numOutputs.put(0, 1);
-
-        checkCall(
-                LIB.MXImperativeInvokeEx(
-                        function,
-                        src.length,
-                        srcArray,
-                        numOutputs,
-                        destRef,
-                        keys.length,
-                        keyArray,
-                        valueArray,
-                        destSType));
-        int numOfOutputs = numOutputs.get(0);
-        Pointer[] ptrArray = destRef.getValue().getPointerArray(0, numOfOutputs);
-        int[] sTypes = destSType.getValue().getIntArray(0, numOfOutputs);
-        PairList<Pointer, SparseFormat> pairList = new PairList<>();
-        for (int i = 0; i < numOfOutputs; i++) {
-            pairList.add(ptrArray[i], SparseFormat.fromValue(sTypes[i]));
-        }
-        REFS.recycle(destRef);
-        REFS.recycle(destSType);
-        srcArray.recycle();
-        keyArray.recycle();
-        valueArray.recycle();
-
-        if (destArray != null) {
-            destArray.recycle();
-        }
-        return pairList;
+    public static PairList<Pointer, SparseFormat> imperativeInvoke(Pointer function, NDArray[] src, NDArray[] dest, PairList<String, ?> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static SparseFormat getStorageType(Pointer ndArray) {
-        IntBuffer type = IntBuffer.allocate(1);
-        checkNDArray(ndArray, "get the storage type of");
-        checkCall(LIB.MXNDArrayGetStorageType(ndArray, type));
-        return SparseFormat.fromValue(type.get());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Device getDevice(Pointer ndArray) {
-        IntBuffer deviceType = IntBuffer.allocate(1);
-        IntBuffer deviceId = IntBuffer.allocate(1);
-        checkNDArray(ndArray, "get the device of");
-        checkCall(LIB.MXNDArrayGetContext(ndArray, deviceType, deviceId));
-        String deviceTypeStr = MxDeviceType.fromDeviceType(deviceType.get(0));
-        // CPU is special case which don't have device id
-        return Device.of(deviceTypeStr, deviceId.get(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Shape getShape(Pointer ndArray) {
-        IntBuffer dim = IntBuffer.allocate(1);
-        PointerByReference ref = REFS.acquire();
-        checkNDArray(ndArray, "get the shape of");
-        checkCall(LIB.MXNDArrayGetShapeEx64(ndArray, dim, ref));
-        int nDim = dim.get();
-        if (nDim == 0) {
-            REFS.recycle(ref);
-            return new Shape();
-        }
-        long[] shape = ref.getValue().getLongArray(0, nDim);
-        REFS.recycle(ref);
-        return new Shape(shape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static DataType getDataType(Pointer ndArray) {
-        IntBuffer dataType = IntBuffer.allocate(1);
-        checkNDArray(ndArray, "get the data type of");
-        checkCall(LIB.MXNDArrayGetDType(ndArray, dataType));
-        return DataType.values()[dataType.get()];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -620,202 +377,87 @@ public final class JnaUtils {
                         ndArray, dims.length, LongBuffer.wrap(dims), reverseByte, ref));
         return ref.getValue();
     } */
-
     /////////////////////////////////
     // MxGradientCollector
     /////////////////////////////////
     public static boolean autogradSetIsRecording(boolean isRecording) {
-        IntBuffer prev = IntBuffer.allocate(1);
-        checkCall(LIB.MXAutogradSetIsRecording(isRecording ? 1 : 0, prev));
-        return prev.get(0) == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean autogradSetTraining(boolean isTraining) {
-        IntBuffer prev = IntBuffer.allocate(1);
-        checkCall(LIB.MXAutogradSetIsTraining(isTraining ? 1 : 0, prev));
-        return prev.get(0) == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean autogradIsRecording() {
-        ByteBuffer isRecording = ByteBuffer.allocate(1);
-        checkCall(LIB.MXAutogradIsRecording(isRecording));
-        return isRecording.get(0) == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean autogradIsTraining() {
-        ByteBuffer isTraining = ByteBuffer.allocate(1);
-        checkCall(LIB.MXAutogradIsTraining(isTraining));
-        return isTraining.get(0) == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void autogradMarkVariables(
-            int numVar, Pointer varHandles, IntBuffer reqsArray, Pointer gradHandles) {
-        PointerByReference varRef = REFS.acquire();
-        PointerByReference gradRef = REFS.acquire();
-        varRef.setValue(varHandles);
-        gradRef.setValue(gradHandles);
-        checkCall(LIB.MXAutogradMarkVariables(numVar, varRef, reqsArray, gradRef));
-        REFS.recycle(varRef);
-        REFS.recycle(gradRef);
+    public static void autogradMarkVariables(int numVar, Pointer varHandles, IntBuffer reqsArray, Pointer gradHandles) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void autogradBackward(NDList array, int retainGraph) {
-        PointerByReference ref = REFS.acquire();
-        PointerArray pa = toPointerArray(array);
-        checkCall(LIB.MXAutogradBackward(array.size(), pa, ref, retainGraph));
-        REFS.recycle(ref);
-        pa.recycle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void autogradBackwardExecute(
-            int numOutput,
-            NDList array,
-            NDArray outgrad,
-            int numVariables,
-            Pointer varHandles,
-            int retainGraph,
-            int createGraph,
-            int isTrain,
-            Pointer gradHandles,
-            Pointer gradSparseFormat) {
-        PointerByReference varRef = REFS.acquire();
-        PointerByReference gradRef = REFS.acquire();
-        PointerByReference gradSparseFormatRef = REFS.acquire();
-        varRef.setValue(varHandles);
-        gradRef.setValue(gradHandles);
-        gradSparseFormatRef.setValue(gradSparseFormat);
-        PointerArray inputHandles = toPointerArray(array);
-        PointerArray ogradHandles = PointerArray.of();
-
-        checkCall(
-                LIB.MXAutogradBackwardEx(
-                        numOutput,
-                        inputHandles,
-                        ogradHandles,
-                        numVariables,
-                        varRef,
-                        retainGraph,
-                        createGraph,
-                        isTrain,
-                        gradRef,
-                        gradSparseFormatRef));
-        REFS.recycle(varRef);
-        REFS.recycle(gradRef);
-        REFS.recycle(gradSparseFormatRef);
-        inputHandles.recycle();
-        ogradHandles.recycle();
+    public static void autogradBackwardExecute(int numOutput, NDList array, NDArray outgrad, int numVariables, Pointer varHandles, int retainGraph, int createGraph, int isTrain, Pointer gradHandles, Pointer gradSparseFormat) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pointer autogradGetSymbol(NDArray array) {
-        Pointer handle = ((MxNDArray) array).getHandle();
-        PointerByReference out = REFS.acquire();
-        checkCall(LIB.MXAutogradGetSymbol(handle, out));
-        Pointer pointer = out.getValue();
-        REFS.recycle(out);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int isNumpyMode() {
-        IntBuffer ret = IntBuffer.allocate(1);
-        checkCall(LIB.MXIsNumpyShape(ret));
-        return ret.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setNumpyMode(NumpyMode mode) {
-        IntBuffer ret = IntBuffer.allocate(1);
-        checkCall(LIB.MXSetIsNumpyShape(mode.ordinal(), ret));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pointer getGradient(Pointer handle) {
-        PointerByReference ref = REFS.acquire();
-        checkNDArray(handle, "get the gradient for");
-        checkCall(LIB.MXNDArrayGetGrad(handle, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pointer parameterStoreCreate(String type) {
-        PointerByReference ref = REFS.acquire();
-        checkCall(LIB.MXKVStoreCreate(type, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void parameterStoreClose(Pointer handle) {
-        checkCall(LIB.MXKVStoreFree(handle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void parameterStoreInit(Pointer handle, int num, String[] keys, NDList vals) {
-        checkNDArray(handle, "initialize the parameter store with");
-        PointerArray pa = toPointerArray(vals);
-        checkCall(LIB.MXKVStoreInitEx(handle, num, keys, pa));
-        pa.recycle();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void parameterStorePush(
-            Pointer handle, int num, String[] keys, NDList vals, int priority) {
-        checkNDArray(handle, "push to the parameter store with");
-        PointerArray pa = toPointerArray(vals);
-        checkCall(LIB.MXKVStorePushEx(handle, num, keys, pa, priority));
-        pa.recycle();
+    public static void parameterStorePush(Pointer handle, int num, String[] keys, NDList vals, int priority) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void parameterStorePull(
-            Pointer handle, int num, int[] keys, NDList vals, int priority) {
-        checkNDArray(handle, "pull from the parameter store with");
-        PointerArray pa = toPointerArray(vals);
-        checkCall(LIB.MXKVStorePull(handle, num, keys, pa, priority));
-        pa.recycle();
+    public static void parameterStorePull(Pointer handle, int num, int[] keys, NDList vals, int priority) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void parameterStorePull(
-            Pointer handle, int num, String[] keys, NDList vals, int priority) {
-        checkNDArray(handle, "pull from the parameter store with");
-        PointerArray pa = toPointerArray(vals);
-        checkCall(LIB.MXKVStorePullEx(handle, num, keys, pa, priority));
-        pa.recycle();
+    public static void parameterStorePull(Pointer handle, int num, String[] keys, NDList vals, int priority) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void parameterStorePushPull(
-            Pointer handle,
-            int inputNum,
-            String[] inputKeys,
-            int outputNum,
-            String[] outputKey,
-            NDList inputs,
-            NDList outputs,
-            int priority) {
-        checkNDArray(handle, "push from the parameter store with");
-        PointerArray inputHandles = toPointerArray(inputs);
-        PointerArray outputHandles = toPointerArray(outputs);
-
-        checkCall(
-                LIB.MXKVStorePushPullEx(
-                        handle,
-                        inputNum,
-                        inputKeys,
-                        outputNum,
-                        outputKey,
-                        inputHandles,
-                        outputHandles,
-                        priority));
-        inputHandles.recycle();
-        outputHandles.recycle();
+    public static void parameterStorePushPull(Pointer handle, int inputNum, String[] inputKeys, int outputNum, String[] outputKey, NDList inputs, NDList outputs, int priority) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void parameterStoreSetUpdater(
-            Pointer handle,
-            MxnetLibrary.MXKVStoreUpdater updater,
-            MxnetLibrary.MXKVStoreStrUpdater stringUpdater,
-            Pointer updaterHandle) {
-        checkCall(LIB.MXKVStoreSetUpdaterEx(handle, updater, stringUpdater, updaterHandle));
+    public static void parameterStoreSetUpdater(Pointer handle, MxnetLibrary.MXKVStoreUpdater updater, MxnetLibrary.MXKVStoreStrUpdater stringUpdater, Pointer updaterHandle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static void parameterStoreSetUpdater(
-            Pointer handle, MxnetLibrary.MXKVStoreUpdater updater, Pointer updaterHandle) {
-        checkCall(LIB.MXKVStoreSetUpdater(handle, updater, updaterHandle));
+    public static void parameterStoreSetUpdater(Pointer handle, MxnetLibrary.MXKVStoreUpdater updater, Pointer updaterHandle) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -902,11 +544,7 @@ public final class JnaUtils {
     int MXNDArrayGetContext(Pointer handle, IntBuffer out_dev_type, IntBuffer out_dev_id);
     */
     public static Pointer detachGradient(Pointer handle) {
-        PointerByReference ref = REFS.acquire();
-        checkCall(LIB.MXNDArrayDetach(handle, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /*
@@ -943,27 +581,15 @@ public final class JnaUtils {
 
     int MXListAllOpNames(IntBuffer out_size, PointerByReference out_array);
     */
-
     /////////////////////////////////
     // MXNet Symbols
     /////////////////////////////////
-
     public static Pointer getSymbolOutput(Pointer symbol, int index) {
-        PointerByReference ref = REFS.acquire();
-        checkCall(LIB.MXSymbolGetOutput(symbol, index, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String[] listSymbolOutputs(Pointer symbol) {
-        IntBuffer size = IntBuffer.allocate(1);
-        PointerByReference ref = REFS.acquire();
-
-        checkCall(LIB.MXSymbolListOutputs(symbol, size, ref));
-        String[] ret = toStringArray(ref, size.get());
-        REFS.recycle(ref);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -973,9 +599,8 @@ public final class JnaUtils {
         return out[0];
     }
      */
-
     public static void freeSymbol(Pointer symbol) {
-        checkCall(LIB.MXSymbolFree(symbol));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -1037,46 +662,20 @@ public final class JnaUtils {
         return toPairList(ref, size.get());
     }
      */
-
     public static String[] listSymbolNames(Pointer symbol) {
-        IntBuffer size = IntBuffer.allocate(1);
-        PointerByReference ref = REFS.acquire();
-
-        checkCall(LIB.NNSymbolListInputNames(symbol, 0, size, ref));
-
-        String[] ret = toStringArray(ref, size.get());
-        REFS.recycle(ref);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String[] listSymbolArguments(Pointer symbol) {
-        IntBuffer size = IntBuffer.allocate(1);
-        PointerByReference ref = REFS.acquire();
-
-        checkCall(LIB.MXSymbolListArguments(symbol, size, ref));
-
-        String[] ret = toStringArray(ref, size.get());
-        REFS.recycle(ref);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String[] listSymbolAuxiliaryStates(Pointer symbol) {
-        IntBuffer size = IntBuffer.allocate(1);
-        PointerByReference ref = REFS.acquire();
-
-        checkCall(LIB.MXSymbolListAuxiliaryStates(symbol, size, ref));
-
-        String[] ret = toStringArray(ref, size.get());
-        REFS.recycle(ref);
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pointer getSymbolInternals(Pointer symbol) {
-        PointerByReference ref = REFS.acquire();
-        checkCall(LIB.MXSymbolGetInternals(symbol, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -1165,31 +764,19 @@ public final class JnaUtils {
         return ref.getValue();
     }
      */
-
     public static Pointer createSymbolFromFile(String path) {
-        PointerByReference ref = REFS.acquire();
-        checkCall(LIB.MXSymbolCreateFromFile(path, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pointer createSymbolFromString(String json) {
-        PointerByReference ref = REFS.acquire();
-        checkCall(LIB.MXSymbolCreateFromJSON(json, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-        return pointer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getSymbolString(Pointer symbol) {
-        String[] holder = new String[1];
-        checkCall(LIB.MXSymbolSaveToJSON(symbol, holder));
-        return holder[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static List<Shape> recoverShape(
-            NativeSizeByReference size, PointerByReference nDim, PointerByReference data) {
+    private static List<Shape> recoverShape(NativeSizeByReference size, PointerByReference nDim, PointerByReference data) {
         int shapeLength = (int) size.getValue().longValue();
         if (shapeLength == 0) {
             return new ArrayList<>();
@@ -1212,98 +799,15 @@ public final class JnaUtils {
     }
 
     public static List<List<Shape>> inferShape(Symbol symbol, PairList<String, Shape> args) {
-        Pointer handler = symbol.getHandle();
-        int numArgs = args.size();
-        String[] keys = args.keys().toArray(Utils.EMPTY_ARRAY);
-        // the following two is also the representation of
-        // CSR NDArray
-        long[] indPtr = new long[numArgs + 1];
-        Shape flattened = new Shape();
-        indPtr[0] = 0;
-        for (int i = 0; i < args.size(); i++) {
-            Shape shape = args.valueAt(i);
-            indPtr[i + 1] = shape.dimension();
-            flattened = flattened.addAll(shape);
-        }
-        long[] flattenedShapeArray = flattened.getShape();
-
-        NativeSizeByReference inShapeSize = new NativeSizeByReference();
-        PointerByReference inShapeNDim = REFS.acquire();
-        PointerByReference inShapeData = REFS.acquire();
-        NativeSizeByReference outShapeSize = new NativeSizeByReference();
-        PointerByReference outShapeNDim = REFS.acquire();
-        PointerByReference outShapeData = REFS.acquire();
-        NativeSizeByReference auxShapeSize = new NativeSizeByReference();
-        PointerByReference auxShapeNDim = REFS.acquire();
-        PointerByReference auxShapeData = REFS.acquire();
-        IntBuffer complete = IntBuffer.allocate(1);
-        checkCall(
-                LIB.MXSymbolInferShapeEx64(
-                        handler,
-                        numArgs,
-                        keys,
-                        indPtr,
-                        flattenedShapeArray,
-                        inShapeSize,
-                        inShapeNDim,
-                        inShapeData,
-                        outShapeSize,
-                        outShapeNDim,
-                        outShapeData,
-                        auxShapeSize,
-                        auxShapeNDim,
-                        auxShapeData,
-                        complete));
-        if (complete.get() != 0) {
-            return Arrays.asList(
-                    recoverShape(inShapeSize, inShapeNDim, inShapeData),
-                    recoverShape(outShapeSize, outShapeNDim, outShapeData),
-                    recoverShape(auxShapeSize, auxShapeNDim, auxShapeData));
-        }
-        throw new IllegalArgumentException("Cannot infer shape based on the data provided!");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void loadLib(String path, boolean verbose) {
-        int intVerbose = verbose ? 1 : 0;
-        checkCall(LIB.MXLoadLib(path, intVerbose));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Pointer optimizeFor(Symbol current, String backend, Device device) {
-        // TODO: Support partition on parameters
-        PointerByReference returnedSymbolHandle = REFS.acquire();
-        // placeHolders
-        PointerByReference[] placeHolders = {
-            REFS.acquire(),
-            REFS.acquire(),
-            REFS.acquire(),
-            REFS.acquire(),
-            REFS.acquire(),
-            REFS.acquire()
-        };
-        // there is no need to update parameters
-        checkCall(
-                LIB.MXOptimizeForBackend(
-                        current.getHandle(),
-                        backend,
-                        MxDeviceType.toDeviceType(device),
-                        returnedSymbolHandle,
-                        0,
-                        placeHolders[0],
-                        0,
-                        placeHolders[1],
-                        0,
-                        Utils.EMPTY_ARRAY,
-                        Utils.EMPTY_ARRAY,
-                        IntBuffer.allocate(1),
-                        placeHolders[2],
-                        placeHolders[3],
-                        IntBuffer.allocate(1),
-                        placeHolders[4],
-                        placeHolders[5]));
-        Pointer ptr = returnedSymbolHandle.getValue();
-        REFS.recycle(returnedSymbolHandle);
-        Arrays.stream(placeHolders).forEach(REFS::recycle);
-        return ptr;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* Need tests
@@ -1433,11 +937,9 @@ public final class JnaUtils {
         return ref.getValue();
     }
      */
-
     /////////////////////////////////
     // MXNet Executors
     /////////////////////////////////
-
     /* Need tests
     public static void freeExecutor(Pointer executor) {
         checkCall(LIB.MXExecutorFree(executor));
@@ -1698,11 +1200,9 @@ public final class JnaUtils {
         checkCall(LIB.MXExecutorSetMonitorCallback(executor, callback, callbackHandle));
     }
      */
-
     /////////////////////////////////
     // MXNet Executors
     /////////////////////////////////
-
     /*
     public static Pointer[] listDataIters() {
         IntBuffer outSize = IntBuffer.allocate(1);
@@ -1769,7 +1269,6 @@ public final class JnaUtils {
         return ref.getValue().getString(0, StandardCharsets.UTF_8.name());
     }
      */
-
     /*
 
 
@@ -1846,102 +1345,23 @@ public final class JnaUtils {
     int MXNDArrayCreateFromSharedMem(int shared_pid, int shared_id, IntBuffer shape, int ndim,
                                      int dtype, PointerByReference out);
     */
-
     //////////////////////////////////
     // cached Op
     //////////////////////////////////
-
-    /**
-     * Creates cached op flags.
-     *
-     * <p>data_indices : [0, 2, 4] Used to label input location, param_indices : [1, 3] Used to
-     * label param location
-     *
-     * @param block the {@link MxSymbolBlock} that loaded in the backend
-     * @param manager the NDManager used to create NDArray
-     * @param training true if CachedOp is created to forward in traning otherwise, false
-     * @return a CachedOp for inference
-     */
-    public static CachedOp createCachedOp(
-            MxSymbolBlock block, MxNDManager manager, boolean training) {
-        Symbol symbol = block.getSymbol();
-
-        List<Parameter> parameters = block.getAllParameters();
-
-        // record data index in all inputs
-        PairList<String, Integer> dataIndices = new PairList<>();
-        // record parameter index in all inputs
-        List<Integer> paramIndices = new ArrayList<>();
-        int index = 0;
-        for (Parameter parameter : parameters) {
-            // We assume uninitialized parameters are data inputs
-            if (parameter.isInitialized()) {
-                paramIndices.add(index);
-            } else {
-                dataIndices.add(parameter.getName(), index);
-            }
-            ++index;
-        }
-
-        // Creating CachedOp
-        Pointer symbolHandle = symbol.getHandle();
-        PointerByReference ref = REFS.acquire();
-
-        // static_alloc and static_shape are enabled by default
-        String staticAlloc = "1";
-        String staticShape = "1";
-        if (!Boolean.parseBoolean(System.getProperty("ai.djl.mxnet.static_alloc", "true"))) {
-            staticAlloc = "0";
-        }
-        if (!Boolean.parseBoolean(System.getProperty("ai.djl.mxnet.static_shape", "true"))) {
-            staticShape = "0";
-        }
-        String[] keys = {"data_indices", "param_indices", "static_alloc", "static_shape"};
-        String[] values = {
-            dataIndices.values().toString(), paramIndices.toString(), staticAlloc, staticShape
-        };
-
-        checkCall(LIB.MXCreateCachedOpEx(symbolHandle, keys.length, keys, values, ref));
-        Pointer pointer = ref.getValue();
-        REFS.recycle(ref);
-
-        return new CachedOp(pointer, manager, parameters, paramIndices, dataIndices);
+    public static CachedOp createCachedOp(MxSymbolBlock block, MxNDManager manager, boolean training) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void freeCachedOp(Pointer handle) {
-        checkCall(LIB.MXFreeCachedOp(handle));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static MxNDArray[] cachedOpInvoke(
-            MxNDManager manager, Pointer cachedOpHandle, MxNDArray[] inputs) {
-        IntBuffer buf = IntBuffer.allocate(1);
-        PointerArray array = toPointerArray(inputs);
-        PointerByReference ref = REFS.acquire();
-        PointerByReference outSTypeRef = REFS.acquire();
-        checkCall(
-                LIB.MXInvokeCachedOpEx(
-                        cachedOpHandle, inputs.length, array, buf, ref, outSTypeRef));
-        int numOutputs = buf.get();
-        Pointer[] ptrArray = ref.getValue().getPointerArray(0, numOutputs);
-        int[] sTypes = outSTypeRef.getValue().getIntArray(0, numOutputs);
-        MxNDArray[] output = new MxNDArray[numOutputs];
-        for (int i = 0; i < numOutputs; i++) {
-            if (sTypes[i] != 0) {
-                output[i] = manager.create(ptrArray[i], SparseFormat.fromValue(sTypes[i]));
-            } else {
-                output[i] = manager.create(ptrArray[i]);
-            }
-        }
-        REFS.recycle(ref);
-        REFS.recycle(outSTypeRef);
-        array.recycle();
-        return output;
+    public static MxNDArray[] cachedOpInvoke(MxNDManager manager, Pointer cachedOpHandle, MxNDArray[] inputs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void checkCall(int ret) {
-        if (ret != 0) {
-            throw new EngineException("MXNet engine call failed: " + getLastError());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static PointerArray toPointerArray(NDList vals) {
@@ -1965,8 +1385,7 @@ public final class JnaUtils {
 
     private static void checkNDArray(Pointer pointer, String msg) {
         if (pointer == null) {
-            throw new IllegalArgumentException(
-                    "Tried to " + msg + " an MXNet NDArray that was already closed");
+            throw new IllegalArgumentException("Tried to " + msg + " an MXNet NDArray that was already closed");
         }
     }
 
@@ -1978,14 +1397,11 @@ public final class JnaUtils {
         if (size == 0) {
             return Utils.EMPTY_ARRAY;
         }
-
         Pointer[] pointers = ref.getValue().getPointerArray(0, size);
-
         String[] arr = new String[size];
         for (int i = 0; i < size; ++i) {
             arr[i] = pointers[i].getString(0, StandardCharsets.UTF_8.name());
         }
-
         return arr;
     }
 
@@ -2004,7 +1420,6 @@ public final class JnaUtils {
         return new PairList<>(names, values);
     }
      */
-
     private static String getOpNamePrefix(String name) {
         for (String prefix : OP_NAME_PREFIX) {
             if (name.startsWith(prefix)) {

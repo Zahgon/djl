@@ -16,7 +16,9 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that pad the image to square. */
+/**
+ * A {@link Transform} that pad the image to square.
+ */
 public class Pad implements Transform {
 
     private double value;
@@ -30,20 +32,8 @@ public class Pad implements Transform {
         this.value = value;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        Shape shape = array.getShape();
-        int w = (int) shape.get(1);
-        int h = (int) shape.get(0);
-        if (w == h) {
-            return array;
-        }
-        int max = Math.max(w, h);
-        int padW = max - w;
-        int padH = max - h;
-        Shape padding = new Shape(0, 0, 0, padW, 0, padH);
-        array = array.pad(padding, value);
-        return array;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

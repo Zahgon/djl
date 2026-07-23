@@ -12,7 +12,9 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class RagRetrievalConfigHybridSearch {
 
@@ -23,25 +25,26 @@ public class RagRetrievalConfigHybridSearch {
     }
 
     public Float getAlpha() {
-        return alpha;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code RagRetrievalConfigHybridSearch}. */
+    /**
+     * Builder class for {@code RagRetrievalConfigHybridSearch}.
+     */
     public static final class Builder {
 
         Float alpha;
 
         public Builder alpha(Float alpha) {
-            this.alpha = alpha;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public RagRetrievalConfigHybridSearch build() {
-            return new RagRetrievalConfigHybridSearch(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

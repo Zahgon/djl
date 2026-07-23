@@ -14,19 +14,21 @@ package ai.djl.hadoop.hdfs;
 
 import ai.djl.repository.Repository;
 import ai.djl.repository.RepositoryFactory;
-
 import org.apache.hadoop.conf.Configuration;
-
 import java.net.URI;
 import java.util.Collections;
 import java.util.Set;
 
-/** A class responsible to create {@link HdfsRepository} instances. */
+/**
+ * A class responsible to create {@link HdfsRepository} instances.
+ */
 public class HdfsRepositoryFactory implements RepositoryFactory {
 
     private Configuration config;
 
-    /** Creates an {@code HdfsRepositoryFactory} instance with default {@code Configuration}. */
+    /**
+     * Creates an {@code HdfsRepositoryFactory} instance with default {@code Configuration}.
+     */
     public HdfsRepositoryFactory() {
         this(new Configuration());
     }
@@ -40,19 +42,13 @@ public class HdfsRepositoryFactory implements RepositoryFactory {
         this.config = config;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Repository newInstance(String name, URI uri) {
-        String scheme = uri.getScheme();
-        if (!"hdfs".equalsIgnoreCase(scheme)) {
-            throw new IllegalArgumentException("Invalid hdfs url: " + uri);
-        }
-        return new HdfsRepository(name, uri, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedScheme() {
-        return Collections.singleton("hdfs");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

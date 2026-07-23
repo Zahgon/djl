@@ -35,85 +35,29 @@ import ai.djl.training.loss.SingleShotDetectionLoss;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.zero.Performance;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** ObjectDetection takes an image and extract one or more main subjects in the image. */
+/**
+ * ObjectDetection takes an image and extract one or more main subjects in the image.
+ */
 public final class ObjectDetection {
-    private ObjectDetection() {}
 
-    /**
-     * Trains the recommended object detection model on a custom dataset. Currently, trains a
-     * SingleShotDetection Model.
-     *
-     * <p>In order to train on a custom dataset, you must create a custom {@link
-     * ObjectDetectionDataset} to load your data.
-     *
-     * @param dataset the data to train with
-     * @param performance to determine the desired model tradeoffs
-     * @return the model as a {@link ZooModel} with the {@link Translator} included
-     * @throws IOException if the dataset could not be loaded
-     * @throws TranslateException if the translator has errors
-     */
-    public static ZooModel<Image, DetectedObjects> train(
-            ObjectDetectionDataset dataset, Performance performance)
-            throws IOException, TranslateException {
-        List<String> classes = dataset.getClasses();
-        int channels = dataset.getImageChannels();
-        int width =
-                dataset.getImageWidth()
-                        .orElseThrow(
-                                () ->
-                                        new IllegalArgumentException(
-                                                "The dataset must have a fixed image width"));
-        int height =
-                dataset.getImageHeight()
-                        .orElseThrow(
-                                () ->
-                                        new IllegalArgumentException(
-                                                "The dataset must have a fixed image height"));
+    private ObjectDetection() {
+    }
 
-        Shape imageShape = new Shape(channels, height, width);
-
-        Dataset[] splitDataset = dataset.randomSplit(8, 2);
-        Dataset trainDataset = splitDataset[0];
-        Dataset validateDataset = splitDataset[1];
-
-        Block block = getSsdTrainBlock(classes.size());
-        Model model = Model.newInstance("ObjectDetection");
-        model.setBlock(block);
-
-        TrainingConfig trainingConfig =
-                new DefaultTrainingConfig(new SingleShotDetectionLoss())
-                        .addEvaluator(new SingleShotDetectionAccuracy("classAccuracy"))
-                        .addEvaluator(new BoundingBoxError("boundingBoxError"))
-                        .addTrainingListeners(TrainingListener.Defaults.basic());
-
-        try (Trainer trainer = model.newTrainer(trainingConfig)) {
-            trainer.initialize(new Shape(1).addAll(imageShape));
-            EasyTrain.fit(trainer, 50, trainDataset, validateDataset);
-        }
-
-        Translator<Image, DetectedObjects> translator =
-                SingleShotDetectionTranslator.builder()
-                        .addTransform(new ToTensor())
-                        .optSynset(classes)
-                        .optThreshold(0.6f)
-                        .build();
-
-        return new ZooModel<>(model, translator);
+    public static ZooModel<Image, DetectedObjects> train(ObjectDetectionDataset dataset, Performance performance) throws IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Block getSsdTrainBlock(int numClasses) {
-        int[] numFilters = {16, 32, 64};
+        int[] numFilters = { 16, 32, 64 };
         SequentialBlock baseBlock = new SequentialBlock();
         for (int numFilter : numFilters) {
             baseBlock.add(SingleShotDetection.getDownSamplingBlock(numFilter));
         }
-
         List<List<Float>> sizes = new ArrayList<>();
         List<List<Float>> ratios = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
@@ -124,14 +68,6 @@ public final class ObjectDetection {
         sizes.add(Arrays.asList(0.54f, 0.619f));
         sizes.add(Arrays.asList(0.71f, 0.79f));
         sizes.add(Arrays.asList(0.88f, 0.961f));
-
-        return SingleShotDetection.builder()
-                .setNumClasses(numClasses)
-                .setNumFeatures(3)
-                .optGlobalPool(true)
-                .setRatios(ratios)
-                .setSizes(sizes)
-                .setBaseNetwork(baseBlock)
-                .build();
+        return SingleShotDetection.builder().setNumClasses(numClasses).setNumFeatures(3).optGlobalPool(true).setRatios(ratios).setSizes(sizes).setBaseNetwork(baseBlock).build();
     }
 }

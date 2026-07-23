@@ -22,8 +22,11 @@ class Restriction {
     public static final Restriction EVERYTHING = new Restriction(null, false, null, false);
 
     private Version lowerBound;
+
     private boolean lowerBoundInclusive;
+
     private Version upperBound;
+
     private boolean upperBoundInclusive;
 
     /**
@@ -34,121 +37,45 @@ class Restriction {
      * @param upperBound the upper bound
      * @param upperBoundInclusive true if the upper bound is inclusive and not exclusive
      */
-    public Restriction(
-            Version lowerBound,
-            boolean lowerBoundInclusive,
-            Version upperBound,
-            boolean upperBoundInclusive) {
+    public Restriction(Version lowerBound, boolean lowerBoundInclusive, Version upperBound, boolean upperBoundInclusive) {
         this.lowerBound = lowerBound;
         this.lowerBoundInclusive = lowerBoundInclusive;
         this.upperBound = upperBound;
         this.upperBoundInclusive = upperBoundInclusive;
     }
 
-    /**
-     * Returns the lower bound version (inclusive/exclusive depends on {@link
-     * Restriction#isLowerBoundInclusive()}).
-     *
-     * @return the lower bound
-     */
     public Version getLowerBound() {
-        return lowerBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the lower bound is inclusive.
-     *
-     * @return true if the lower bound is inclusive
-     */
     public boolean isLowerBoundInclusive() {
-        return lowerBoundInclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the upper bound version (inclusive/exclusive depends on {@link
-     * Restriction#isUpperBoundInclusive()}).
-     *
-     * @return the upper bound
-     */
     public Version getUpperBound() {
-        return upperBound;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the upper bound is inclusive.
-     *
-     * @return true if the upper bound is inclusive
-     */
     public boolean isUpperBoundInclusive() {
-        return upperBoundInclusive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns true if the given version lies within the restriction bounds.
-     *
-     * @param version the version to check against
-     * @return true if the version fits the bounds
-     */
     public boolean containsVersion(Version version) {
-        if (lowerBound != null) {
-            int comparison = lowerBound.compareTo(version);
-
-            if ((comparison == 0) && !lowerBoundInclusive) {
-                return false;
-            }
-            if (comparison > 0) {
-                return false;
-            }
-        }
-        if (upperBound != null) {
-            int comparison = upperBound.compareTo(version);
-
-            if ((comparison == 0) && !upperBoundInclusive) {
-                return false;
-            }
-            return comparison >= 0;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Restriction that = (Restriction) o;
-        return lowerBoundInclusive == that.lowerBoundInclusive
-                && upperBoundInclusive == that.upperBoundInclusive
-                && Objects.equals(lowerBound, that.lowerBound)
-                && Objects.equals(upperBound, that.upperBound);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int hashCode() {
-        return Objects.hash(lowerBound, lowerBoundInclusive, upperBound, upperBoundInclusive);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder buf = new StringBuilder();
-
-        buf.append(isLowerBoundInclusive() ? '[' : '(');
-        if (getLowerBound() != null) {
-            buf.append(getLowerBound().toString());
-        }
-        buf.append(',');
-        if (getUpperBound() != null) {
-            buf.append(getUpperBound().toString());
-        }
-        buf.append(isUpperBoundInclusive() ? ']' : ')');
-
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

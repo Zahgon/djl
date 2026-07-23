@@ -15,7 +15,9 @@ package ai.djl.modality.nlp.generate;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 
-/** CausalLMOuput is used to contain multiple output of a language model. */
+/**
+ * CausalLMOuput is used to contain multiple output of a language model.
+ */
 public class CausalLMOutput {
 
     // [batch, seq, feature]
@@ -56,39 +58,19 @@ public class CausalLMOutput {
         this.hiddenStates = hiddenState;
     }
 
-    /**
-     * Returns the value of the logits.
-     *
-     * @return the value of logits
-     */
     public NDArray getLogits() {
-        return logits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the value of the logits.
-     *
-     * @param logits value of logits NDArray
-     */
     public void setLogits(NDArray logits) {
-        this.logits = logits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the allHiddenStates.
-     *
-     * @return the value of allHiddenStates
-     */
     public NDArray getHiddenState() {
-        return hiddenStates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the pastKeyValuesList.
-     *
-     * @return the value of pastKeyValuesList
-     */
     public NDList getPastKeyValuesList() {
-        return pastKeyValuesList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

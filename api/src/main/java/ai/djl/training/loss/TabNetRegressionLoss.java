@@ -23,7 +23,10 @@ import ai.djl.ndarray.NDList;
  * attentionTransformer of tabNet)
  */
 public class TabNetRegressionLoss extends Loss {
-    /** Calculates the loss of a TabNet instance for regression tasks. */
+
+    /**
+     * Calculates the loss of a TabNet instance for regression tasks.
+     */
     public TabNetRegressionLoss() {
         this("TabNetRegressionLoss");
     }
@@ -37,15 +40,8 @@ public class TabNetRegressionLoss extends Loss {
         super(name);
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray evaluate(NDList labels, NDList predictions) {
-        // sparseLoss is already calculated inside the forward of tabNet
-        // so here we just need to get it out from prediction
-        return labels.singletonOrThrow()
-                .sub(predictions.get(0))
-                .square()
-                .mean()
-                .add(predictions.get(1).mean());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

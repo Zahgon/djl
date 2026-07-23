@@ -18,13 +18,8 @@ package ai.djl.repository.zoo;
  */
 public interface ZooProvider {
 
-    /**
-     * Gets the name of the {@link ModelZoo}.
-     *
-     * @return the name of the {@link ModelZoo}
-     */
     default String getName() {
-        return getClass().getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

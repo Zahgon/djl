@@ -12,7 +12,9 @@
  */
 package ai.djl.basicdataset.tabular.utils;
 
-/** An interface that convert String to numeric data. */
+/**
+ * An interface that convert String to numeric data.
+ */
 public interface Featurizer {
 
     /**
@@ -44,18 +46,14 @@ public interface Featurizer {
      */
     interface DataFeaturizer extends Featurizer {
 
-        /** {@inheritDoc} */
         @Override
         default int dataRequired() {
-            throw new IllegalStateException(
-                    "DataFeaturizers only support featurize, not deFeaturize");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         default Object deFeaturize(float[] data) {
-            throw new IllegalStateException(
-                    "DataFeaturizers only support featurize, not deFeaturize");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

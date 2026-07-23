@@ -19,7 +19,9 @@ import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
 import ai.djl.util.passthrough.PassthroughNDArray;
 
-/** A {@link FtAbstractBlock} for {@link ai.djl.Application.NLP#WORD_EMBEDDING}. */
+/**
+ * A {@link FtAbstractBlock} for {@link ai.djl.Application.NLP#WORD_EMBEDDING}.
+ */
 public class FtWordEmbeddingBlock extends FtAbstractBlock {
 
     /**
@@ -32,14 +34,7 @@ public class FtWordEmbeddingBlock extends FtAbstractBlock {
     }
 
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        PassthroughNDArray inputWrapper = (PassthroughNDArray) inputs.singletonOrThrow();
-        String input = (String) inputWrapper.getObject();
-        float[] result = embedWord(input);
-        return new NDList(new PassthroughNDArray(result));
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

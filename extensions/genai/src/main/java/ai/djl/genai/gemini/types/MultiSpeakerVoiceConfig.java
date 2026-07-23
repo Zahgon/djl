@@ -15,7 +15,9 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class MultiSpeakerVoiceConfig {
 
@@ -26,36 +28,34 @@ public class MultiSpeakerVoiceConfig {
     }
 
     public List<SpeakerVoiceConfig> getSpeakerVoiceConfigs() {
-        return speakerVoiceConfigs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code MultiSpeakerVoiceConfig}. */
+    /**
+     * Builder class for {@code MultiSpeakerVoiceConfig}.
+     */
     public static final class Builder {
 
         List<SpeakerVoiceConfig> speakerVoiceConfigs = new ArrayList<>();
 
         public Builder speakerVoiceConfigs(List<SpeakerVoiceConfig> speakerVoiceConfigs) {
-            this.speakerVoiceConfigs.clear();
-            this.speakerVoiceConfigs.addAll(speakerVoiceConfigs);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addSpeakerVoiceConfig(SpeakerVoiceConfig speakerVoiceConfig) {
-            this.speakerVoiceConfigs.add(speakerVoiceConfig);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addSpeakerVoiceConfig(SpeakerVoiceConfig.Builder speakerVoiceConfig) {
-            this.speakerVoiceConfigs.add(speakerVoiceConfig.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MultiSpeakerVoiceConfig build() {
-            return new MultiSpeakerVoiceConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

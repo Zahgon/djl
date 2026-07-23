@@ -18,29 +18,24 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
-/** A {@link TranslatorFactory} that creates a {@link DeepARTranslator} instance. */
+/**
+ * A {@link TranslatorFactory} that creates a {@link DeepARTranslator} instance.
+ */
 public class TransformerTranslatorFactory implements TranslatorFactory {
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return Collections.singleton(new Pair<>(TimeSeriesData.class, Forecast.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
-        if (!isSupported(input, output)) {
-            throw new IllegalArgumentException("Unsupported input/output types.");
-        }
-        return (Translator<I, O>) TransformerTranslator.builder(arguments).build();
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

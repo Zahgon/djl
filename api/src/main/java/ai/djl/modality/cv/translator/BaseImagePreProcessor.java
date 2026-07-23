@@ -15,7 +15,9 @@ package ai.djl.modality.cv.translator;
 import ai.djl.ndarray.NDList;
 import ai.djl.translate.TranslatorContext;
 
-/** A {@code BaseImageTranslator} that only handles pre-processing inputs. */
+/**
+ * A {@code BaseImageTranslator} that only handles pre-processing inputs.
+ */
 public class BaseImagePreProcessor extends BaseImageTranslator<Void> {
 
     /**
@@ -27,9 +29,8 @@ public class BaseImagePreProcessor extends BaseImageTranslator<Void> {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     public Void processOutput(TranslatorContext ctx, NDList list) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

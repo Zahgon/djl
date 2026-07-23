@@ -22,7 +22,6 @@ import ai.djl.nn.AbstractBlock;
 import ai.djl.nn.Parameter;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -58,12 +57,17 @@ import java.util.Arrays;
 public class LayerNorm extends AbstractBlock {
 
     protected float epsilon;
+
     protected Shape normalizedShape;
 
     protected boolean center;
+
     protected boolean scale;
+
     protected int[] axis;
+
     protected Parameter gamma;
+
     protected Parameter beta;
 
     @SuppressWarnings("this-escape")
@@ -72,173 +76,85 @@ public class LayerNorm extends AbstractBlock {
         scale = builder.scale;
         center = builder.center;
         axis = builder.axis;
-
         // make gamma trainable if scale
-        gamma =
-                addParameter(
-                        Parameter.builder()
-                                .setName("gamma")
-                                .setType(Parameter.Type.GAMMA)
-                                .optRequiresGrad(scale)
-                                .build());
+        gamma = addParameter(Parameter.builder().setName("gamma").setType(Parameter.Type.GAMMA).optRequiresGrad(scale).build());
         // make beta trainable if center
-        beta =
-                addParameter(
-                        Parameter.builder()
-                                .setName("beta")
-                                .setType(Parameter.Type.BETA)
-                                .optRequiresGrad(center)
-                                .build());
+        beta = addParameter(Parameter.builder().setName("beta").setType(Parameter.Type.BETA).optRequiresGrad(center).build());
     }
 
-    /**
-     * Applies Layer Normalization with average and variance for each input sample across the axis
-     * dimensions.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, *), * could be
-     *     empty, width, (height, width), (depth, height, width)
-     * @param normalizedShape dimensions to calculate average and variance from
-     * @param gamma gamma weight {@code NDArray}
-     * @param beta beta weight {@code NDArray}
-     * @param eps a value added to the denominator for numerical stability
-     * @return the output {@code NDArray} of shape (batchSize, inputChannel, *), * could be empty,
-     *     width, (height, width), (depth, height, width)
-     */
-    public static NDList layerNorm(
-            NDArray input, Shape normalizedShape, NDArray gamma, NDArray beta, float eps) {
-        NDArrayEx ex = input.getNDArrayInternal();
-        return ex.layerNorm(input, normalizedShape, gamma, beta, eps);
+    public static NDList layerNorm(NDArray input, Shape normalizedShape, NDArray gamma, NDArray beta, float eps) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code LayerNorm}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDArray input = inputs.singletonOrThrow();
-        Device device = input.getDevice();
-        NDArray gammaArr = parameterStore.getValue(gamma, device, training);
-        NDArray betaArr = parameterStore.getValue(beta, device, training);
-
-        return layerNorm(input, normalizedShape, gammaArr, betaArr, epsilon);
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[] {inputShapes[0]};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void beforeInitialize(Shape... inputShapes) {
-        super.beforeInitialize(inputShapes);
-        normalizedShape =
-                axis == null
-                        ? inputShapes[0].slice(1)
-                        : new Shape(Arrays.stream(axis).mapToLong(inputShapes[0]::get).toArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Shape[] inputShapes) {
-        gamma.setShape(normalizedShape);
-        beta.setShape(normalizedShape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected void saveMetadata(DataOutputStream os) throws IOException {
-        saveInputShapes(os);
-        os.write(normalizedShape.getEncoded());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void loadMetadata(byte loadVersion, DataInputStream is)
-            throws IOException, MalformedModelException {
-        if (loadVersion != version) {
-            throw new MalformedModelException("Unsupported encoding version: " + loadVersion);
-        }
-        readInputShapes(is);
-        normalizedShape = Shape.decode(is);
+    public void loadMetadata(byte loadVersion, DataInputStream is) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct a {@link LayerNorm}. */
+    /**
+     * The Builder to construct a {@link LayerNorm}.
+     */
     public static class Builder {
 
         private float epsilon = 1E-5f;
+
         // private Shape normalizedShape;
         private boolean scale = true;
+
         private boolean center = true;
+
         private int[] axis;
 
-        protected Builder() {}
+        protected Builder() {
+        }
 
-        /**
-         * List the axis over which the mean and variance will be calculated (alternative to
-         * normalizedShape).
-         *
-         * @param axis input axis over which the mean and variance will be calculated (if null all
-         *     existing dimensions)
-         * @return this Builder
-         */
         public Builder axis(int... axis) {
-            this.axis = axis;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * If True, add offset of `beta` to normalized tensor. Defaults to True.
-         *
-         * @param val True or False on whether to add and train offset value
-         * @return this Builder
-         */
         public Builder optCenter(boolean val) {
-            center = val;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * If True, multiply result by `gamma`. Defaults to True;
-         *
-         * @param val True or False on whether to add and train scale value
-         * @return this Builder
-         */
         public Builder optScale(boolean val) {
-            scale = val;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the epsilon value to prevent division by 0.
-         *
-         * @param val the epsilon value
-         * @return this Builder
-         */
         public Builder optEpsilon(float val) {
-            epsilon = val;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link LayerNorm} block.
-         *
-         * @return the {@link LayerNorm} block
-         */
         public LayerNorm build() {
-            return new LayerNorm(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

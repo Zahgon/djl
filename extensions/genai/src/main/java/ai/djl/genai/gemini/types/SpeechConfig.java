@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class SpeechConfig {
 
     private String languageCode;
+
     private MultiSpeakerVoiceConfig multiSpeakerVoiceConfig;
+
     private VoiceConfig voiceConfig;
 
     SpeechConfig(Builder builder) {
@@ -27,56 +31,54 @@ public class SpeechConfig {
     }
 
     public String getLanguageCode() {
-        return languageCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MultiSpeakerVoiceConfig getMultiSpeakerVoiceConfig() {
-        return multiSpeakerVoiceConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VoiceConfig getVoiceConfig() {
-        return voiceConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code SpeechConfig}. */
+    /**
+     * Builder class for {@code SpeechConfig}.
+     */
     public static final class Builder {
 
         String languageCode;
+
         MultiSpeakerVoiceConfig multiSpeakerVoiceConfig;
+
         VoiceConfig voiceConfig;
 
         public Builder languageCode(String languageCode) {
-            this.languageCode = languageCode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder multiSpeakerVoiceConfig(MultiSpeakerVoiceConfig multiSpeakerVoiceConfig) {
-            this.multiSpeakerVoiceConfig = multiSpeakerVoiceConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder multiSpeakerVoiceConfig(
-                MultiSpeakerVoiceConfig.Builder multiSpeakerVoiceConfig) {
-            this.multiSpeakerVoiceConfig = multiSpeakerVoiceConfig.build();
-            return this;
+        public Builder multiSpeakerVoiceConfig(MultiSpeakerVoiceConfig.Builder multiSpeakerVoiceConfig) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder voiceConfig(VoiceConfig voiceConfig) {
-            this.voiceConfig = voiceConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder voiceConfig(VoiceConfig.Builder voiceConfig) {
-            this.voiceConfig = voiceConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SpeechConfig build() {
-            return new SpeechConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

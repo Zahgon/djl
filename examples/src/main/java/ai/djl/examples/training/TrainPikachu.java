@@ -45,7 +45,6 @@ import ai.djl.training.loss.SingleShotDetectionLoss;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.Pipeline;
 import ai.djl.translate.TranslateException;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -64,150 +63,46 @@ import java.util.List;
  */
 public final class TrainPikachu {
 
-    private TrainPikachu() {}
+    private TrainPikachu() {
+    }
 
     public static void main(String[] args) throws IOException, TranslateException {
-        TrainPikachu.runExample(args);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static TrainingResult runExample(String[] args) throws IOException, TranslateException {
-        Arguments arguments = new Arguments().parseArgs(args);
-        if (arguments == null) {
-            return null;
-        }
-
-        try (Model model = Model.newInstance("pikachu-ssd", arguments.getEngine())) {
-            model.setBlock(getSsdTrainBlock());
-            RandomAccessDataset trainingSet = getDataset(Dataset.Usage.TRAIN, arguments);
-            RandomAccessDataset validateSet = getDataset(Dataset.Usage.TEST, arguments);
-
-            DefaultTrainingConfig config = setupTrainingConfig(arguments);
-
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.setMetrics(new Metrics());
-
-                Shape inputShape = new Shape(arguments.getBatchSize(), 3, 256, 256);
-                trainer.initialize(inputShape);
-
-                EasyTrain.fit(trainer, arguments.getEpoch(), trainingSet, validateSet);
-
-                return trainer.getTrainingResult();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static int predict(String outputDir, String imageFile)
-            throws IOException, MalformedModelException, TranslateException {
-        try (Model model = Model.newInstance("pikachu-ssd", "PyTorch")) {
-            float detectionThreshold = 0.6f;
-            // load parameters back to original training block
-            model.setBlock(getSsdTrainBlock());
-            model.load(Paths.get(outputDir));
-            // append prediction logic at end of training block with parameter loaded
-            Block ssdTrain = model.getBlock();
-            model.setBlock(getSsdPredictBlock(ssdTrain));
-            Path imagePath = Paths.get(imageFile);
-            SingleShotDetectionTranslator translator =
-                    SingleShotDetectionTranslator.builder()
-                            .addTransform(new ToTensor())
-                            .optSynset(Collections.singletonList("pikachu"))
-                            .optThreshold(detectionThreshold)
-                            .build();
-            try (Predictor<Image, DetectedObjects> predictor = model.newPredictor(translator)) {
-                Image image = ImageFactory.getInstance().fromFile(imagePath);
-                DetectedObjects detectedObjects = predictor.predict(image);
-                image.drawBoundingBoxes(detectedObjects);
-                Path out = Paths.get(outputDir).resolve("pikachu_output.png");
-                image.save(Files.newOutputStream(out), "png");
-                // return number of pikachu detected
-                return detectedObjects.getNumberOfObjects();
-            }
-        }
+    public static int predict(String outputDir, String imageFile) throws IOException, MalformedModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments)
-            throws IOException {
+    private static RandomAccessDataset getDataset(Dataset.Usage usage, Arguments arguments) throws IOException {
         Pipeline pipeline = new Pipeline(new ToTensor());
-        PikachuDetection pikachuDetection =
-                PikachuDetection.builder()
-                        .optUsage(usage)
-                        .optLimit(arguments.getLimit())
-                        .optPipeline(pipeline)
-                        .setSampling(1, true)
-                        .build();
+        PikachuDetection pikachuDetection = PikachuDetection.builder().optUsage(usage).optLimit(arguments.getLimit()).optPipeline(pipeline).setSampling(1, true).build();
         pikachuDetection.prepare(new ProgressBar());
-
         return pikachuDetection;
     }
 
     private static DefaultTrainingConfig setupTrainingConfig(Arguments arguments) {
         String outputDir = arguments.getOutputDir();
         SaveModelTrainingListener listener = new SaveModelTrainingListener(outputDir);
-        listener.setSaveModelCallback(
-                trainer -> {
-                    TrainingResult result = trainer.getTrainingResult();
-                    Model model = trainer.getModel();
-                    float accuracy = result.getValidateEvaluation("classAccuracy");
-                    model.setProperty("ClassAccuracy", String.format("%.5f", accuracy));
-                    model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
-                });
-
-        return new DefaultTrainingConfig(new SingleShotDetectionLoss())
-                .addEvaluator(new SingleShotDetectionAccuracy("classAccuracy"))
-                .addEvaluator(new BoundingBoxError("boundingBoxError"))
-                .optDevices(arguments.getMaxGpus())
-                .addTrainingListeners(TrainingListener.Defaults.logging(outputDir))
-                .addTrainingListeners(listener);
+        listener.setSaveModelCallback(trainer -> {
+            TrainingResult result = trainer.getTrainingResult();
+            Model model = trainer.getModel();
+            float accuracy = result.getValidateEvaluation("classAccuracy");
+            model.setProperty("ClassAccuracy", String.format("%.5f", accuracy));
+            model.setProperty("Loss", String.format("%.5f", result.getValidateLoss()));
+        });
+        return new DefaultTrainingConfig(new SingleShotDetectionLoss()).addEvaluator(new SingleShotDetectionAccuracy("classAccuracy")).addEvaluator(new BoundingBoxError("boundingBoxError")).optDevices(arguments.getMaxGpus()).addTrainingListeners(TrainingListener.Defaults.logging(outputDir)).addTrainingListeners(listener);
     }
 
     public static Block getSsdTrainBlock() {
-        int[] numFilters = {16, 32, 64};
-        SequentialBlock baseBlock = new SequentialBlock();
-        for (int numFilter : numFilters) {
-            baseBlock.add(SingleShotDetection.getDownSamplingBlock(numFilter));
-        }
-
-        List<List<Float>> sizes = new ArrayList<>();
-        List<List<Float>> ratios = new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
-            ratios.add(Arrays.asList(1f, 2f, 0.5f));
-        }
-        sizes.add(Arrays.asList(0.2f, 0.272f));
-        sizes.add(Arrays.asList(0.37f, 0.447f));
-        sizes.add(Arrays.asList(0.54f, 0.619f));
-        sizes.add(Arrays.asList(0.71f, 0.79f));
-        sizes.add(Arrays.asList(0.88f, 0.961f));
-
-        return SingleShotDetection.builder()
-                .setNumClasses(1)
-                .setNumFeatures(3)
-                .optGlobalPool(true)
-                .setRatios(ratios)
-                .setSizes(sizes)
-                .setBaseNetwork(baseBlock)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Block getSsdPredictBlock(Block ssdTrain) {
-        // add prediction process
-        SequentialBlock ssdPredict = new SequentialBlock();
-        ssdPredict.add(ssdTrain);
-        ssdPredict.add(
-                new LambdaBlock(
-                        output -> {
-                            NDArray anchors = output.get(0);
-                            NDArray classPredictions = output.get(1).softmax(-1).transpose(0, 2, 1);
-                            NDArray boundingBoxPredictions = output.get(2);
-                            MultiBoxDetection multiBoxDetection =
-                                    MultiBoxDetection.builder().build();
-                            NDList detections =
-                                    multiBoxDetection.detection(
-                                            new NDList(
-                                                    classPredictions,
-                                                    boundingBoxPredictions,
-                                                    anchors));
-                            return detections.singletonOrThrow().split(new long[] {1, 2}, 2);
-                        }));
-        return ssdPredict;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

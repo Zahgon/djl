@@ -19,75 +19,32 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.translate.TranslateException;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
-
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVPrinter;
 import org.apache.commons.csv.CSVRecord;
-
 import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.List;
 
-/** A {@link Translator} that converts between CSV text and {@link NDList}. */
+/**
+ * A {@link Translator} that converts between CSV text and {@link NDList}.
+ */
 public class CsvTranslator implements Translator<String, String> {
 
     private final CSVFormat csvFormat;
 
-    /** Constructs a CsvTranslator. */
+    /**
+     * Constructs a CsvTranslator.
+     */
     public CsvTranslator() {
         this.csvFormat = CSVFormat.INFORMIX_UNLOAD_CSV;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, String csvData) throws TranslateException {
-        StringReader reader = new StringReader(csvData);
-
-        try (CSVParser parser = csvFormat.parse(reader)) {
-            List<CSVRecord> records = parser.getRecords();
-            if (records.isEmpty()) {
-                throw new TranslateException("CSV data is empty");
-            }
-
-            int rowStart = 0;
-
-            // Skip header if present
-            if (isHeaderRow(records.get(0))) {
-                rowStart = 1;
-            }
-
-            int numRows = records.size() - rowStart;
-            int expectedCols =
-                    records.get(rowStart).size(); // assume first data row sets column count
-
-            float[][] data = new float[numRows][expectedCols];
-
-            for (int i = 0; i < numRows; i++) {
-                CSVRecord record = records.get(i + rowStart);
-
-                if (record.size() != expectedCols) {
-                    throw new TranslateException(
-                            "Row "
-                                    + record.getRecordNumber()
-                                    + " has "
-                                    + record.size()
-                                    + " columns, expected "
-                                    + expectedCols);
-                }
-
-                for (int j = 0; j < expectedCols; j++) {
-                    data[i][j] = parseFloat(record.get(j), record.getRecordNumber(), j);
-                }
-            }
-
-            NDManager manager = ctx.getNDManager();
-            NDArray ndArray = manager.create(data);
-            return new NDList(ndArray);
-        } catch (IOException e) {
-            throw new TranslateException("Failed to process CSV input", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isHeaderRow(CSVRecord record) {
@@ -117,7 +74,6 @@ public class CsvTranslator implements Translator<String, String> {
         if (value == null || value.isEmpty()) {
             return Float.NaN;
         }
-
         int len = value.length();
         if (value.charAt(0) <= ' ' || value.charAt(len - 1) <= ' ') {
             value = value.trim();
@@ -125,46 +81,19 @@ public class CsvTranslator implements Translator<String, String> {
                 return Float.NaN;
             }
         }
-
         try {
             return Float.parseFloat(value);
         } catch (NumberFormatException e) {
-            throw new TranslateException(
-                    "Non-numeric value '" + value + "' at row " + row + ", column " + col, e);
+            throw new TranslateException("Non-numeric value '" + value + "' at row " + row + ", column " + col, e);
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public String processOutput(TranslatorContext ctx, NDList list) throws TranslateException {
-        NDArray array = list.singletonOrThrow();
-
-        try (StringWriter writer = new StringWriter();
-                CSVPrinter printer = new CSVPrinter(writer, csvFormat)) {
-            float[] data = array.toType(DataType.FLOAT32, false).toFloatArray();
-            long[] shape = array.getShape().getShape();
-
-            if (shape.length == 1) {
-                printRow(printer, data, 0, data.length);
-            } else if (shape.length == 2) {
-                int rows = (int) shape[0];
-                int cols = (int) shape[1];
-                for (int i = 0; i < rows; i++) {
-                    printRow(printer, data, i * cols, cols);
-                }
-            } else {
-                throw new TranslateException(
-                        "Only 1D or 2D arrays supported, found shape: " + array.getShape());
-            }
-
-            return writer.toString();
-        } catch (IOException e) {
-            throw new TranslateException("Failed to generate CSV output", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void printRow(CSVPrinter printer, float[] data, int offset, int length)
-            throws IOException {
+    private void printRow(CSVPrinter printer, float[] data, int offset, int length) throws IOException {
         for (int i = 0; i < length; i++) {
             printer.print(data[offset + i]);
         }

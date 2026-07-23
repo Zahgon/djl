@@ -17,12 +17,17 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
 
-/** Add age feature through the prediction length. */
+/**
+ * Add age feature through the prediction length.
+ */
 public class AddAgeFeature implements TimeSeriesTransform {
 
     private FieldName targetField;
+
     private FieldName outputField;
+
     private int predictionLength;
+
     private boolean logScale;
 
     /**
@@ -44,18 +49,15 @@ public class AddAgeFeature implements TimeSeriesTransform {
      * @param predictionLength time series prediction length
      * @param logScale whether to use log data
      */
-    public AddAgeFeature(
-            FieldName targetField, FieldName outputField, int predictionLength, boolean logScale) {
+    public AddAgeFeature(FieldName targetField, FieldName outputField, int predictionLength, boolean logScale) {
         this.targetField = targetField;
         this.outputField = outputField;
         this.predictionLength = predictionLength;
         this.logScale = logScale;
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        return Feature.addAgeFeature(
-                manager, targetField, outputField, predictionLength, logScale, data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

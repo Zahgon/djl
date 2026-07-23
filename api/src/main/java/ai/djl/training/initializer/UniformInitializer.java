@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.training.initializer;
 
 import ai.djl.ndarray.NDArray;
@@ -23,9 +22,12 @@ import ai.djl.ndarray.types.Shape;
  * range.
  */
 public class UniformInitializer implements Initializer {
+
     private float scale;
 
-    /** Creates an instance of {@code UniformInitializer} with a default {@code scale} of 0.07. */
+    /**
+     * Creates an instance of {@code UniformInitializer} with a default {@code scale} of 0.07.
+     */
     public UniformInitializer() {
         this.scale = 0.07f;
     }
@@ -40,9 +42,8 @@ public class UniformInitializer implements Initializer {
         this.scale = scale;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray initialize(NDManager manager, Shape shape, DataType dataType) {
-        return manager.randomUniform(-scale, scale, shape, dataType, manager.getDevice());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

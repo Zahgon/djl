@@ -24,6 +24,7 @@ import ai.djl.ndarray.NDList;
  * batch operations will operate on these two dimensions.
  */
 public abstract class BatchTensorList {
+
     // [batch, seq_past]. seq-dim-size == |past_seq| + |inputIds|. Will grow.
     private NDArray pastOutputIds;
 
@@ -39,7 +40,8 @@ public abstract class BatchTensorList {
     // Sequence dimension order among all dimensions for each element in the batch list.
     private long[] seqDimOrder;
 
-    BatchTensorList() {}
+    BatchTensorList() {
+    }
 
     /**
      * Constructs a new {@code BatchTensorList} instance.
@@ -64,11 +66,7 @@ public abstract class BatchTensorList {
      * @param seqDimOrder the sequence dimension order that specifies where the sequence dimension
      *     is in a tensor's shape
      */
-    BatchTensorList(
-            NDArray pastOutputIds,
-            NDArray pastAttentionMask,
-            NDList pastKeyValues,
-            long[] seqDimOrder) {
+    BatchTensorList(NDArray pastOutputIds, NDArray pastAttentionMask, NDList pastKeyValues, long[] seqDimOrder) {
         this.pastKeyValues = pastKeyValues;
         this.pastOutputIds = pastOutputIds;
         this.pastAttentionMask = pastAttentionMask;
@@ -96,79 +94,35 @@ public abstract class BatchTensorList {
      */
     public abstract NDList getList();
 
-    /**
-     * Returns the sequence dimension order which specifies where the sequence dimension is in a
-     * tensor's shape.
-     *
-     * @return the sequence dimension order which specifies where the sequence dimension is in a
-     *     tensor's shape
-     */
     public long[] getSeqDimOrder() {
-        return seqDimOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the pastOutputIds.
-     *
-     * @return the value of pastOutputIds
-     */
     public NDArray getPastOutputIds() {
-        return pastOutputIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the past output token ids.
-     *
-     * @param pastOutputIds the past output token ids
-     */
     public void setPastOutputIds(NDArray pastOutputIds) {
-        this.pastOutputIds = pastOutputIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the pastAttentionMask.
-     *
-     * @return the value of pastAttentionMask
-     */
     public NDArray getPastAttentionMask() {
-        return pastAttentionMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the attention mask.
-     *
-     * @param pastAttentionMask the attention mask
-     */
     public void setPastAttentionMask(NDArray pastAttentionMask) {
-        this.pastAttentionMask = pastAttentionMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the pastKeyValues.
-     *
-     * @return the value of pastKeyValues
-     */
     public NDList getPastKeyValues() {
-        return pastKeyValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the kv cache.
-     *
-     * @param pastKeyValues the kv cache
-     */
     public void setPastKeyValues(NDList pastKeyValues) {
-        this.pastKeyValues = pastKeyValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the sequence dimension order which specifies where the sequence dimension is in a
-     * tensor's shape.
-     *
-     * @param seqDimOrder the sequence dimension order which specifies where the sequence dimension
-     *     is in a tensor's shape
-     */
     public void setSeqDimOrder(long[] seqDimOrder) {
-        this.seqDimOrder = seqDimOrder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

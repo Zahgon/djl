@@ -15,9 +15,7 @@ package ai.djl.integration.util;
 import ai.djl.Device;
 import ai.djl.engine.Engine;
 import ai.djl.engine.StandardCapabilities;
-
 import org.testng.SkipException;
-
 import java.util.Arrays;
 
 @SuppressWarnings("PMD.TestClassWithoutTestCases")
@@ -25,51 +23,30 @@ public final class TestUtils {
 
     private static String engineName = Engine.getDefaultEngineName();
 
-    private TestUtils() {}
+    private TestUtils() {
+    }
 
     public static void setEngine(String engineName) {
-        TestUtils.engineName = engineName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static String getEngine() {
-        return engineName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isWindows() {
-        return System.getProperty("os.name").startsWith("Win");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void requiresEngine(String... engines) {
-        for (String e : engines) {
-            if (engineName.equals(e)) {
-                return;
-            }
-        }
-        throw new SkipException(
-                "This test requires one of the engines: " + Arrays.toString(engines));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Requires a test have any engines except for those listed.
-     *
-     * @param engines the engine(s) to not run the test on
-     */
     public static void requiresNotEngine(String... engines) {
-        for (String e : engines) {
-            if (engineName.equals(e)) {
-                throw new SkipException(
-                        "This test requires not using the engines: " + Arrays.toString(engines));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Device[] getDevices(int maxGpus) {
-        Engine engine = Engine.getEngine(engineName);
-        if (!engine.hasCapability(StandardCapabilities.CUDNN) && "MXNet".equals(engineName)) {
-            return new Device[] {
-                Device.cpu()
-            }; // TODO: RNN is not implemented on MXNet without cuDNN
-        }
-        return engine.getDevices(maxGpus);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

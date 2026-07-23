@@ -17,10 +17,8 @@ import ai.djl.modality.cv.ImageFactory;
 import ai.djl.util.JsonSerializable;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.RandomUtils;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -50,126 +48,46 @@ public class CategoryMask implements JsonSerializable {
         this.mask = mask;
     }
 
-    /**
-     * Returns the list of classes.
-     *
-     * @return list of classes
-     */
     public List<String> getClasses() {
-        return classes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the class for each pixel.
-     *
-     * @return the class for each pixel
-     */
     public int[][] getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public JsonElement serialize() {
-        JsonObject ret = new JsonObject();
-        ret.add("classes", JsonUtils.GSON.toJsonTree(classes));
-        ret.add("mask", JsonUtils.GSON.toJsonTree(mask));
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(4096);
-        String list = classes.stream().map(s -> '"' + s + '"').collect(Collectors.joining(", "));
-        sb.append("{\n\t\"classes\": [").append(list).append("],\n\t\"mask\": ");
-        sb.append(JsonUtils.GSON_COMPACT.toJson(mask));
-        sb.append("\n}");
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extracts the detected objects from the image.
-     *
-     * @param image the original image
-     * @return the detected objects from the image
-     */
     public Image getMaskImage(Image image) {
-        return image.getMask(mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extracts the specified object from the image.
-     *
-     * @param image the original image
-     * @param classId the class to extract from the image
-     * @return the specific object on the image
-     */
     public Image getMaskImage(Image image, int classId) {
-        int width = mask[0].length;
-        int height = mask.length;
-        int[][] selected = new int[height][width];
-        for (int h = 0; h < height; ++h) {
-            for (int w = 0; w < width; ++w) {
-                selected[h][w] = mask[h][w] == classId ? 1 : 0;
-            }
-        }
-        return image.getMask(selected);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extracts the background from the image.
-     *
-     * @param image the original image
-     * @return the background of the image
-     */
     public Image getBackgroundImage(Image image) {
-        return getMaskImage(image, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Highlights the detected object on the image with random colors.
-     *
-     * @param image the original image
-     * @param opacity the opacity of the overlay. Value is between 0 and 255 inclusive, where 0
-     *     means the overlay is completely transparent and 255 means the overlay is completely
-     *     opaque.
-     */
     public void drawMask(Image image, int opacity) {
-        drawMask(image, opacity, COLOR_BLACK);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Highlights the detected object on the image with random colors.
-     *
-     * @param image the original image
-     * @param opacity the opacity of the overlay. Value is between 0 and 255 inclusive, where 0
-     *     means the overlay is completely transparent and 255 means the overlay is completely
-     *     opaque.
-     * @param background replace the background with specified background color, use transparent
-     *     color to remove background
-     */
     public void drawMask(Image image, int opacity, int background) {
-        int[] colors = generateColors(background, opacity);
-        Image maskImage = getColorOverlay(colors);
-        image.drawImage(maskImage, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Highlights the specified object with specific color.
-     *
-     * @param image the original image
-     * @param classId the class to draw on the image
-     * @param color the rgb color with opacity
-     * @param opacity the opacity of the overlay. Value is between 0 and 255 inclusive, where 0
-     *     means the overlay is completely transparent and 255 means the overlay is completely
-     *     opaque.
-     */
     public void drawMask(Image image, int classId, int color, int opacity) {
-        int[] colors = new int[classes.size()];
-        colors[classId] = color & 0xFFFFFF | opacity << 24;
-        Image colorOverlay = getColorOverlay(colors);
-        image.drawImage(colorOverlay, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Image getColorOverlay(int[] colors) {

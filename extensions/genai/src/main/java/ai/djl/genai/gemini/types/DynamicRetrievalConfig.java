@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class DynamicRetrievalConfig {
 
     private Float dynamicThreshold;
+
     private DynamicRetrievalConfigMode mode;
 
     DynamicRetrievalConfig(Builder builder) {
@@ -25,35 +28,36 @@ public class DynamicRetrievalConfig {
     }
 
     public Float getDynamicThreshold() {
-        return dynamicThreshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DynamicRetrievalConfigMode getMode() {
-        return mode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code DynamicRetrievalConfig}. */
+    /**
+     * Builder class for {@code DynamicRetrievalConfig}.
+     */
     public static final class Builder {
 
         Float dynamicThreshold;
+
         DynamicRetrievalConfigMode mode;
 
         public Builder dynamicThreshold(Float dynamicThreshold) {
-            this.dynamicThreshold = dynamicThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder mode(DynamicRetrievalConfigMode mode) {
-            this.mode = mode;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public DynamicRetrievalConfig build() {
-            return new DynamicRetrievalConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

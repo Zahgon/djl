@@ -32,19 +32,7 @@ public interface Ensembleable<T> {
      */
     T ensembleWith(Iterator<T> iterator);
 
-    /**
-     * Finds the ensemble of a list of outputs.
-     *
-     * @param outputs the outputs to ensemble.
-     * @param <T> the type of object to ensemble. Usually also the type returned
-     * @return the ensembled (averaged) output
-     */
     static <T extends Ensembleable<T>> T ensemble(List<T> outputs) {
-        if (outputs.isEmpty()) {
-            return null;
-        }
-        Iterator<T> it = outputs.iterator();
-        T item = it.next();
-        return item.ensembleWith(it);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

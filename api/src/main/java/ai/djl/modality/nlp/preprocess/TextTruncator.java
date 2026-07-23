@@ -14,7 +14,9 @@ package ai.djl.modality.nlp.preprocess;
 
 import java.util.List;
 
-/** {@link TextProcessor} that truncates text to a maximum size. */
+/**
+ * {@link TextProcessor} that truncates text to a maximum size.
+ */
 public class TextTruncator implements TextProcessor {
 
     int maxSize;
@@ -28,13 +30,8 @@ public class TextTruncator implements TextProcessor {
         this.maxSize = maxSize;
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> preprocess(List<String> tokens) {
-        if (tokens.size() <= maxSize) {
-            return tokens;
-        }
-
-        return tokens.subList(0, maxSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

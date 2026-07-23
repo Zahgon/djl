@@ -31,151 +31,41 @@ public class Application {
         this.path = path;
     }
 
-    /**
-     * Returns the repository path of the application.
-     *
-     * @return the repository path of the application
-     */
     public String getPath() {
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts a path string to a {@code Application}.
-     *
-     * @param path the repository path of the application
-     * @return the {@code Application}
-     */
     public static Application of(String path) {
-        switch (path) {
-            case "cv":
-                return CV.ANY;
-            case "cv/image_classification":
-            case "image_classification":
-                return CV.IMAGE_CLASSIFICATION;
-            case "cv/zero_shot_image_classification":
-            case "zero_shot_image_classification":
-                return CV.ZERO_SHOT_IMAGE_CLASSIFICATION;
-            case "cv/object_detection":
-            case "object_detection":
-                return CV.OBJECT_DETECTION;
-            case "cv/zero_shot_object_detection":
-            case "zero_shot_object_detection":
-                return CV.ZERO_SHOT_OBJECT_DETECTION;
-            case "cv/semantic_segmentation":
-            case "semantic_segmentation":
-                return CV.SEMANTIC_SEGMENTATION;
-            case "cv/instance_segmentation":
-            case "instance_segmentation":
-                return CV.INSTANCE_SEGMENTATION;
-            case "cv/mask_generation":
-            case "mask_generation":
-                return CV.MASK_GENERATION;
-            case "cv/pose_estimation":
-            case "pose_estimation":
-                return CV.POSE_ESTIMATION;
-            case "cv/action_recognition":
-            case "action_recognition":
-                return CV.ACTION_RECOGNITION;
-            case "cv/word_recognition":
-            case "word_recognition":
-                return CV.WORD_RECOGNITION;
-            case "cv/image_generation":
-            case "image_generation":
-                return CV.IMAGE_GENERATION;
-            case "cv/image_enhancement":
-            case "image_enhancement":
-                return CV.IMAGE_ENHANCEMENT;
-            case "nlp":
-                return NLP.ANY;
-            case "nlp/fill_mask":
-            case "fill_mask":
-                return NLP.FILL_MASK;
-            case "nlp/question_answer":
-            case "question_answering":
-                return NLP.QUESTION_ANSWER;
-            case "nlp/text_classification":
-            case "text_classification":
-                return NLP.TEXT_CLASSIFICATION;
-            case "nlp/sentiment_analysis":
-            case "sentiment_analysis":
-                return NLP.SENTIMENT_ANALYSIS;
-            case "nlp/token_classification":
-            case "token_classification":
-                return NLP.TOKEN_CLASSIFICATION;
-            case "nlp/zero_shot_classification":
-            case "zero_shot_classification":
-                return NLP.ZERO_SHOT_CLASSIFICATION;
-            case "nlp/word_embedding":
-            case "word_embedding":
-                return NLP.WORD_EMBEDDING;
-            case "nlp/text_generation":
-            case "text_generation":
-                return NLP.TEXT_GENERATION;
-            case "nlp/machine_translation":
-            case "machine_translation":
-                return NLP.MACHINE_TRANSLATION;
-            case "nlp/multiple_choice":
-            case "multiple_choice":
-                return NLP.MULTIPLE_CHOICE;
-            case "nlp/text_embedding":
-            case "text_embedding":
-            case "sentence_similarity":
-                return NLP.TEXT_EMBEDDING;
-            case "tabular":
-                return Tabular.ANY;
-            case "tabular/linear_regression":
-                return Tabular.LINEAR_REGRESSION;
-            case "tabular/softmax_regression":
-                return Tabular.SOFTMAX_REGRESSION;
-            case "audio":
-                return Audio.ANY;
-            case "timeseries/forecasting":
-                return TimeSeries.FORECASTING;
-            case "undefined":
-            default:
-                return UNDEFINED;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return path.replace('/', '.').toUpperCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public boolean matches(Application test) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Returns whether this application matches the test application set.
-     *
-     * @param test a application or application set to test against
-     * @return true if it fits within the application set
+     * The common set of applications for computer vision (image and video data).
      */
-    public boolean matches(Application test) {
-        return path.startsWith(test.path);
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Application)) {
-            return false;
-        }
-        return path.equals(((Application) o).path);
-    }
-
-    /** {@inheritDoc} */
-    @Override
-    public int hashCode() {
-        return Objects.hash(path);
-    }
-
-    /** The common set of applications for computer vision (image and video data). */
     public interface CV {
 
-        /** Any computer vision application, including those in {@link CV}. */
+        /**
+         * Any computer vision application, including those in {@link CV}.
+         */
         Application ANY = new Application("cv");
 
         /**
@@ -193,8 +83,7 @@ public class Application {
          * <p>The typical signature is Model&lt;{@link ai.djl.modality.cv.VisionLanguageInput},
          * {@link ai.djl.modality.Classifications}&gt;.
          */
-        Application ZERO_SHOT_IMAGE_CLASSIFICATION =
-                new Application("cv/zero_shot_image_classification");
+        Application ZERO_SHOT_IMAGE_CLASSIFICATION = new Application("cv/zero_shot_image_classification");
 
         /**
          * An application that finds zero or more objects in an image, the object class (see image
@@ -220,7 +109,9 @@ public class Application {
          */
         Application ZERO_SHOT_OBJECT_DETECTION = new Application("cv/zero_shot_object_detection");
 
-        /** An application that classifies each pixel in an image into a category. */
+        /**
+         * An application that classifies each pixel in an image into a category.
+         */
         Application SEMANTIC_SEGMENTATION = new Application("cv/semantic_segmentation");
 
         /**
@@ -275,10 +166,14 @@ public class Application {
         Application IMAGE_ENHANCEMENT = new Application("cv/image_enhancement");
     }
 
-    /** The common set of applications for natural language processing (text data). */
+    /**
+     * The common set of applications for natural language processing (text data).
+     */
     public interface NLP {
 
-        /** Any NLP application, including those in {@link NLP}. */
+        /**
+         * Any NLP application, including those in {@link NLP}.
+         */
         Application ANY = new Application("nlp");
 
         /**
@@ -343,7 +238,9 @@ public class Application {
          */
         Application MACHINE_TRANSLATION = new Application("nlp/machine_translation");
 
-        /** An application to represent a multiple choice question. */
+        /**
+         * An application to represent a multiple choice question.
+         */
         Application MULTIPLE_CHOICE = new Application("nlp/multiple_choice");
 
         /**
@@ -355,10 +252,14 @@ public class Application {
         Application TEXT_EMBEDDING = new Application("nlp/text_embedding");
     }
 
-    /** The common set of applications for tabular data. */
+    /**
+     * The common set of applications for tabular data.
+     */
     public interface Tabular {
 
-        /** Any tabular application, including those in {@link Tabular}. */
+        /**
+         * Any tabular application, including those in {@link Tabular}.
+         */
         Application ANY = new Application("tabular");
 
         /**
@@ -383,14 +284,20 @@ public class Application {
         Application SOFTMAX_REGRESSION = new Application("tabular/softmax_regression");
     }
 
-    /** The common set of applications for audio data. */
+    /**
+     * The common set of applications for audio data.
+     */
     public interface Audio {
 
-        /** Any audio application, including those in {@link Audio}. */
+        /**
+         * Any audio application, including those in {@link Audio}.
+         */
         Application ANY = new Application("audio");
     }
 
-    /** The common set of applications for timeseries extension. */
+    /**
+     * The common set of applications for timeseries extension.
+     */
     public interface TimeSeries {
 
         /**

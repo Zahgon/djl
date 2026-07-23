@@ -16,10 +16,13 @@ import ai.djl.modality.cv.util.NDImageUtils;
 import ai.djl.ndarray.NDArray;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that crops the center of an image. */
+/**
+ * A {@link Transform} that crops the center of an image.
+ */
 public class CenterCrop implements Transform {
 
     private int width;
+
     private int height;
 
     /**
@@ -41,12 +44,8 @@ public class CenterCrop implements Transform {
         this.height = height;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        if (width < 0) {
-            return NDImageUtils.centerCrop(array);
-        }
-        return NDImageUtils.centerCrop(array, width, height);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Interval {
 
     private String endTime;
+
     private String startTime;
 
     Interval(Builder builder) {
@@ -25,35 +28,36 @@ public class Interval {
     }
 
     public String getEndTime() {
-        return endTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStartTime() {
-        return startTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Interval}. */
+    /**
+     * Builder class for {@code Interval}.
+     */
     public static final class Builder {
 
         String endTime;
+
         String startTime;
 
         public Builder endTime(String endTime) {
-            this.endTime = endTime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder startTime(String startTime) {
-            this.startTime = startTime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Interval build() {
-            return new Interval(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

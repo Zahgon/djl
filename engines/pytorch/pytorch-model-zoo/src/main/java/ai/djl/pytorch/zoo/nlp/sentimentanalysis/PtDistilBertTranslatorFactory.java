@@ -20,13 +20,14 @@ import ai.djl.modality.nlp.translator.TextClassificationServingTranslator;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/** An {@link TranslatorFactory} that creates a {@link PtDistilBertTranslator} instance. */
+/**
+ * An {@link TranslatorFactory} that creates a {@link PtDistilBertTranslator} instance.
+ */
 public class PtDistilBertTranslatorFactory implements TranslatorFactory {
 
     private static final Set<Pair<Type, Type>> SUPPORTED_TYPES = new HashSet<>();
@@ -36,24 +37,14 @@ public class PtDistilBertTranslatorFactory implements TranslatorFactory {
         SUPPORTED_TYPES.add(new Pair<>(Input.class, Output.class));
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return SUPPORTED_TYPES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
-        if (!isSupported(input, output)) {
-            throw new IllegalArgumentException("Unsupported input/output types.");
-        }
-        Translator<String, Classifications> translator = new PtDistilBertTranslator();
-        if (input == Input.class && output == Output.class) {
-            return (Translator<I, O>) new TextClassificationServingTranslator(translator);
-        }
-        return (Translator<I, O>) translator;
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

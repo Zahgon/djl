@@ -22,27 +22,15 @@ import ai.djl.util.PairList;
  */
 public interface SymbolBlock extends Block {
 
-    /**
-     * Creates an empty SymbolBlock instance.
-     *
-     * @param manager the manager to be applied in the SymbolBlock
-     * @return a new Model instance
-     */
     static SymbolBlock newInstance(NDManager manager) {
-        return manager.getEngine().newSymbolBlock(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Removes the last block in the symbolic graph. */
     default void removeLastBlock() {
-        throw new UnsupportedOperationException("not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a {@link PairList} of output names and shapes stored in model file.
-     *
-     * @return the {@link PairList} of output names, and shapes
-     */
     default PairList<String, Shape> describeOutput() {
-        throw new UnsupportedOperationException("not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

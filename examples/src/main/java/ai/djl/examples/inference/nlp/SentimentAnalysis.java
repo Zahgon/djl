@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.examples.inference.nlp;
 
 import ai.djl.Device;
@@ -23,10 +22,8 @@ import ai.djl.repository.zoo.ModelNotFoundException;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 
 /**
@@ -40,34 +37,14 @@ public final class SentimentAnalysis {
 
     private static final Logger logger = LoggerFactory.getLogger(SentimentAnalysis.class);
 
-    private SentimentAnalysis() {}
-
-    public static void main(String[] args) throws IOException, TranslateException, ModelException {
-        Classifications classifications = SentimentAnalysis.predict();
-        logger.info(classifications.toString());
+    private SentimentAnalysis() {
     }
 
-    public static Classifications predict()
-            throws MalformedModelException,
-                    ModelNotFoundException,
-                    IOException,
-                    TranslateException {
-        String input = "I like DJL. DJL is the best DL framework!";
-        logger.info("input Sentence: {}", input);
+    public static void main(String[] args) throws IOException, TranslateException, ModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-        Criteria<String, Classifications> criteria =
-                Criteria.builder()
-                        .setTypes(String.class, Classifications.class)
-                        .optModelUrls("djl://ai.djl.pytorch/distilbert")
-                        .optEngine("PyTorch")
-                        // This model was traced on CPU and can only run on CPU
-                        .optDevice(Device.cpu())
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<String, Classifications> model = criteria.loadModel();
-                Predictor<String, Classifications> predictor = model.newPredictor()) {
-            return predictor.predict(input);
-        }
+    public static Classifications predict() throws MalformedModelException, ModelNotFoundException, IOException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

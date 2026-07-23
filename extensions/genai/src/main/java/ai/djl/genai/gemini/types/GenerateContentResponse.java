@@ -15,16 +15,24 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GenerateContentResponse {
 
     private List<Content> automaticFunctionCallingHistory;
+
     private List<Candidate> candidates;
+
     private String createTime;
+
     private String modelVersion;
+
     private PromptFeedback promptFeedback;
+
     private String responseId;
+
     private UsageMetadata usageMetadata;
 
     GenerateContentResponse(Builder builder) {
@@ -38,119 +46,110 @@ public class GenerateContentResponse {
     }
 
     public List<Content> getAutomaticFunctionCallingHistory() {
-        return automaticFunctionCallingHistory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Candidate> getCandidates() {
-        return candidates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCreateTime() {
-        return createTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getModelVersion() {
-        return modelVersion;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PromptFeedback getPromptFeedback() {
-        return promptFeedback;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResponseId() {
-        return responseId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public UsageMetadata getUsageMetadata() {
-        return usageMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GenerateContentResponse}. */
+    /**
+     * Builder class for {@code GenerateContentResponse}.
+     */
     public static final class Builder {
 
         List<Content> automaticFunctionCallingHistory = new ArrayList<>();
+
         List<Candidate> candidates = new ArrayList<>();
+
         String createTime;
+
         String modelVersion;
+
         PromptFeedback promptFeedback;
+
         String responseId;
+
         UsageMetadata usageMetadata;
 
-        public Builder automaticFunctionCallingHistory(
-                List<Content> automaticFunctionCallingHistory) {
-            this.automaticFunctionCallingHistory.clear();
-            this.automaticFunctionCallingHistory.addAll(automaticFunctionCallingHistory);
-            return this;
+        public Builder automaticFunctionCallingHistory(List<Content> automaticFunctionCallingHistory) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addAutomaticFunctionCallingHistory(Content automaticFunctionCallingHistory) {
-            this.automaticFunctionCallingHistory.add(automaticFunctionCallingHistory);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder addAutomaticFunctionCallingHistory(
-                Content.Builder automaticFunctionCallingHistory) {
-            this.automaticFunctionCallingHistory.add(automaticFunctionCallingHistory.build());
-            return this;
+        public Builder addAutomaticFunctionCallingHistory(Content.Builder automaticFunctionCallingHistory) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder candidates(List<Candidate> candidates) {
-            this.candidates.clear();
-            this.candidates.addAll(candidates);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCandidate(Candidate candidate) {
-            this.candidates.add(candidate);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCandidate(Candidate.Builder candidate) {
-            this.candidates.add(candidate.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder createTime(String createTime) {
-            this.createTime = createTime;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder modelVersion(String modelVersion) {
-            this.modelVersion = modelVersion;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder promptFeedback(PromptFeedback promptFeedback) {
-            this.promptFeedback = promptFeedback;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder promptFeedback(PromptFeedback.Builder promptFeedback) {
-            this.promptFeedback = promptFeedback.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseId(String responseId) {
-            this.responseId = responseId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder usageMetadata(UsageMetadata usageMetadata) {
-            this.usageMetadata = usageMetadata;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder usageMetadata(UsageMetadata.Builder usageMetadata) {
-            this.usageMetadata = usageMetadata.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GenerateContentResponse build() {
-            return new GenerateContentResponse(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

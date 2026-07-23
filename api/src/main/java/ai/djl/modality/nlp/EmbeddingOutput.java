@@ -13,56 +13,34 @@
 package ai.djl.modality.nlp;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** A class represents text embedding output. */
+/**
+ * A class represents text embedding output.
+ */
 public class EmbeddingOutput {
 
     @SerializedName("dense_vecs")
     private float[] denseEmbedding;
 
     @SerializedName("lexical_weights")
-    private LinkedHashMap<String, Float> lexicalWeights; // NOPMD
+    private LinkedHashMap<String, Float> // NOPMD
+    lexicalWeights;
 
-    /**
-     * Returns the dense embedding.
-     *
-     * @return the dense embedding
-     */
     public float[] getDenseEmbedding() {
-        return denseEmbedding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the dense embedding.
-     *
-     * @param denseEmbedding the dense embedding
-     */
     public void setDenseEmbedding(float[] denseEmbedding) {
-        this.denseEmbedding = denseEmbedding;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the token weights map.
-     *
-     * @return the token weights map
-     */
     public Map<String, Float> getLexicalWeights() {
-        return lexicalWeights;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the token weights to the output.
-     *
-     * @param tokenId the token id
-     * @param weights the token weights
-     */
     public void addTokenWeights(String tokenId, float weights) {
-        if (lexicalWeights == null) {
-            lexicalWeights = new LinkedHashMap<>(); // NOPMD
-        }
-        lexicalWeights.put(tokenId, weights);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

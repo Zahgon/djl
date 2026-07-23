@@ -31,7 +31,9 @@ import ai.djl.ndarray.NDArray;
 public class DataDesc {
 
     private String name;
+
     private Shape shape;
+
     private DataType dataType;
 
     /**
@@ -78,63 +80,32 @@ public class DataDesc {
         this.dataType = dataType;
     }
 
-    /**
-     * Returns the name of the {@link NDArray}.
-     *
-     * @return the name of the {@link NDArray}
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the name of the {@link NDArray}.
-     *
-     * @param name the name of the {@link NDArray}
-     */
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link Shape} of the {@link NDArray}.
-     *
-     * @return the {@link Shape} of the {@link NDArray}
-     */
     public Shape getShape() {
-        return shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@link Shape} of the {@link NDArray}.
-     *
-     * @param shape the {@link Shape} of the {@link NDArray}
-     */
     public void setShape(Shape shape) {
-        this.shape = shape;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link DataType} of the {@link NDArray}.
-     *
-     * @return the {@link DataType} of the {@link NDArray}
-     */
     public DataType getDataType() {
-        return dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the {@link DataType} of the {@link NDArray}.
-     *
-     * @param dataType the {@link DataType} of the {@link NDArray}
-     */
     public void setDataType(DataType dataType) {
-        this.dataType = dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return name + " shape: " + shape + " dataType: " + dataType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

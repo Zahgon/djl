@@ -15,22 +15,29 @@ package ai.djl.genai.gemini.types;
 import ai.djl.genai.FunctionUtils;
 import ai.djl.util.Pair;
 import ai.djl.util.PairList;
-
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class FunctionDeclaration {
 
     private Behavior behavior;
+
     private String description;
+
     private String name;
+
     private Schema parameters;
+
     private Object parametersJsonSchema;
+
     private Schema response;
+
     private Object responseJsonSchema;
 
     FunctionDeclaration(Builder builder) {
@@ -44,114 +51,98 @@ public class FunctionDeclaration {
     }
 
     public Behavior getBehavior() {
-        return behavior;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Schema getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getParametersJsonSchema() {
-        return parametersJsonSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Schema getResponse() {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object getResponseJsonSchema() {
-        return responseJsonSchema;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder function(Method method) {
-        Map<String, Schema> properties = new ConcurrentHashMap<>();
-        PairList<String, String> pairs = FunctionUtils.getParameters(method);
-        for (Pair<String, String> pair : pairs) {
-            Schema schema =
-                    Schema.builder()
-                            .type(Type.valueOf(pair.getValue().toUpperCase(Locale.ROOT)))
-                            .build();
-            properties.put(pair.getKey(), schema);
-        }
-        Schema parameters =
-                Schema.builder()
-                        .type(Type.OBJECT)
-                        .required(pairs.keys())
-                        .properties(properties)
-                        .build();
-        return builder().name(method.getName()).parameters(parameters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code FunctionDeclaration}. */
+    /**
+     * Builder class for {@code FunctionDeclaration}.
+     */
     public static final class Builder {
 
         Behavior behavior;
+
         String description;
+
         String name;
+
         Schema parameters;
+
         Object parametersJsonSchema;
+
         Schema response;
+
         Object responseJsonSchema;
 
         public Builder behavior(Behavior behavior) {
-            this.behavior = behavior;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder description(String description) {
-            this.description = description;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder name(String name) {
-            this.name = name;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder parameters(Schema parameters) {
-            this.parameters = parameters;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder parameters(Schema.Builder parameters) {
-            this.parameters = parameters.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder parametersJsonSchema(Object parametersJsonSchema) {
-            this.parametersJsonSchema = parametersJsonSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder response(Schema response) {
-            this.response = response;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder response(Schema.Builder response) {
-            this.response = response.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder responseJsonSchema(Object responseJsonSchema) {
-            this.responseJsonSchema = responseJsonSchema;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public FunctionDeclaration build() {
-            return new FunctionDeclaration(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -15,7 +15,6 @@ package ai.djl.fasttext;
 import ai.djl.fasttext.jni.FtWrapper;
 import ai.djl.nn.AbstractSymbolBlock;
 import ai.djl.nn.ParameterList;
-
 import java.nio.file.Path;
 
 /**
@@ -37,36 +36,21 @@ public abstract class FtAbstractBlock extends AbstractSymbolBlock implements Aut
         this.fta = fta;
     }
 
-    /**
-     * Returns the fasttext model file for the block.
-     *
-     * @return the fasttext model file for the block
-     */
     public Path getModelFile() {
-        return modelFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Embeds a word using fasttext.
-     *
-     * @param word the word to embed
-     * @return the embedding
-     * @see ai.djl.modality.nlp.embedding.WordEmbedding
-     */
     public float[] embedWord(String word) {
-        return fta.getWordVector(word);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ParameterList getDirectParameters() {
-        throw new UnsupportedOperationException("Not yet supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        fta.unloadModel();
-        fta.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

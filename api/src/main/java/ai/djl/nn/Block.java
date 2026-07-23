@@ -22,7 +22,6 @@ import ai.djl.nn.convolutional.Conv2d;
 import ai.djl.training.ParameterStore;
 import ai.djl.training.initializer.Initializer;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -116,17 +115,8 @@ import java.util.function.Predicate;
  */
 public interface Block {
 
-    /**
-     * Applies the operating function of the block once. This method should be called only on blocks
-     * that are initialized.
-     *
-     * @param parameterStore the parameter store
-     * @param inputs the input NDList
-     * @param training true for a training forward pass (turn on dropout and layerNorm)
-     * @return the output of the forward pass
-     */
     default NDList forward(ParameterStore parameterStore, NDList inputs, boolean training) {
-        return forward(parameterStore, inputs, training, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,30 +129,10 @@ public interface Block {
      * @param params optional parameters
      * @return the output of the forward pass
      */
-    NDList forward(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params);
+    NDList forward(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params);
 
-    /**
-     * A forward call using both training data and labels.
-     *
-     * <p>Within this forward call, it can be assumed that training is true.
-     *
-     * @param parameterStore the parameter store
-     * @param data the input data NDList
-     * @param labels the input labels NDList
-     * @param params optional parameters
-     * @return the output of the forward pass
-     * @see #forward(ParameterStore, NDList, boolean, PairList)
-     */
-    default NDList forward(
-            ParameterStore parameterStore,
-            NDList data,
-            NDList labels,
-            PairList<String, Object> params) {
-        return forward(parameterStore, data, true, params);
+    default NDList forward(ParameterStore parameterStore, NDList data, NDList labels, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -258,15 +228,8 @@ public interface Block {
      */
     Shape[] getOutputShapes(Shape[] inputShapes);
 
-    /**
-     * Returns the expected output shapes of the block for the specified input shapes.
-     *
-     * @param inputShapes the shapes of the inputs
-     * @param inputDataTypes the datatypes of the inputs
-     * @return the expected output shapes of the block
-     */
     default Shape[] getOutputShapes(Shape[] inputShapes, DataType[] inputDataTypes) {
-        return getOutputShapes(inputShapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -300,68 +263,21 @@ public interface Block {
      * @throws IOException if an I/O error occurs
      * @throws MalformedModelException if the model file is corrupted or unsupported
      */
-    void loadParameters(NDManager manager, DataInputStream is)
-            throws IOException, MalformedModelException;
+    void loadParameters(NDManager manager, DataInputStream is) throws IOException, MalformedModelException;
 
-    /**
-     * Freezes or unfreezes all parameters inside the block for training.
-     *
-     * @param freeze true if the parameter should be frozen
-     * @see Parameter#freeze(boolean)
-     */
     default void freezeParameters(boolean freeze) {
-        for (Parameter parameter : getParameters().values()) {
-            parameter.freeze(freeze);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Freezes or unfreezes all parameters inside the block that pass the predicate.
-     *
-     * @param freeze true to mark as frozen rather than unfrozen
-     * @param pred true tests if the parameter should be updated
-     * @see Parameter#freeze(boolean)
-     */
     default void freezeParameters(boolean freeze, Predicate<Parameter> pred) {
-        for (Parameter parameter : getParameters().values()) {
-            if (pred.test(parameter)) {
-                parameter.freeze(freeze);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Validates that actual layout matches the expected layout.
-     *
-     * @param expectedLayout the expected layout
-     * @param actualLayout the actual Layout
-     * @throws UnsupportedOperationException if the actual layout does not match the expected layout
-     */
     static void validateLayout(LayoutType[] expectedLayout, LayoutType[] actualLayout) {
-        if (actualLayout.length != expectedLayout.length) {
-            throw new UnsupportedOperationException(
-                    "Expected layout: "
-                            + LayoutType.toString(expectedLayout)
-                            + ", but got: "
-                            + LayoutType.toString(actualLayout));
-        }
-        for (int i = 0; i < actualLayout.length; i++) {
-            if (actualLayout[i] != LayoutType.UNKNOWN && actualLayout[i] != expectedLayout[i]) {
-                throw new UnsupportedOperationException(
-                        "Expected layout: "
-                                + LayoutType.toString(expectedLayout)
-                                + ", but got: "
-                                + LayoutType.toString(actualLayout));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a map of all the custom metadata of the block.
-     *
-     * @return the map of {@link PairList}
-     */
     default Map<String, String> getCustomMetadata() {
-        return Collections.emptyMap();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,14 +19,17 @@ import ai.djl.modality.rl.env.RlEnv;
 import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
-
 import java.util.Arrays;
 
-/** A simple {@link RlEnv} for playing TicTacToe. */
+/**
+ * A simple {@link RlEnv} for playing TicTacToe.
+ */
 public class TicTacToe implements RlEnv {
 
     private NDManager manager;
+
     private State state;
+
     private ReplayBuffer replayBuffer;
 
     /**
@@ -52,71 +55,52 @@ public class TicTacToe implements RlEnv {
         this.replayBuffer = replayBuffer;
     }
 
-    /** {@inheritDoc} */
     @Override
     public void reset() {
-        Arrays.fill(state.board, 0);
-        state.turn = 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        manager.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList getObservation() {
-        return state.getObservation(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ActionSpace getActionSpace() {
-        return state.getActionSpace(manager);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Step step(NDList action, boolean training) {
-        int move = action.singletonOrThrow().getInt();
-        if (move < 0 || move >= 9) {
-            throw new IllegalArgumentException("Your move is out of bounds");
-        }
-        if (state.board[move] != 0) {
-            throw new IllegalArgumentException("Your move is on an already occupied space");
-        }
-        State preState = state;
-
-        state = new State(preState.board.clone(), -preState.turn);
-        state.board[move] = preState.turn;
-
-        TicTacToeStep step = new TicTacToeStep(manager.newSubManager(), preState, state, action);
-        if (training) {
-            replayBuffer.addStep(step);
-        }
-        return step;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Step[] getBatch() {
-        return replayBuffer.getBatch();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        return state.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The {@link ai.djl.modality.rl.env.RlEnv.Step} for {@link TicTacToe}. */
+    /**
+     * The {@link ai.djl.modality.rl.env.RlEnv.Step} for {@link TicTacToe}.
+     */
     static final class TicTacToeStep implements RlEnv.Step {
 
         private NDManager manager;
+
         private State preState;
+
         private State postState;
+
         private NDList action;
 
         private TicTacToeStep(NDManager manager, State preState, State postState, NDList action) {
@@ -126,53 +110,49 @@ public class TicTacToe implements RlEnv {
             this.action = action;
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList getPreObservation() {
-            return preState.getObservation(manager);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList getAction() {
-            return action;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList getPostObservation() {
-            return postState.getObservation(manager);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public ActionSpace getPostActionSpace() {
-            return postState.getActionSpace(manager);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDArray getReward() {
-            return manager.create((float) postState.getWinner());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public boolean isDone() {
-            return postState.getWinner() != 0 || postState.isDraw();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public void close() {
-            manager.close();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    /** A helper to manage the state of the game at a moment in time. */
+    /**
+     * A helper to manage the state of the game at a moment in time.
+     */
     private static final class State {
 
         int[] board;
+
         int turn;
 
         private State(int[] board, int turn) {
@@ -216,50 +196,21 @@ public class TicTacToe implements RlEnv {
                     return board[i];
                 }
             }
-
             // win descending diagonal
             if (board[0] != 0 && board[0] == board[4] && board[0] == board[8]) {
                 return board[0];
             }
-
             // win ascending diagonal
             if (board[2] != 0 && board[2] == board[4] && board[2] == board[6]) {
                 return board[2];
             }
-
             // no winner
             return 0;
         }
 
-        /** {@inheritDoc} */
         @Override
         public String toString() {
-            StringBuilder s = new StringBuilder(64);
-            for (int row = 0; row < 3; row++) {
-                for (int col = 0; col < 3; col++) {
-                    int ind = 3 * row + col;
-                    int val = board[ind];
-                    if (val == 0) {
-                        s.append(' ');
-                    } else if (val == 1) {
-                        s.append('X');
-                    } else {
-                        s.append('O');
-                    }
-                    if (col < 2) {
-                        s.append('|');
-                    } else {
-                        s.append('\n');
-                    }
-                }
-                if (row < 2) {
-                    s.append("-----\n");
-                }
-            }
-            if (getWinner() != 0) {
-                s.append("Winner: ").append(getWinner()).append('\n');
-            }
-            return s.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

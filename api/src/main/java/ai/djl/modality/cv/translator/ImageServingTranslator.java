@@ -24,20 +24,21 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.util.JsonSerializable;
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonPrimitive;
-
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-/** A {@link Translator} that can handle generic CV {@link Input} and {@link Output}. */
+/**
+ * A {@link Translator} that can handle generic CV {@link Input} and {@link Output}.
+ */
 public class ImageServingTranslator implements Translator<Input, Output> {
 
     private Translator<Image, ?> translator;
+
     private ImageFactory factory;
 
     /**
@@ -50,79 +51,23 @@ public class ImageServingTranslator implements Translator<Input, Output> {
         factory = ImageFactory.getInstance();
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        return translator.getBatchifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Output processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        Output output = new Output();
-        Object obj = translator.processOutput(ctx, list);
-        if (obj instanceof JsonSerializable) {
-            output.add((JsonSerializable) obj);
-            output.addProperty("Content-Type", "application/json");
-        } else if (obj instanceof Image) {
-            Image img = (Image) obj;
-            try (ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
-                img.save(bos, "png");
-                output.add(bos.toByteArray());
-            }
-            output.addProperty("Content-Type", "image/png");
-        } else {
-            output.add(BytesSupplier.wrapAsJson(obj));
-            output.addProperty("Content-Type", "application/json");
-        }
-        return output;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, Input input) throws Exception {
-        BytesSupplier data = input.getData();
-        try {
-            if (data == null) {
-                throw new TranslateException("Input data is empty.");
-            }
-            String contentType = input.getProperty("Content-Type", null);
-            if (contentType != null) {
-                int pos = contentType.indexOf(';');
-                if (pos > 0) {
-                    contentType = contentType.substring(0, pos);
-                }
-            }
-            Image image;
-            if ("application/json".equalsIgnoreCase(contentType)) {
-                try {
-                    JsonElement element =
-                            JsonUtils.GSON.fromJson(data.getAsString(), JsonElement.class);
-                    if (element == null || !element.isJsonObject()) {
-                        throw new TranslateException("Invalid JsonObject input.");
-                    }
-                    JsonObject obj = element.getAsJsonObject();
-                    JsonPrimitive url = obj.getAsJsonPrimitive("image_url");
-                    if (url == null) {
-                        throw new TranslateException("Missing \"image_url\" in json.");
-                    }
-
-                    image = factory.fromUrl(url.getAsString());
-                } catch (JsonParseException e) {
-                    throw new TranslateException("Input is not a valid json.", e);
-                }
-            } else {
-                image = factory.fromInputStream(new ByteArrayInputStream(data.getAsBytes()));
-            }
-            return translator.processInput(ctx, image);
-        } catch (IOException e) {
-            throw new TranslateException("Input is not an Image data type", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws Exception {
-        translator.prepare(ctx);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

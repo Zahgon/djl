@@ -16,6 +16,7 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 
 class GreedyBatchTensorList extends BatchTensorList {
+
     // [batch, 1]
     private NDArray nextInputIds;
 
@@ -24,7 +25,6 @@ class GreedyBatchTensorList extends BatchTensorList {
     private NDArray pastAttentionMask;
 
     /* Variables below are one time step behind the above state variables. Ie, they contain all the past sequence but excludes the time step that corresponds to the above input. */
-
     // [batch, seq_past]. seq-dim-size == |past_seq| + |inputIds|. Will grow.
     private NDArray pastOutputIds;
 
@@ -33,77 +33,61 @@ class GreedyBatchTensorList extends BatchTensorList {
     // The cache of past sequence. seq-dim-size == |past_seq| + |inputIds|. Will grow.
     private NDList pastKeyValues;
 
-    GreedyBatchTensorList(
-            NDArray nextInputIds,
-            NDArray pastOutputIds,
-            NDList pastKeyValues,
-            NDArray pastAttentionMask) {
+    GreedyBatchTensorList(NDArray nextInputIds, NDArray pastOutputIds, NDList pastKeyValues, NDArray pastAttentionMask) {
         this.nextInputIds = nextInputIds;
         this.pastKeyValues = pastKeyValues;
         this.pastOutputIds = pastOutputIds;
         this.pastAttentionMask = pastAttentionMask;
     }
 
-    public GreedyBatchTensorList() {}
+    public GreedyBatchTensorList() {
+    }
 
-    /** {@inheritDoc} */
     @Override
     public BatchTensorList fromList(NDList inputList, long[] seqDimOrder) {
-        return new GreedyBatchTensorList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList getList() {
-        return new NDList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the value of the nextInputIds.
-     *
-     * @return the value of nextInputIds
-     */
     public NDArray getNextInputIds() {
-        return nextInputIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNextInputIds(NDArray nextInputIds) {
-        this.nextInputIds = nextInputIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray getPastAttentionMask() {
-        return pastAttentionMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setPastAttentionMask(NDArray pastAttentionMask) {
-        this.pastAttentionMask = pastAttentionMask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray getPastOutputIds() {
-        return pastOutputIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setPastOutputIds(NDArray pastOutputIds) {
-        this.pastOutputIds = pastOutputIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList getPastKeyValues() {
-        return pastKeyValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void setPastKeyValues(NDList pastKeyValues) {
-        this.pastKeyValues = pastKeyValues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

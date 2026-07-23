@@ -38,10 +38,15 @@ import ai.djl.ndarray.NDList;
 public class MultiBoxDetection {
 
     private boolean clip;
+
     private float threshold;
+
     private int backgroundId;
+
     private float nmsThreshold;
+
     private boolean forceSuppress;
+
     private int nmsTopK;
 
     /**
@@ -59,130 +64,60 @@ public class MultiBoxDetection {
         this.nmsTopK = builder.nmsTopK;
     }
 
-    /**
-     * Converts multi-box detection predictions.
-     *
-     * @param inputs a NDList of (class probabilities, box predictions, and anchors) in that order
-     * @return an {@link NDList} with a single {@link ai.djl.ndarray.NDArray} of {@link
-     *     ai.djl.ndarray.types.Shape} (batch_size, Number of generated anchor boxes, 6). For each
-     *     generated anchor box, there is an {@link ai.djl.ndarray.NDArray} of {@link
-     *     ai.djl.ndarray.types.Shape} (6,). The values in each of those arrays represent the
-     *     following: {@code [class, score, x_min, y_min, x_max, y_max]}
-     */
     public NDList detection(NDList inputs) {
-        if (inputs == null || inputs.size() != 3) {
-            throw new IllegalArgumentException(
-                    "NDList must contain class probabilities, box predictions, and anchors");
-        }
-        return inputs.head()
-                .getNDArrayInternal()
-                .multiBoxDetection(
-                        inputs,
-                        clip,
-                        threshold,
-                        backgroundId,
-                        nmsThreshold,
-                        forceSuppress,
-                        nmsTopK);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code MultiBoxDetection}.
-     *
-     * @return a new builder
+     * The Builder to construct a {@link MultiBoxDetection} object.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** The Builder to construct a {@link MultiBoxDetection} object. */
     public static final class Builder {
 
         boolean clip = true;
+
         private float threshold = 0.01f;
+
         int backgroundId;
+
         private float nmsThreshold = 0.5f;
+
         boolean forceSuppress;
+
         private int nmsTopK = -1;
 
-        Builder() {}
+        Builder() {
+        }
 
-        /**
-         * Sets the boolean parameter that indicates whether to clip out-of-boundary boxes. It is
-         * set to {@code true} by default.
-         *
-         * @param clip whether to clip out-of-boundary boxes
-         * @return this {@code Builder}
-         */
         public Builder optClip(boolean clip) {
-            this.clip = clip;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the boolean parameter that indicates whether to suppress all detections regardless
-         * of class_id. It is set to {@code false} by default.
-         *
-         * @param forceSuppress whether to suppress all detections regardless of class_id
-         * @return this {@code Builder}
-         */
         public Builder optForceSuppress(boolean forceSuppress) {
-            this.forceSuppress = forceSuppress;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the class ID for the background. Defaults to 0.
-         *
-         * @param backgroundId the class ID for the background
-         * @return this {@code Builder}
-         */
         public Builder optBackgroundId(int backgroundId) {
-            this.backgroundId = backgroundId;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the maxmimum number of returned boxes. Defaults to -1 which implies that there is no
-         * limit.
-         *
-         * @param nmsTopK the maximum number of boxes that will be returned
-         * @return this {@code Builder}
-         */
         public Builder optNmsTopK(int nmsTopK) {
-            this.nmsTopK = nmsTopK;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the threshold score for a detection to be a positive prediction. Defaults to 0.01.
-         *
-         * @param threshold the threshold score for a detection to be a positive prediction
-         * @return this {@code Builder}
-         */
         public Builder optThreshold(float threshold) {
-            this.threshold = threshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the non-maximum suppression(NMS) threshold. Defaults to 0.5.
-         *
-         * @param nmsThreshold the non-maximum suppression(NMS) threshold
-         * @return this {@code Builder}
-         */
         public Builder optNmsThreshold(float nmsThreshold) {
-            this.nmsThreshold = nmsThreshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link MultiBoxDetection} block.
-         *
-         * @return the {@link MultiBoxDetection} block
-         */
         public MultiBoxDetection build() {
-            return new MultiBoxDetection(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

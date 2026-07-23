@@ -16,7 +16,9 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDManager;
 import ai.djl.ndarray.types.Shape;
 
-/** Pad or trim the samples to the desired numbers. */
+/**
+ * Pad or trim the samples to the desired numbers.
+ */
 public class PadOrTrim implements AudioProcessor {
 
     private int desiredSamples;
@@ -30,16 +32,8 @@ public class PadOrTrim implements AudioProcessor {
         this.desiredSamples = desiredSamples;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray extractFeatures(NDManager manager, NDArray samples) {
-        if (samples.getShape().dimension() != 1) {
-            throw new UnsupportedOperationException("Batch samples not supported.");
-        }
-        long sampleLength = samples.getShape().get(0);
-        if (sampleLength > desiredSamples) {
-            return samples.get(":" + desiredSamples);
-        }
-        return samples.concat(manager.zeros(new Shape(desiredSamples - sampleLength)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

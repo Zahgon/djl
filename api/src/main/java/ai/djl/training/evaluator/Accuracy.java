@@ -17,7 +17,9 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.types.DataType;
 import ai.djl.util.Pair;
 
-/** {@link Accuracy} is the {@link AbstractAccuracy} with multiple classes. */
+/**
+ * {@link Accuracy} is the {@link AbstractAccuracy} with multiple classes.
+ */
 public class Accuracy extends AbstractAccuracy {
 
     /**
@@ -48,27 +50,8 @@ public class Accuracy extends AbstractAccuracy {
         super(name, axis);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Pair<Long, NDArray> accuracyHelper(NDList labels, NDList predictions) {
-        NDArray label = labels.head();
-        NDArray prediction = predictions.head();
-        checkLabelShapes(label, prediction);
-        NDArray predictionReduced;
-        if (!label.getShape().equals(prediction.getShape())) {
-            // Multi-class, sparse label
-            predictionReduced = prediction.argMax(axis);
-            predictionReduced = predictionReduced.reshape(label.getShape());
-        } else {
-            // Multi-class, one-hot label
-            predictionReduced = prediction.argMax(axis);
-            label = label.argMax(axis);
-        }
-        // result of sum is int64 now
-        long total = label.size();
-        try (NDArray nd = label.toType(DataType.INT64, true)) {
-            NDArray correct = predictionReduced.toType(DataType.INT64, false).eq(nd).countNonzero();
-            return new Pair<>(total, correct);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,18 +10,20 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.timefeature;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** This is a class use to get multiple and granularity from frequency string. */
+/**
+ * This is a class use to get multiple and granularity from frequency string.
+ */
 public class TimeOffset {
 
     private static String oPattern = "(?<multiple>\\d*)(?<granularity>\\w+)";
 
     private String name;
+
     private int offsetValue;
 
     /**
@@ -35,54 +37,19 @@ public class TimeOffset {
         this.offsetValue = offsetValue;
     }
 
-    /**
-     * Return {@code TimeOffset} object from frequency string.
-     *
-     * @param frequencyString Frequency string of the form [multiple][granularity] such as "12H",
-     *     "1D" etc.
-     * @return a TimeOffset containing multiple and granularity
-     */
     public static TimeOffset toOffset(String frequencyString) {
-        Matcher matcher = Pattern.compile(oPattern).matcher(frequencyString);
-        matcher.find();
-        String name = matcher.group("granularity");
-        if ("".equals(name)) {
-            throw new IllegalArgumentException("Invalid frequency");
-        }
-        name = "min".equals(name) ? "T" : name;
-
-        String multiple = matcher.group("multiple");
-        if ("".equals(multiple)) {
-            multiple = "1";
-        }
-        int n = Integer.parseInt(multiple);
-        return new TimeOffset(name, n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the granularity name of {@code TimeOffset}.
-     *
-     * @return the granularity name of {@code TimeOffset}.
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the multiple of {@code TimeOffset}.
-     *
-     * @return the multiple of {@code TimeOffset}
-     */
     public double getMultipleOfTimeOffset() {
-        return offsetValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the formatted frequency string.
-     *
-     * @return the formatted frequency string
-     */
     public String toFreqStr() {
-        return offsetValue + name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

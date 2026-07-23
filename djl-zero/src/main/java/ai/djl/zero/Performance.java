@@ -20,34 +20,21 @@ package ai.djl.zero;
  * between the choices of speed and accuracy.
  */
 public enum Performance {
-    /** Fast prioritizes speed over accuracy. */
-    FAST,
-
-    /** Balanced has a more even tradeoff of speed and accuracy. */
-    BALANCED,
-
-    /** Accurate prioritizes accuracy over speed. */
-    ACCURATE;
 
     /**
-     * Returns the value matching this.
-     *
-     * @param fast the value to return if this is fast
-     * @param balanced the value to return if this is balanced
-     * @param accurate the value to return if this is accurate
-     * @param <T> the value type
-     * @return the value matching this
+     * Fast prioritizes speed over accuracy.
      */
+    FAST,
+    /**
+     * Balanced has a more even tradeoff of speed and accuracy.
+     */
+    BALANCED,
+    /**
+     * Accurate prioritizes accuracy over speed.
+     */
+    ACCURATE;
+
     public <T> T switchPerformance(T fast, T balanced, T accurate) {
-        switch (this) {
-            case FAST:
-                return fast;
-            case BALANCED:
-                return balanced;
-            case ACCURATE:
-                return accurate;
-            default:
-                throw new IllegalArgumentException("Unknown performance");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

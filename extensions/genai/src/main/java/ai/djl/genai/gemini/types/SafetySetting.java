@@ -12,12 +12,16 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class SafetySetting {
 
     private HarmCategory category;
+
     private HarmBlockMethod method;
+
     private HarmBlockThreshold threshold;
 
     SafetySetting(Builder builder) {
@@ -27,45 +31,46 @@ public class SafetySetting {
     }
 
     public HarmCategory getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HarmBlockMethod getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HarmBlockThreshold getThreshold() {
-        return threshold;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code SafetySetting}. */
+    /**
+     * Builder class for {@code SafetySetting}.
+     */
     public static final class Builder {
 
         HarmCategory category;
+
         HarmBlockMethod method;
+
         HarmBlockThreshold threshold;
 
         public Builder category(HarmCategory category) {
-            this.category = category;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder method(HarmBlockMethod method) {
-            this.method = method;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder threshold(HarmBlockThreshold threshold) {
-            this.threshold = threshold;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SafetySetting build() {
-            return new SafetySetting(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

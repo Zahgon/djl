@@ -23,122 +23,60 @@ import ai.djl.ndarray.NDArray;
 import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
 import ai.djl.translate.TranslatorContext;
-
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-/** The {@link ai.djl.translate.Translator} for PyTorch Question Answering model. */
+/**
+ * The {@link ai.djl.translate.Translator} for PyTorch Question Answering model.
+ */
 public class PtBertQATranslator extends QATranslator {
 
     private List<String> tokens;
+
     private Vocabulary vocabulary;
+
     private BertTokenizer tokenizer;
 
     PtBertQATranslator(Builder builder) {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws IOException {
-        vocabulary =
-                DefaultVocabulary.builder()
-                        .addFromTextFile(ctx.getModel().getArtifact(vocab))
-                        .optUnknownToken("[UNK]")
-                        .build();
-        if (tokenizerName == null) {
-            tokenizer = new BertTokenizer();
-        } else {
-            tokenizer = new BertFullTokenizer(vocabulary, true);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, QAInput input) {
-        String question = input.getQuestion();
-        String paragraph = input.getParagraph();
-        if (toLowerCase) {
-            question = question.toLowerCase(locale);
-            paragraph = paragraph.toLowerCase(locale);
-        }
-        BertToken token;
-        if (padding) {
-            token = tokenizer.encode(question, paragraph, maxLength);
-        } else {
-            token = tokenizer.encode(question, paragraph);
-        }
-        tokens = token.getTokens();
-        NDManager manager = ctx.getNDManager();
-        long[] indices = tokens.stream().mapToLong(vocabulary::getIndex).toArray();
-        long[] attentionMask = token.getAttentionMask().stream().mapToLong(i -> i).toArray();
-        NDList ndList = new NDList(3);
-        ndList.add(manager.create(indices));
-        ndList.add(manager.create(attentionMask));
-        if (includeTokenTypes) {
-            long[] tokenTypes = token.getTokenTypes().stream().mapToLong(i -> i).toArray();
-            ndList.add(manager.create(tokenTypes));
-        }
-        return ndList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String processOutput(TranslatorContext ctx, NDList list) {
-        NDArray startLogits = list.get(0);
-        NDArray endLogits = list.get(1);
-        int startIdx = (int) startLogits.argMax().getLong();
-        int endIdx = (int) endLogits.argMax().getLong();
-        if (startIdx >= endIdx) {
-            int tmp = startIdx;
-            startIdx = endIdx;
-            endIdx = tmp;
-        }
-        return tokenizer.buildSentence(tokens.subList(startIdx, endIdx + 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code PtBertQATranslator}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder(Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a builder to build a {@code PtSSDTranslatorBuilder} with specified arguments.
-     *
-     * @param arguments arguments to specify builder options
-     * @return a new builder
+     * The builder for Bert QA translator.
      */
-    public static Builder builder(Map<String, ?> arguments) {
-        Builder builder = new Builder();
-        builder.configure(arguments);
-        return builder;
-    }
-
-    /** The builder for Bert QA translator. */
     public static class Builder extends BaseBuilder<Builder> {
 
-        /**
-         * Returns the builder.
-         *
-         * @return the builder
-         */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the translator.
-         *
-         * @return the new translator
-         */
         protected PtBertQATranslator build() {
-            return new PtBertQATranslator(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

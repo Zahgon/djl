@@ -32,6 +32,7 @@ import ai.djl.util.RandomUtils;
 public class EpsilonGreedy implements RlAgent {
 
     private RlAgent baseAgent;
+
     private Tracker exploreRate;
 
     private int counter;
@@ -47,18 +48,13 @@ public class EpsilonGreedy implements RlAgent {
         this.exploreRate = exploreRate;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList chooseAction(RlEnv env, boolean training) {
-        if (training && RandomUtils.random() < exploreRate.getNewValue(counter++)) {
-            return env.getActionSpace().randomAction();
-        }
-        return baseAgent.chooseAction(env, training);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void trainBatch(Step[] batchSteps) {
-        baseAgent.trainBatch(batchSteps);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

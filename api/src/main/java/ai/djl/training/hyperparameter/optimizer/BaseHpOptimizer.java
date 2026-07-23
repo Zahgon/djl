@@ -14,7 +14,6 @@ package ai.djl.training.hyperparameter.optimizer;
 
 import ai.djl.training.hyperparameter.param.HpSet;
 import ai.djl.util.Pair;
-
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -28,6 +27,7 @@ import java.util.Map.Entry;
 public abstract class BaseHpOptimizer implements HpOptimizer {
 
     protected HpSet hyperParams;
+
     protected Map<HpSet, Float> results;
 
     /**
@@ -40,25 +40,18 @@ public abstract class BaseHpOptimizer implements HpOptimizer {
         results = new LinkedHashMap<>();
     }
 
-    /** {@inheritDoc} */
     @Override
     public void update(HpSet config, float loss) {
-        results.compute(config, (k, oldLoss) -> oldLoss != null ? Math.max(oldLoss, loss) : loss);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public float getLoss(HpSet config) {
-        return results.get(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Pair<HpSet, Float> getBest() {
-        Entry<HpSet, Float> entry =
-                Collections.min(
-                        results.entrySet(),
-                        (e1, e2) -> Float.compare(e1.getValue(), e2.getValue()));
-        return new Pair<>(entry.getKey(), entry.getValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

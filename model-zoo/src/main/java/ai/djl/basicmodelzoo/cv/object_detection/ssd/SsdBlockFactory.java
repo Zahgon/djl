@@ -17,56 +17,22 @@ import ai.djl.nn.Block;
 import ai.djl.nn.BlockFactory;
 import ai.djl.nn.SequentialBlock;
 import ai.djl.translate.ArgumentsUtil;
-
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** A {@link BlockFactory} class that creates {@link SingleShotDetection} block. */
+/**
+ * A {@link BlockFactory} class that creates {@link SingleShotDetection} block.
+ */
 public class SsdBlockFactory implements BlockFactory {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
     public Block newBlock(Model model, Path modelPath, Map<String, ?> arguments) {
-        int numClasses = ArgumentsUtil.intValue(arguments, "outSize");
-        int numFeatures = ArgumentsUtil.intValue(arguments, "numFeatures");
-        boolean globalPool = ArgumentsUtil.booleanValue(arguments, "globalPool");
-        int[] numFilters =
-                ((List<Double>) arguments.get("numFilters"))
-                        .stream().mapToInt(Double::intValue).toArray();
-        List<Float> ratio =
-                ((List<Double>) arguments.get("ratios"))
-                        .stream().map(Double::floatValue).collect(Collectors.toList());
-        List<List<Float>> sizes =
-                ((List<List<Double>>) arguments.get("sizes"))
-                        .stream()
-                                .map(
-                                        size ->
-                                                size.stream()
-                                                        .map(Double::floatValue)
-                                                        .collect(Collectors.toList()))
-                                .collect(Collectors.toList());
-        List<List<Float>> ratios = new ArrayList<>();
-        for (int i = 0; i < 5; i++) {
-            ratios.add(ratio);
-        }
-        SequentialBlock baseBlock = new SequentialBlock();
-        for (int numFilter : numFilters) {
-            baseBlock.add(SingleShotDetection.getDownSamplingBlock(numFilter));
-        }
-
-        return SingleShotDetection.builder()
-                .setNumClasses(numClasses)
-                .setNumFeatures(numFeatures)
-                .optGlobalPool(globalPool)
-                .setRatios(ratios)
-                .setSizes(sizes)
-                .setBaseNetwork(baseBlock)
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

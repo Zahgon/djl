@@ -13,14 +13,17 @@
 package ai.djl.timeseries;
 
 import ai.djl.ndarray.NDArray;
-
 import java.time.LocalDateTime;
 
-/** An abstract class representing the forecast results for the time series data. */
+/**
+ * An abstract class representing the forecast results for the time series data.
+ */
 public abstract class Forecast {
 
     protected LocalDateTime startDate;
+
     protected int predictionLength;
+
     protected String freq;
 
     /**
@@ -44,14 +47,8 @@ public abstract class Forecast {
      */
     public abstract NDArray quantile(float q);
 
-    /**
-     * Computes a quantile from the predicted distribution.
-     *
-     * @param q quantile to compute
-     * @return value of the quantile across the prediction range
-     */
     public NDArray quantile(String q) {
-        return quantile(Float.parseFloat(q));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,30 +58,15 @@ public abstract class Forecast {
      */
     public abstract NDArray mean();
 
-    /**
-     * Computes the median of forecast.
-     *
-     * @return value of the median
-     */
     public NDArray median() {
-        return quantile(0.5f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the prediction frequency like "D", "H"....
-     *
-     * @return the prediction frequency
-     */
     public String freq() {
-        return freq;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the time length of forecast.
-     *
-     * @return the prediction length
-     */
     public int getPredictionLength() {
-        return predictionLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

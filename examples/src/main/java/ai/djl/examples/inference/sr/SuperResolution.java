@@ -28,10 +28,8 @@ import ai.djl.repository.zoo.Criteria;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -44,28 +42,18 @@ public final class SuperResolution {
 
     private static final Logger logger = LoggerFactory.getLogger(SuperResolution.class);
 
-    private SuperResolution() {}
+    private SuperResolution() {
+    }
 
     public static void main(String[] args) throws ModelException, TranslateException, IOException {
-        String imagePath = "src/test/resources/";
-        ImageFactory imageFactory = ImageFactory.getInstance();
-
-        List<Image> inputImages =
-                Collections.singletonList(imageFactory.fromFile(Paths.get(imagePath + "fox.png")));
-
-        List<Image> enhancedImages = enhance(inputImages);
-
-        logger.info("Using TensorFlow Engine. {} images generated.", enhancedImages.size());
-        saveImages(inputImages, enhancedImages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void saveImages(List<Image> input, List<Image> generated) throws IOException {
         Path outputPath = Paths.get("build/output/super-res/");
         Files.createDirectories(outputPath);
-
         save(generated, "image", outputPath);
         save(group(input, generated), "stitch", outputPath);
-
         logger.info("Generated images have been saved in: {}", outputPath);
     }
 
@@ -78,46 +66,22 @@ public final class SuperResolution {
 
     private static List<Image> group(List<Image> input, List<Image> generated) {
         NDList stitches = new NDList(input.size());
-
         try (NDManager manager = Engine.getEngine("TensorFlow").newBaseManager()) {
             for (int i = 0; i < input.size(); i++) {
                 int scale = 4;
                 int width = scale * input.get(i).getWidth();
                 int height = scale * input.get(i).getHeight();
-
                 NDArray left = input.get(i).toNDArray(manager);
                 NDArray right = generated.get(i).toNDArray(manager);
-
                 left = NDImageUtils.resize(left, width, height, Image.Interpolation.BICUBIC);
                 right = right.toType(DataType.FLOAT32, false);
-
                 stitches.add(NDArrays.concat(new NDList(left, right), 1));
             }
-
-            return stitches.stream()
-                    .map(array -> ImageFactory.getInstance().fromNDArray(array))
-                    .collect(Collectors.toList());
+            return stitches.stream().map(array -> ImageFactory.getInstance().fromNDArray(array)).collect(Collectors.toList());
         }
     }
 
-    public static List<Image> enhance(List<Image> inputImages)
-            throws IOException, ModelException, TranslateException {
-        String modelUrl = "https://tfhub.dev/captain-pool/esrgan-tf2/1/";
-        Criteria<Image, Image> criteria =
-                Criteria.builder()
-                        .optApplication(Application.CV.IMAGE_ENHANCEMENT)
-                        .setTypes(Image.class, Image.class)
-                        .optModelUrls(modelUrl)
-                        .optOption("Tags", "serve")
-                        .optOption("SignatureDefKey", "serving_default")
-                        .optTranslator(new SuperResolutionTranslator())
-                        .optEngine("TensorFlow")
-                        .optProgress(new ProgressBar())
-                        .build();
-
-        try (ZooModel<Image, Image> model = criteria.loadModel();
-                Predictor<Image, Image> enhancer = model.newPredictor()) {
-            return enhancer.batchPredict(inputImages);
-        }
+    public static List<Image> enhance(List<Image> inputImages) throws IOException, ModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

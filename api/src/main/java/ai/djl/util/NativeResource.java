@@ -13,10 +13,8 @@
 package ai.djl.util;
 
 import com.sun.jna.Pointer;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -32,7 +30,9 @@ public abstract class NativeResource<T> implements AutoCloseable {
     private static final boolean TRACK_RESOURCE = Boolean.getBoolean("ai.djl.track_resource");
 
     protected final AtomicReference<T> handle;
+
     private String uid;
+
     private Exception exception;
 
     protected NativeResource(T handle) {
@@ -40,51 +40,24 @@ public abstract class NativeResource<T> implements AutoCloseable {
         uid = handle.toString() + System.nanoTime();
     }
 
-    /**
-     * Gets the boolean that indicates whether this resource has been released.
-     *
-     * @return whether this resource has been released
-     */
     public boolean isReleased() {
-        return handle.get() == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the {@link Pointer} to this resource.
-     *
-     * @return the {@link Pointer} to this resource
-     */
     public T getHandle() {
-        T reference = handle.get();
-        if (reference == null) {
-            if (TRACK_RESOURCE) {
-                logger.error("Native resource {} is released. Closed at:", uid, exception);
-            }
-            String message = "Native resource has been released already.";
-            throw new IllegalStateException(message);
-        }
-        return reference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets the unique ID of this resource.
-     *
-     * @return the unique ID of this resource
-     */
     public final String getUid() {
-        return uid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Remembers the stack trace on closing. */
     public void onClose() {
-        if (TRACK_RESOURCE) {
-            exception = new Exception();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        throw new UnsupportedOperationException("Not implemented.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

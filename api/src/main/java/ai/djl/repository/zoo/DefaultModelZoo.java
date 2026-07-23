@@ -15,20 +15,22 @@ package ai.djl.repository.zoo;
 import ai.djl.engine.Engine;
 import ai.djl.repository.MRL;
 import ai.djl.repository.Repository;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.util.Set;
 
-/** A {@link ModelZoo} that contains models in specified locations. */
+/**
+ * A {@link ModelZoo} that contains models in specified locations.
+ */
 public class DefaultModelZoo extends ModelZoo {
 
     public static final String GROUP_ID = "ai.djl.localmodelzoo";
 
     private static final Logger logger = LoggerFactory.getLogger(DefaultModelZoo.class);
 
-    /** Constructs a new {@code LocalModelZoo} instance. */
+    /**
+     * Constructs a new {@code LocalModelZoo} instance.
+     */
     @SuppressWarnings("this-escape")
     public DefaultModelZoo() {
         String locations = System.getProperty("ai.djl.repository.zoo.location");
@@ -47,16 +49,14 @@ public class DefaultModelZoo extends ModelZoo {
         parseLocation(locations);
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Engine.getAllEngines();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseLocation(String locations) {

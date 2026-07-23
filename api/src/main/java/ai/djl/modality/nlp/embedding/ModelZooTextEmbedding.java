@@ -21,13 +21,15 @@ import ai.djl.repository.zoo.ZooModel;
 import ai.djl.translate.Batchifier;
 import ai.djl.translate.NoopTranslator;
 import ai.djl.translate.TranslateException;
-
 import java.util.List;
 
-/** A {@link WordEmbedding} using a {@link ZooModel}. */
+/**
+ * A {@link WordEmbedding} using a {@link ZooModel}.
+ */
 public class ModelZooTextEmbedding implements TextEmbedding, AutoCloseable {
 
     private Predictor<NDList, NDList> predictor;
+
     private Embedding<String> embedding;
 
     /**
@@ -46,31 +48,23 @@ public class ModelZooTextEmbedding implements TextEmbedding, AutoCloseable {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public long[] preprocessTextToEmbed(List<String> tokens) {
-        return tokens.stream().mapToLong(embedding::embed).toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embedText(NDArray indices) throws EmbeddingException {
-        try {
-            return predictor.predict(new NDList(indices)).singletonOrThrow();
-        } catch (TranslateException e) {
-            throw new EmbeddingException("Could not embed word", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public List<String> unembedText(NDArray word) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        predictor.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,7 +13,6 @@
 package ai.djl.inference.streaming;
 
 import ai.djl.ndarray.BytesSupplier;
-
 import java.nio.ByteBuffer;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
@@ -27,62 +26,29 @@ import java.util.function.Consumer;
 public class PublisherBytesSupplier implements BytesSupplier {
 
     private Consumer<byte[]> subscriber;
+
     private CountDownLatch latch;
+
     private CompletableFuture<Void> future;
 
-    /** Constructs a {@link PublisherBytesSupplier}. */
+    /**
+     * Constructs a {@link PublisherBytesSupplier}.
+     */
     public PublisherBytesSupplier() {
         latch = new CountDownLatch(1);
         future = new CompletableFuture<>();
     }
 
-    /**
-     * Appends content to the {@code BytesSupplier}.
-     *
-     * @param data bytes to append
-     * @param lastChunk true if this is the last chunk
-     */
     public void appendContent(byte[] data, boolean lastChunk) {
-        if (subscriber == null) {
-            try {
-                if (!latch.await(2, TimeUnit.MINUTES)) {
-                    throw new IllegalStateException("Wait for subscriber timeout.");
-                }
-                if (subscriber == null) {
-                    // workaround Spotbugs
-                    throw new IllegalStateException("subscriber is not set.");
-                }
-            } catch (InterruptedException e) {
-                throw new IllegalStateException("Append content interrupted.", e);
-            }
-        }
-        subscriber.accept(data);
-        if (lastChunk) {
-            subscriber.accept(null);
-            future.complete(null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the subscriber to the {@link BytesSupplier} to get notified about additional data.
-     *
-     * @param subscriber a consumer function that will receive bytes when new daata is added and
-     *     null when completed
-     * @return a {@code CompletableFuture} object
-     */
     public CompletableFuture<Void> subscribe(Consumer<byte[]> subscriber) {
-        if (this.subscriber != null) {
-            throw new IllegalStateException(
-                    "The PublisherBytesSupplier only allows a single Subscriber");
-        }
-        this.subscriber = subscriber;
-        latch.countDown();
-        return future;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer toByteBuffer() {
-        throw new UnsupportedOperationException("Not supported.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -50,170 +50,80 @@ import ai.djl.util.Preconditions;
  */
 public class Conv1d extends Convolution {
 
-    private static final LayoutType[] EXPECTED_LAYOUT = {
-        LayoutType.BATCH, LayoutType.CHANNEL, LayoutType.WIDTH
-    };
+    private static final LayoutType[] EXPECTED_LAYOUT = { LayoutType.BATCH, LayoutType.CHANNEL, LayoutType.WIDTH };
 
     private static final String STRING_LAYOUT = "NCW";
+
     private static final int NUM_DIMENSIONS = 3;
 
     Conv1d(Builder builder) {
         super(builder);
     }
 
-    /** {@inheritDoc} */
     @Override
     protected LayoutType[] getExpectedLayout() {
-        return EXPECTED_LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected String getStringLayout() {
-        return STRING_LAYOUT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected int numDimensions() {
-        return NUM_DIMENSIONS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 1D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, width)
-     * @return the output of the conv1d operation
-     */
     public static NDList conv1d(NDArray input, NDArray weight) {
-        return conv1d(input, weight, null, new Shape(1), new Shape(0), new Shape(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 1D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @return the output of the conv1d operation
-     */
     public static NDList conv1d(NDArray input, NDArray weight, NDArray bias) {
-        return conv1d(input, weight, bias, new Shape(1), new Shape(0), new Shape(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 1D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(width)
-     * @return the output of the conv1d operation
-     */
     public static NDList conv1d(NDArray input, NDArray weight, NDArray bias, Shape stride) {
-        return conv1d(input, weight, bias, stride, new Shape(0), new Shape(1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 1D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(width)
-     * @param padding implicit paddings on both sides of the input: Shape(width)
-     * @return the output of the conv1d operation
-     */
-    public static NDList conv1d(
-            NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding) {
-        return conv1d(input, weight, bias, stride, padding, new Shape(1));
+    public static NDList conv1d(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 1D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(width)
-     * @param padding implicit paddings on both sides of the input: Shape(width)
-     * @param dilation the spacing between kernel elements: Shape(width)
-     * @return the output of the conv1d operation
-     */
-    public static NDList conv1d(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape dilation) {
-        return conv1d(input, weight, bias, stride, padding, dilation, 1);
+    public static NDList conv1d(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape dilation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies 1D convolution over an input signal composed of several input planes.
-     *
-     * @param input the input {@code NDArray} of shape (batchSize, inputChannel, width)
-     * @param weight filters {@code NDArray} of shape (outChannel, inputChannel/groups, width)
-     * @param bias bias {@code NDArray} of shape (outChannel)
-     * @param stride the stride of the convolving kernel: Shape(width)
-     * @param padding implicit paddings on both sides of the input: Shape(width)
-     * @param dilation the spacing between kernel elements: Shape(width)
-     * @param groups split input into groups: input channel(input.size(1)) should be divisible by
-     *     the number of groups
-     * @return the output of the conv1d operation
-     */
-    public static NDList conv1d(
-            NDArray input,
-            NDArray weight,
-            NDArray bias,
-            Shape stride,
-            Shape padding,
-            Shape dilation,
-            int groups) {
-        Preconditions.checkArgument(
-                input.getShape().dimension() == 3 && weight.getShape().dimension() == 3,
-                "the shape of input or weight doesn't match the conv1d");
-        Preconditions.checkArgument(
-                stride.dimension() == 1 && padding.dimension() == 1 && dilation.dimension() == 1,
-                "the shape of stride or padding or dilation doesn't match the conv1d");
-        return Convolution.convolution(input, weight, bias, stride, padding, dilation, groups);
+    public static NDList conv1d(NDArray input, NDArray weight, NDArray bias, Shape stride, Shape padding, Shape dilation, int groups) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a builder to build a {@code Conv1d}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The Builder to construct a {@link Conv1d} type of {@link Block}. */
+    /**
+     * The Builder to construct a {@link Conv1d} type of {@link Block}.
+     */
     public static final class Builder extends ConvolutionBuilder<Builder> {
 
-        /** Creates a builder that can build a {@link Conv1d} block. */
+        /**
+         * Creates a builder that can build a {@link Conv1d} block.
+         */
         Builder() {
             stride = new Shape(1);
             padding = new Shape(0);
             dilation = new Shape(1);
         }
 
-        /** {@inheritDoc} */
         @Override
         protected Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds a {@link Conv1d} block.
-         *
-         * @return the {@link Conv1d} block
-         */
         public Conv1d build() {
-            validate();
-            return new Conv1d(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

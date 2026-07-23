@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.timeseries.transform.convert;
 
 import ai.djl.ndarray.NDArray;
@@ -20,11 +19,15 @@ import ai.djl.timeseries.TimeSeriesData;
 import ai.djl.timeseries.dataset.FieldName;
 import ai.djl.timeseries.transform.TimeSeriesTransform;
 
-/** Convert the data type of {@link NDArray} and check its dimension. */
+/**
+ * Convert the data type of {@link NDArray} and check its dimension.
+ */
 public class AsArray implements TimeSeriesTransform {
 
     private FieldName field;
+
     private DataType dataType;
+
     private int expectedDim;
 
     /**
@@ -50,10 +53,8 @@ public class AsArray implements TimeSeriesTransform {
         this(field, expectedDim, DataType.FLOAT32);
     }
 
-    /** {@inheritDoc} */
     @Override
     public TimeSeriesData transform(NDManager manager, TimeSeriesData data, boolean isTrain) {
-        Convert.asArray(field, expectedDim, dataType, data);
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

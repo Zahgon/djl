@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.anthropic;
 
-/** A data class represents Anthropic schema. */
+/**
+ * A data class represents Anthropic schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class ContentBlockDelta {
 
     private String type;
+
     private String text;
 
     public ContentBlockDelta(String type, String text) {
@@ -25,10 +28,10 @@ public class ContentBlockDelta {
     }
 
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getText() {
-        return text;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

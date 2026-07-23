@@ -24,10 +24,8 @@ import ai.djl.repository.zoo.ModelNotFoundException;
 import ai.djl.repository.zoo.ZooModel;
 import ai.djl.training.util.ProgressBar;
 import ai.djl.translate.TranslateException;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,65 +36,23 @@ public final class StyleTransfer {
 
     private static final Logger logger = LoggerFactory.getLogger(StyleTransfer.class);
 
-    private StyleTransfer() {}
+    private StyleTransfer() {
+    }
 
     public enum Artist {
-        CEZANNE,
-        MONET,
-        UKIYOE,
-        VANGOGH
+
+        CEZANNE, MONET, UKIYOE, VANGOGH
     }
 
     public static void main(String[] args) throws IOException, ModelException, TranslateException {
-        Artist artist = Artist.MONET;
-        if (args.length == 1) {
-            for (Artist a : Artist.values()) {
-                if (a.name().equalsIgnoreCase(args[0])) {
-                    artist = a;
-                    break;
-                }
-            }
-        }
-        String imagePath = "src/test/resources/mountains.png";
-        Image input = ImageFactory.getInstance().fromFile(Paths.get(imagePath));
-        Image output = transfer(input, artist);
-
-        logger.info(
-                "Using PyTorch Engine. {} painting generated. Image saved in build/output/cyclegan",
-                artist);
-        save(output, artist.toString(), "build/output/cyclegan/");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static Image transfer(Image image, Artist artist)
-            throws IOException,
-                    ModelNotFoundException,
-                    MalformedModelException,
-                    TranslateException {
-        // Use DJL PyTorch model zoo model, model can be found:
-        // https://mlrepo.djl.ai/model/cv/image_generation/ai/djl/pytorch/cyclegan/0.0.1/style_xxxx.zip
-
-        String modelName = "style_" + artist.toString().toLowerCase(Locale.ROOT);
-        String modelUrl = "djl://ai.djl.pytorch/cyclegan/0.0.1/" + modelName;
-        Criteria<Image, Image> criteria =
-                Criteria.builder()
-                        .optApplication(Application.CV.IMAGE_GENERATION)
-                        .setTypes(Image.class, Image.class)
-                        .optModelUrls(modelUrl)
-                        .optProgress(new ProgressBar())
-                        .optTranslatorFactory(new StyleTransferTranslatorFactory())
-                        .optEngine("PyTorch")
-                        .build();
-
-        try (ZooModel<Image, Image> model = criteria.loadModel();
-                Predictor<Image, Image> styler = model.newPredictor()) {
-            return styler.predict(image);
-        }
+    public static Image transfer(Image image, Artist artist) throws IOException, ModelNotFoundException, MalformedModelException, TranslateException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void save(Image image, String name, String path) throws IOException {
-        Path outputPath = Paths.get(path);
-        Files.createDirectories(outputPath);
-        Path imagePath = outputPath.resolve(name + ".png");
-        image.save(Files.newOutputStream(imagePath), "png");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

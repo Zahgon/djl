@@ -12,7 +12,9 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GoogleSearchRetrieval {
 
@@ -23,31 +25,30 @@ public class GoogleSearchRetrieval {
     }
 
     public DynamicRetrievalConfig getDynamicRetrievalConfig() {
-        return dynamicRetrievalConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GoogleSearchRetrieval}. */
+    /**
+     * Builder class for {@code GoogleSearchRetrieval}.
+     */
     public static final class Builder {
 
         DynamicRetrievalConfig dynamicRetrievalConfig;
 
         public Builder dynamicRetrievalConfig(DynamicRetrievalConfig dynamicRetrievalConfig) {
-            this.dynamicRetrievalConfig = dynamicRetrievalConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder dynamicRetrievalConfig(
-                DynamicRetrievalConfig.Builder dynamicRetrievalConfig) {
-            this.dynamicRetrievalConfig = dynamicRetrievalConfig.build();
-            return this;
+        public Builder dynamicRetrievalConfig(DynamicRetrievalConfig.Builder dynamicRetrievalConfig) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GoogleSearchRetrieval build() {
-            return new GoogleSearchRetrieval(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

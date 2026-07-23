@@ -15,7 +15,6 @@ package ai.djl.basicdataset.cv.classification;
 import ai.djl.modality.cv.transform.ToTensor;
 import ai.djl.translate.Pipeline;
 import ai.djl.util.Progress;
-
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -71,38 +70,18 @@ public final class ImageFolder extends AbstractImageFolder {
         super(builder);
     }
 
-    /**
-     * Creates a new builder to build a {@link ImageFolder}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Path getImagePath(String key) {
-        return Paths.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (!prepared) {
-            mrl.prepare(null, progress);
-            loadSynset();
-            Path root = Paths.get(mrl.getRepository().getBaseUri());
-            if (progress != null) {
-                progress.reset("Preparing", 2);
-                progress.start(0);
-                listImages(root, synset);
-                progress.end();
-            } else {
-                listImages(root, synset);
-            }
-            prepared = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadSynset() {
@@ -117,27 +96,21 @@ public final class ImageFolder extends AbstractImageFolder {
         }
     }
 
-    /** A builder for the {@link ImageFolder}. */
+    /**
+     * A builder for the {@link ImageFolder}.
+     */
     public static final class Builder extends ImageFolderBuilder<Builder> {
 
-        Builder() {}
-
-        /** {@inheritDoc} */
-        @Override
-        protected Builder self() {
-            return this;
+        Builder() {
         }
 
-        /**
-         * Builds the {@link ImageFolder}.
-         *
-         * @return the {@link ImageFolder}
-         */
+        @Override
+        protected Builder self() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         public ImageFolder build() {
-            if (pipeline == null) {
-                pipeline = new Pipeline(new ToTensor());
-            }
-            return new ImageFolder(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

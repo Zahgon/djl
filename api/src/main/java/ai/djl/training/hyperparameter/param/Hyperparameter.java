@@ -38,13 +38,8 @@ public abstract class Hyperparameter<T> {
         this.name = name;
     }
 
-    /**
-     * Returns the name of the hyperparameter.
-     *
-     * @return the name of the hyperparameter
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

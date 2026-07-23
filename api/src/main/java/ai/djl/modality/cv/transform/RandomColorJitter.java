@@ -23,8 +23,11 @@ import ai.djl.translate.Transform;
 public class RandomColorJitter implements Transform {
 
     private float brightness;
+
     private float contrast;
+
     private float saturation;
+
     private float hue;
 
     /**
@@ -42,9 +45,8 @@ public class RandomColorJitter implements Transform {
         this.hue = hue;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.randomColorJitter(array, brightness, contrast, saturation, hue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

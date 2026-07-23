@@ -18,7 +18,9 @@ import ai.djl.ndarray.NDList;
 import ai.djl.ndarray.NDManager;
 import ai.djl.training.GradientCollector;
 
-/** {@code MxGradientCollector} is the MXNet implementation of {@link GradientCollector}. */
+/**
+ * {@code MxGradientCollector} is the MXNet implementation of {@link GradientCollector}.
+ */
 public final class MxGradientCollector implements GradientCollector {
 
     /**
@@ -28,82 +30,42 @@ public final class MxGradientCollector implements GradientCollector {
     MxGradientCollector() {
         boolean prevRecordingState = setRecording(true);
         if (prevRecordingState) {
-            throw new IllegalStateException(
-                    "Autograd Recording is already set to True. "
-                            + "Please create autograd using try with resource ");
+            throw new IllegalStateException("Autograd Recording is already set to True. " + "Please create autograd using try with resource ");
         }
         boolean prevTrainingState = setTraining(true);
         if (prevTrainingState) {
-            throw new IllegalStateException(
-                    "Autograd Training is already set to True. "
-                            + "Please create autograd using try with resource ");
+            throw new IllegalStateException("Autograd Training is already set to True. " + "Please create autograd using try with resource ");
         }
     }
 
-    /**
-     * Gets whether Autograd is recording computations.
-     *
-     * @return the current state of recording
-     */
     public static boolean isRecording() {
-        return JnaUtils.autogradIsRecording();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gets whether Autograd is in training/predicting mode.
-     *
-     * @return the current state of training/predicting
-     */
     public static boolean isTraining() {
-        return JnaUtils.autogradIsTraining();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the status to recording/not recording. When recording, graph will be constructed for
-     * gradient computation.
-     *
-     * @param isRecording the recording state to be set
-     * @return the previous recording state before this set
-     */
     public static boolean setRecording(boolean isRecording) {
-        return JnaUtils.autogradSetIsRecording(isRecording);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the status to training/predicting. This affects ctx.is_train in the device running the
-     * operator. For example, Dropout will drop inputs randomly when isTraining=True, while simply
-     * passing through if isTraining=False.
-     *
-     * @param isTraining {@code true} if for training
-     * @return the previous status before this set
-     */
     public static boolean setTraining(boolean isTraining) {
-        return JnaUtils.autogradSetTraining(isTraining);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the {@link Symbol} of a network formed by the recorded operations on the given {@link
-     * NDArray}.
-     *
-     * @param manager the {@link NDManager} to create the {@link Symbol}
-     * @param array the {@link NDArray}
-     * @return the {@link Symbol}
-     */
     public static Symbol getSymbol(NDManager manager, NDArray array) {
-        return new Symbol((MxNDManager) manager, JnaUtils.autogradGetSymbol(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        setRecording(false);
-        setTraining(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void backward(NDArray array) {
-        backward(array, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,14 +79,8 @@ public final class MxGradientCollector implements GradientCollector {
         JnaUtils.autogradBackward(new NDList(array), retainGraph ? 1 : 0);
     }
 
-    /** {@inheritDoc} */
     @Override
     public void zeroGradients() {
-        NDManager systemManager = MxNDManager.getSystemManager();
-        for (NDArray array : systemManager.getManagedArrays()) {
-            if (array.hasGradient()) {
-                array.getGradient().subi(array.getGradient());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

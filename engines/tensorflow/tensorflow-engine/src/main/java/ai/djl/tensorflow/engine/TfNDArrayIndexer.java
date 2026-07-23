@@ -18,7 +18,9 @@ import ai.djl.ndarray.index.full.NDIndexFullPick;
 import ai.djl.ndarray.index.full.NDIndexFullSlice;
 import ai.djl.ndarray.index.full.NDIndexFullTake;
 
-/** The {@link NDArrayIndexer} used by the {@link TfNDArray}. */
+/**
+ * The {@link NDArrayIndexer} used by the {@link TfNDArray}.
+ */
 public class TfNDArrayIndexer extends NDArrayIndexer {
 
     private TfNDManager manager;
@@ -27,51 +29,28 @@ public class TfNDArrayIndexer extends NDArrayIndexer {
         this.manager = manager;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray get(NDArray array, NDIndexFullPick fullPick) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray get(NDArray array, NDIndexFullTake fullTake) {
-        throw new UnsupportedOperationException("Not implemented");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray get(NDArray array, NDIndexFullSlice fullSlice) {
-        array = manager.from(array);
-        int[] toSqueeze = fullSlice.getToSqueeze();
-        try (NDArray begin = manager.create(fullSlice.getMin());
-                NDArray end = manager.create(fullSlice.getMax());
-                NDArray step = manager.create(fullSlice.getStep())) {
-            NDArray result =
-                    manager.opExecutor("StridedSlice")
-                            .addInput(array)
-                            .addInput(begin)
-                            .addInput(end)
-                            .addInput(step)
-                            .buildSingletonOrThrow();
-            if (toSqueeze.length > 0) {
-                NDArray oldResult = result;
-                result = result.squeeze(toSqueeze);
-                oldResult.close();
-            }
-            return result;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void set(NDArray array, NDIndexFullSlice fullSlice, NDArray value) {
-        throw new UnsupportedOperationException("Tensor cannot be modified after creation");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void set(NDArray array, NDIndexFullSlice fullSlice, Number value) {
-        throw new UnsupportedOperationException("Tensor cannot be modified after creation");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

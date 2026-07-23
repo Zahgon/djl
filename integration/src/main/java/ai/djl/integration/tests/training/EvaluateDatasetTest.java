@@ -30,55 +30,14 @@ import ai.djl.training.loss.Loss;
 import ai.djl.training.optimizer.Optimizer;
 import ai.djl.training.tracker.Tracker;
 import ai.djl.translate.TranslateException;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 
 public class EvaluateDatasetTest {
 
     @Test
     public void testDatasetEvaluation() throws IOException, TranslateException {
-        try (NDManager manager = NDManager.newBaseManager(TestUtils.getEngine())) {
-            Mnist testMnistDataset =
-                    Mnist.builder()
-                            .optManager(manager)
-                            .optUsage(Dataset.Usage.TEST)
-                            .setSampling(32, true)
-                            .build();
-
-            testMnistDataset.prepare();
-
-            Mlp mlpModel = new Mlp(784, 1, new int[] {256}, Activation::relu);
-
-            try (Model model = Model.newInstance("lin-reg", TestUtils.getEngine())) {
-                model.setBlock(mlpModel);
-
-                Loss l2loss = Loss.l2Loss();
-
-                Tracker lrt = Tracker.fixed(0.5f);
-                Optimizer sgd = Optimizer.sgd().setLearningRateTracker(lrt).build();
-
-                DefaultTrainingConfig config =
-                        new DefaultTrainingConfig(l2loss)
-                                .optOptimizer(sgd) // Optimizer (loss function)
-                                .addTrainingListeners(
-                                        TrainingListener.Defaults.logging()); // Logging
-
-                try (Trainer trainer = model.newTrainer(config)) {
-                    trainer.initialize(new Shape(1, 784));
-
-                    Metrics metrics = new Metrics();
-                    trainer.setMetrics(metrics);
-
-                    EasyTrain.evaluateDataset(trainer, testMnistDataset);
-
-                    Assert.assertTrue(
-                            l2loss.getAccumulator(EvaluatorTrainingListener.VALIDATE_EPOCH) < 25.0f,
-                            "dataset L2 loss is more than expected.");
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

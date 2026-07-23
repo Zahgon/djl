@@ -15,7 +15,9 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class UrlContextMetadata {
 
@@ -26,36 +28,34 @@ public class UrlContextMetadata {
     }
 
     public List<UrlMetadata> getUrlMetadata() {
-        return urlMetadata;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code UrlContextMetadata}. */
+    /**
+     * Builder class for {@code UrlContextMetadata}.
+     */
     public static final class Builder {
 
         List<UrlMetadata> urlMetadata = new ArrayList<>();
 
         public Builder urlMetadata(List<UrlMetadata> urlMetadata) {
-            this.urlMetadata.clear();
-            this.urlMetadata.addAll(urlMetadata);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addUrlMetadata(UrlMetadata urlMetadata) {
-            this.urlMetadata.add(urlMetadata);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addUrlMetadata(UrlMetadata.Builder urlMetadata) {
-            this.urlMetadata.add(urlMetadata.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UrlContextMetadata build() {
-            return new UrlContextMetadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

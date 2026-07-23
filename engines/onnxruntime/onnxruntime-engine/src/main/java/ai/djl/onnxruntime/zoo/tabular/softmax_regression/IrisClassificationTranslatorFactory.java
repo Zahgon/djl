@@ -22,7 +22,6 @@ import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorContext;
 import ai.djl.translate.TranslatorFactory;
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,28 +30,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** A {@link TranslatorFactory} that creates a {@link IrisTranslator} instance. */
+/**
+ * A {@link TranslatorFactory} that creates a {@link IrisTranslator} instance.
+ */
 public class IrisClassificationTranslatorFactory implements TranslatorFactory {
 
-    /** {@inheritDoc} */
     @Override
     public Set<Pair<Type, Type>> getSupportedTypes() {
-        return Collections.singleton(new Pair<>(IrisFlower.class, Classifications.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     @SuppressWarnings("unchecked")
-    public <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
-        if (!isSupported(input, output)) {
-            throw new IllegalArgumentException("Unsupported input/output types.");
-        }
-        return (Translator<I, O>) new IrisTranslator();
+    public <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static final class IrisTranslator
-            implements NoBatchifyTranslator<IrisFlower, Classifications> {
+    private static final class IrisTranslator implements NoBatchifyTranslator<IrisFlower, Classifications> {
 
         private List<String> synset;
 
@@ -61,28 +55,14 @@ public class IrisClassificationTranslatorFactory implements TranslatorFactory {
             synset = Arrays.asList("setosa", "versicolor", "virginica");
         }
 
-        /** {@inheritDoc} */
         @Override
         public NDList processInput(TranslatorContext ctx, IrisFlower input) {
-            float[] data = {
-                input.getSepalLength(),
-                input.getSepalWidth(),
-                input.getPetalLength(),
-                input.getPetalWidth()
-            };
-            NDArray array = ctx.getNDManager().create(data, new Shape(1, 4));
-            return new NDList(array);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Classifications processOutput(TranslatorContext ctx, NDList list) {
-            float[] data = list.get(1).toFloatArray();
-            List<Double> probabilities = new ArrayList<>(data.length);
-            for (float f : data) {
-                probabilities.add((double) f);
-            }
-            return new Classifications(synset, probabilities);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

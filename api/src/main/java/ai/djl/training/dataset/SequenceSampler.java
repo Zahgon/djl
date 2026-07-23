@@ -23,15 +23,15 @@ import java.util.NoSuchElementException;
  */
 public class SequenceSampler implements Sampler.SubSampler {
 
-    /** {@inheritDoc} */
     @Override
     public Iterator<Long> sample(RandomAccessDataset dataset) {
-        return new Iterate(dataset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class Iterate implements Iterator<Long> {
 
         private long size;
+
         private long current;
 
         Iterate(RandomAccessDataset dataset) {
@@ -39,19 +39,14 @@ public class SequenceSampler implements Sampler.SubSampler {
             current = 0;
         }
 
-        /** {@inheritDoc} */
         @Override
         public boolean hasNext() {
-            return current < size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /** {@inheritDoc} */
         @Override
         public Long next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
-            return current++;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

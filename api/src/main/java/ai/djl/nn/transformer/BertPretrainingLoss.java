@@ -15,43 +15,35 @@ package ai.djl.nn.transformer;
 import ai.djl.ndarray.NDList;
 import ai.djl.training.loss.AbstractCompositeLoss;
 import ai.djl.util.Pair;
-
 import java.util.Arrays;
 
-/** Loss that combines the next sentence and masked language losses of bert pretraining. */
+/**
+ * Loss that combines the next sentence and masked language losses of bert pretraining.
+ */
 public class BertPretrainingLoss extends AbstractCompositeLoss {
 
     private BertNextSentenceLoss bertNextSentenceLoss = new BertNextSentenceLoss(0, 0);
-    private BertMaskedLanguageModelLoss bertMaskedLanguageModelLoss =
-            new BertMaskedLanguageModelLoss(1, 2, 1);
 
-    /** Creates a loss combining the next sentence and masked language loss for bert pretraining. */
+    private BertMaskedLanguageModelLoss bertMaskedLanguageModelLoss = new BertMaskedLanguageModelLoss(1, 2, 1);
+
+    /**
+     * Creates a loss combining the next sentence and masked language loss for bert pretraining.
+     */
     public BertPretrainingLoss() {
         super(BertPretrainingLoss.class.getSimpleName());
         this.components = Arrays.asList(bertNextSentenceLoss, bertMaskedLanguageModelLoss);
     }
 
     @Override
-    protected Pair<NDList, NDList> inputForComponent(
-            int componentIndex, NDList labels, NDList predictions) {
-        return new Pair<>(labels, predictions);
+    protected Pair<NDList, NDList> inputForComponent(int componentIndex, NDList labels, NDList predictions) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * gets BertNextSentenceLoss.
-     *
-     * @return BertNextSentenceLoss
-     */
     public BertNextSentenceLoss getBertNextSentenceLoss() {
-        return bertNextSentenceLoss;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * gets BertMaskedLanguageModelLoss.
-     *
-     * @return BertMaskedLanguageModelLoss
-     */
     public BertMaskedLanguageModelLoss getBertMaskedLanguageModelLoss() {
-        return bertMaskedLanguageModelLoss;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

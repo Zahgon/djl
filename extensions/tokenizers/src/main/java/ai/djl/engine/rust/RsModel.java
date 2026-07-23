@@ -17,7 +17,6 @@ import ai.djl.Device;
 import ai.djl.MalformedModelException;
 import ai.djl.Model;
 import ai.djl.ndarray.types.DataType;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -25,7 +24,9 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** {@code RsModel} is the Rust implementation of {@link Model}. */
+/**
+ * {@code RsModel} is the Rust implementation of {@link Model}.
+ */
 public class RsModel extends BaseModel {
 
     private final AtomicReference<Long> handle;
@@ -44,36 +45,13 @@ public class RsModel extends BaseModel {
         handle = new AtomicReference<>();
     }
 
-    /** {@inheritDoc} */
     @Override
-    public void load(Path modelPath, String prefix, Map<String, ?> options)
-            throws IOException, MalformedModelException {
-        if (Files.notExists(modelPath)) {
-            throw new FileNotFoundException(
-                    "Model directory doesn't exist: " + modelPath.toAbsolutePath());
-        }
-        setModelDir(modelPath);
-        if (block == null) {
-            Device device = manager.getDevice();
-            handle.set(
-                    RustLibrary.loadModel(
-                            modelDir.toAbsolutePath().toString(),
-                            dataType.ordinal(),
-                            device.getDeviceType(),
-                            device.getDeviceId()));
-            block = new RsSymbolBlock((RsNDManager) manager, handle.get());
-        } else {
-            loadBlock(prefix, options);
-        }
+    public void load(Path modelPath, String prefix, Map<String, ?> options) throws IOException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void close() {
-        Long pointer = handle.getAndSet(null);
-        if (pointer != null) {
-            RustLibrary.deleteModel(pointer);
-        }
-        super.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

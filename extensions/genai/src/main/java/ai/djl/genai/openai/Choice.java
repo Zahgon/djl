@@ -13,27 +13,26 @@
 package ai.djl.genai.openai;
 
 import com.google.gson.annotations.SerializedName;
-
 import java.util.List;
 
-/** A data class represents chat completion schema. */
+/**
+ * A data class represents chat completion schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Choice {
 
     private Integer index;
+
     private Message message;
+
     private List<Logprob> logprobs;
+
     private Message delta;
 
     @SerializedName("finish_reason")
     private String finishReason;
 
-    public Choice(
-            Integer index,
-            Message message,
-            List<Logprob> logprobs,
-            Message delta,
-            String finishReason) {
+    public Choice(Integer index, Message message, List<Logprob> logprobs, Message delta, String finishReason) {
         this.index = index;
         this.message = message;
         this.logprobs = logprobs;
@@ -42,22 +41,22 @@ public class Choice {
     }
 
     public Integer getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Message getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Message getDelta() {
-        return delta;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Logprob> getLogprobs() {
-        return logprobs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFinishReason() {
-        return finishReason;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

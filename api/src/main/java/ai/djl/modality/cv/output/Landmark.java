@@ -13,12 +13,12 @@
 package ai.djl.modality.cv.output;
 
 import ai.djl.util.JsonUtils;
-
 import com.google.gson.JsonObject;
-
 import java.util.List;
 
-/** {@code Landmark} is the container that stores the key points for landmark on a single face. */
+/**
+ * {@code Landmark} is the container that stores the key points for landmark on a single face.
+ */
 public class Landmark extends Rectangle {
 
     private static final long serialVersionUID = 1L;
@@ -40,17 +40,13 @@ public class Landmark extends Rectangle {
         this.points = points;
     }
 
-    /** {@inheritDoc} */
     @Override
     public Iterable<Point> getPath() {
-        return points;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public JsonObject serialize() {
-        JsonObject ret = super.serialize();
-        ret.add("landmarks", JsonUtils.GSON.toJsonTree(points));
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

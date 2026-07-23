@@ -13,7 +13,6 @@
 package ai.djl.modality.nlp;
 
 import ai.djl.util.Utils;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -31,12 +30,17 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/** The default implementation of Vocabulary. */
+/**
+ * The default implementation of Vocabulary.
+ */
 public class DefaultVocabulary implements Vocabulary {
 
     private Map<String, TokenInfo> tokens;
+
     private List<String> indexToToken;
+
     private Set<String> reservedTokens;
+
     private String unknownToken;
 
     /**
@@ -69,7 +73,6 @@ public class DefaultVocabulary implements Vocabulary {
         for (String token : reservedTokens) {
             addToken(token);
         }
-
         boolean pruned = pruneTokens(builder.minFrequency, builder.maxTokens);
         if (pruned) {
             initializeIndexToTokenReplacingIndices();
@@ -80,23 +83,20 @@ public class DefaultVocabulary implements Vocabulary {
 
     private void addToken(String token) {
         int index = tokens.size();
-        tokens.compute(
-                token,
-                (k, v) -> {
-                    if (v == null) {
-                        v = new TokenInfo();
-                        // Set index only when adding a new token
-                        v.index = index;
-                    }
-
-                    // Update the frequency for both old and new tokens
-                    if (reservedTokens.contains(k)) {
-                        v.frequency = Integer.MAX_VALUE;
-                    } else if (v.frequency < Integer.MAX_VALUE) {
-                        ++v.frequency;
-                    }
-                    return v;
-                });
+        tokens.compute(token, (k, v) -> {
+            if (v == null) {
+                v = new TokenInfo();
+                // Set index only when adding a new token
+                v.index = index;
+            }
+            // Update the frequency for both old and new tokens
+            if (reservedTokens.contains(k)) {
+                v.frequency = Integer.MAX_VALUE;
+            } else if (v.frequency < Integer.MAX_VALUE) {
+                ++v.frequency;
+            }
+            return v;
+        });
     }
 
     /**
@@ -119,17 +119,9 @@ public class DefaultVocabulary implements Vocabulary {
             }
             pruned = true;
         }
-
         // Prune number of tokens to maxSize
         if (maxSize > 0 && tokens.size() > maxSize) {
-            tokens.entrySet().stream()
-                    .sorted(
-                            Map.Entry.comparingByValue(
-                                    Comparator.comparingInt(
-                                            tokenInfo ->
-                                                    -tokenInfo.frequency))) // most frequent first
-                    .skip(maxSize)
-                    .forEach(token -> tokens.remove(token.getKey()));
+            tokens.entrySet().stream().sorted(Map.Entry.comparingByValue(Comparator.comparingInt(tokenInfo -> -tokenInfo.frequency))).skip(maxSize).forEach(token -> tokens.remove(token.getKey()));
             pruned = true;
         }
         return pruned;
@@ -154,211 +146,96 @@ public class DefaultVocabulary implements Vocabulary {
      * compact without indexing gaps. The order of the original indices is preserved.
      */
     private void initializeIndexToTokenReplacingIndices() {
-        indexToToken =
-                tokens.entrySet().stream()
-                        .sorted(Comparator.comparingLong(token -> token.getValue().index))
-                        .map(Entry::getKey)
-                        .collect(Collectors.toList());
+        indexToToken = tokens.entrySet().stream().sorted(Comparator.comparingLong(token -> token.getValue().index)).map(Entry::getKey).collect(Collectors.toList());
         for (int i = 0; i < indexToToken.size(); i++) {
             tokens.get(indexToToken.get(i)).index = i;
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean contains(String token) {
-        return tokens.containsKey(token);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getToken(long index) {
-        if (index < 0 || index >= indexToToken.size()) {
-            return unknownToken;
-        }
-        return indexToToken.get((int) index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long getIndex(String token) {
-        if (tokens.containsKey(token)) {
-            return tokens.get(token).index;
-        }
-
-        if (unknownToken != null) {
-            return tokens.get(unknownToken).index;
-        }
-
-        throw new IllegalStateException(
-                "Unexpected token in getIndex. Define an unknownToken for the vocabulary to enable"
-                        + " support for unknown tokens.");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long size() {
-        return tokens.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates a new builder to build a {@code DefaultVocabulary}.
-     *
-     * @return a new builder
+     * Builder class that is used to build the {@link DefaultVocabulary}.
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /** Builder class that is used to build the {@link DefaultVocabulary}. */
     public static final class Builder {
 
         List<List<String>> sentences = new ArrayList<>();
+
         Set<String> reservedTokens = new HashSet<>();
+
         int minFrequency = -1;
+
         int maxTokens = -1;
+
         String unknownToken;
 
-        private Builder() {}
+        private Builder() {
+        }
 
-        /**
-         * Sets the optional parameter that specifies the minimum frequency to consider a token to
-         * be part of the {@link DefaultVocabulary}. Defaults to no minimum.
-         *
-         * @param minFrequency the minimum frequency to consider a token to be part of the {@link
-         *     DefaultVocabulary} or -1 for no minimum
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder optMinFrequency(int minFrequency) {
-            this.minFrequency = minFrequency;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional limit on the size of the vocabulary.
-         *
-         * <p>The size includes the reservedTokens. If the number of added tokens exceeds the
-         * maxToken limit, it keeps the most frequent tokens.
-         *
-         * @param maxTokens the maximum number of tokens or -1 for no maximum
-         * @return this {@link Builder}
-         */
         public Builder optMaxTokens(int maxTokens) {
-            this.maxTokens = maxTokens;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional parameter that specifies the unknown token's string value with
-         * "&gt;unk&lt;".
-         *
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder optUnknownToken() {
-            return optUnknownToken("<unk>");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional parameter that specifies the unknown token's string value.
-         *
-         * @param unknownToken the string value of the unknown token
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder optUnknownToken(String unknownToken) {
-            this.unknownToken = unknownToken;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the optional parameter that sets the list of reserved tokens.
-         *
-         * @param reservedTokens the list of reserved tokens
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder optReservedTokens(Collection<String> reservedTokens) {
-            this.reservedTokens.addAll(reservedTokens);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the given sentence to the {@link DefaultVocabulary}.
-         *
-         * @param sentence the sentence to be added
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder add(List<String> sentence) {
-            this.sentences.add(sentence);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds the given list of sentences to the {@link DefaultVocabulary}.
-         *
-         * @param sentences the list of sentences to be added
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder addAll(List<List<String>> sentences) {
-            this.sentences.addAll(sentences);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a text vocabulary to the {@link DefaultVocabulary}.
-         *
-         * <pre>
-         *   Example text file(vocab.txt):
-         *   token1
-         *   token2
-         *   token3
-         *   will be mapped to index of 0 1 2
-         * </pre>
-         *
-         * @param path the path to the text file
-         * @return this {@code VocabularyBuilder}
-         * @throws IOException if failed to read vocabulary file
-         */
         public Builder addFromTextFile(Path path) throws IOException {
-            add(Utils.readLines(path, true));
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a text vocabulary to the {@link DefaultVocabulary}.
-         *
-         * @param url the text file url
-         * @return this {@code VocabularyBuilder}
-         * @throws IOException if failed to read vocabulary file
-         */
         public Builder addFromTextFile(URL url) throws IOException {
-            try (InputStream is = url.openStream()) {
-                add(Utils.readLines(is, true));
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Adds a customized vocabulary to the {@link DefaultVocabulary}.
-         *
-         * @param url the text file url
-         * @param lambda the function to parse the vocabulary file
-         * @return this {@code VocabularyBuilder}
-         */
         public Builder addFromCustomizedFile(URL url, Function<URL, List<String>> lambda) {
-            return add(lambda.apply(url));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link DefaultVocabulary} object with the set arguments.
-         *
-         * @return the {@link DefaultVocabulary} object built
-         */
         public DefaultVocabulary build() {
-            if (maxTokens > 0 && maxTokens < reservedTokens.size()) {
-                throw new IllegalArgumentException(
-                        "The vocabulary maxTokens can not be smaller than the number of reserved"
-                                + " tokens");
-            }
-            return new DefaultVocabulary(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -367,7 +244,9 @@ public class DefaultVocabulary implements Vocabulary {
      * given token.
      */
     private static final class TokenInfo {
+
         int frequency;
+
         long index = -1;
     }
 }

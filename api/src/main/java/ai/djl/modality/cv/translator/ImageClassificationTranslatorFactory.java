@@ -17,26 +17,23 @@ import ai.djl.modality.Classifications;
 import ai.djl.modality.cv.Image;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
-
 import java.io.Serializable;
 import java.util.Map;
 
-/** A {@link TranslatorFactory} that creates an {@link ImageClassificationTranslator}. */
-public class ImageClassificationTranslatorFactory
-        extends BaseImageTranslatorFactory<Classifications> implements Serializable {
+/**
+ * A {@link TranslatorFactory} that creates an {@link ImageClassificationTranslator}.
+ */
+public class ImageClassificationTranslatorFactory extends BaseImageTranslatorFactory<Classifications> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
-    protected Translator<Image, Classifications> buildBaseTranslator(
-            Model model, Map<String, ?> arguments) {
-        return ImageClassificationTranslator.builder(arguments).build();
+    protected Translator<Image, Classifications> buildBaseTranslator(Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<Classifications> getBaseOutputType() {
-        return Classifications.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

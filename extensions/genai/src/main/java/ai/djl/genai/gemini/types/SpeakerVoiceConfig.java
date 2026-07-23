@@ -12,11 +12,14 @@
  */
 package ai.djl.genai.gemini.types;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class SpeakerVoiceConfig {
 
     private String speaker;
+
     private VoiceConfig voiceConfig;
 
     SpeakerVoiceConfig(Builder builder) {
@@ -25,40 +28,40 @@ public class SpeakerVoiceConfig {
     }
 
     public String getSpeaker() {
-        return speaker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public VoiceConfig getVoiceConfig() {
-        return voiceConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code SpeakerVoiceConfig}. */
+    /**
+     * Builder class for {@code SpeakerVoiceConfig}.
+     */
     public static final class Builder {
 
         String speaker;
+
         VoiceConfig voiceConfig;
 
         public Builder speaker(String speaker) {
-            this.speaker = speaker;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder voiceConfig(VoiceConfig voiceConfig) {
-            this.voiceConfig = voiceConfig;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder voiceConfig(VoiceConfig.Builder voiceConfig) {
-            this.voiceConfig = voiceConfig.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SpeakerVoiceConfig build() {
-            return new SpeakerVoiceConfig(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

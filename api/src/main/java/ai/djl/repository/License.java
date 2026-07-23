@@ -18,75 +18,38 @@ package ai.djl.repository;
  * @see Repository
  */
 public class License {
+
     private transient String id;
 
     private String name;
+
     private String url;
 
-    /**
-     * The default Apache License.
-     *
-     * @return Apache license
-     */
     public static License apache() {
-        License license = new License();
-        license.setName("The Apache License, Version 2.0");
-        license.setUrl("https://www.apache.org/licenses/LICENSE-2.0");
-        license.setId("apache");
-        return license;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the name of the license.
-     *
-     * @return the name of the license
-     */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the name of the license.
-     *
-     * @param name the name of the license
-     */
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the url of the license.
-     *
-     * @return the url of the license
-     */
     public String getUrl() {
-        return url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the url of the license.
-     *
-     * @param url the url of the license;
-     */
     public void setUrl(String url) {
-        this.url = url;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the identifier of the license.
-     *
-     * @param id the identifier of the license.
-     */
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the identifier of the license.
-     *
-     * @return the identifier of the license
-     */
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

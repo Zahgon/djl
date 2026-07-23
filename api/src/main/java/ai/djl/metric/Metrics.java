@@ -42,153 +42,59 @@ import java.util.stream.Collectors;
 public class Metrics {
 
     private Map<String, List<Metric>> metrics;
+
     private int limit;
+
     private BiConsumer<Metrics, String> onLimit;
 
-    /** Constructs an empty {@code Metrics} instance. */
+    /**
+     * Constructs an empty {@code Metrics} instance.
+     */
     public Metrics() {
         metrics = new ConcurrentHashMap<>();
     }
 
-    /**
-     * Sets the max size for each metric.
-     *
-     * @param limit the max size for each metric
-     */
     public void setLimit(int limit) {
-        this.limit = limit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the callback function when hit the limit.
-     *
-     * @param onLimit the callback function
-     */
     public void setOnLimit(BiConsumer<Metrics, String> onLimit) {
-        this.onLimit = onLimit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@link Metric} to the collection.
-     *
-     * @param metric the {@link Metric} to be added
-     */
     public void addMetric(Metric metric) {
-        List<Metric> list =
-                metrics.computeIfAbsent(
-                        metric.getMetricName(),
-                        v -> Collections.synchronizedList(new ArrayList<>()));
-        if (limit > 0 && list.size() >= limit) {
-            if (onLimit != null) {
-                onLimit.accept(this, metric.getMetricName());
-            }
-            list.clear();
-        }
-        list.add(metric);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@code Metric} given the metric's {@code name} and {@code value}.
-     *
-     * @param name the metric name
-     * @param value the metric value
-     */
     public void addMetric(String name, Number value) {
-        addMetric(new Metric(name, value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds a {@code Metric} given the metric's {@code name}, {@code value}, and {@code unit}.
-     *
-     * @param name the metric name
-     * @param value the metric value
-     * @param unit the metric unit
-     * @param dimensions the metric dimensions
-     */
     public void addMetric(String name, Number value, Unit unit, Dimension... dimensions) {
-        addMetric(new Metric(name, value, unit, dimensions));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code true} if the metrics object has a metric with the given name.
-     *
-     * @param name the name to check for
-     * @return {@code true} if the metrics object has a metric with the given name
-     */
     public boolean hasMetric(String name) {
-        return metrics.containsKey(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all {@link Metric}s with the specified metric name.
-     *
-     * @param name the name of the metric
-     * @return a list of {@link Metric} with the specified metric name
-     */
     public List<Metric> getMetric(String name) {
-        List<Metric> list = metrics.get(name);
-        if (list == null) {
-            return Collections.emptyList();
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a set of {@link String} metric names.
-     *
-     * @return a set of {@link String} metric names
-     */
     public Set<String> getMetricNames() {
-        return metrics.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the latest {@link Metric} with the specified metric name.
-     *
-     * @param name the name of the metric
-     * @return the {@link Metric} with the specified metric name
-     * @throws IllegalArgumentException if the given name is not found
-     */
     public Metric latestMetric(String name) {
-        List<Metric> list = metrics.get(name);
-        if (list == null || list.isEmpty()) {
-            throw new IllegalArgumentException("Could not find metric: " + name);
-        }
-        return list.get(list.size() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a percentile {@link Metric} object for the specified metric name.
-     *
-     * @param metricName the name of the metric
-     * @param percentile the percentile
-     * @return the {@link Metric} object at specified {@code percentile}
-     */
     public Metric percentile(String metricName, int percentile) {
-        List<Metric> metric = metrics.get(metricName);
-        if (metric == null || metrics.isEmpty()) {
-            throw new IllegalArgumentException("Metric name not found: " + metricName);
-        }
-
-        List<Metric> list = new ArrayList<>(metric);
-        list.sort(Comparator.comparingDouble(Metric::getValue));
-        int index = metric.size() * percentile / 100;
-        Metric m = list.get(index);
-        return m.copyOf(m.getMetricName() + "_p" + percentile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the average value of the specified metric.
-     *
-     * @param metricName the name of the metric
-     * @return the average value of the specified metric
-     */
     public double mean(String metricName) {
-        List<Metric> metric = metrics.get(metricName);
-        if (metric == null || metrics.isEmpty()) {
-            throw new IllegalArgumentException("Metric name not found: " + metricName);
-        }
-
-        return metric.stream().collect(Collectors.averagingDouble(Metric::getValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

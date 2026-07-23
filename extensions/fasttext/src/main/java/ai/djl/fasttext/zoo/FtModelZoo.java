@@ -17,29 +17,29 @@ import ai.djl.fasttext.zoo.nlp.textclassification.TextClassificationModelLoader;
 import ai.djl.repository.RemoteRepository;
 import ai.djl.repository.Repository;
 import ai.djl.repository.zoo.ModelZoo;
-
 import java.util.Collections;
 import java.util.Set;
 
-/** FtModelZoo is a repository that contains all fastText models for DJL. */
+/**
+ * FtModelZoo is a repository that contains all fastText models for DJL.
+ */
 public class FtModelZoo extends ModelZoo {
 
     private static final Repository REPOSITORY = new RemoteRepository("Fasttext", DJL_REPO_URL);
+
     public static final String GROUP_ID = "ai.djl.fasttext";
 
     FtModelZoo() {
         addModel(new TextClassificationModelLoader(REPOSITORY));
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getGroupId() {
-        return GROUP_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Set<String> getSupportedEngines() {
-        return Collections.singleton(Engine.getDefaultEngineName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

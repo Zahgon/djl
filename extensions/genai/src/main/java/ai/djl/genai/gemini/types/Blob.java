@@ -14,12 +14,16 @@ package ai.djl.genai.gemini.types;
 
 import java.util.Base64;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class Blob {
 
     private String data;
+
     private String displayName;
+
     private String mimeType;
 
     Blob(Builder builder) {
@@ -29,49 +33,50 @@ public class Blob {
     }
 
     public String getData() {
-        return data;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDisplayName() {
-        return displayName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMimeType() {
-        return mimeType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code Blob}. */
+    /**
+     * Builder class for {@code Blob}.
+     */
     public static final class Builder {
 
         String data;
+
         String displayName;
+
         String mimeType;
 
         public Builder data(byte[] data) {
-            return data(Base64.getEncoder().encodeToString(data));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder data(String data) {
-            this.data = data;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder displayName(String displayName) {
-            this.displayName = displayName;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder mimeType(String mimeType) {
-            this.mimeType = mimeType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Blob build() {
-            return new Blob(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

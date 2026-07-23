@@ -14,11 +14,14 @@ package ai.djl.genai.gemini.types;
 
 import java.util.Base64;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class SearchEntryPoint {
 
     private String renderedContent;
+
     private String sdkBlob;
 
     SearchEntryPoint(Builder builder) {
@@ -27,35 +30,36 @@ public class SearchEntryPoint {
     }
 
     public String getRenderedContent() {
-        return renderedContent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getSdkBlob() {
-        return sdkBlob;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code SearchEntryPoint}. */
+    /**
+     * Builder class for {@code SearchEntryPoint}.
+     */
     public static final class Builder {
 
         String renderedContent;
+
         String sdkBlob;
 
         public Builder renderedContent(String renderedContent) {
-            this.renderedContent = renderedContent;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder sdkBlob(byte[] sdkBlob) {
-            this.sdkBlob = Base64.getEncoder().encodeToString(sdkBlob);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SearchEntryPoint build() {
-            return new SearchEntryPoint(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

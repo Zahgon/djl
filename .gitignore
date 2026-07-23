@@ -38,3 +38,8 @@ node_modules/
 
 #vscode
 .vscode
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

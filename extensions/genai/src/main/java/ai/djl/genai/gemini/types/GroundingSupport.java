@@ -14,12 +14,16 @@ package ai.djl.genai.gemini.types;
 
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class GroundingSupport {
 
     private List<Float> confidenceScores;
+
     private List<Integer> groundingChunkIndices;
+
     private Segment segment;
 
     GroundingSupport(Builder builder) {
@@ -29,50 +33,50 @@ public class GroundingSupport {
     }
 
     public List<Float> getConfidenceScores() {
-        return confidenceScores;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Integer> getGroundingChunkIndices() {
-        return groundingChunkIndices;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Segment getSegment() {
-        return segment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code GroundingSupport}. */
+    /**
+     * Builder class for {@code GroundingSupport}.
+     */
     public static final class Builder {
 
         List<Float> confidenceScores;
+
         List<Integer> groundingChunkIndices;
+
         Segment segment;
 
         public Builder confidenceScores(List<Float> confidenceScores) {
-            this.confidenceScores = confidenceScores;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder groundingChunkIndices(List<Integer> groundingChunkIndices) {
-            this.groundingChunkIndices = groundingChunkIndices;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder segment(Segment segment) {
-            this.segment = segment;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder segment(Segment.Builder segment) {
-            this.segment = segment.build();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public GroundingSupport build() {
-            return new GroundingSupport(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

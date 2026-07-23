@@ -10,7 +10,6 @@
  * OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions
  * and limitations under the License.
  */
-
 package ai.djl.onnxruntime.engine;
 
 import ai.djl.Device;
@@ -22,7 +21,6 @@ import ai.onnxruntime.OrtEnvironment;
 import ai.onnxruntime.OrtException;
 import ai.onnxruntime.OrtLoggingLevel;
 import ai.onnxruntime.OrtSession;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,10 +36,13 @@ public final class OrtEngine extends Engine {
     private static final Logger logger = LoggerFactory.getLogger(OrtEngine.class);
 
     public static final String ENGINE_NAME = "OnnxRuntime";
+
     static final int RANK = 10;
 
     private OrtEnvironment env;
+
     private Engine alternativeEngine;
+
     private boolean initialized;
 
     private OrtEngine() {
@@ -66,99 +67,55 @@ public final class OrtEngine extends Engine {
     }
 
     static Engine newInstance() {
-        return new OrtEngine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     OrtEnvironment getEnv() {
-        return env;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        if (!initialized && !Boolean.getBoolean("ai.djl.onnx.disable_alternative")) {
-            Engine engine;
-            if (Engine.hasEngine("PyTorch")) {
-                // workaround MXNet engine issue on CI
-                engine = Engine.getEngine("PyTorch");
-            } else {
-                engine = Engine.getInstance();
-            }
-            if (engine.getRank() < getRank()) {
-                // alternativeEngine should not have the same rank as OnnxRuntime
-                alternativeEngine = engine;
-            }
-            initialized = true;
-        }
-        return alternativeEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        return "1.21.1";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasCapability(String capability) {
-        if (StandardCapabilities.MKL.equals(capability)) {
-            return true;
-        } else if (StandardCapabilities.CUDA.equals(capability)) {
-            try (OrtSession.SessionOptions sessionOptions = new OrtSession.SessionOptions()) {
-                sessionOptions.addCUDA();
-                return true;
-            } catch (OrtException e) {
-                logger.warn("CUDA is not supported OnnxRuntime engine: {}", e.getMessage());
-                return false;
-            }
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new OrtModel(name, newBaseManager(device), env);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return newBaseManager(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return OrtNDManager.getSystemManager().newSubManager(device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder(200);
-        sb.append(getEngineName()).append(':').append(getVersion()).append(", ");
-        sb.append(getEngineName())
-                .append(':')
-                .append(getVersion())
-                .append(", capabilities: [\n\t" + StandardCapabilities.MKL);
-        if (hasCapability(StandardCapabilities.CUDA)) {
-            sb.append(",\n\t").append(StandardCapabilities.CUDA); // NOPMD
-        }
-        sb.append(']');
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

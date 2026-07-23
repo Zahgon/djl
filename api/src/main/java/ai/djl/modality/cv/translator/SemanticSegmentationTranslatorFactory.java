@@ -17,26 +17,23 @@ import ai.djl.modality.cv.Image;
 import ai.djl.modality.cv.output.CategoryMask;
 import ai.djl.translate.Translator;
 import ai.djl.translate.TranslatorFactory;
-
 import java.io.Serializable;
 import java.util.Map;
 
-/** A {@link TranslatorFactory} that creates a {@link SemanticSegmentationTranslator} instance. */
-public class SemanticSegmentationTranslatorFactory extends BaseImageTranslatorFactory<CategoryMask>
-        implements Serializable {
+/**
+ * A {@link TranslatorFactory} that creates a {@link SemanticSegmentationTranslator} instance.
+ */
+public class SemanticSegmentationTranslatorFactory extends BaseImageTranslatorFactory<CategoryMask> implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    /** {@inheritDoc} */
     @Override
-    protected Translator<Image, CategoryMask> buildBaseTranslator(
-            Model model, Map<String, ?> arguments) {
-        return SemanticSegmentationTranslator.builder(arguments).build();
+    protected Translator<Image, CategoryMask> buildBaseTranslator(Model model, Map<String, ?> arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Class<CategoryMask> getBaseOutputType() {
-        return CategoryMask.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

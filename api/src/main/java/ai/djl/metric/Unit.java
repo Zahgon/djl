@@ -14,8 +14,11 @@ package ai.djl.metric;
 
 import java.util.concurrent.ConcurrentHashMap;
 
-/** An interface holds metric unit constants. */
+/**
+ * An interface holds metric unit constants.
+ */
 public enum Unit {
+
     MICROSECONDS("Microseconds"),
     MILLISECONDS("Milliseconds"),
     BYTES("Bytes"),
@@ -58,26 +61,11 @@ public enum Unit {
         this.value = value;
     }
 
-    /**
-     * Returns the string value of the {@code Unit}.
-     *
-     * @return the string value of the {@code Unit}
-     */
     public String getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code Unit} instance from an string value.
-     *
-     * @param value the String value of Unit
-     * @return the {@code Unit}
-     */
     public static Unit fromValue(String value) {
-        Unit ret = MAP.get(value);
-        if (ret == null) {
-            throw new IllegalArgumentException("Invalid unit value: " + value);
-        }
-        return ret;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

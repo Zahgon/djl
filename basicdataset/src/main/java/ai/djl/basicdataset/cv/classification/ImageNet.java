@@ -18,7 +18,6 @@ import ai.djl.translate.Pipeline;
 import ai.djl.util.ClassLoaderUtils;
 import ai.djl.util.JsonUtils;
 import ai.djl.util.Progress;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -37,8 +36,11 @@ import java.util.Arrays;
 public class ImageNet extends AbstractImageFolder {
 
     private String[] wordNetIds;
+
     private String[] classNames;
+
     private String[] classFull;
+
     private Path root;
 
     ImageNet(Builder builder) {
@@ -47,59 +49,25 @@ public class ImageNet extends AbstractImageFolder {
         root = Paths.get(mrl.getRepository().getBaseUri()).resolve(usagePath);
     }
 
-    /**
-     * Creates a new builder to build a {@link ImageNet}.
-     *
-     * @return a new builder
-     */
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all WordNet ids of this ImageNet dataset.
-     *
-     * @return all WordNet ids of this ImageNet dataset
-     */
     public String[] getWordNetIds() {
-        return wordNetIds;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all class names of this ImageNet dataset.
-     *
-     * @return all class names of this ImageNet dataset
-     */
     public String[] getClassNames() {
-        return classNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns all full class names of this ImageNet dataset.
-     *
-     * @return all full class names of this ImageNet dataset
-     */
     public String[] getClassFull() {
-        return classFull;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(Progress progress) throws IOException {
-        if (!prepared) {
-            mrl.prepare(null, progress);
-
-            if (progress != null) {
-                progress.reset("Preparing", 2);
-                progress.start(0);
-                listImages(root, Arrays.asList(wordNetIds));
-                progress.end();
-            } else {
-                listImages(root, Arrays.asList(wordNetIds));
-            }
-            loadSynset();
-            prepared = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void loadSynset() {
@@ -126,7 +94,7 @@ public class ImageNet extends AbstractImageFolder {
 
     private String getUsagePath(Dataset.Usage usage) {
         String usagePath;
-        switch (usage) {
+        switch(usage) {
             case TRAIN:
                 usagePath = "train";
                 return usagePath;
@@ -140,46 +108,32 @@ public class ImageNet extends AbstractImageFolder {
         }
     }
 
-    /** {@inheritDoc} */
     @Override
     protected Path getImagePath(String key) {
-        return root.resolve(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** A builder for a {@link ImageNet}. */
+    /**
+     * A builder for a {@link ImageNet}.
+     */
     public static class Builder extends ImageFolderBuilder<Builder> {
 
         private Usage usage = Usage.TRAIN;
 
-        Builder() {}
-
-        /**
-         * Sets the optional usage.
-         *
-         * @param usage the usage
-         * @return this builder
-         */
-        public Builder optUsage(Usage usage) {
-            this.usage = usage;
-            return this;
+        Builder() {
         }
 
-        /** {@inheritDoc} */
+        public Builder optUsage(Usage usage) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
         @Override
         public Builder self() {
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Builds the {@link ImageNet}.
-         *
-         * @return the {@link ImageNet}
-         */
         public ImageNet build() {
-            if (pipeline == null) {
-                pipeline = new Pipeline(new ToTensor());
-            }
-            return new ImageNet(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

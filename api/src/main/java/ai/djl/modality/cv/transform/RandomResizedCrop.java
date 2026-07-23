@@ -16,14 +16,21 @@ import ai.djl.modality.cv.util.NDImageUtils;
 import ai.djl.ndarray.NDArray;
 import ai.djl.translate.Transform;
 
-/** A {@link Transform} that crop the input image with random scale and aspect ratio. */
+/**
+ * A {@link Transform} that crop the input image with random scale and aspect ratio.
+ */
 public class RandomResizedCrop implements Transform {
 
     private int width;
+
     private int height;
+
     private double minAreaScale;
+
     private double maxAreaScale;
+
     private double minAspectRatio;
+
     private double maxAspectRatio;
 
     /**
@@ -36,13 +43,7 @@ public class RandomResizedCrop implements Transform {
      * @param minAspectRatio minimum aspect ratio
      * @param maxAspectRatio maximum aspect ratio
      */
-    public RandomResizedCrop(
-            int width,
-            int height,
-            double minAreaScale,
-            double maxAreaScale,
-            double minAspectRatio,
-            double maxAspectRatio) {
+    public RandomResizedCrop(int width, int height, double minAreaScale, double maxAreaScale, double minAspectRatio, double maxAspectRatio) {
         this.width = width;
         this.height = height;
         this.minAreaScale = minAreaScale;
@@ -66,10 +67,8 @@ public class RandomResizedCrop implements Transform {
         this.maxAspectRatio = 4.0 / 3.0;
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray transform(NDArray array) {
-        return NDImageUtils.randomResizedCrop(
-                array, width, height, minAreaScale, maxAreaScale, minAspectRatio, maxAspectRatio);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

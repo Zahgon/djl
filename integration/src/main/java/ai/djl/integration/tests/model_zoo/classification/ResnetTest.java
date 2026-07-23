@@ -42,10 +42,8 @@ import ai.djl.translate.Batchifier;
 import ai.djl.translate.NoopTranslator;
 import ai.djl.translate.TranslateException;
 import ai.djl.util.PairList;
-
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
@@ -54,157 +52,28 @@ public class ResnetTest {
 
     @Test
     public void testTrain() {
-        TrainingConfig config =
-                new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                        .optDevices(TestUtils.getDevices(2))
-                        .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-
-        Block resNet50 =
-                ResNetV1.builder()
-                        .setImageShape(new Shape(1, 28, 28))
-                        .setNumLayers(50)
-                        .setOutSize(10)
-                        .build();
-        try (Model model = Model.newInstance("resnet", TestUtils.getEngine())) {
-            model.setBlock(resNet50);
-            try (Trainer trainer = model.newTrainer(config)) {
-                int batchSize = 1;
-                Shape inputShape = new Shape(batchSize, 1, 28, 28);
-                trainer.initialize(inputShape);
-
-                NDManager manager = trainer.getManager();
-
-                NDArray input = manager.ones(inputShape);
-                NDArray label = manager.ones(new Shape(batchSize, 1));
-                Batch batch =
-                        new Batch(
-                                manager.newSubManager(),
-                                new NDList(input),
-                                new NDList(label),
-                                batchSize,
-                                Batchifier.STACK,
-                                Batchifier.STACK,
-                                0,
-                                0);
-                PairList<String, Parameter> parameters = resNet50.getParameters();
-                EasyTrain.trainBatch(trainer, batch);
-                trainer.step();
-                NDArray expectedAtIndex0 = manager.ones(new Shape(16, 1, 3, 3));
-                NDArray expectedAtIndex1 = manager.ones(new Shape(16, 16, 3, 3));
-                NDArray expectedAtIndex87 = manager.ones(new Shape(32));
-                Assertions.assertAlmostEquals(
-                        parameters.get(0).getValue().getArray(), expectedAtIndex0);
-                Assertions.assertAlmostEquals(
-                        parameters.get(1).getValue().getArray(), expectedAtIndex1);
-                Assertions.assertAlmostEquals(
-                        parameters.get(87).getValue().getArray(), expectedAtIndex87);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
     public void testWithIntermediate() throws TranslateException {
-        TrainingConfig config =
-                new DefaultTrainingConfig(Loss.softmaxCrossEntropyLoss())
-                        .optDevices(TestUtils.getDevices(2))
-                        .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-
-        Block resNet50 =
-                ResNetV1.builder()
-                        .setImageShape(new Shape(1, 28, 28))
-                        .setNumLayers(50)
-                        .setOutSize(10)
-                        .build()
-                        .setReturnIntermediate(true);
-
-        try (Model model = Model.newInstance("resnet", TestUtils.getEngine())) {
-            model.setBlock(resNet50);
-            int batchSize = 1;
-            Shape inputShape = new Shape(batchSize, 1, 28, 28);
-            int resultSize = 29;
-            try (Trainer trainer = model.newTrainer(config)) {
-                trainer.initialize(inputShape);
-
-                Assert.assertEquals(
-                        resNet50.getOutputShapes(new Shape[] {inputShape}).length, resultSize);
-            }
-            try (Predictor<NDList, NDList> predictor = model.newPredictor(new NoopTranslator())) {
-                NDManager manager = model.getNDManager();
-                NDList result = predictor.predict(new NDList(manager.ones(inputShape)));
-                Assert.assertEquals(result.size(), resultSize);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
-    public void testLoadPredict()
-            throws IOException,
-                    ModelNotFoundException,
-                    TranslateException,
-                    MalformedModelException {
-        try (ZooModel<Image, Classifications> model = getModel()) {
-            NoopTranslator translator = new NoopTranslator(Batchifier.STACK);
-            try (Predictor<NDList, NDList> predictor = model.newPredictor(translator)) {
-                NDList input = new NDList(model.getNDManager().ones(new Shape(3, 32, 32)));
-
-                // Verify streaming does not work (due to Translator)
-                Assert.assertFalse(predictor.supportsStreaming());
-                Assert.assertThrows(() -> predictor.streamingPredict(input));
-
-                List<NDList> inputs = Collections.nCopies(16, input);
-                predictor.batchPredict(inputs);
-            }
-        }
+    public void testLoadPredict() throws IOException, ModelNotFoundException, TranslateException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Test
-    public void testLoadTrain()
-            throws IOException, ModelNotFoundException, MalformedModelException {
-        try (ZooModel<Image, Classifications> model = getModel()) {
-            TrainingConfig config =
-                    new DefaultTrainingConfig(Loss.l1Loss())
-                            .optDevices(TestUtils.getDevices(2))
-                            .optInitializer(Initializer.ONES, Parameter.Type.WEIGHT);
-            try (Trainer trainer = model.newTrainer(config)) {
-                int batchSize = 2;
-                Shape inputShape = new Shape(batchSize, 3, 32, 32);
-
-                trainer.initialize(inputShape);
-
-                NDManager manager = trainer.getManager();
-                Shape[] outputShape = model.getBlock().getOutputShapes(new Shape[] {inputShape});
-
-                NDArray data = manager.ones(new Shape(batchSize, 3, 32, 32));
-                NDArray label = manager.ones(outputShape[0]);
-                Batch batch =
-                        new Batch(
-                                manager.newSubManager(),
-                                new NDList(data),
-                                new NDList(label),
-                                batchSize,
-                                Batchifier.STACK,
-                                Batchifier.STACK,
-                                0,
-                                0);
-                EasyTrain.trainBatch(trainer, batch);
-            }
-        }
+    public void testLoadTrain() throws IOException, ModelNotFoundException, MalformedModelException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private ZooModel<Image, Classifications> getModel()
-            throws IOException, ModelNotFoundException, MalformedModelException {
-        TestUtils.requiresEngine("MXNet"); // Resnet50-cifar10 model only available in MXNet
-
-        Criteria<Image, Classifications> criteria =
-                Criteria.builder()
-                        .optApplication(Application.CV.IMAGE_CLASSIFICATION)
-                        .setTypes(Image.class, Classifications.class)
-                        .optGroupId(BasicModelZoo.GROUP_ID)
-                        .optArtifactId("resnet")
-                        .optFilter("layers", "50")
-                        .optFilter("dataset", "cifar10")
-                        .build();
-
+    private ZooModel<Image, Classifications> getModel() throws IOException, ModelNotFoundException, MalformedModelException {
+        // Resnet50-cifar10 model only available in MXNet
+        TestUtils.requiresEngine("MXNet");
+        Criteria<Image, Classifications> criteria = Criteria.builder().optApplication(Application.CV.IMAGE_CLASSIFICATION).setTypes(Image.class, Classifications.class).optGroupId(BasicModelZoo.GROUP_ID).optArtifactId("resnet").optFilter("layers", "50").optFilter("dataset", "cifar10").build();
         return criteria.loadModel();
     }
 }

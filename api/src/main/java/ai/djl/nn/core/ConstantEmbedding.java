@@ -19,12 +19,13 @@ import ai.djl.ndarray.types.Shape;
 import ai.djl.nn.AbstractBlock;
 import ai.djl.training.ParameterStore;
 import ai.djl.util.PairList;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.util.Optional;
 
-/** An {@link AbstractIndexedEmbedding} that always returns a constant value. */
+/**
+ * An {@link AbstractIndexedEmbedding} that always returns a constant value.
+ */
 @SuppressWarnings("rawtypes")
 public class ConstantEmbedding extends AbstractBlock implements AbstractIndexedEmbedding {
 
@@ -44,75 +45,53 @@ public class ConstantEmbedding extends AbstractBlock implements AbstractIndexedE
         freezeParameters(true);
     }
 
-    /** {@inheritDoc} */
     @Override
-    protected NDList forwardInternal(
-            ParameterStore parameterStore,
-            NDList inputs,
-            boolean training,
-            PairList<String, Object> params) {
-        NDManager manager = inputs.get(0).getManager();
-        NDArray base = manager.create(embedding.getShape());
-        embedding.copyTo(base);
-        Shape shape = inputs.get(0).getShape().addAll(embedding.getShape());
-        return new NDList(
-                base.reshape(1, embedding.size()).repeat(0, inputs.get(0).size()).reshape(shape));
+    protected NDList forwardInternal(ParameterStore parameterStore, NDList inputs, boolean training, PairList<String, Object> params) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Shape[] getOutputShapes(Shape[] inputShapes) {
-        return new Shape[] {inputShapes[0].addAll(embedding.getShape())};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void saveParameters(DataOutputStream os) {
-        // Nothing to save
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void loadParameters(NDManager manager, DataInputStream is) {
-        // Nothing to load
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Optional<?> unembed(long index) {
-        return Optional.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public byte[] encode(Object input) {
-        return new byte[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Object decode(byte[] byteArray) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public long embed(Object item) {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray embed(NDManager manager, Object[] items) {
-        NDArray base = manager.create(embedding.getShape());
-        embedding.copyTo(base);
-        return base.repeat(0, items.length)
-                .reshape(new Shape(items.length).addAll(embedding.getShape()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasItem(Object item) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -15,20 +15,32 @@ package ai.djl.genai.gemini.types;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A data class represents Gemini schema. */
+/**
+ * A data class represents Gemini schema.
+ */
 @SuppressWarnings("MissingJavadocMethod")
 public class UsageMetadata {
 
     private List<ModalityTokenCount> cacheTokensDetails;
+
     private Integer cachedContentTokenCount;
+
     private Integer candidatesTokenCount;
+
     private List<ModalityTokenCount> candidatesTokensDetails;
+
     private Integer promptTokenCount;
+
     private List<ModalityTokenCount> promptTokensDetails;
+
     private Integer thoughtsTokenCount;
+
     private Integer toolUsePromptTokenCount;
+
     private List<ModalityTokenCount> toolUsePromptTokensDetails;
+
     private Integer totalTokenCount;
+
     private TrafficType trafficType;
 
     UsageMetadata(Builder builder) {
@@ -46,172 +58,158 @@ public class UsageMetadata {
     }
 
     public List<ModalityTokenCount> getCacheTokensDetails() {
-        return cacheTokensDetails;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getCachedContentTokenCount() {
-        return cachedContentTokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getCandidatesTokenCount() {
-        return candidatesTokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ModalityTokenCount> getCandidatesTokensDetails() {
-        return candidatesTokensDetails;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getPromptTokenCount() {
-        return promptTokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ModalityTokenCount> getPromptTokensDetails() {
-        return promptTokensDetails;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getThoughtsTokenCount() {
-        return thoughtsTokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getToolUsePromptTokenCount() {
-        return toolUsePromptTokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ModalityTokenCount> getToolUsePromptTokensDetails() {
-        return toolUsePromptTokensDetails;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getTotalTokenCount() {
-        return totalTokenCount;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TrafficType getTrafficType() {
-        return trafficType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Builder builder() {
-        return new Builder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Builder class for {@code UsageMetadata}. */
+    /**
+     * Builder class for {@code UsageMetadata}.
+     */
     public static final class Builder {
 
         List<ModalityTokenCount> cacheTokensDetails = new ArrayList<>();
+
         Integer cachedContentTokenCount;
+
         Integer candidatesTokenCount;
+
         List<ModalityTokenCount> candidatesTokensDetails = new ArrayList<>();
+
         Integer promptTokenCount;
+
         List<ModalityTokenCount> promptTokensDetails = new ArrayList<>();
+
         Integer thoughtsTokenCount;
+
         Integer toolUsePromptTokenCount;
+
         List<ModalityTokenCount> toolUsePromptTokensDetails = new ArrayList<>();
+
         Integer totalTokenCount;
+
         TrafficType trafficType;
 
         public Builder cacheTokensDetails(List<ModalityTokenCount> cacheTokensDetails) {
-            this.cacheTokensDetails.clear();
-            this.cacheTokensDetails.addAll(cacheTokensDetails);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCacheTokensDetail(ModalityTokenCount cacheTokensDetail) {
-            this.cacheTokensDetails.add(cacheTokensDetail);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCacheTokensDetail(ModalityTokenCount.Builder cacheTokensDetail) {
-            this.cacheTokensDetails.add(cacheTokensDetail.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder cachedContentTokenCount(Integer cachedContentTokenCount) {
-            this.cachedContentTokenCount = cachedContentTokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder candidatesTokenCount(Integer candidatesTokenCount) {
-            this.candidatesTokenCount = candidatesTokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder candidatesTokensDetails(List<ModalityTokenCount> candidatesTokensDetails) {
-            this.candidatesTokensDetails.clear();
-            this.candidatesTokensDetails.addAll(candidatesTokensDetails);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addCandidatesTokensDetail(ModalityTokenCount candidatesTokensDetail) {
-            this.candidatesTokensDetails.add(candidatesTokensDetail);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder addCandidatesTokensDetail(
-                ModalityTokenCount.Builder candidatesTokensDetail) {
-            this.candidatesTokensDetails.add(candidatesTokensDetail.build());
-            return this;
+        public Builder addCandidatesTokensDetail(ModalityTokenCount.Builder candidatesTokensDetail) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder promptTokenCount(Integer promptTokenCount) {
-            this.promptTokenCount = promptTokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder promptTokensDetails(List<ModalityTokenCount> promptTokensDetails) {
-            this.promptTokensDetails.clear();
-            this.promptTokensDetails.addAll(promptTokensDetails);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addPromptTokensDetail(ModalityTokenCount promptTokensDetail) {
-            this.promptTokensDetails.add(promptTokensDetail);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addPromptTokensDetail(ModalityTokenCount.Builder promptTokensDetail) {
-            this.promptTokensDetails.add(promptTokensDetail.build());
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder thoughtsTokenCount(Integer thoughtsTokenCount) {
-            this.thoughtsTokenCount = thoughtsTokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder toolUsePromptTokenCount(Integer toolUsePromptTokenCount) {
-            this.toolUsePromptTokenCount = toolUsePromptTokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder toolUsePromptTokensDetails(
-                List<ModalityTokenCount> toolUsePromptTokensDetails) {
-            this.toolUsePromptTokensDetails.clear();
-            this.toolUsePromptTokensDetails.addAll(toolUsePromptTokensDetails);
-            return this;
+        public Builder toolUsePromptTokensDetails(List<ModalityTokenCount> toolUsePromptTokensDetails) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder addToolUsePromptTokensDetail(ModalityTokenCount toolUsePromptTokensDetail) {
-            this.toolUsePromptTokensDetails.add(toolUsePromptTokensDetail);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        public Builder addToolUsePromptTokensDetail(
-                ModalityTokenCount.Builder toolUsePromptTokensDetail) {
-            this.toolUsePromptTokensDetails.add(toolUsePromptTokensDetail.build());
-            return this;
+        public Builder addToolUsePromptTokensDetail(ModalityTokenCount.Builder toolUsePromptTokensDetail) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder totalTokenCount(Integer totalTokenCount) {
-            this.totalTokenCount = totalTokenCount;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public Builder trafficType(TrafficType trafficType) {
-            this.trafficType = trafficType;
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UsageMetadata build() {
-            return new UsageMetadata(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

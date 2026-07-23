@@ -23,7 +23,9 @@ import ai.djl.ndarray.NDList;
 public class BasicTranslator<I, O> implements Translator<I, O> {
 
     private PreProcessor<I> preProcessor;
+
     private PostProcessor<O> postProcessor;
+
     private Batchifier batchifier;
 
     /**
@@ -44,42 +46,29 @@ public class BasicTranslator<I, O> implements Translator<I, O> {
      * @param postProcessor the postProcessor to use for post-processing
      * @param batchifier the batchifier to use
      */
-    public BasicTranslator(
-            PreProcessor<I> preProcessor, PostProcessor<O> postProcessor, Batchifier batchifier) {
+    public BasicTranslator(PreProcessor<I> preProcessor, PostProcessor<O> postProcessor, Batchifier batchifier) {
         this.preProcessor = preProcessor;
         this.postProcessor = postProcessor;
         this.batchifier = batchifier;
     }
 
-    /** {@inheritDoc} */
     @Override
     public O processOutput(TranslatorContext ctx, NDList list) throws Exception {
-        return postProcessor.processOutput(ctx, list);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDList processInput(TranslatorContext ctx, I input) throws Exception {
-        return preProcessor.processInput(ctx, input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Batchifier getBatchifier() {
-        if (batchifier != null) {
-            return batchifier;
-        }
-        return Translator.super.getBatchifier();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public void prepare(TranslatorContext ctx) throws Exception {
-        if (preProcessor instanceof Translator) {
-            ((Translator<?, ?>) preProcessor).prepare(ctx);
-        }
-        if (postProcessor instanceof Translator && postProcessor != preProcessor) {
-            ((Translator<?, ?>) postProcessor).prepare(ctx);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

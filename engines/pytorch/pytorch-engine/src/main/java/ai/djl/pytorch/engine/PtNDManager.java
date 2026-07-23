@@ -21,13 +21,14 @@ import ai.djl.ndarray.types.DataType;
 import ai.djl.ndarray.types.Shape;
 import ai.djl.ndarray.types.SparseFormat;
 import ai.djl.pytorch.jni.JniUtils;
-
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 
-/** {@code PtNDManager} is the PyTorch implementation of {@link NDManager}. */
+/**
+ * {@code PtNDManager} is the PyTorch implementation of {@link NDManager}.
+ */
 public class PtNDManager extends BaseNDManager {
 
     private static final PtNDManager SYSTEM_MANAGER = new SystemManager();
@@ -37,162 +38,112 @@ public class PtNDManager extends BaseNDManager {
     }
 
     static PtNDManager getSystemManager() {
-        return SYSTEM_MANAGER;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public ByteBuffer allocateDirect(int capacity) {
-        return ByteBuffer.allocateDirect(capacity).order(ByteOrder.nativeOrder());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray from(NDArray array) {
-        if (array == null || array instanceof PtNDArray) {
-            return (PtNDArray) array;
-        }
-        PtNDArray result = create(array.toByteBuffer(), array.getShape(), array.getDataType());
-        result.setName(array.getName());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray create(Shape shape, DataType dataType) {
-        return JniUtils.createEmptyNdArray(this, shape, dataType, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDArray create(Buffer data, Shape shape, DataType dataType) {
-        int size = Math.toIntExact(shape.size());
-        BaseNDManager.validateBuffer(data, dataType, size);
-        if (data.isDirect() && data instanceof ByteBuffer) {
-            return JniUtils.createNdFromByteBuffer(
-                    this, (ByteBuffer) data, shape, dataType, SparseFormat.DENSE, device);
-        }
-        ByteBuffer buf = allocateDirect(size * dataType.getNumOfBytes());
-        copyBuffer(data, buf);
-        return JniUtils.createNdFromByteBuffer(
-                this, buf, shape, dataType, SparseFormat.DENSE, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray create(String[] data, Charset charset, Shape shape) {
-        return new PtNDArray(this, data, shape);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray createCoo(Buffer data, long[][] indices, Shape shape) {
-        // length should be the same as indices dim 1
-        try (NDArray valueNd = create(data, new Shape(indices[0].length))) {
-            try (NDArray indicesNd = create(indices)) {
-                return JniUtils.createSparseCoo((PtNDArray) indicesNd, (PtNDArray) valueNd, shape);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray zeros(Shape shape, DataType dataType) {
-        return JniUtils.createZerosNdArray(this, shape, dataType, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray ones(Shape shape, DataType dataType) {
-        return JniUtils.createOnesNdArray(this, shape, dataType, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray full(Shape shape, float value, DataType dataType) {
-        return JniUtils.full(this, shape, value, dataType, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray arange(int start, int stop, int step, DataType dataType) {
-        return arange((float) start, (float) stop, (float) step, dataType, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray arange(float start, float stop, float step, DataType dataType) {
-        if (Math.signum(stop - start) != Math.signum(step)) {
-            return create(new Shape(0), dataType, device);
-        }
-        return JniUtils.arange(this, start, stop, step, dataType, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray eye(int rows, int cols, int k, DataType dataType) {
-        if (k != 0) {
-            throw new UnsupportedOperationException(
-                    "index of the diagonal is not supported in PyTorch");
-        }
-        return JniUtils.eye(this, rows, cols, dataType, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray linspace(float start, float stop, int num, boolean endpoint) {
-        if (!endpoint) {
-            throw new UnsupportedOperationException("endpoint only support true");
-        }
-        return JniUtils.linspace(
-                this, start, stop, num, DataType.FLOAT32, device, SparseFormat.DENSE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomInteger(long low, long high, Shape shape, DataType dataType) {
-        return JniUtils.randint(this, low, high, shape, dataType, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomPermutation(long n) {
-        return JniUtils.randperm(this, n, DataType.INT64, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomUniform(float low, float high, Shape shape, DataType dataType) {
-        return JniUtils.uniform(this, low, high, shape, dataType, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray randomNormal(float loc, float scale, Shape shape, DataType dataType) {
-        return JniUtils.normal(this, loc, scale, shape, dataType, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDArray hanningWindow(long numPoints) {
-        return JniUtils.hannWindow(this, numPoints, true, device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public PtNDManager newSubManager(Device device) {
-        PtNDManager manager = new PtNDManager(this, device);
-        attachUncappedInternal(manager.uid, manager);
-        return manager;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public final Engine getEngine() {
-        return Engine.getEngine(PtEngine.ENGINE_NAME);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** The SystemManager is the root {@link PtNDManager} of which all others are children. */
+    /**
+     * The SystemManager is the root {@link PtNDManager} of which all others are children.
+     */
     private static final class SystemManager extends PtNDManager implements SystemNDManager {
 
         SystemManager() {

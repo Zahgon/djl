@@ -18,7 +18,6 @@ import ai.djl.engine.Engine;
 import ai.djl.engine.EngineException;
 import ai.djl.ml.lightgbm.jni.LibUtils;
 import ai.djl.ndarray.NDManager;
-
 import java.io.IOException;
 
 /**
@@ -31,10 +30,13 @@ import java.io.IOException;
 public final class LgbmEngine extends Engine {
 
     public static final String ENGINE_NAME = "LightGBM";
+
     public static final String ENGINE_VERSION = "3.2.110";
+
     static final int RANK = 10;
 
     private Engine alternativeEngine;
+
     private boolean initialized;
 
     private LgbmEngine() {
@@ -46,62 +48,46 @@ public final class LgbmEngine extends Engine {
     }
 
     static Engine newInstance() {
-        return new LgbmEngine();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Engine getAlternativeEngine() {
-        if (!initialized && !Boolean.getBoolean("ai.djl.lightgbm.disable_alternative")) {
-            Engine engine = Engine.getInstance();
-            if (engine.getRank() < getRank()) {
-                // alternativeEngine should not have the same rank as OnnxRuntime
-                alternativeEngine = engine;
-            }
-            initialized = true;
-        }
-        return alternativeEngine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getEngineName() {
-        return ENGINE_NAME;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public int getRank() {
-        return RANK;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public String getVersion() {
-        return ENGINE_VERSION;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public boolean hasCapability(String capability) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public Model newModel(String name, Device device) {
-        return new LgbmModel(name, newBaseManager(device));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager() {
-        return newBaseManager(null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** {@inheritDoc} */
     @Override
     public NDManager newBaseManager(Device device) {
-        return LgbmNDManager.getSystemManager().newSubManager(device);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

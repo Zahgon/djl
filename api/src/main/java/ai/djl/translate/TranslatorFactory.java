@@ -14,12 +14,13 @@ package ai.djl.translate;
 
 import ai.djl.Model;
 import ai.djl.util.Pair;
-
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.Set;
 
-/** A utility class creates {@link Translator} instances. */
+/**
+ * A utility class creates {@link Translator} instances.
+ */
 public interface TranslatorFactory {
 
     /**
@@ -29,15 +30,8 @@ public interface TranslatorFactory {
      */
     Set<Pair<Type, Type>> getSupportedTypes();
 
-    /**
-     * Returns if the input/output is supported by the {@code TranslatorFactory}.
-     *
-     * @param input the input class
-     * @param output the output class
-     * @return {@code true} if the input/output type is supported
-     */
     default boolean isSupported(Class<?> input, Class<?> output) {
-        return getSupportedTypes().contains(new Pair<Type, Type>(input, output));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,7 +46,5 @@ public interface TranslatorFactory {
      * @return a new instance of the {@code Translator} class
      * @throws TranslateException if failed to create Translator instance
      */
-    <I, O> Translator<I, O> newInstance(
-            Class<I> input, Class<O> output, Model model, Map<String, ?> arguments)
-            throws TranslateException;
+    <I, O> Translator<I, O> newInstance(Class<I> input, Class<O> output, Model model, Map<String, ?> arguments) throws TranslateException;
 }
